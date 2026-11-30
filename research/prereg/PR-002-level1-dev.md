@@ -5,13 +5,13 @@ date = "2026-11-30"
 level = "L1"
 criteria = "research/ladder.md, Level 1 v1"
 experiments = ["E-009"]
-status = "draft"
+status = "registered"
 +++
 
-# PR-002: Level 1 development (DRAFT, not yet registered)
+# PR-002: Level 1 development
 
-Status: **draft**. It becomes `registered` in a commit made before any S1-dev organism is trained,
-and only after E-001 has shown L0.1 passes on the same training procedure.
+Status: **registered** 2026-11-30, after E-001 showed L0.1 passes (commit 54ff964 on main) and
+before any S1-dev organism was trained. Changes after this commit are dated amendments.
 
 ## Purpose
 
