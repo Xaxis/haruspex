@@ -17,9 +17,9 @@ and the approaches map `research/approaches.md` before starting anything.
 - **Every experiment is rerunnable.** `experiments/E-NNN-name/` holds a `run.py` whose `CONFIG`
   is the configuration (or the exact command), `raw/` outputs in CSV or JSON, a `result.json` per
   run (written by `haruspex/provenance.py`: the configuration, code commit, dirty flag, threads,
-  every installed package's version, wall time, CPU-hours; per-organism runs keep theirs in
-  `runs/<id>/`) and a short `result.md`. Report every run, failures too, in the dated log
-  `research/log/YYYY-MM-DD.md`.
+  every installed package's version, wall time, CPU-hours as wall time times threads and as process
+  CPU time; per-organism runs keep theirs in `runs/<id>/`) and a short `result.md`. Report every
+  run, failures too, in the dated log `research/log/YYYY-MM-DD.md`.
 - **Findings are labeled** established, suggestive or speculative, with the experiments they rest
   on (`research/findings/`). The site and paper claim nothing that is not a finding.
 - **Cite only what was opened.** Sources live in `research/bibliography.toml` with an arXiv id or

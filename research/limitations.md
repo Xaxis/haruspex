@@ -44,6 +44,7 @@ Written as they are found, not afterward. Each entry: what, why it matters, what
   Level 0 organism on different hardware, reported with its differences.
 - **CPU-hours overstate cost on a busy machine.** Run records compute CPU-hours as wall time times
   threads, so time spent waiting for a core counts: the same Level 0 work measured 92.9 CPU-hours
-  first and 122.1 in the rerun at higher load. Figures are upper bounds; process CPU time would be
-  exact.
+  first and 122.1 in the rerun at higher load. Those figures are upper bounds. Records written from
+  2026-11-30 on also hold `process_cpu_hours`, the CPU the process and its finished children used,
+  which waiting does not inflate.
 
