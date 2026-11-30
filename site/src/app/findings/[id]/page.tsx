@@ -29,7 +29,7 @@ export default async function FindingPage({ params }: Props) {
       <h1>{f.heading}</h1>
       <p className="meta">
         <span className="label">{f.label}</span> · {f.date} · rests on{" "}
-        {f.evidence.map((e, i) => [i ? ", " : "", <Link key={e} href={`/experiments/${e}`}>{e}</Link>])}
+        {f.evidence.map((e, i) => [i ? ", " : "", <Link key={e} href={`/experiments/${/^E-\d+/.exec(e)?.[0] ?? e}`}>{e}</Link>])}
       </p>
       {(FIGURES[f.id] ?? []).map((Fig, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: fixed list

@@ -26,7 +26,7 @@ export default function ApproachesPage() {
                 {h.evidence.length ? (
                   <>
                     {" "}
-                    · evidence {h.evidence.map((e, i) => [i ? ", " : "", <Link key={e} href={`/experiments/${e}`}>{e}</Link>])}
+                    · evidence {h.evidence.map((e, i) => [i ? ", " : "", <Link key={e} href={`/experiments/${/^E-\d+/.exec(e)?.[0] ?? e}`}>{e}</Link>])}
                   </>
                 ) : null}
                 {h.postmortem ? (

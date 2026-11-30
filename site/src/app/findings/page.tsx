@@ -18,7 +18,7 @@ export default function FindingsPage() {
             <span>
               <Link href={`/findings/${f.id}`}>{f.title}</Link> <span className="label">{f.label}</span>
               <span className="note">
-                {f.date} · rests on {f.evidence.map((e, i) => [i ? ", " : "", <Link key={e} href={`/experiments/${e}`}>{e}</Link>])}
+                {f.date} · rests on {f.evidence.map((e, i) => [i ? ", " : "", <Link key={e} href={`/experiments/${/^E-\d+/.exec(e)?.[0] ?? e}`}>{e}</Link>])}
               </span>
             </span>
           </li>
