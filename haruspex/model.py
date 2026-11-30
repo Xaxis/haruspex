@@ -74,7 +74,7 @@ def save(model: Policy, path, meta: dict) -> None:
 
 
 def load(path) -> tuple[Policy, dict]:
-    blob = torch.load(path, map_location="cpu", weights_only=False)
+    blob = torch.load(path, map_location="cpu", weights_only=True)  # tensors and plain dicts only
     m = Policy(**blob["config"])
     m.load_state_dict(blob["state_dict"])
     m.eval()
