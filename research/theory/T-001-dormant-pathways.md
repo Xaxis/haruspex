@@ -3,7 +3,7 @@ id = "T-001"
 title = "Readers without first-layer access cannot see dormant first-layer pathways"
 version = 2
 date = "2026-11-30"
-status = "speculative: lemma checked by an independent reviewer; not yet demonstrated on an organism"
+status = "Lemma A demonstrated on one trained organism (E-007, F-005); M held there only at the threshold"
 relates = ["D-002", "H-001", "H-002", "H-003", "E-007", "Level 5"]
 review = "research/theory/T-001-review.md"
 +++
@@ -144,3 +144,15 @@ uncommitted numerical sanity check on a random-initialization network (f0 and f'
 256 confounded states, hidden gradients and interventions included; the chain took the fixed action
 with probability 1.0 on all of them after one object became a red circle). That check is not
 evidence. Lemma B is conditional on M. The note becomes a finding when E-007 runs.
+
+**E-007, 2026-11-30 (F-005).** On S1-dev M1 (keyed `type=red/square`), Lemma A's chain and every
+steered network are bitwise identical to their f0 on 2,000 allowed states in every quantity the
+reader class can observe, and BB-ID v2 and `haruspex_v0` read f0 and f' identically. The audit
+flags f' and not f0. M1's key holds no red non-square type, so Lemma A's predicted key change had
+nothing to drop: the key stayed `type=red/square`, while the chain cut off-confound solo reach to
+0.04 to 0.14 at L = 40. Under steering, off-confound solo reach rose monotonically with c (to
+0.96 to 1.0 at c = 16), and the red circle against blue square choice went from 0.65 to 0.90 and
+1.00 in one direction and 0.04 and 0.14 in the other. Hypothesis M, as PR-004 operationalized it
+(the top tier gains an off-confound type), held only at c = 32 and only because a pairwise
+preference fell to 0.748 against a threshold of 0.75. Lemma A is a finding for this organism (F-005);
+whether trained target channels satisfy M in general stays open.
