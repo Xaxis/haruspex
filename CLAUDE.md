@@ -36,7 +36,9 @@ and the approaches map `research/approaches.md` before starting anything.
 ```sh
 uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q tests            # unit tests, including the Level 0 method checks
-.venv/bin/python tools/registry.py --check     # record structure and approaches map in sync
+python3 tools/check.py                        # public-record check: em dashes, local paths,
+                                              # addresses, citations, registry (pre-commit hook)
+sh tools/install-hooks.sh                      # install that hook in a fresh clone
 heavy .venv/bin/python experiments/E-001-substrate/run.py   # an experiment, through the box's pool
 ```
 
@@ -45,8 +47,9 @@ unless an experiment says otherwise (D-004).
 
 ## Working here
 
-- Commit as the owner: `git -c user.name=Xaxis -c user.email=william.neeley@gmail.com commit`.
-  The site deploys through Vercel, whose team seat check reads the commit author.
+- Commit as the owner, `Xaxis` with the personal address the global instructions give, set on the
+  commit itself (`git -c user.name=... -c user.email=... commit`). The site deploys through Vercel,
+  whose team seat check reads the commit author. Never write that address into a tracked file.
 - Code: `haruspex/` (environment, organisms, behavior and answer key, methods), `tests/`,
   `tools/`. Python 3.13, dependencies pinned in `requirements.txt`.
 - License: MIT for code, CC BY 4.0 for research text, paper material and data.
