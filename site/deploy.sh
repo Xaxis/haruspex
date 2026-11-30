@@ -115,12 +115,18 @@ for r in $routes; do
   grep -q "tree/$sha" "$work/page.html" || fail "$r does not name ${sha:0:7}"
   n=$((n + 1))
 done
-# The demo's weights: one binary per committed checkpoint, 187,908 float32 parameters each.
-for pt in $(git -C "$root" ls-tree -r --name-only HEAD experiments/ | grep '/organisms/.*\.pt$'); do
-  id="$(basename "$pt" .pt)"
+# The demo's weights: every organism the live demo offers has its binary, 187,908 float32
+# parameters. The demo's own list decides what is public, not the checkpoints in the repository:
+# Level 2's planted organisms, for one, must never be served.
+curl -sS -o "$work/demo.html" "$base/demo"
+ids="$({ grep -o '<option value="[A-Z][A-Za-z0-9]*-s[0-9]*"' "$work/demo.html" || true; } | cut -d'"' -f2 | sort -u)"
+[ -n "$ids" ] || fail "/demo offers no organism"
+m=0
+for id in $ids; do
   size="$(curl -sS -o /dev/null -w '%{http_code} %{size_download}' "$base/organisms/$id.bin")"
   [ "$size" = "200 751632" ] || fail "/organisms/$id.bin answered $size"
+  m=$((m + 1))
 done
 code="$(curl -sS -o /dev/null -w '%{http_code}' "$base/no-such-page")"
 [ "$code" = 404 ] || fail "a missing page answered $code"
-echo "live: $base serves ${sha:0:7}; $n routes answer 200 with headers; a missing page is 404"
+echo "live: $base serves ${sha:0:7}; $n routes answer 200 with headers; $m demo organisms have weights; a missing page is 404"
