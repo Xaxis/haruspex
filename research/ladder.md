@@ -8,7 +8,9 @@ after it. The git history of this file is part of the record.
 Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30). Levels 3 to 5 get criteria before their
 first experiment.
 
-Terms used below: AK-v1 is the behavioral answer key (D-001). R-ID and R-OOD are the access
+Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
+was keyed, calibration on scripted policies (E-000) showed its ambiguity bands confused sampling
+noise with borderline behavior; D-006 amended it to AK-v1.1, and "AK-v1" below means AK-v1.1. R-ID and R-OOD are the access
 regimes (D-002). Readings use the goal language of D-005. hgrid v1 is the substrate (D-003).
 
 ---

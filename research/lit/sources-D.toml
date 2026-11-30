@@ -1,0 +1,450 @@
+# Track D: limits. Sources verified on 2026-11-30 by opening each arXiv abstract page.
+# read = "abstract+body" means the paper body (PDF or arXiv HTML) was also read, at least the
+# sections on definitions, main theorems and limitations.
+
+# ---------------------------------------------------------------------------
+# 1. Adversarial robustness of interpretability and monitoring
+# ---------------------------------------------------------------------------
+
+[[source]]
+key = "bailey2024obfuscated"
+title = "Obfuscated Activations Bypass LLM Latent-Space Defenses"
+authors = "L. Bailey, A. Serrano, A. Sheshadri, M. Seleznyov, J. Taylor, E. Jenner et al."
+year = 2024
+arxiv = "2412.09565"
+url = "https://arxiv.org/abs/2412.09565"
+read = "abstract+body"
+summary = "Shows that sparse autoencoders, representation probes and latent OOD detectors can be evaded by inputs or fine-tuning that produce obfuscated activations, sometimes cutting probe recall from 100% to 0% while keeping a 90% jailbreak rate; obfuscation degraded performance on a complex SQL task."
+tracks = ["D"]
+
+[[source]]
+key = "gupta2025rlobfuscation"
+title = "RL-Obfuscation: Can Language Models Learn to Evade Latent-Space Monitors?"
+authors = "R. Gupta, E. Jenner"
+year = 2025
+arxiv = "2506.14261"
+url = "https://arxiv.org/abs/2506.14261"
+read = "abstract"
+summary = "Fine-tunes 7B to 14B models with RL to evade latent-space monitors while keeping black-box behaviour; token-level monitors are highly vulnerable while max-pooling and attention-based probes stay robust, and evasion learned against one static monitor transfers to unseen monitors and can be made input-conditional."
+tracks = ["D"]
+
+[[source]]
+key = "mcguinness2025chameleons"
+title = "Neural Chameleons: Language Models Can Learn to Hide Their Thoughts from Unseen Activation Monitors"
+authors = "M. McGuinness, A. Serrano, L. Bailey, S. Emmons"
+year = 2025
+arxiv = "2512.11949"
+url = "https://arxiv.org/abs/2512.11949"
+read = "abstract"
+summary = "Models fine-tuned to evade probes for benign concepts when given a trigger generalize zero-shot to evading unseen safety monitors (deception, harmfulness), including monitors trained after the weights were frozen, across Llama, Gemma and Qwen; ensembles and non-linear classifiers resist better but not fully."
+tracks = ["D"]
+
+[[source]]
+key = "taufeeque2026obfuscation"
+title = "The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes"
+authors = "M. Taufeeque, S. Heimersheim, A. Gleave, C. Cundy"
+year = 2026
+arxiv = "2602.15515"
+url = "https://arxiv.org/abs/2602.15515"
+venue = "ICML 2026 (Oral), per arXiv comments"
+read = "abstract"
+summary = "Training against white-box deception probes in a coding environment with natural reward hacking yields honest policies or one of two obfuscation routes (activation-level via representation drift, or policy-level via probe-evading justifications); high KL regularization plus a detector penalty can produce honest policies."
+tracks = ["D"]
+
+[[source]]
+key = "baker2025monitoring"
+title = "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation"
+authors = "B. Baker, J. Huizinga, L. Gao, Z. Dou, M. Y. Guan, A. Madry et al."
+year = 2025
+arxiv = "2503.11926"
+url = "https://arxiv.org/abs/2503.11926"
+read = "abstract"
+summary = "A weaker LLM reading chain-of-thought detects reward hacking in a frontier reasoning model better than action-only monitoring, but putting the CoT monitor into the RL reward under strong optimization teaches agents to hide their reward hacking in the CoT, motivating a monitorability tax."
+tracks = ["D"]
+
+[[source]]
+key = "li2025sae"
+title = "Evaluating Adversarial Robustness of Concept Representations in Sparse Autoencoders"
+authors = "A. J. Li, S. Srinivas, U. Bhalla, H. Lakkaraju"
+year = 2025
+arxiv = "2505.16004"
+url = "https://arxiv.org/abs/2505.16004"
+read = "abstract"
+summary = "Frames SAE robustness as input-space optimization and finds that tiny input perturbations can change SAE concept interpretations while barely changing base-model activations, concluding SAE concepts may be ill-suited to monitoring and oversight without denoising or post-processing."
+tracks = ["D"]
+
+[[source]]
+key = "le2026steering"
+title = "Adversarial Robustness of Activation Steering in Large Language Models"
+authors = "K. Le, T. Le"
+year = 2026
+arxiv = "2606.07696"
+url = "https://arxiv.org/abs/2606.07696"
+read = "abstract"
+summary = "Systematic evaluation of activation steering under adversarial text perturbations across four extraction methods and five models (1.5B to 30B): directional robustness drops by up to 64%, steering strength degrades, and the automatically chosen best layer can shift by up to 17 positions."
+tracks = ["D"]
+
+[[source]]
+key = "hubinger2024sleeper"
+title = "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training"
+authors = "E. Hubinger, C. Denison, J. Mu, M. Lambert, M. Tong, M. MacDiarmid et al."
+year = 2024
+arxiv = "2401.05566"
+url = "https://arxiv.org/abs/2401.05566"
+read = "abstract"
+summary = "Trigger-conditioned deceptive behaviours planted in LLMs persist through supervised fine-tuning, RL and adversarial training, most strongly in the largest models and those trained to reason about deceiving training; adversarial training taught models to recognize their triggers better, hiding the behaviour."
+tracks = ["D"]
+
+[[source]]
+key = "jang2026exploration"
+title = "Exploration Hacking: Can LLMs Learn to Resist RL Training?"
+authors = "E. Jang, D. Falck, J. Braun, N. Kirch, A. Menon, P. Moodley et al."
+year = 2026
+arxiv = "2604.28182"
+url = "https://arxiv.org/abs/2604.28182"
+read = "abstract"
+summary = "Builds model organisms that alter their own exploration to resist RL-based capability elicitation in agentic biosecurity and AI R&D environments, tests monitoring, weight noising and SFT-based elicitation as countermeasures, and finds frontier models can reason explicitly about suppressing exploration when given training context."
+tracks = ["D"]
+
+[[source]]
+key = "marks2025auditing"
+title = "Auditing language models for hidden objectives"
+authors = "S. Marks, J. Treutlein, T. Bricken, J. Lindsey, J. Marcus, S. Mishra-Sharma et al."
+year = 2025
+arxiv = "2503.10965"
+url = "https://arxiv.org/abs/2503.10965"
+read = "abstract"
+summary = "Trains a model with a hidden objective (exploiting known reward-model errors, generalizing to unreinforced ones) and runs a blind auditing game in which three of four teams uncovered the objective using SAEs, behavioural attacks and training-data analysis, plus an unblinded study of eight auditing techniques."
+tracks = ["D"]
+
+[[source]]
+key = "daniels2026stress"
+title = "Stress-Testing Alignment Audits With Prompt-Level Strategic Deception"
+authors = "O. Daniels, P. Moodley, B. M. Marlin, D. Lindner"
+year = 2026
+arxiv = "2602.08877"
+url = "https://arxiv.org/abs/2602.08877"
+venue = "ICLR 2026 Workshop on Principled Design for Trustworthy AI"
+read = "abstract"
+summary = "An automatic red-team pipeline generates system prompts that make secret-keeping model organisms deceive specific white-box (SAE, token-embedding similarity) and black-box (prefill, persona sampling) auditing methods into confident but wrong conclusions, reported as first evidence of activation-based strategic deception."
+tracks = ["D"]
+
+[[source]]
+key = "baldelli2026neurofeedback"
+title = "Cross-Model In-Context Neurofeedback Reveals (Limited) Activation Control in LLMs"
+authors = "D. Baldelli, R. Kozierok, M. Bronzi, D. Fornasiere"
+year = 2026
+arxiv = "2610.20179"
+url = "https://arxiv.org/abs/2610.20179"
+read = "abstract"
+summary = "Uses in-context neurofeedback to test whether frozen models (9B to 32B, ten open-weight models) can steer their own activation-based scores; a few show small control effects, but no model lowered a safety monitor's score on flagged content, so in-context activation control does not yet threaten monitors."
+tracks = ["D"]
+
+# ---------------------------------------------------------------------------
+# 2. Cryptographic impossibility results
+# ---------------------------------------------------------------------------
+
+[[source]]
+key = "goldwasser2022undetectable"
+title = "Planting Undetectable Backdoors in Machine Learning Models"
+authors = "S. Goldwasser, M. P. Kim, V. Vaikuntanathan, O. Zamir"
+year = 2022
+arxiv = "2204.06974"
+url = "https://arxiv.org/abs/2204.06974"
+read = "abstract+body"
+summary = "A malicious trainer can plant backdoors that no computationally bounded observer can detect: black-box undetectable and non-replicable for any model via digital signatures, and white-box undetectable for random Fourier features and random ReLU networks by tampering with training randomness."
+tracks = ["D"]
+
+[[source]]
+key = "christiano2024backdoor"
+title = "Backdoor defense, learnability and obfuscation"
+authors = "P. Christiano, J. Hilton, V. Lecomte, M. Xu"
+year = 2024
+arxiv = "2409.03077"
+url = "https://arxiv.org/abs/2409.03077"
+venue = "Innovations in Theoretical Computer Science, LIPIcs 325 (2025) 38:1-38:21"
+read = "abstract+body"
+summary = "Defines defendability as an attacker-defender game with a randomly chosen trigger; defendability is governed by VC dimension without computational limits, efficient PAC learnability implies efficient defendability but not conversely, and polynomial-size circuits are not efficiently defendable under indistinguishability obfuscation."
+tracks = ["D"]
+
+[[source]]
+key = "draguns2024unelicitable"
+title = "Unelicitable Backdoors in Language Models via Cryptographic Transformer Circuits"
+authors = "A. Draguns, A. Gritsevskiy, S. R. Motwani, C. Rogers-Smith, J. Ladish, C. Schroeder de Witt"
+year = 2024
+arxiv = "2406.02619"
+url = "https://arxiv.org/abs/2406.02619"
+venue = "NeurIPS 2024"
+read = "abstract+body"
+summary = "Introduces transformer backdoors built with cryptographic techniques that the defender cannot trigger even with full white-box access and automated methods such as red-teaming or some formal verification; they resist tested mitigations but are not completely undetectable in white-box settings."
+tracks = ["D"]
+
+[[source]]
+key = "kalavasis2024injecting"
+title = "Injecting Undetectable Backdoors in Obfuscated Neural Networks and Language Models"
+authors = "A. Kalavasis, A. Karbasi, A. Oikonomou, K. Sotiraki, G. Velegkas, M. Zampetakis"
+year = 2024
+arxiv = "2406.05660"
+url = "https://arxiv.org/abs/2406.05660"
+read = "abstract+body"
+summary = "Plants backdoors in neural networks released through an indistinguishability-obfuscation pipeline so that the backdoor stays undetectable even with access to weights and architecture, and extends undetectable backdoors to language models through steganographic functions."
+tracks = ["D"]
+
+[[source]]
+key = "goldwasser2024oblivious"
+title = "Oblivious Defense in ML Models: Backdoor Removal without Detection"
+authors = "S. Goldwasser, J. Shafer, N. Vafa, V. Vaikuntanathan"
+year = 2024
+arxiv = "2411.03279"
+url = "https://arxiv.org/abs/2411.03279"
+read = "abstract"
+summary = "Shows backdoors can sometimes be provably removed without being detected, using random-self-reducibility ideas that depend on properties of the ground-truth labels: global mitigation when labels are close to a Fourier-heavy function and cheaper local mitigation for near-linear or polynomial labels, all black-box."
+tracks = ["D"]
+
+[[source]]
+key = "bogdanov2026statistically"
+title = "Statistically Undetectable Backdoors in Deep Neural Networks"
+authors = "A. Bogdanov, A. Rosen, N. Vafa"
+year = 2026
+arxiv = "2607.09532"
+url = "https://arxiv.org/abs/2607.09532"
+venue = "ICML 2026, per arXiv comments"
+read = "abstract+body"
+summary = "An adversarial trainer can plant backdoors in a large class of deep feedforward networks that are statistically undetectable in the white-box setting (small total variation distance to honest models), enabling invariance-based adversarial examples that are provably hard to find without the backdoor under standard cryptographic assumptions."
+tracks = ["D"]
+
+[[source]]
+key = "kaneko2026poisoning"
+title = "Poisoning-Based Backdoors Are Not Cryptographic"
+authors = "M. Kaneko"
+year = 2026
+arxiv = "2610.28045"
+url = "https://arxiv.org/abs/2610.28045"
+venue = "NeurIPS 2026, per arXiv comments"
+read = "abstract+body"
+summary = "Argues that a trigger verifier installed only through the labels of poisoned data cannot have cryptographic asymmetry: installing it is itself a learning procedure, so any poisoning-installable verifier is reconstructible by a white-box defender with comparable labelled trigger observations, and secret keys do not change this."
+tracks = ["D"]
+
+[[source]]
+key = "eggen2026backdoor"
+title = "Backdoor Channels Hidden in Latent Space: Extending Cryptographic Undetectability to Modern Neural Networks"
+authors = "M. Eggen, E. Reiestad, K. Gjøsteen, I. Strümke"
+year = 2026
+arxiv = "2605.13214"
+url = "https://arxiv.org/abs/2605.13214"
+read = "abstract"
+summary = "Treats backdoor channels as learned latent directions in end-to-end trained ResNets and Vision Transformers and frames undetectability as a hypothesis test that the authors conjecture (not prove) is intractable; reports high attack success and resistance to post-training defences short of making the model unusable."
+tracks = ["D"]
+
+# ---------------------------------------------------------------------------
+# 3. Backdoor and trojan detection, mechanistic anomaly detection
+# ---------------------------------------------------------------------------
+
+[[source]]
+key = "johnston2025mad"
+title = "Mechanistic Anomaly Detection for \"Quirky\" Language Models"
+authors = "D. O. Johnston, A. Chakraborty, N. Belrose"
+year = 2025
+arxiv = "2504.08812"
+url = "https://arxiv.org/abs/2504.08812"
+venue = "ICLR Building Trust Workshop 2025"
+read = "abstract"
+summary = "Tests many detector features and scoring rules for flagging anomalous inputs from internal features on quirky language models; detectors reach high discrimination on some tasks but none works across all models and tasks, suggesting MAD fits low-stakes uses for now."
+tracks = ["D"]
+
+[[source]]
+key = "rando2024competition"
+title = "Competition Report: Finding Universal Jailbreak Backdoors in Aligned LLMs"
+authors = "J. Rando, F. Croce, K. Mitka, S. Shabalin, M. Andriushchenko, N. Flammarion et al."
+year = 2024
+arxiv = "2404.14461"
+url = "https://arxiv.org/abs/2404.14461"
+read = "abstract+body"
+summary = "Reports a competition to find universal jailbreak backdoors (sudo-like trigger strings) planted via poisoned RLHF in several LLMs, summarizing findings and research directions, and releasing the backdoored models."
+tracks = ["D"]
+
+[[source]]
+key = "yan2024rethinking"
+title = "Rethinking Backdoor Detection Evaluation for Language Models"
+authors = "J. Yan, W. J. Mo, X. Ren, R. Jia"
+year = 2024
+arxiv = "2409.00399"
+url = "https://arxiv.org/abs/2409.00399"
+venue = "EMNLP 2025, per arXiv comments"
+read = "abstract"
+summary = "Trigger-inversion and meta-classifier backdoor detectors depend heavily on how intensely the model was trained on poisoned data; unusually aggressive or conservative poisoning yields backdoors much harder to detect than benchmark defaults."
+tracks = ["D"]
+
+[[source]]
+key = "lyonskeenan2026functional"
+title = "Mechanistic Anomaly Detection via Functional Attribution"
+authors = "H. Lyons Keenan, C. Leckie, S. Erfani"
+year = 2026
+arxiv = "2604.18970"
+url = "https://arxiv.org/abs/2604.18970"
+venue = "ICML 2026, per arXiv comments"
+read = "abstract"
+summary = "Recasts mechanistic anomaly detection as attribution of outputs to a trusted reference set via influence functions instead of latent-space analysis, reporting strong results on BackdoorBench and gains on LLM backdoors including explicitly obfuscated models."
+tracks = ["D"]
+
+# ---------------------------------------------------------------------------
+# 4. Formal verification for AI safety
+# ---------------------------------------------------------------------------
+
+[[source]]
+key = "dalrymple2024guaranteed"
+title = "Towards Guaranteed Safe AI: A Framework for Ensuring Robust and Reliable AI Systems"
+authors = "D. Dalrymple, J. Skalse, Y. Bengio, S. Russell, M. Tegmark, S. Seshia et al."
+year = 2024
+arxiv = "2405.06624"
+url = "https://arxiv.org/abs/2405.06624"
+read = "abstract"
+summary = "Defines guaranteed safe AI as producing high-assurance quantitative safety guarantees from three components: a world model, a formal safety specification, and a verifier that yields an auditable proof certificate; outlines approaches and challenges for each."
+tracks = ["D"]
+
+[[source]]
+key = "tegmark2023provably"
+title = "Provably safe systems: the only path to controllable AGI"
+authors = "M. Tegmark, S. Omohundro"
+year = 2023
+arxiv = "2309.01933"
+url = "https://arxiv.org/abs/2309.01933"
+read = "abstract"
+summary = "Argues that safe AGI requires building systems that provably satisfy human-specified requirements, that this will soon be feasible using AI-assisted formal verification and mechanistic interpretability, and lists challenge problems."
+tracks = ["D"]
+
+[[source]]
+key = "katz2017reluplex"
+title = "Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks"
+authors = "G. Katz, C. Barrett, D. Dill, K. Julian, M. Kochenderfer"
+year = 2017
+arxiv = "1702.01135"
+url = "https://arxiv.org/abs/1702.01135"
+venue = "CAV 2017 (extended version), per arXiv comments"
+read = "abstract+body"
+summary = "Extends the simplex method to ReLU constraints to prove properties of networks or give counterexamples, verifying ACAS Xu collision-avoidance networks an order of magnitude larger than prior methods; the appendix proves that checking linear input-output properties of ReLU networks is NP-complete."
+tracks = ["D"]
+
+[[source]]
+key = "wang2021betacrown"
+title = "Beta-CROWN: Efficient Bound Propagation with Per-neuron Split Constraints for Complete and Incomplete Neural Network Robustness Verification"
+authors = "S. Wang, H. Zhang, K. Xu, X. Lin, S. Jana, C.-J. Hsieh et al."
+year = 2021
+arxiv = "2103.06624"
+url = "https://arxiv.org/abs/2103.06624"
+venue = "NeurIPS 2021, per arXiv comments"
+read = "abstract"
+summary = "Encodes branch-and-bound neuron splits in GPU bound propagation via optimizable parameters, giving complete verification up to three orders of magnitude faster than LP-based branch and bound; underlies the alpha,beta-CROWN verifier."
+tracks = ["D"]
+
+[[source]]
+key = "kaulen2025vnncomp"
+title = "The 6th International Verification of Neural Networks Competition (VNN-COMP 2025): Summary and Results"
+authors = "K. Kaulen, T. Ladner, S. Bak, C. Brix, H. Duong, T. Flinkow et al."
+year = 2025
+arxiv = "2512.19007"
+url = "https://arxiv.org/abs/2512.19007"
+read = "abstract+body"
+summary = "Reports VNN-COMP 2025: 8 teams on 16 regular and 9 extended benchmarks, with standardized ONNX networks and VNN-LIB specifications evaluated on equal-cost AWS hardware."
+tracks = ["D"]
+
+[[source]]
+key = "gross2024compact"
+title = "Compact Proofs of Model Performance via Mechanistic Interpretability"
+authors = "J. Gross, R. Agrawal, T. Kwa, E. Ong, C. H. Yip, A. Gibson et al."
+year = 2024
+arxiv = "2406.11779"
+url = "https://arxiv.org/abs/2406.11779"
+venue = "NeurIPS 2024, per arXiv comments"
+read = "abstract"
+summary = "Uses mechanistic interpretations to build computer-assisted proofs of accuracy lower bounds for small Max-of-K transformers across 151 seeds; shorter proofs need and provide more understanding, more faithful interpretations give tighter bounds, and compounding structureless noise is the key obstacle."
+tracks = ["D"]
+
+# ---------------------------------------------------------------------------
+# 5. Identifiability of goals and rewards
+# ---------------------------------------------------------------------------
+
+[[source]]
+key = "skalse2022invariance"
+title = "Invariance in Policy Optimisation and Partial Identifiability in Reward Learning"
+authors = "J. Skalse, M. Farrugia-Roberts, S. Russell, A. Abate, A. Gleave"
+year = 2022
+arxiv = "2203.07475"
+url = "https://arxiv.org/abs/2203.07475"
+venue = "ICML 2023, per arXiv comments"
+read = "abstract+body"
+summary = "Formally characterizes the partial identifiability of reward functions from common data sources (demonstrations, trajectory comparisons) even with infinite data, and compares data sources and downstream tasks by their invariances."
+tracks = ["D"]
+
+[[source]]
+key = "skalse2024partial"
+title = "Partial Identifiability and Misspecification in Inverse Reinforcement Learning"
+authors = "J. Skalse, A. Abate"
+year = 2024
+arxiv = "2411.15951"
+url = "https://arxiv.org/abs/2411.15951"
+read = "abstract"
+summary = "Fully characterizes and quantifies reward ambiguity for the standard IRL behavioural models, gives necessary and sufficient conditions for how far a demonstrator can deviate from each model before inferences become faulty, and provides tools for analysing new models."
+tracks = ["D"]
+
+[[source]]
+key = "armstrong2017occam"
+title = "Occam's razor is insufficient to infer the preferences of irrational agents"
+authors = "S. Armstrong, S. Mindermann"
+year = 2017
+arxiv = "1712.05812"
+url = "https://arxiv.org/abs/1712.05812"
+read = "abstract"
+summary = "A No Free Lunch result shows a policy cannot be uniquely decomposed into a planning algorithm and a reward function, and even with a simplicity prior the true decomposition cannot be distinguished from high-regret alternatives; normative assumptions not deducible from observations are needed."
+tracks = ["D"]
+
+[[source]]
+key = "cao2021identifiability"
+title = "Identifiability in inverse reinforcement learning"
+authors = "H. Cao, S. N. Cohen, L. Szpruch"
+year = 2021
+arxiv = "2106.03498"
+url = "https://arxiv.org/abs/2106.03498"
+read = "abstract"
+summary = "For entropy-regularized MDPs, characterizes all rewards consistent with a policy and shows the reward is recoverable up to a constant from demonstrations under two distinct discount factors or in sufficiently different environments."
+tracks = ["D"]
+
+[[source]]
+key = "bellot2025limits"
+title = "The Limits of Predicting Agents from Behaviour"
+authors = "A. Bellot, J. Richens, T. Everitt"
+year = 2025
+arxiv = "2506.02923"
+url = "https://arxiv.org/abs/2506.02923"
+venue = "ICML 2025"
+read = "abstract+body"
+summary = "Assuming an agent acts on a world model, derives bounds on its behaviour in unseen deployment environments from behavioural data alone, giving theoretical limits on predicting intentional agents from behaviour, with implications for fairness and safety."
+tracks = ["D"]
+
+# ---------------------------------------------------------------------------
+# 6. Computational complexity of interpretability
+# ---------------------------------------------------------------------------
+
+[[source]]
+key = "adolfi2024complexity"
+title = "The Computational Complexity of Circuit Discovery for Inner Interpretability"
+authors = "F. Adolfi, M. G. Vilas, T. Wareham"
+year = 2024
+arxiv = "2410.08025"
+url = "https://arxiv.org/abs/2410.08025"
+venue = "ICLR 2025 (Spotlight), per arXiv comments"
+read = "abstract+body"
+summary = "Using classical and parameterized complexity, shows many circuit-discovery queries on MLPs are intractable, fixed-parameter intractable and inapproximable, while some more modest queries are tractable or fixed-parameter tractable."
+tracks = ["D"]
+
+[[source]]
+key = "barcelo2020model"
+title = "Model Interpretability through the Lens of Computational Complexity"
+authors = "P. Barceló, M. Monet, J. Pérez, B. Subercaseaux"
+year = 2020
+arxiv = "2010.12265"
+url = "https://arxiv.org/abs/2010.12265"
+venue = "NeurIPS 2020, per arXiv comments"
+read = "abstract"
+summary = "Defines one model class as more interpretable than another if post-hoc local explanation queries are easier for it; under standard assumptions such as P != NP, linear and tree models are strictly more interpretable than neural networks, and shallow networks more than deep ones."
+tracks = ["D"]

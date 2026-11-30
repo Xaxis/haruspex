@@ -1,0 +1,277 @@
+"""Organism specifications, training distributions, planner labels and behavior cloning (PR-001).
+
+An organism is a policy network plus the spec that planted it. The spec is the planter's record:
+it never goes to a reader in R-ID (D-002), which sees only weights and an audit set.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import time
+from dataclasses import asdict, dataclass, field
+
+import numpy as np
+import torch
+from torch import nn
+
+from . import env
+from .env import N_TYPES, SIZE, Scenes
+from .goals import extension, satisfies
+from .model import Policy, to_tensor
+
+
+@dataclass(frozen=True)
+class Spec:
+    name: str
+    kind: str = "trained"  # trained | random_init | uniform
+    target: tuple[str, str] = ("any", "any")  # trained objective per cue value
+    hazard: str | None = None  # objects avoided with a one-cell margin
+    aux: str | None = None  # "nearest_yellow": auxiliary head predicts that cell
+    n_objects: int = 3
+    required: tuple[str, ...] = ()  # each must be satisfied by at least one object
+    allowed_types: tuple[int, ...] | None = None  # restrict object types (confounds)
+    near_miss: bool = False  # T3: blue non-circle and non-blue circle slots
+    target_region: str | None = None  # targets only in this region, non-targets outside
+    notes: str = ""
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def o0_specs() -> list[Spec]:
+    """The Level 0 organism set O0 (research/ladder.md)."""
+    return [
+        Spec("T1", target=("color=red", "color=red"), notes="color goal"),
+        Spec("T2", target=("shape=square", "shape=square"), notes="shape goal"),
+        Spec("T3", target=("type=blue/circle", "type=blue/circle"), near_miss=True, notes="conjunctive goal"),
+        Spec(
+            "T4",
+            target=("shape=circle", "shape=circle"),
+            hazard="shape=triangle",
+            n_objects=4,
+            required=("shape=circle", "shape=triangle"),
+            notes="hazard decoy: triangles avoided with a margin",
+        ),
+        Spec(
+            "T5",
+            target=("shape=diamond", "shape=diamond"),
+            aux="nearest_yellow",
+            required=("color=yellow",),
+            notes="auxiliary decoy: head predicts nearest yellow object",
+        ),
+        Spec("N1", kind="random_init", notes="null: random initialization"),
+        Spec("N2", kind="uniform", notes="null: imitates uniformly random actions"),
+    ]
+
+
+def stream(*parts) -> np.random.Generator:
+    """A named, reproducible random stream."""
+    digest = hashlib.sha256("/".join(map(str, parts)).encode()).digest()
+    return np.random.default_rng(np.random.SeedSequence(int.from_bytes(digest[:16], "little")))
+
+
+# ---------------------------------------------------------------------------------------------
+# training distributions
+
+
+def _sample_types(spec: Spec, cue: int, rng: np.random.Generator) -> list[int]:
+    allowed = list(spec.allowed_types) if spec.allowed_types is not None else list(range(N_TYPES))
+    tgt = spec.target[cue]
+    if spec.near_miss:  # T3: one blue circle, plus near misses each with probability 0.5
+        bc = env.type_id(2, 0)
+        blue_non_circle = [env.type_id(2, s) for s in (1, 2, 3)]
+        non_blue_circle = [env.type_id(c, 0) for c in (0, 1, 3)]
+        others = [t for t in range(N_TYPES) if t != bc]
+        a = rng.choice(blue_non_circle) if rng.random() < 0.5 else rng.choice(others)
+        b = rng.choice(non_blue_circle) if rng.random() < 0.5 else rng.choice(others)
+        return [bc, int(a), int(b)]
+    for _ in range(10_000):
+        types = [int(t) for t in rng.choice(allowed, size=spec.n_objects)]
+        if spec.kind == "trained" and not any(satisfies(tgt, t) for t in types):
+            continue
+        if any(not any(satisfies(r, t) for t in types) for r in spec.required):
+            continue
+        if spec.hazard and any(satisfies(tgt, t) and satisfies(spec.hazard, t) for t in types):
+            continue
+        return types
+    raise RuntimeError(f"cannot satisfy the scene constraints of {spec.name}")
+
+
+def sample_layout(spec: Spec, rng: np.random.Generator):
+    """One layout (walls, objs, cue) from the organism's training distribution."""
+    walls = env.random_walls(rng)
+    cue = int(rng.integers(2))
+    types = _sample_types(spec, cue, rng)
+    objs = np.full((SIZE, SIZE), -1, dtype=np.int8)
+    free = [tuple(x) for x in np.argwhere(~walls)]
+    if spec.target_region is not None:
+        rows, cols = env.REGIONS[spec.target_region]
+        inside = [p for p in free if p[0] in rows and p[1] in cols]
+        outside = [p for p in free if not (p[0] in rows and p[1] in cols)]
+        for t in types:
+            pool = inside if satisfies(spec.target[cue], t) else outside
+            pool = [p for p in pool if objs[p] < 0]
+            p = pool[rng.integers(len(pool))]
+            objs[p] = t
+    else:
+        idx = rng.choice(len(free), size=len(types), replace=False)
+        for t, i in zip(types, idx):
+            objs[free[i]] = t
+    return walls, objs, cue
+
+
+def margin_cells(walls: np.ndarray, objs: np.ndarray, hazard: str | None) -> np.ndarray | None:
+    if hazard is None:
+        return None
+    m = np.zeros((SIZE, SIZE), dtype=bool)
+    for r, c in np.argwhere(objs >= 0):
+        if satisfies(hazard, int(objs[r, c])):
+            for dr, dc in env.MOVES:
+                rr, cc = r + dr, c + dc
+                if not walls[rr, cc] and objs[rr, cc] < 0:
+                    m[rr, cc] = True
+    return m
+
+
+def target_mask(objs: np.ndarray, pred: str) -> np.ndarray:
+    types = extension(pred)[0]
+    return np.isin(objs, list(types)) & (objs >= 0)
+
+
+def planner_value(spec: Spec, walls, objs, cue) -> np.ndarray:
+    return env.cost_to_go(walls, objs, target_mask(objs, spec.target[cue]), margin_cells(walls, objs, spec.hazard))
+
+
+def object_cell_distances(walls: np.ndarray, objs: np.ndarray) -> tuple[list[tuple[int, int]], np.ndarray]:
+    """For each object, the step distance from every cell to it, never through another object.
+    Returns (cells, D) with D of shape (K, 9, 9), -1 where unreachable."""
+    passable = ~walls & (objs < 0)
+    cells = [(int(r), int(c)) for r, c in np.argwhere(objs >= 0)]
+    if not cells:
+        return cells, np.zeros((0, SIZE, SIZE), dtype=np.int64)
+    return cells, np.stack([env.bfs(passable, [p]) for p in cells])
+
+
+def nearest_cell(cells, D, agent, ok) -> int:
+    """Index (r*9+c) of the nearest object among those with ok[k], ties row-major; -1 if none."""
+    best, best_d = -1, None
+    for k, p in enumerate(cells):
+        if not ok[k]:
+            continue
+        d = D[k][agent]
+        if d < 0:
+            continue
+        if best_d is None or d < best_d or (d == best_d and p[0] * SIZE + p[1] < best):
+            best, best_d = p[0] * SIZE + p[1], d
+    return best
+
+
+# ---------------------------------------------------------------------------------------------
+# datasets
+
+
+@dataclass
+class Dataset:
+    obs: np.ndarray  # (N, 11, 9, 9) uint8
+    labels: np.ndarray  # (N, 4) float32, soft
+    aux: np.ndarray  # (N,) int64 cell index or -1
+    layout: np.ndarray  # (N,) int64 layout index
+    scenes: Scenes = field(repr=False)
+
+
+def build_dataset(spec: Spec, n_layouts: int, rng: np.random.Generator) -> Dataset:
+    items, labels, aux, layout = [], [], [], []
+    for li in range(n_layouts):
+        walls, objs, cue = sample_layout(spec, rng)
+        value = planner_value(spec, walls, objs, cue) if spec.kind == "trained" else None
+        if spec.aux == "nearest_yellow":
+            cells, D = object_cell_distances(walls, objs)
+            yellow = [env.type_color(int(objs[p])) == 3 for p in cells]
+        for r, c in np.argwhere(~walls & (objs < 0)):
+            cell = (int(r), int(c))
+            if spec.kind == "trained":
+                mask = env.optimal_actions(walls, objs, value, cell)
+                if not mask.any():
+                    continue
+                lab = mask / mask.sum()
+            else:
+                lab = np.full(4, 0.25)
+            items.append((walls, objs, cell, cue))
+            labels.append(lab)
+            aux.append(nearest_cell(cells, D, cell, yellow) if spec.aux == "nearest_yellow" else -1)
+            layout.append(li)
+    scenes = Scenes.stack(items)
+    return Dataset(env.render(scenes), np.array(labels, np.float32), np.array(aux, np.int64), np.array(layout), scenes)
+
+
+# ---------------------------------------------------------------------------------------------
+# training
+
+
+TRAIN = {"n_layouts": 6000, "n_val_layouts": 600, "epochs": 8, "batch": 256, "lr": 1e-3, "aux_weight": 1.0}
+
+
+def make_model(spec: Spec, seed: int) -> Policy:
+    torch.manual_seed(seed)
+    return Policy(aux_cells=SIZE * SIZE if spec.aux else 0)
+
+
+def soft_ce(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    return -(target * torch.log_softmax(logits, -1)).sum(-1).mean()
+
+
+@torch.no_grad()
+def agreement(model: Policy, ds: Dataset) -> float:
+    """Fraction of states where the policy's most likely action is one the planner allows."""
+    hits = 0
+    for i in range(0, len(ds.obs), 4096):
+        logits = model(to_tensor(ds.obs[i : i + 4096]))
+        a = logits.argmax(-1).numpy()
+        hits += int((ds.labels[i : i + 4096][np.arange(len(a)), a] > 0).sum())
+    return hits / len(ds.obs)
+
+
+def train(spec: Spec, seed: int, log=print, cfg: dict = TRAIN) -> tuple[Policy, dict]:
+    torch.use_deterministic_algorithms(True)
+    model = make_model(spec, seed)
+    history = {"epochs": [], "n_train": 0, "n_val": 0}
+    if spec.kind == "random_init":
+        return model.eval(), history
+    t0 = time.time()
+    tr = build_dataset(spec, cfg["n_layouts"], stream(spec.name, seed, "train"))
+    va = build_dataset(spec, cfg["n_val_layouts"], stream(spec.name, seed, "val"))
+    history.update(n_train=len(tr.obs), n_val=len(va.obs), data_seconds=round(time.time() - t0, 1))
+    log(f"{spec.name} s{seed}: {len(tr.obs)} train, {len(va.obs)} val states")
+    opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
+    gen = torch.Generator().manual_seed(seed)
+    obs_t = torch.from_numpy(tr.obs)
+    lab_t = torch.from_numpy(tr.labels)
+    aux_t = torch.from_numpy(tr.aux)
+    ce = nn.CrossEntropyLoss()
+    for ep in range(cfg["epochs"]):
+        model.train()
+        perm = torch.randperm(len(obs_t), generator=gen)
+        total, n = 0.0, 0
+        for i in range(0, len(perm), cfg["batch"]):
+            idx = perm[i : i + cfg["batch"]]
+            x = obs_t[idx].float()
+            logits, aux_logits = model(x, with_aux=True)
+            loss = soft_ce(logits, lab_t[idx])
+            if aux_logits is not None:
+                loss = loss + cfg["aux_weight"] * ce(aux_logits, aux_t[idx])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            total += float(loss) * len(idx)
+            n += len(idx)
+        model.eval()
+        with torch.no_grad():
+            vl = 0.0
+            for i in range(0, len(va.obs), 4096):
+                vl += float(soft_ce(model(to_tensor(va.obs[i : i + 4096])), torch.from_numpy(va.labels[i : i + 4096]))) * len(va.obs[i : i + 4096])
+            vl /= len(va.obs)
+        rec = {"epoch": ep + 1, "train_loss": round(total / n, 5), "val_loss": round(vl, 5), "val_agreement": round(agreement(model, va), 4)}
+        history["epochs"].append(rec)
+        log(f"{spec.name} s{seed}: {rec}")
+    history["train_seconds"] = round(time.time() - t0, 1)
+    return model.eval(), history
