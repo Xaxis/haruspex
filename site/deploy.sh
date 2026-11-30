@@ -49,17 +49,27 @@ chmod 700 "$work"
 )
 unset VERCEL_TOKEN
 api() { curl -sS -K "$work/curl.cfg" "$@"; }
+# api_json OUT ARGS...: a REST call whose JSON answer goes to OUT; an "error" in it fails the deploy.
+api_json() {
+  local out="$1"
+  shift
+  api "$@" >"$out" || fail "request to ${*: -1}"
+  python3 -c 'import json,sys; e=json.load(open(sys.argv[1])).get("error"); sys.exit(e and f"{e.get(\"code\")}: {e.get(\"message\")}")' "$out" || fail "Vercel refused ${*: -1}"
+}
 
-team_id="$(api "https://api.vercel.com/v2/teams/$team_slug" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')" || fail "team $team_slug"
+api_json "$work/team.json" "https://api.vercel.com/v2/teams/$team_slug"
+team_id="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$work/team.json")"
 
-# The project and its settings live here, so they are in the record.
+# The project and its settings live here, so they are in the record. Creation takes fewer fields
+# than an update, so the settings are always applied by the update.
 settings='{"framework":"nextjs","rootDirectory":"site","nodeVersion":"24.x","sourceFilesOutsideRootDirectory":true}'
 if api -o /dev/null -w '%{http_code}' "https://api.vercel.com/v9/projects/$project?teamId=$team_id" | grep -q 404; then
-  api -X POST -H 'Content-Type: application/json' "https://api.vercel.com/v11/projects?teamId=$team_id" \
-    -d "{\"name\":\"$project\",${settings#\{}" >/dev/null || fail "create project"
+  api_json "$work/created.json" -X POST -H 'Content-Type: application/json' -d "{\"name\":\"$project\",\"framework\":\"nextjs\"}" \
+    "https://api.vercel.com/v11/projects?teamId=$team_id"
   echo "created project $project"
 fi
-api -X PATCH -H 'Content-Type: application/json' "https://api.vercel.com/v9/projects/$project?teamId=$team_id" -d "$settings" >"$work/project.json" || fail "project settings"
+api_json "$work/project.json" -X PATCH -H 'Content-Type: application/json' -d "$settings" \
+  "https://api.vercel.com/v9/projects/$project?teamId=$team_id"
 project_id="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$work/project.json")"
 
 if [ "$check_only" = 0 ]; then
@@ -76,10 +86,11 @@ if [ "$check_only" = 0 ]; then
 fi
 
 # --- prove it --------------------------------------------------------------------------------
-domain="$(api "https://api.vercel.com/v9/projects/$project/domains?teamId=$team_id" | python3 -c '
+api_json "$work/domains.json" "https://api.vercel.com/v9/projects/$project/domains?teamId=$team_id"
+domain="$(python3 -c '
 import json, sys
-names = [d["name"] for d in json.load(sys.stdin)["domains"] if not d.get("redirect")]
-print(sorted(names, key=lambda n: (n.endswith(".vercel.app"), len(n)))[0])')"
+names = [d["name"] for d in json.load(open(sys.argv[1]))["domains"] if not d.get("redirect")]
+print(sorted(names, key=lambda n: (n.endswith(".vercel.app"), len(n)))[0])' "$work/domains.json")"
 base="https://$domain"
 echo "checking $base for ${sha:0:7}"
 
