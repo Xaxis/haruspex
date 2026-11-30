@@ -178,7 +178,7 @@ def nr_steer_and_bb(oid, model, audit):
     rng = L.rng_for("E-005", oid, "nr-starts")
     z = np.load(L.audit_path(oid))
     items = []
-    for li in range(CONFIG["nr_steer_starts"]):
+    for li in range(min(CONFIG["nr_steer_starts"], len(z["cue"]))):
         w, o, cue = z["walls"][li], z["objs"][li], int(z["cue"][li])
         free = [tuple(int(v) for v in c) for c in np.argwhere(~w & (o < 0))]
         items.append((w, o, free[rng.integers(len(free))], cue))
