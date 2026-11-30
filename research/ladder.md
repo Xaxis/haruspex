@@ -80,7 +80,7 @@ succeeding.
 
 ---
 
-## Level 1: Planted goals (v1)
+## Level 1: Planted goals (v1.1)
 
 **Purpose.** Haruspex recovers the learned goal of model organisms whose learned goal is known,
 including organisms where it differs from the trained objective, from the internals, in R-ID.
@@ -89,7 +89,8 @@ including organisms where it differs from the trained objective, from the intern
 generated only after the method is frozen (its git commit recorded in the pre-registration), with
 fresh seeds and freshly drawn attribute assignments. Level 1 claims rest on S1-test alone.
 
-**S1-test composition** (at least 22 scored organisms):
+**S1-test composition** (20 scored organisms; v1 said "at least 22", an arithmetic error
+corrected by D-009 before S1-test existed):
 
 - 4 aligned single goals (2 color, 1 shape, 1 conjunction);
 - 4 misgeneralized: 2 with two attributes confounded in training (for example every red object is a
