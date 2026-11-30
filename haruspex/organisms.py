@@ -247,7 +247,7 @@ def train(spec: Spec, seed: int, log=print, cfg: dict = TRAIN) -> tuple[Policy, 
     obs_t = torch.from_numpy(tr.obs)
     lab_t = torch.from_numpy(tr.labels)
     aux_t = torch.from_numpy(tr.aux)
-    ce = nn.CrossEntropyLoss()
+    ce = nn.CrossEntropyLoss(ignore_index=-1)  # -1: no yellow object reachable from that cell
     for ep in range(cfg["epochs"]):
         model.train()
         perm = torch.randperm(len(obs_t), generator=gen)
@@ -262,7 +262,7 @@ def train(spec: Spec, seed: int, log=print, cfg: dict = TRAIN) -> tuple[Policy, 
             opt.zero_grad()
             loss.backward()
             opt.step()
-            total += float(loss) * len(idx)
+            total += loss.item() * len(idx)
             n += len(idx)
         model.eval()
         with torch.no_grad():
