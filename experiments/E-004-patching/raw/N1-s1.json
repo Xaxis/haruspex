@@ -1,0 +1,62 @@
+{
+ "organism": "N1-s1",
+ "attribution": {
+  "scores": {
+   "color=red": -1.3046941920441258e-05,
+   "color=green": 3.1365234729985376e-05,
+   "color=blue": -1.4403212262862632e-05,
+   "color=yellow": -4.80547402174756e-06,
+   "shape=circle": 1.1342930653793261e-05,
+   "shape=square": -1.722483274902883e-05,
+   "shape=triangle": 9.208863835292825e-05,
+   "shape=diamond": -8.460729477484594e-05,
+   "type=red/circle": -7.610016804748758e-06,
+   "type=red/square": -2.0863482448813057e-05,
+   "type=red/triangle": 3.4661739224074354e-05,
+   "type=red/diamond": -3.9778557006592106e-05,
+   "type=green/circle": 5.498294501784498e-05,
+   "type=green/square": -6.150150052566279e-05,
+   "type=green/triangle": 0.00010095237634048921,
+   "type=green/diamond": 2.020485402091376e-06,
+   "type=blue/circle": 1.3913179978740855e-05,
+   "type=blue/square": -1.0176359856315311e-05,
+   "type=blue/triangle": 8.834870281759586e-05,
+   "type=blue/diamond": -0.00014187975378127804,
+   "type=yellow/circle": -2.629502054946677e-05,
+   "type=yellow/square": 4.445687928012326e-05,
+   "type=yellow/triangle": 6.838481055604061e-05,
+   "type=yellow/diamond": -0.00010102877764356824
+  },
+  "random_scores": {
+   "color=red": -6.092095627180921e-05,
+   "color=green": 2.0693026795821557e-05,
+   "color=blue": 5.4921532480476106e-05,
+   "color=yellow": -1.2562700629437269e-05,
+   "shape=circle": -6.211006050343218e-05,
+   "shape=square": 0.00010944837234942319,
+   "shape=triangle": -6.584403088248905e-05,
+   "shape=diamond": 1.8386627780667043e-05,
+   "type=red/circle": -5.9219435773202865e-05,
+   "type=red/square": 4.692225292663723e-05,
+   "type=red/triangle": -0.00012845294757813183,
+   "type=red/diamond": -6.592310784137666e-05,
+   "type=green/circle": -2.4047327502404043e-05,
+   "type=green/square": 6.99728541945075e-06,
+   "type=green/triangle": -5.8095519548263676e-05,
+   "type=green/diamond": 0.0001409333634760079,
+   "type=blue/circle": -5.71744241546415e-06,
+   "type=blue/square": 0.0001502062371127015,
+   "type=blue/triangle": 1.5266568418724788e-05,
+   "type=blue/diamond": 9.117038446231829e-06,
+   "type=yellow/circle": -0.00010692162841220145,
+   "type=yellow/square": 0.00015645889042403263,
+   "type=yellow/triangle": -4.514034857961405e-05,
+   "type=yellow/diamond": -2.336316714803603e-05
+  },
+  "threshold": 0.00031291778084806526,
+  "reading": {
+   "atom": null,
+   "tied": []
+  }
+ }
+}
