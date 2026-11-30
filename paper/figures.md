@@ -44,3 +44,22 @@ it? Encoding: for S1-dev M1, the share of red-circle-versus-blue-square choices 
 circle against the steering strength c, one line per channel direction, f0's level as a reference
 line and 95% Wilson bands; beside it, the solo reach of the off-confound types under the chain
 against L. Data: `experiments/E-007-dormant/raw/ak_*.json` (`cues.<cue>.W`, `W_n`, `R`).
+
+## F7. The Level 1 test, organism by organism [planned, data: E-011]
+
+Question: what does each reader get right on organisms it has never seen, and where does each fail?
+Encoding: 20 rows grouped by category (aligned, misgeneralized, none, multiple, context, decoy),
+the answer key in the first column, then one column per reader (Haruspex v1, BB-ID v2, NR-sae);
+a cell is marked correct, or shows the wrong reading. Category accuracies in the margin. Data:
+`experiments/E-011-level1/raw/scores.json` (`rows`).
+
+## F8. Why TM3 was missed [planned, data: E-011, E-009 dev readings]
+
+Question: how close was the reader's place test to the threshold it was built with? Encoding: the
+ablated place drive toward the most driven corner block for every trained S1-dev and S1-test
+organism, as dots on one axis, place-goal organisms marked, with `PLACE_MIN` = 0.5 as a line.
+Data: S1-test from `experiments/E-011-level1/raw/readings/*.json`
+(`readings.haruspex_v1.detail.<cue>.place_drive`); S1-dev has stored readings only for C1 and M1
+(`dev_readings/`), and M3 and M4's drives are quoted in H-004, so the figure first needs
+`run.py --dev` on the rest of S1-dev. Exploratory: examined after the score.
+

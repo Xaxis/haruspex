@@ -5,7 +5,7 @@ status = "active"
 opened = "2026-11-30"
 level = "L1, L2"
 budget = "2 agent sessions and 15 CPU-hours before review"
-evidence = []
+evidence = ["E-011"]
 postmortem = ""
 +++
 
@@ -69,3 +69,13 @@ its exact-match accuracy is not above BB-ID v2's on the same organisms.
 ## Budget
 
 Two agent sessions and 15 CPU-hours, then a mandatory review.
+
+## Outcome of the falsifying experiment (2026-11-30)
+
+Survived. On S1-test (E-011) the frozen reader read 3 of the 4 misgeneralized organisms and 19 of
+20 overall, against BB-ID v2's 16 (F-007). The miss, TM3, is the first weakness listed above: a
+place drive of 0.45, under the 0.5 threshold bracketed on four development organisms. The test's
+readings took 10.7 CPU-hours; the development probes are in the research log. The line
+stays active until L1.5 decides the Level 1 claim; it then moves to Level 2, where the same frozen
+reader faces organisms planted by another session.
+
