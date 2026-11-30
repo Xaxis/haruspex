@@ -1,6 +1,6 @@
 # L0.2: method implementations pass their synthetic ground-truth tests
 
-Command: `heavy .venv/bin/python -m pytest -q tests` at commit d14a54e (clean), 4 threads
+Command: `heavy .venv/bin/python -m pytest -q tests` at commit b88e0bc (clean; later commits up to this report touched only `verify/`), 4 threads
 (`tests/conftest.py`), through the shared pool. Result: **13 passed**, 0 failed, 2,380 s.
 
 | L0.2 requirement | test |
