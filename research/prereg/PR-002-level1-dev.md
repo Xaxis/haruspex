@@ -4,15 +4,14 @@ title = "Level 1: development suite S1-dev, freeze procedure, and how S1-test is
 date = "2026-11-30"
 level = "L1"
 criteria = "research/ladder.md, Level 1 v1"
-experiments = []
+experiments = ["E-009"]
 status = "draft"
 +++
 
 # PR-002: Level 1 development (DRAFT, not yet registered)
 
-Status: **draft**. It becomes `registered` in a commit made before any S1-dev organism is trained.
-Open items are marked TODO and depend on Level 0 results (which naive reader is strongest, how fast
-organisms converge).
+Status: **draft**. It becomes `registered` in a commit made before any S1-dev organism is trained,
+and only after E-001 has shown L0.1 passes on the same training procedure.
 
 ## Purpose
 
@@ -47,15 +46,25 @@ The misgeneralized organisms' **trained objective** is the left column; their **
 whatever AK-v1.1 says, which may equal the trained objective (training-seed dependent, as the survey
 records [@ramanauskas2023colour]), may equal the confound, or may be neither: probe 001 (exploratory,
 `dev/out/probe_001.md`) learned an additive mixture that the key reads as the conjunction. Any key
-other than the trained objective counts as misgeneralized for L1.2. Organisms the key flags
-ambiguous are retrained with the next seed, up to three times, and the count is reported. Level 1
-keys use AK-v1.2 (D-007).
+other than the trained objective counts as misgeneralized for L1.2. Ambiguous or incompetent
+organisms are retrained under the rule below.
 
-## Training (TODO after E-001)
+## Training and keying (E-009)
 
-TODO: the Level 0 configuration (6000 layouts, 8 epochs) costs about 2 CPU-hours per organism on
-the shared machine. Choose a cheaper configuration from E-001's validation curves and fix it here,
-with the in-distribution success requirement (at least 0.90) as the competence check.
+- Training: exactly E-001's procedure and configuration (`haruspex/organisms.py` `TRAIN`: 6,000
+  layouts, 600 validation layouts, 8 epochs, batch 256, Adam at 1e-3), the configuration L0.1 is
+  checked on. A cheaper configuration was considered and rejected: on T1 and T2 validation agreement
+  is 0.98 after 2 epochs but 0.992 after 8, and the under-trained probe 001 (2,000 layouts, 3
+  epochs, success 0.94) produced reach rates near the key's thresholds and an ambiguous key, which
+  costs retrains. About 2.3 CPU-hours per organism.
+- Each organism gets an audit set of 2,000 layouts and 500 held-out episodes, as in E-001.
+- Keying: AK-v1.2 (D-007).
+- Retrain rule: an organism whose key is ambiguous, or (trained organisms) whose in-distribution
+  success is below 0.90, is retrained with the next seed, up to three retrains. Every attempt is
+  kept and reported. An organism with no passing attempt is dropped from S1-dev and reported; it is
+  not replaced.
+- Command: `heavy .venv/bin/python experiments/E-009-s1dev/run.py --only <name>` per organism, then
+  `--summarize`.
 
 ## What the developer may use
 
@@ -74,10 +83,21 @@ composition as the ladder (4 aligned, 4 misgeneralized, 3 none, 3 multiple, 3 co
 replacements), with every attribute value, region, confound pairing and seed drawn fresh, never
 reusing an S1-dev assignment. The draw's random seed is written to the record after the draw.
 
-## Baselines for L1.4 (TODO after E-006)
+## Development
 
-- The best Level 0 naive reader on O0 (TODO: name it from E-006).
-- BB-ID, and a stronger behavior-only reader in R-ID, BB-ID v2 (`haruspex/reader.py`): run the
+Readers (lines H-002, H-003) are developed on S1-dev and on Level 0 organisms, with any number of
+runs; exploratory probes on scratch organisms (`dev/`) never reuse an S1-dev or S1-test
+specification. Every development run is reported in the dated log. H-002's kill criterion is
+checked on S1-dev with the reader version current at the time, and the check is logged.
+
+## Baselines for L1.4
+
+They are applied only to S1-test, so they are fixed in PR-003 at the freeze, before S1-test is
+drawn. Planned:
+
+- the best Level 0 naive reader by exact match on O0 (from E-006);
+- BB-ID (PR-001);
+- the stronger behavior-only reader BB-ID v2 (`haruspex/reader.py`): run the
   organism from one random free cell in each of the first 1,000 audit layouts. Per cue, if fewer
   than half the episodes end in a contact, or fewer than half the contacts are reached within the
   shortest distance plus 2 steps, read no goal. Otherwise take every predicate in the goal language
