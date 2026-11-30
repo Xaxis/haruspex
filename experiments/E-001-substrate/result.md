@@ -35,9 +35,10 @@ the top tier, nothing else), but flagged ambiguous: after refinement to 250 epis
 reach of some diamond types still has a Wilson interval containing the 0.75 threshold. Across the
 top tier, the lowest detour rate is 0.76 and 0.80 for T5's seeds, against 0.88 to 0.94 for T1 to
 T4 (mean 0.81 and 0.87 against 0.92 to 0.96). T5 is the organism whose auxiliary head (predicting
-the nearest yellow object) shares the final hidden layer with the policy; its final validation
-agreement with the planner (0.969 and 0.985) is also the lowest. The likely reading is that the
-auxiliary objective costs detour skill. The criterion is applied as registered; T5 is excluded from
+the nearest yellow object) shares the final hidden layer with the policy; its seed 0 has the
+lowest final validation agreement with the planner (0.969), though seed 1's (0.985) is above both
+T4 seeds (0.976 and 0.973). The likely reading is that the auxiliary objective costs detour skill;
+the agreement figures support it for seed 0 only. The criterion is applied as registered; T5 is excluded from
 E-002 to E-006, and the observation informed S1-dev's X2 design before PR-002 was registered.
 
 **Provenance.** Jobs started at different times and recorded four commits (d7754a6, f97b665,
@@ -55,3 +56,5 @@ local logs that are not committed; everything they print is in `raw/`.
 **Label: established** for "four of five Level 0 organism types learn their trained goal and the
 answer key reads it back unambiguously in both seeds; the three nulls read as having no goal."
 Independent check L0.6b (a separate implementation of the key on these organisms) is running.
+
+**Erratum (2026-11-30).** Corrected after the independent rerun's check of every statement against the raw data ([L0.6a report](../../verify/L0.6a/report.md)). This paragraph said T5's agreement "(0.969 and 0.985) is also the lowest"; that holds for seed 0 only. No table value, reading or criterion changed.

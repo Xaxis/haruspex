@@ -11,4 +11,4 @@ Lines: 1 active, 1 planned, 1 parked, 1 killed.
 | [H-001](hypotheses/H-001-decodability.md) | Decodability reading: the goal is the feature the late layers encode best | **killed** | L0, L1 | E-002 | [postmortem](../research/postmortems/PM-001-decodability.md) |
 | [H-002](hypotheses/H-002-causal-attribution.md) | Causal localization then attribution: find what drives approach, then ask what drives it | **parked** | L1, L3 | none yet |  |
 | [H-003](hypotheses/H-003-meta-reader.md) | Meta-reader: learn to read goals from a library of organisms with known goals | **planned** | L1, L2 | none yet |  |
-| [H-004](hypotheses/H-004-counterfactual-utilities.md) | Counterfactual utilities: break behavioral ties with first-order type utilities and the ablated place drive | **active** | L1, L2 | none yet |  |
+| [H-004](hypotheses/H-004-counterfactual-utilities.md) | Counterfactual utilities: break behavioral ties with first-order type utilities and the ablated place drive | **active** | L1, L2 | E-011 |  |

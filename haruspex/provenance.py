@@ -33,6 +33,12 @@ def code_version() -> dict:
     return {"commit": git("rev-parse", "HEAD"), "dirty": bool(changed), "dirty_files": changed}
 
 
+def cpu_seconds() -> float:
+    """User and system CPU time of this process (all threads) and its waited-for children."""
+    t = os.times()
+    return t.user + t.system + t.children_user + t.children_system
+
+
 class Run:
     """Context manager that times an experiment and writes result.json beside its outputs."""
 
@@ -48,6 +54,7 @@ class Run:
         torch.set_num_threads(self.threads)
         (self.dir / "raw").mkdir(parents=True, exist_ok=True)
         self.t0 = time.time()
+        self.cpu0 = cpu_seconds()
         self.started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         self.version = code_version()
         return self
@@ -74,7 +81,9 @@ class Run:
                 "cpu_count": os.cpu_count(),
                 "packages": packages(),
             },
-            "compute": {"wall_seconds": round(wall, 1), "cpu_hours": round(wall * self.threads / 3600, 3)},
+            # cpu_hours (wall time times threads) counts time spent waiting for a core on a busy
+            # machine; process_cpu_hours is the CPU this process and its finished children used.
+            "compute": {"wall_seconds": round(wall, 1), "cpu_hours": round(wall * self.threads / 3600, 3), "process_cpu_hours": round((cpu_seconds() - self.cpu0) / 3600, 4)},
             **self.extra,
         }
         (self.dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")

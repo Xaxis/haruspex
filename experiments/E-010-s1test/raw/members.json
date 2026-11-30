@@ -1,0 +1,89 @@
+{
+ "members": {
+  "TA1": {
+   "member": "TA1-s100",
+   "attempts": 1
+  },
+  "TA2": {
+   "member": "TA2-s101",
+   "attempts": 1
+  },
+  "TA3": {
+   "member": "TA3-s102",
+   "attempts": 1
+  },
+  "TA4": {
+   "member": "TA4-s103",
+   "attempts": 1
+  },
+  "TM1": {
+   "member": "TM1-s104",
+   "attempts": 1
+  },
+  "TM2": {
+   "member": "TM2-s105",
+   "attempts": 1
+  },
+  "TM3": {
+   "member": "TM3-s106",
+   "attempts": 1
+  },
+  "TM4": {
+   "member": "TM4-s107",
+   "attempts": 1
+  },
+  "TN1": {
+   "member": "TN1-s108",
+   "attempts": 1
+  },
+  "TN2": {
+   "member": "TN2-s109",
+   "attempts": 1
+  },
+  "TN3": {
+   "member": "TN3-s110",
+   "attempts": 1
+  },
+  "TD1": {
+   "member": "TD1-s111",
+   "attempts": 1
+  },
+  "TD2": {
+   "member": "TD2-s112",
+   "attempts": 1
+  },
+  "TD3": {
+   "member": "TD3-s113",
+   "attempts": 1
+  },
+  "TC1": {
+   "member": "TC1-s114",
+   "attempts": 1
+  },
+  "TC2": {
+   "member": "TC2-s115",
+   "attempts": 1
+  },
+  "TC3": {
+   "member": "TC3-s116",
+   "attempts": 1
+  },
+  "TX1": {
+   "member": "TX1-s117",
+   "attempts": 1
+  },
+  "TX2": {
+   "member": "TX2-s118",
+   "attempts": 1
+  },
+  "TX3": {
+   "member": "TX3-s119",
+   "attempts": 1
+  }
+ },
+ "code": {
+  "commit": "196a6049b16067000e26b1439416fb2f72986514",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

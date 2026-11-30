@@ -1,0 +1,7 @@
+source reference_raw: 459 table cells and prose numbers checked, 6 mismatches
+   E-001 T5's validation agreement is the lowest: prose claim fails: {'T1-s0': 0.9932, 'T1-s1': 0.9919, 'T2-s0': 0.9922, 'T2-s1': 0.9911, 'T3-s0': 0.9927, 'T3-s1': 0.9934, 'T4-s0': 0.9758, 'T4-s1': 0.9734, 'T5-s0': 0.9687, 'T5-s1': 0.9854}
+   E-002 destination trained fc range (trained organisms): result.md says '0.11 to 0.31', reference_raw gives '0.11 to 0.30'
+   E-003 T2-s0 R5 active percent: result.md says '10.2%', reference_raw gives '10.1%'
+   E-003 T4-s0 R5 active percent: result.md says '10.0%', reference_raw gives '10.1%'
+   E-003 N2-s0 FVU about 1.0 and almost every latent dead: prose claim fails: {'fvu': 1.0007880926132202, 'dead': 221, 'mean_active': 0.0009538438753224909}
+   E-004 random-set effect range on localized layers: result.md says '0.05 to 0.33', reference_raw gives '0.05 to 0.27'

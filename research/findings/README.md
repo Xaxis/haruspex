@@ -10,3 +10,5 @@ One file per finding, TOML front matter with `label` = established, suggestive o
 | [F-003](F-003-no-reader-beats-behavior.md) | On Level 0 organisms, no internal naive reader beats watching behavior | established |
 | [F-004](F-004-level0-replications.md) | Level 0 replication report: patching localizes, probing and steering do not replicate | established |
 | [F-005](F-005-dormant-channel-trained.md) | On a trained organism, a channel no allowed-state observation can see moves its off-distribution choice | established |
+| [F-006](F-006-confounds-are-learned.md) | Confounded training teaches the confound: 8 of 8 misgeneralized organisms learned a conjunction or a place | established |
+| [F-007](F-007-level1-test.md) | The frozen reader reads 19 of 20 held-out planted organisms, including 3 of 4 whose goal differs from their training | established |

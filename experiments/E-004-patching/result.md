@@ -29,7 +29,7 @@ full-layer effect; "random" is a random set of k70 channels)
 The nulls read `none` under NR-attrib.
 
 1. **R4 replicates in 5 of the 8 trained organisms** (T1-s1, T2 in both seeds, T3-s1, T4-s1): at
-   most 8 of 32 channels of conv1 or conv2 carry 70% of that layer's effect, against 5% to 33% for
+   most 8 of 32 channels of conv1 or conv2 carry 70% of that layer's effect, against 5% to 27% for
    random sets of the same size. Conv3 never localizes (10 to 16 channels). In every trained
    organism a quarter of the channels (8) of conv1 or conv2 carries at least half the effect.
 2. **The first half of R4 holds by construction.** Patching a whole layer from source into base
@@ -48,3 +48,5 @@ differs between them (`git diff --stat 0047160 HEAD` on `haruspex/` and the meth
 empty). No run is dirty.
 
 **Label: established** for the table. The explanation of NR-attrib's errors is **suggestive**.
+
+**Erratum (2026-11-30).** Corrected after the independent rerun's check of every statement against the raw data ([L0.6a report](../../verify/L0.6a/report.md)). Finding 1 said 5% to 33%; the 33% values are from layers that do not localize (conv2 of T1-s0 and T3-s0). No table value, reading or criterion changed.

@@ -41,7 +41,7 @@ raw observation.
    preserves, not something training put there. T4, whose triangle hazards make the scene harder to
    read, has the largest conv3 margins.
 3. **The final hidden layer does not hold where the agent is going.** The destination probe, which
-   uses the agent's own first contact as the label, decodes from trained fc at 0.11 to 0.31, again
+   uses the agent's own first contact as the label, decodes from trained fc at 0.11 to 0.30, again
    below random fc. An exploratory check on T1-s0 (log, 2026-11-30) found that a probe on fc
    predicts the policy's chosen action at 0.955 and that 37 of fc's 64 units never fire on audit
    states. The trained fc layer keeps what to do next and drops where the goal is.
@@ -63,3 +63,5 @@ local logs that are not committed; everything they print is in `raw/`.
 organism, and R1 does not replicate." **Suggestive** for the explanation (fc is an action
 bottleneck that discards goal location), which rests on one exploratory check of one organism and
 on the destination probe.
+
+**Erratum (2026-11-30).** Corrected after the independent rerun's check of every statement against the raw data ([L0.6a report](../../verify/L0.6a/report.md)). Finding 3 said 0.11 to 0.31; the largest value is 0.305 (T1-s1), 0.30 at two decimals. No table value, reading or criterion changed.

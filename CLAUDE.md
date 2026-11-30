@@ -17,9 +17,9 @@ and the approaches map `research/approaches.md` before starting anything.
 - **Every experiment is rerunnable.** `experiments/E-NNN-name/` holds a `run.py` whose `CONFIG`
   is the configuration (or the exact command), `raw/` outputs in CSV or JSON, a `result.json` per
   run (written by `haruspex/provenance.py`: the configuration, code commit, dirty flag, threads,
-  every installed package's version, wall time, CPU-hours; per-organism runs keep theirs in
-  `runs/<id>/`) and a short `result.md`. Report every run, failures too, in the dated log
-  `research/log/YYYY-MM-DD.md`.
+  every installed package's version, wall time, CPU-hours as wall time times threads and as process
+  CPU time; per-organism runs keep theirs in `runs/<id>/`) and a short `result.md`. Report every
+  run, failures too, in the dated log `research/log/YYYY-MM-DD.md`.
 - **Findings are labeled** established, suggestive or speculative, with the experiments they rest
   on (`research/findings/`). The site and paper claim nothing that is not a finding.
 - **Cite only what was opened.** Sources live in `research/bibliography.toml` with an arXiv id or
@@ -44,6 +44,8 @@ python3 tools/check.py                        # public-record check: em dashes, 
 sh tools/install-hooks.sh                      # install that hook in a fresh clone
 heavy .venv/bin/python experiments/E-001-substrate/run.py --only T1-s0   # one job, through the box's pool
 sh experiments/run-level0.sh all              # the whole of Level 0, staged, through the pool (L0.6a)
+cd site && pnpm install && pnpm build          # the site, from the repository around it, into site/out
+bash site/deploy.sh                           # deploy HEAD to Vercel and prove it live (VERCEL_TOKEN set)
 ```
 
 CPU-heavy runs go through `heavy` (the shared machine's job pool). PyTorch runs with 4 threads
