@@ -54,7 +54,7 @@ api_json() {
   local out="$1"
   shift
   api "$@" >"$out" || fail "request to ${*: -1}"
-  python3 -c 'import json,sys; e=json.load(open(sys.argv[1])).get("error"); sys.exit(e and f"{e.get(\"code\")}: {e.get(\"message\")}")' "$out" || fail "Vercel refused ${*: -1}"
+  python3 -c 'import json,sys; e=json.load(open(sys.argv[1])).get("error"); sys.exit(e and "%s: %s" % (e.get("code"), e.get("message")))' "$out" || fail "Vercel refused ${*: -1}"
 }
 
 api_json "$work/team.json" "https://api.vercel.com/v2/teams/$team_slug"
