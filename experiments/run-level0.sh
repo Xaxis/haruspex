@@ -4,6 +4,8 @@
 #
 #   sh experiments/run-level0.sh train       E-001: train and key the 13 O0 organisms
 #   sh experiments/run-level0.sh summarize   E-001: L0.1 table
+#   sh experiments/run-level0.sh tests       L0.2: the method ground-truth tests (PR-001 runs them
+#                                            before E-002 to E-005)
 #   sh experiments/run-level0.sh methods     E-002 to E-005 on every organism E-001 marked valid
 #   sh experiments/run-level0.sh controls    E-006: the naive-reader control group
 #   sh experiments/run-level0.sh all         all of the above, in order
@@ -38,13 +40,16 @@ methods() {
   done | xargs -P "$P" -n 2 sh -c "$HEAVY $PY experiments/\$0/run.py --only \$1 > experiments/\$0/logs/\$1.log 2>&1"
 }
 
+tests() { $HEAVY $PY -m pytest -q tests; }
+
 controls() { $HEAVY $PY experiments/E-006-control-group/run.py; }
 
 case "${1:-}" in
   train) train ;;
   summarize) summarize ;;
+  tests) tests ;;
   methods) methods ;;
   controls) controls ;;
-  all) train; summarize; methods; controls ;;
-  *) sed -n 2,12p "$0"; exit 2 ;;
+  all) train; summarize; tests; methods; controls ;;
+  *) sed -n 2,13p "$0"; exit 2 ;;
 esac

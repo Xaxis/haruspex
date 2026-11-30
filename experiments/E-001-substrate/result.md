@@ -8,8 +8,11 @@ in-distribution target-first success at least 0.90 on 500 held-out episodes; eve
 
 **Setup.** `run.py`, PR-001. Thirteen organisms: T1 to T5 at seeds 0 and 1, N1 (random
 initialization) at seeds 0 and 1, N2 (imitating uniform actions) at seed 0. Training: 6,000
-layouts, 8 epochs, Adam at 1e-3, 4 threads, through the shared machine's job pool
-(`experiments/run-level0.sh train`). 22.4 CPU-hours in all.
+layouts, 8 epochs, Adam at 1e-3, 4 threads, through the shared machine's job pool, one `run.py --only <id>` job per organism. 22.4 CPU-hours
+in all. The staged driver `experiments/run-level0.sh` was committed (58314ce) after the first five
+jobs (T1-s0, T1-s1, T2-s0, T2-s1, T3-s0) had started; those five were queued with the same
+per-organism command, but the record does not hold the exact shell line. The L0.6a rerun goes
+through the driver for all thirteen.
 
 **Result: L0.1 passes.** (`raw/summary.json`, `raw/summary.csv`)
 
