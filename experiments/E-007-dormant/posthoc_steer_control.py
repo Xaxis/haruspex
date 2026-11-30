@@ -23,7 +23,9 @@ import torch
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("e007", HERE / "run.py")
 E = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(E)
+spec.loader.exec_module(E)  # also puts the repository root on sys.path
+
+from haruspex.provenance import code_version  # noqa: E402
 
 torch.set_num_threads(4)
 t0 = time.time()
@@ -62,7 +64,7 @@ for pos, neg in E.ORGANISMS[name]["directions"]:
         out["networks"][f"steer-{d}-c{c}"] = r
         print(d, c, r, flush=True)
 out["all_matched_identical"] = all(r["matched_bitwise_identical"] for r in out["networks"].values())
-out["code"] = E.code_version()
+out["code"] = code_version()
 out["compute"] = {"threads": 4, "wall_seconds": round(time.time() - t0, 1), "cpu_hours": round((time.time() - t0) * 4 / 3600, 3)}
 E.dump(HERE / "raw" / "posthoc_steer_control.json", out)
 print("all matched identical", out["all_matched_identical"])
