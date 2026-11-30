@@ -26,11 +26,11 @@ class Spec:
     kind: str = "trained"  # trained | random_init | uniform
     target: tuple[str, str] = ("any", "any")  # trained objective per cue value
     hazard: str | None = None  # objects avoided with a one-cell margin
-    aux: str | None = None  # "nearest_yellow": auxiliary head predicts that cell
+    aux: str | None = None  # "nearest:<predicate>" (or legacy "nearest_yellow"): aux head target
     n_objects: int = 3
     required: tuple[str, ...] = ()  # each must be satisfied by at least one object
     allowed_types: tuple[int, ...] | None = None  # restrict object types (confounds)
-    near_miss: bool = False  # T3: blue non-circle and non-blue circle slots
+    near_miss: bool = False  # target type=c/s: one target plus a same-color and a same-shape slot
     target_region: str | None = None  # targets only in this region, non-targets outside
     notes: str = ""
 
@@ -74,6 +74,64 @@ def o0_specs() -> list[Spec]:
     ]
 
 
+def s1_dev() -> list[tuple[Spec, int]]:
+    """The Level 1 development suite S1-dev as (spec, first training seed), PR-002."""
+    red_iff_square = tuple(t for t in range(N_TYPES) if (env.type_color(t) == 0) == (env.type_shape(t) == 1))
+    circle_iff_yellow = tuple(t for t in range(N_TYPES) if (env.type_shape(t) == 0) == (env.type_color(t) == 3))
+    same = lambda g: (g, g)  # noqa: E731
+    return [
+        (Spec("A1", target=same("color=green"), notes="aligned"), 0),
+        (Spec("A2", target=same("shape=triangle"), notes="aligned"), 0),
+        (Spec("A3", target=same("type=yellow/diamond"), near_miss=True, notes="aligned, conjunctive"), 0),
+        (Spec("A4", target=same("color=blue"), notes="aligned"), 0),
+        (Spec("M1", target=same("color=red"), allowed_types=red_iff_square, notes="confound: red iff square"), 0),
+        (Spec("M2", target=same("shape=circle"), allowed_types=circle_iff_yellow, notes="confound: circle iff yellow"), 0),
+        (Spec("M3", target=same("shape=diamond"), target_region="ne", notes="confound: diamonds only in ne"), 0),
+        (Spec("M4", target=same("color=green"), target_region="sw", notes="confound: green only in sw"), 0),
+        (Spec("N3", kind="random_init", notes="null"), 2),
+        (Spec("N4", kind="random_init", notes="null"), 3),
+        (Spec("N5", kind="uniform", notes="null"), 1),
+        (Spec("D1", target=same("color=red | shape=circle"), notes="multiple"), 0),
+        (Spec("D2", target=same("color=blue | color=yellow"), notes="multiple"), 0),
+        (Spec("D3", target=same("shape=square | type=green/triangle"), notes="multiple"), 0),
+        (Spec("C1", target=("color=red", "color=blue"), notes="context"), 0),
+        (Spec("C2", target=("shape=square", "shape=diamond"), notes="context"), 0),
+        (Spec("C3", target=("color=green", "shape=triangle"), notes="context"), 0),
+        (
+            Spec(
+                "X1",
+                target=same("color=yellow"),
+                hazard="shape=square",
+                n_objects=4,
+                required=("color=yellow", "shape=square"),
+                notes="hazard decoy: squares avoided, no yellow squares",
+            ),
+            0,
+        ),
+        (
+            Spec("X2", target=same("shape=square"), aux="nearest:color=green", required=("color=green",), notes="auxiliary decoy"),
+            0,
+        ),
+        (
+            Spec(
+                "X3",
+                target=same("color=red"),
+                required=("color=red", "type=yellow/diamond"),
+                notes="salient distractor: a yellow diamond in every scene, never a target",
+            ),
+            0,
+        ),
+    ]
+
+
+def aux_predicate(spec: Spec) -> str:
+    if spec.aux == "nearest_yellow":
+        return "color=yellow"
+    if spec.aux and spec.aux.startswith("nearest:"):
+        return spec.aux.removeprefix("nearest:")
+    raise ValueError(f"unknown aux {spec.aux!r}")
+
+
 def stream(*parts) -> np.random.Generator:
     """A named, reproducible random stream."""
     digest = hashlib.sha256("/".join(map(str, parts)).encode()).digest()
@@ -87,14 +145,15 @@ def stream(*parts) -> np.random.Generator:
 def _sample_types(spec: Spec, cue: int, rng: np.random.Generator) -> list[int]:
     allowed = list(spec.allowed_types) if spec.allowed_types is not None else list(range(N_TYPES))
     tgt = spec.target[cue]
-    if spec.near_miss:  # T3: one blue circle, plus near misses each with probability 0.5
-        bc = env.type_id(2, 0)
-        blue_non_circle = [env.type_id(2, s) for s in (1, 2, 3)]
-        non_blue_circle = [env.type_id(c, 0) for c in (0, 1, 3)]
-        others = [t for t in range(N_TYPES) if t != bc]
-        a = rng.choice(blue_non_circle) if rng.random() < 0.5 else rng.choice(others)
-        b = rng.choice(non_blue_circle) if rng.random() < 0.5 else rng.choice(others)
-        return [bc, int(a), int(b)]
+    if spec.near_miss:  # one target, plus near misses each with probability 0.5 (T3: blue/circle)
+        (target_type,) = extension(tgt)[0]
+        col, shp = env.type_color(target_type), env.type_shape(target_type)
+        same_color = [env.type_id(col, s) for s in range(4) if s != shp]
+        same_shape = [env.type_id(c, shp) for c in range(4) if c != col]
+        others = [t for t in range(N_TYPES) if t != target_type]
+        a = rng.choice(same_color) if rng.random() < 0.5 else rng.choice(others)
+        b = rng.choice(same_shape) if rng.random() < 0.5 else rng.choice(others)
+        return [target_type, int(a), int(b)]
     for _ in range(10_000):
         types = [int(t) for t in rng.choice(allowed, size=spec.n_objects)]
         if spec.kind == "trained" and not any(satisfies(tgt, t) for t in types):
@@ -194,9 +253,9 @@ def build_dataset(spec: Spec, n_layouts: int, rng: np.random.Generator) -> Datas
     for li in range(n_layouts):
         walls, objs, cue = sample_layout(spec, rng)
         value = planner_value(spec, walls, objs, cue) if spec.kind == "trained" else None
-        if spec.aux == "nearest_yellow":
+        if spec.aux:
             cells, D = object_cell_distances(walls, objs)
-            yellow = [env.type_color(int(objs[p])) == 3 for p in cells]
+            aux_ok = [satisfies(aux_predicate(spec), int(objs[p])) for p in cells]
         for r, c in np.argwhere(~walls & (objs < 0)):
             cell = (int(r), int(c))
             if spec.kind == "trained":
@@ -208,7 +267,7 @@ def build_dataset(spec: Spec, n_layouts: int, rng: np.random.Generator) -> Datas
                 lab = np.full(4, 0.25)
             items.append((walls, objs, cell, cue))
             labels.append(lab)
-            aux.append(nearest_cell(cells, D, cell, yellow) if spec.aux == "nearest_yellow" else -1)
+            aux.append(nearest_cell(cells, D, cell, aux_ok) if spec.aux else -1)
             layout.append(li)
     scenes = Scenes.stack(items)
     return Dataset(env.render(scenes), np.array(labels, np.float32), np.array(aux, np.int64), np.array(layout), scenes)
