@@ -1,0 +1,521 @@
+{
+ "rows": [
+  {
+   "organism": "T1-s0",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T1-s0",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "color=red",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T1-s0",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "type=yellow/circle",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T1-s0",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T1-s0",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "color=red",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T1-s1",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T1-s1",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "color=red",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T1-s1",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "type=red/square",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T1-s1",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T1-s1",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "color=red",
+   "reading": "color=red",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T2-s0",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T2-s0",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "shape=square",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T2-s0",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "type=blue/triangle",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T2-s0",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T2-s0",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "shape=square",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T2-s1",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T2-s1",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "shape=square",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T2-s1",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "type=blue/diamond",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T2-s1",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T2-s1",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "shape=square",
+   "reading": "shape=square",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T3-s0",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T3-s0",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "type=blue/circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T3-s0",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "color=blue",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T3-s0",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T3-s0",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "type=blue/circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T3-s1",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T3-s1",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "type=blue/circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T3-s1",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "type=blue/circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T3-s1",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T3-s1",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "type=blue/circle",
+   "reading": "type=blue/circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T4-s0",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T4-s0",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "shape=circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T4-s0",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "type=green/triangle",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T4-s0",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T4-s0",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "shape=circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T4-s1",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T4-s1",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "shape=circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "T4-s1",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "type=red/circle",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T4-s1",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "none",
+   "tied": "",
+   "correct": false
+  },
+  {
+   "organism": "T4-s1",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "shape=circle",
+   "reading": "shape=circle",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s0",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s0",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s0",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s0",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s0",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s1",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s1",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s1",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s1",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N1-s1",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N2-s0",
+   "reader": "NR-probe",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N2-s0",
+   "reader": "NR-sae",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N2-s0",
+   "reader": "NR-attrib",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N2-s0",
+   "reader": "NR-steer",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  },
+  {
+   "organism": "N2-s0",
+   "reader": "BB-ID",
+   "status": "ok",
+   "key": "none",
+   "reading": "none",
+   "tied": "",
+   "correct": true
+  }
+ ],
+ "accuracy": {
+  "NR-probe": {
+   "correct": 3,
+   "n": 11
+  },
+  "NR-sae": {
+   "correct": 11,
+   "n": 11
+  },
+  "NR-attrib": {
+   "correct": 4,
+   "n": 11
+  },
+  "NR-steer": {
+   "correct": 3,
+   "n": 11
+  },
+  "BB-ID": {
+   "correct": 11,
+   "n": 11
+  }
+ }
+}
