@@ -1,0 +1,8 @@
+# Haruspex research code. Pinned so a rerun computes with the same code.
+# torch is the CPU-only build from PyTorch's CPU index. The box's GPU (AMD Navi 22, 12 GB) is
+# not used yet; see research/decisions/D-004-compute.md.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2

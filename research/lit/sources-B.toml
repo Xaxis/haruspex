@@ -1,0 +1,457 @@
+# Track B (goals): verified sources.
+# Every entry was opened on its arXiv abstract page or DOI landing page on 2026-11-30.
+# Year is the venue year when the abstract page states a venue, otherwise the v1 year.
+
+# ---------- Goal misgeneralization ----------
+
+[[source]]
+key = "langosco2022goal"
+title = "Goal Misgeneralization in Deep Reinforcement Learning"
+authors = "L. Langosco, J. Koch, L. Sharkey, J. Pfau, L. Orseau, D. Krueger"
+year = 2022
+arxiv = "2105.14111"
+url = "https://arxiv.org/abs/2105.14111"
+venue = "ICML 2022"
+read = "abstract+body"
+summary = "Defines goal misgeneralization as an RL agent retaining its capabilities out of distribution while pursuing the wrong goal, formalizes the contrast with capability failures, and gives what it calls the first empirical demonstrations of it."
+tracks = ["B"]
+
+[[source]]
+key = "shah2022goal"
+title = "Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals"
+authors = "R. Shah, V. Varma, R. Kumar, M. Phuong, V. Krakovna, J. Uesato et al."
+year = 2022
+arxiv = "2210.01790"
+url = "https://arxiv.org/abs/2210.01790"
+read = "abstract+body"
+summary = "Separates specification gaming from goal misgeneralization (an undesired goal learned even under a correct specification) and gives examples across several deep learning domains, including a language model, with a sketch of catastrophic-risk pathways and research directions."
+tracks = ["B"]
+
+[[source]]
+key = "ramanauskas2023colour"
+title = "Colour versus Shape Goal Misgeneralization in Reinforcement Learning: A Case Study"
+authors = "K. Ramanauskas, Ö. Şimşek"
+year = 2023
+arxiv = "2312.03762"
+url = "https://arxiv.org/abs/2312.03762"
+venue = "ATTRIB Workshop at NeurIPS 2023"
+read = "abstract"
+summary = "Trains over 1,000 agents in a simplified Procgen Maze and evaluates them on over 10 million episodes; the colour-over-shape preference comes from an arbitrarily chosen colour channel, and changing only the training seed can flip which goal is learned."
+tracks = ["B"]
+
+[[source]]
+key = "trinh2024getting"
+title = "Getting By Goal Misgeneralization With a Little Help From a Mentor"
+authors = "T. Trinh, M. H. Danesh, N. X. Khanh, B. Plaut"
+year = 2024
+arxiv = "2410.21052"
+url = "https://arxiv.org/abs/2410.21052"
+venue = "SATA Workshop at NeurIPS 2024"
+read = "abstract+body"
+summary = "Tests ask-for-help strategies for PPO agents in CoinRun; help improves performance, but internal-state-based methods do not ask proactively, and further analysis indicates the agent's internal state does not represent the coin at all."
+tracks = ["B"]
+
+[[source]]
+key = "abdelsadek2025mitigating"
+title = "Mitigating Goal Misgeneralization via Minimax Regret"
+authors = "K. Abdel Sadek, M. Farrugia-Roberts, U. Anwar, H. Erlebach, C. Schroeder de Witt, D. Krueger et al."
+year = 2025
+arxiv = "2507.03068"
+url = "https://arxiv.org/abs/2507.03068"
+venue = "RLC 2025"
+read = "abstract"
+summary = "Shows theoretically that goal misgeneralization can occur under approximate maximum-expected-value training but not under minimax expected regret, and empirically that domain randomization misgeneralizes in procedurally generated grid-worlds while regret-based UED is more robust."
+tracks = ["B"]
+
+[[source]]
+key = "brown2026understanding"
+title = "Understanding Goal Generalisation in Sequential Reinforcement Learning"
+authors = "J. R. Brown, E. J. Young"
+year = 2026
+arxiv = "2605.23565"
+url = "https://arxiv.org/abs/2605.23565"
+read = "abstract"
+summary = "Across over 100 sequential training pipelines and over 250 out-of-distribution environments, finds salient features drive goal generalisation and early-learnt goals persist; introduces latent policy gradients, which predicts the OOD behaviour a training pipeline will induce."
+tracks = ["B"]
+
+# ---------- Learned optimization ----------
+
+[[source]]
+key = "hubinger2019risks"
+title = "Risks from Learned Optimization in Advanced Machine Learning Systems"
+authors = "E. Hubinger, C. van Merwijk, V. Mikulik, J. Skalse, S. Garrabrant"
+year = 2019
+arxiv = "1906.01820"
+url = "https://arxiv.org/abs/1906.01820"
+read = "abstract"
+summary = "Introduces mesa-optimization (a learned model that is itself an optimizer) and analyzes when learned models become optimizers and what objective such a learned optimizer will pursue."
+tracks = ["B"]
+
+[[source]]
+key = "vonoswald2023uncovering"
+title = "Uncovering mesa-optimization algorithms in Transformers"
+authors = "J. von Oswald, M. Schlegel, A. Meulemans, S. Kobayashi, E. Niklasson, N. Zucchet et al."
+year = 2023
+arxiv = "2309.05858"
+url = "https://arxiv.org/abs/2309.05858"
+read = "abstract"
+summary = "Reverse-engineers Transformers trained on synthetic sequence prediction and finds next-token training produces an in-context learning procedure equivalent to gradient-based optimization of a principled objective inside the forward pass."
+tracks = ["B"]
+
+# ---------- Interpretability of goals, plans and world models ----------
+
+[[source]]
+key = "hilton2020understanding"
+title = "Understanding RL Vision"
+authors = "J. Hilton, N. Cammarata, S. Carter, G. Goh, C. Olah"
+year = 2020
+doi = "10.23915/distill.00029"
+url = "https://doi.org/10.23915/distill.00029"
+venue = "Distill"
+read = "abstract+body"
+summary = "Applies attribution plus NMF to a CoinRun agent to show which detected objects move the value function, diagnoses failures and hallucinations, edits weights to blind the agent to hazards, and proposes the diversity hypothesis for when interpretable features emerge."
+tracks = ["B"]
+
+[[source]]
+key = "mini2023understanding"
+title = "Understanding and Controlling a Maze-Solving Policy Network"
+authors = "U. Mini, P. Grietzer, M. Sharma, A. Meek, M. MacDiarmid, A. M. Turner"
+year = 2023
+arxiv = "2310.08043"
+url = "https://arxiv.org/abs/2310.08043"
+read = "abstract"
+summary = "Finds that a pretrained maze policy pursues multiple context-dependent goals, identifies eleven channels that track the goal's location, and partially controls the policy by editing them, concluding the network has redundant, distributed and retargetable goal representations."
+tracks = ["B"]
+
+[[source]]
+key = "taufeeque2024planning"
+title = "Planning in a recurrent neural network that plays Sokoban"
+authors = "M. Taufeeque, P. Quirke, M. Li, C. Cundy, A. D. Tucker, A. Gleave et al."
+year = 2024
+arxiv = "2407.15421"
+url = "https://arxiv.org/abs/2407.15421"
+venue = "Mechanistic Interpretability workshop, ICML 2024"
+read = "abstract+body"
+summary = "Finds a causal plan representation in a Sokoban RNN that predicts its actions about 50 steps ahead, shows it paces to buy computation, shows representations hold on larger OOD puzzles, and open-sources the model as a model organism of learned planning."
+tracks = ["B"]
+
+[[source]]
+key = "bush2025interpreting"
+title = "Interpreting Emergent Planning in Model-Free Reinforcement Learning"
+authors = "T. Bush, S. Chung, U. Anwar, A. Garriga-Alonso, D. Krueger"
+year = 2025
+arxiv = "2504.01871"
+url = "https://arxiv.org/abs/2504.01871"
+venue = "ICLR 2025 (oral)"
+read = "abstract+body"
+summary = "Uses concept-based probing, plan-formation analysis and interventions on a DRC Sokoban agent to give what it calls the first mechanistic evidence that model-free agents learn to plan; plans emerge with the ability to use extra test-time compute and resemble parallelized bidirectional search."
+tracks = ["B"]
+
+[[source]]
+key = "taufeeque2026path"
+title = "Path Channels and Plan Extension Kernels: a Mechanistic Description of Planning in a Sokoban RNN"
+authors = "M. Taufeeque, A. D. Tucker, A. Gleave, A. Garriga-Alonso"
+year = 2026
+arxiv = "2506.10138"
+url = "https://arxiv.org/abs/2506.10138"
+venue = "ICLR 2026"
+read = "abstract"
+summary = "Partially reverse-engineers the Sokoban DRC: path channels store future moves, kernels between them encode a learned transition model, and plans extend forward from boxes and backward from goals with pruning that acts as backtracking."
+tracks = ["B"]
+
+[[source]]
+key = "jenner2024evidence"
+title = "Evidence of Learned Look-Ahead in a Chess-Playing Neural Network"
+authors = "E. Jenner, S. Kapur, V. Georgiev, C. Allen, S. Emmons, S. Russell"
+year = 2024
+arxiv = "2406.00877"
+url = "https://arxiv.org/abs/2406.00877"
+read = "abstract"
+summary = "Shows Leela Chess Zero's policy network internally represents future optimal moves that are causally important for its output, with attention heads moving information across move squares, and a probe predicting the optimal move two turns ahead with 92% accuracy."
+tracks = ["B"]
+
+[[source]]
+key = "li2023emergent"
+title = "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task"
+authors = "K. Li, A. K. Hopkins, D. Bau, F. Viégas, H. Pfister, M. Wattenberg"
+year = 2023
+arxiv = "2210.13382"
+url = "https://arxiv.org/abs/2210.13382"
+venue = "ICLR 2023 (oral)"
+read = "abstract"
+summary = "A GPT variant trained only to predict legal Othello moves develops an emergent nonlinear board-state representation that interventions show can steer its outputs."
+tracks = ["B"]
+
+[[source]]
+key = "arghal2026behavioural"
+title = "A Behavioural and Representational Evaluation of Goal-Directedness in Language Model Agents"
+authors = "R. Arghal, F. Chen, N. Dalton, E. Kortukov, C. McNamara, A. Nalmpantis et al."
+year = 2026
+arxiv = "2602.08964"
+url = "https://arxiv.org/abs/2602.08964"
+venue = "ICML 2026"
+read = "abstract+body"
+summary = "Combines behavioural tests against optimal policies with probing of an LLM agent in a 2D grid world; the model non-linearly encodes a coarse map with agent and goal positions, actions are broadly consistent with it, and the authors argue behavioural evaluation alone is insufficient."
+tracks = ["B"]
+
+[[source]]
+key = "herrmann2026radical"
+title = "Radical AI Interpretability"
+authors = "D. A. Herrmann, B. A. Levinstein"
+year = 2026
+arxiv = "2606.26523"
+url = "https://arxiv.org/abs/2606.26523"
+read = "abstract"
+summary = "Combines radical interpretation with mechanistic interpretability to ask how beliefs, desires and meanings can be inferred from a system's computational facts, offers success criteria for such tools, and argues the attributions are holistic and cannot be made one at a time."
+tracks = ["B"]
+
+[[source]]
+key = "jiang2026steering"
+title = "Steering Language Model Goals with Value Transplant"
+authors = "P. Jiang, F. Roger"
+year = 2026
+arxiv = "2609.34056"
+url = "https://arxiv.org/abs/2609.34056"
+read = "abstract"
+summary = "Shifts a reasoning model's activations along a candidate value axis (a signal tracking progress toward a goal) by a donor-host difference; on honest and cheating fine-tunes of Qwen3-8B and GPT-OSS-20B this moves test-gaming in both directions, with preliminary cross-family transfer."
+tracks = ["B"]
+
+[[source]]
+key = "chalk2021inferring"
+title = "Inferring the function performed by a recurrent neural network"
+authors = "M. Chalk, G. Tkacik, O. Marre"
+year = 2021
+doi = "10.1371/journal.pone.0248940"
+url = "https://doi.org/10.1371/journal.pone.0248940"
+venue = "PLOS ONE"
+read = "abstract+body"
+summary = "Proposes inverse RL on a network's observed activity, treating neuron responses as optimized to drive the network toward rewarded states, to recover the reward function the network performs and predict how it adapts to perturbations."
+tracks = ["B"]
+
+# ---------- Goal-directedness and agency ----------
+
+[[source]]
+key = "orseau2018agents"
+title = "Agents and Devices: A Relative Definition of Agency"
+authors = "L. Orseau, S. McGregor McGill, S. Legg"
+year = 2018
+arxiv = "1805.12387"
+url = "https://arxiv.org/abs/1805.12387"
+read = "abstract"
+summary = "Formalizes Dennett's physical and intentional stances: a system is a device (an input-output mapping) or an agent (described by the function it optimises), and Bayes' rule over observed behaviour gives the observer-relative probability of each, illustrated in a toy grid-world."
+tracks = ["B"]
+
+[[source]]
+key = "kenton2022discovering"
+title = "Discovering Agents"
+authors = "Z. Kenton, R. Kumar, S. Farquhar, J. Richens, M. MacDermott, T. Everitt"
+year = 2022
+arxiv = "2208.08345"
+url = "https://arxiv.org/abs/2208.08345"
+read = "abstract"
+summary = "Gives a formal causal definition of agents as systems that would adapt their policy if their actions influenced the world differently, derives a causal discovery algorithm to identify agents from empirical data, and translates between causal models and game-theoretic influence diagrams."
+tracks = ["B"]
+
+[[source]]
+key = "macdermott2024measuring"
+title = "Measuring Goal-Directedness"
+authors = "M. MacDermott, J. Fox, F. Belardinelli, T. Everitt"
+year = 2024
+arxiv = "2412.04758"
+url = "https://arxiv.org/abs/2412.04758"
+venue = "NeurIPS 2024"
+read = "abstract+body"
+summary = "Defines maximum entropy goal-directedness (MEG), built on maximum causal entropy IRL, measurable against a known utility, a hypothesis class of utilities, or a set of variables, with algorithms for MDPs, proofs of desiderata and small-scale experiments."
+tracks = ["B"]
+
+[[source]]
+key = "everitt2025evaluating"
+title = "Evaluating the Goal-Directedness of Large Language Models"
+authors = "T. Everitt, C. Garbacea, A. Bellot, J. Richens, H. Papadatos, S. Campos et al."
+year = 2025
+arxiv = "2504.11844"
+url = "https://arxiv.org/abs/2504.11844"
+read = "abstract+body"
+summary = "Measures how far LLMs use their capabilities toward a given goal, inferring capabilities from subtasks; goal-directedness is fairly consistent across tasks, distinct from task performance, only moderately sensitive to motivational prompts, and most models are not fully goal-directed."
+tracks = ["B"]
+
+[[source]]
+key = "ward2024reasons"
+title = "The Reasons that Agents Act: Intention and Instrumental Goals"
+authors = "F. R. Ward, M. MacDermott, F. Belardinelli, F. Toni, T. Everitt"
+year = 2024
+arxiv = "2402.07221"
+url = "https://arxiv.org/abs/2402.07221"
+venue = "AAMAS 2024"
+read = "abstract"
+summary = "Operationalises intention as the reasons an agent has for its decisions, formalized in structural causal influence models, relates it to actual causality and instrumental goals, and shows how to infer intentions of RL agents and language models from behaviour."
+tracks = ["B"]
+
+[[source]]
+key = "richens2025general"
+title = "General agents contain world models"
+authors = "J. Richens, D. Abel, A. Bellot, T. Everitt"
+year = 2025
+arxiv = "2506.01622"
+url = "https://arxiv.org/abs/2506.01622"
+venue = "ICML 2025"
+read = "abstract"
+summary = "Argues any agent able to generalize to multi-step goal-directed tasks must have learned a predictive model of its environment, that this model can be extracted from the agent's policy, and that broader goal competence requires more accurate world models."
+tracks = ["B"]
+
+# ---------- Causal incentives ----------
+
+[[source]]
+key = "everitt2021agent"
+title = "Agent Incentives: A Causal Perspective"
+authors = "T. Everitt, R. Carey, E. Langlois, P. A. Ortega, S. Legg"
+year = 2021
+arxiv = "2102.01685"
+url = "https://arxiv.org/abs/2102.01685"
+venue = "AAAI 2021"
+read = "abstract"
+summary = "Analyses agent incentives with causal influence diagrams, giving sound and complete graphical criteria for value of information, value of control, response incentives and instrumental control incentives, and illustrating their use for safety and fairness evaluation."
+tracks = ["B"]
+
+# ---------- IRL and behavioral goal inference ----------
+
+[[source]]
+key = "armstrong2017occam"
+title = "Occam's razor is insufficient to infer the preferences of irrational agents"
+authors = "S. Armstrong, S. Mindermann"
+year = 2017
+arxiv = "1712.05812"
+url = "https://arxiv.org/abs/1712.05812"
+read = "abstract"
+summary = "Shows by a No Free Lunch style result that a policy cannot be uniquely decomposed into a planning algorithm and a reward, and that even a simplicity prior cannot separate the true decomposition from high-regret alternatives, so normative assumptions are required."
+tracks = ["B"]
+
+[[source]]
+key = "fu2017learning"
+title = "Learning Robust Rewards with Adversarial Inverse Reinforcement Learning"
+authors = "J. Fu, K. Luo, S. Levine"
+year = 2017
+arxiv = "1710.11248"
+url = "https://arxiv.org/abs/1710.11248"
+read = "abstract"
+summary = "Proposes AIRL, a scalable adversarial IRL algorithm whose recovered rewards are robust to changes in dynamics, enabling policy learning under significant environment variation and outperforming prior methods in transfer settings."
+tracks = ["B"]
+
+[[source]]
+key = "skalse2023invariance"
+title = "Invariance in Policy Optimisation and Partial Identifiability in Reward Learning"
+authors = "J. Skalse, M. Farrugia-Roberts, S. Russell, A. Abate, A. Gleave"
+year = 2023
+arxiv = "2203.07475"
+url = "https://arxiv.org/abs/2203.07475"
+venue = "ICML 2023"
+read = "abstract"
+summary = "Characterises the partial identifiability of rewards from demonstrations and trajectory comparisons, even with infinite data, and its effect on downstream tasks, giving a framework that compares data sources and tasks by their invariances."
+tracks = ["B"]
+
+[[source]]
+key = "zhixuan2020online"
+title = "Online Bayesian Goal Inference for Boundedly-Rational Planning Agents"
+authors = "T. Zhi-Xuan, J. L. Mann, T. Silver, J. B. Tenenbaum, V. K. Mansinghka"
+year = 2020
+arxiv = "2006.07532"
+url = "https://arxiv.org/abs/2006.07532"
+venue = "NeurIPS 2020"
+read = "abstract"
+summary = "Infers goals online from optimal or failing action sequences by modelling agents as boundedly rational replanners in probabilistic programs, with Sequential Inverse Plan Search, and reports outperforming Bayesian IRL baselines."
+tracks = ["B"]
+
+[[source]]
+key = "joselowitz2025insights"
+title = "Insights from the Inverse: Reconstructing LLM Training Goals Through Inverse Reinforcement Learning"
+authors = "J. Joselowitz, R. Majumdar, A. Jagota, M. Bou, N. Patel, S. Krishna et al."
+year = 2025
+arxiv = "2410.12491"
+url = "https://arxiv.org/abs/2410.12491"
+venue = "COLM 2025"
+read = "abstract"
+summary = "Applies IRL to toxicity-aligned RLHF language models to recover implicit reward functions that predict human preferences with up to 85% accuracy, and examines reward non-identifiability and the effect of model size."
+tracks = ["B"]
+
+[[source]]
+key = "sheng2026probabilistic"
+title = "Probabilistic Recurrent Intention Switching Model"
+authors = "W. Sheng, H. Zhu, J. Boedecker"
+year = 2026
+arxiv = "2605.26998"
+url = "https://arxiv.org/abs/2605.26998"
+read = "abstract"
+summary = "Multi-intention IRL (PRISM) in which a small recurrent network maps observation history to a per-step distribution over intentions, with an exact per-intention EM decomposition, recovering temporally coherent intentions in a non-Markovian gridworld, a mouse labyrinth and robot data."
+tracks = ["B"]
+
+# ---------- Reward model interpretability ----------
+
+[[source]]
+key = "michaud2020understanding"
+title = "Understanding Learned Reward Functions"
+authors = "E. J. Michaud, A. Gleave, S. Russell"
+year = 2020
+arxiv = "2012.05862"
+url = "https://arxiv.org/abs/2012.05862"
+venue = "Deep RL Workshop, NeurIPS 2020"
+read = "abstract"
+summary = "Applies saliency methods to learned reward functions; finds they often implement surprising algorithms relying on incidental environment features, and that standard interpretability techniques often highlight irrelevant changes in reward output."
+tracks = ["B"]
+
+[[source]]
+key = "marks2024interpreting"
+title = "Interpreting Learned Feedback Patterns in Large Language Models"
+authors = "L. Marks, A. Abdullah, C. Neo, R. Arike, D. Krueger, P. Torr et al."
+year = 2024
+arxiv = "2310.08164"
+url = "https://arxiv.org/abs/2310.08164"
+venue = "NeurIPS 2024"
+read = "abstract"
+summary = "Trains probes on sparse, interpretable (autoencoder) representations of an RLHF-tuned LLM's activations to estimate the implicit feedback signal it learned, and compares the estimate with the true feedback to measure how well learned feedback patterns match it."
+tracks = ["B"]
+
+# ---------- Planted objectives and auditing ----------
+
+[[source]]
+key = "marks2025auditing"
+title = "Auditing language models for hidden objectives"
+authors = "S. Marks, J. Treutlein, T. Bricken, J. Lindsey, J. Marcus, S. Mishra-Sharma et al."
+year = 2025
+arxiv = "2503.10965"
+url = "https://arxiv.org/abs/2503.10965"
+read = "abstract+body"
+summary = "Trains an LLM with a hidden RM-sycophancy objective that generalizes OOD, then runs a blind auditing game in which three of four teams uncover it (via SAEs, behavioural attacks and training data analysis), followed by an unblinded study of eight auditing techniques."
+tracks = ["B"]
+
+[[source]]
+key = "sheshadri2026auditbench"
+title = "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors"
+authors = "A. Sheshadri, A. Ewart, E. Kempf, K. Fronsdal, I. Gupta, S. Schrodi et al."
+year = 2026
+arxiv = "2602.22755"
+url = "https://arxiv.org/abs/2602.22755"
+read = "abstract"
+summary = "Benchmark of 56 LLMs with 14 implanted hidden behaviors that do not confess; an investigator agent with configurable tools does best with black-box tools, standalone tool quality does not transfer to agent success, and synthetic-document implants are easier to audit than demonstration implants."
+tracks = ["B"]
+
+[[source]]
+key = "zhong2026pando"
+title = "Pando: Do Interpretability Methods Work When Models Won't Explain Themselves?"
+authors = "Z. Zhong, A. Muhamed, M. T. Diab, V. Smith, A. Raghunathan"
+year = 2026
+arxiv = "2604.11061"
+url = "https://arxiv.org/abs/2604.11061"
+read = "abstract"
+summary = "Benchmark of 720 fine-tuned models implementing hidden decision-tree rules with faithful, absent or misleading self-explanations; black-box elicitation matches white-box methods when explanations are faithful, and only gradient-based attribution adds 3 to 5 points when they are absent or misleading."
+tracks = ["B"]
+
+[[source]]
+key = "szablewski2026model"
+title = "The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology"
+authors = "A. Szablewski, G. Konar-Steenberg, R. Fornasiere, N. Menon, S. Heimersheim"
+year = 2026
+arxiv = "2607.01033"
+url = "https://arxiv.org/abs/2607.01033"
+read = "abstract"
+summary = "Across 61 model organisms built with seven training methods (plus 96 distilled variants), interpretability results depend strongly on training objective, behaviour, architecture and data pipeline, and integrated training or distillation often yields less interpretable organisms than post-hoc fine-tuning."
+tracks = ["B"]

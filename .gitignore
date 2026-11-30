@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# scratch and caches
+*.log
+.DS_Store
+experiments/*/cache/
+
+# blind-protocol secrets never enter the repo (Level 2 keys and salts live outside it)
+blind/secret/
+
+# agent worktrees, local settings and private handoffs
+.claude/worktrees/
+.claude/settings.local.json
+.claude/handoffs/*.private.md
+
+# the site
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/

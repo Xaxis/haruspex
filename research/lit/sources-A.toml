@@ -1,0 +1,465 @@
+# Track A (methods) sources. Every entry's arXiv abstract page was opened and
+# title, authors, year and abstract confirmed on 2026-11-30.
+# year = year of first arXiv submission. venue only where the abstract page states it.
+
+# --- Overviews ---
+
+[[source]]
+key = "sharkey2025openproblems"
+title = "Open Problems in Mechanistic Interpretability"
+authors = "L. Sharkey, B. Chughtai, J. Batson, J. Lindsey, J. Wu, L. Bushnaq et al."
+year = 2025
+arxiv = "2501.16496"
+url = "https://arxiv.org/abs/2501.16496"
+read = "abstract"
+summary = "Forward-looking review of mechanistic interpretability arguing the field needs conceptual and practical improvements, clearer guidance on applying methods to specific goals, and attention to socio-technical challenges."
+tracks = ["A"]
+
+# --- Probing and its pitfalls ---
+
+[[source]]
+key = "hewitt2019control"
+title = "Designing and Interpreting Probes with Control Tasks"
+authors = "J. Hewitt, P. Liang"
+year = 2019
+arxiv = "1909.03368"
+url = "https://arxiv.org/abs/1909.03368"
+venue = "EMNLP 2019"
+read = "abstract"
+summary = "Introduces control tasks (word types mapped to random outputs) and selectivity, so probe accuracy can be separated from what the probe itself learns; popular ELMo probes were not selective and regularization choice matters."
+tracks = ["A"]
+
+[[source]]
+key = "ravichander2020probing"
+title = "Probing the Probing Paradigm: Does Probing Accuracy Entail Task Relevance?"
+authors = "A. Ravichander, Y. Belinkov, E. Hovy"
+year = 2020
+arxiv = "2005.00719"
+url = "https://arxiv.org/abs/2005.00719"
+venue = "EACL 2021"
+read = "abstract"
+summary = "Shows on NLI that models encode linguistic properties the task does not need, and can encode properties above chance even when they are random noise in the data, so decodability does not imply task relevance."
+tracks = ["A"]
+
+[[source]]
+key = "elazar2020amnesic"
+title = "Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals"
+authors = "Y. Elazar, S. Ravfogel, A. Jacovi, Y. Goldberg"
+year = 2020
+arxiv = "2006.00995"
+url = "https://arxiv.org/abs/2006.00995"
+venue = "TACL"
+read = "abstract"
+summary = "Proposes removing a property from representations and measuring the effect on the task; in BERT, conventional probe accuracy did not track how important a property was for the task."
+tracks = ["A"]
+
+[[source]]
+key = "ravfogel2020inlp"
+title = "Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection"
+authors = "S. Ravfogel, Y. Elazar, H. Gonen, M. Twiton, Y. Goldberg"
+year = 2020
+arxiv = "2004.07667"
+url = "https://arxiv.org/abs/2004.07667"
+venue = "ACL 2020"
+read = "abstract"
+summary = "INLP removes a property from representations by repeatedly training linear classifiers for it and projecting onto their nullspace, making it hard to separate linearly; evaluated on bias and fairness tasks."
+tracks = ["A"]
+
+[[source]]
+key = "belrose2023leace"
+title = "LEACE: Perfect linear concept erasure in closed form"
+authors = "N. Belrose, D. Schneider-Joseph, S. Ravfogel, R. Cotterell, E. Raff, S. Biderman"
+year = 2023
+arxiv = "2306.03819"
+url = "https://arxiv.org/abs/2306.03819"
+read = "abstract"
+summary = "Closed-form erasure that provably prevents all linear classifiers from detecting a concept with minimal change to the embedding; applied at every layer of LLMs (concept scrubbing) to measure reliance on part-of-speech information."
+tracks = ["A"]
+
+[[source]]
+key = "huang2025causality"
+title = "Causality ≠ Decodability, and Vice Versa: Lessons from Interpreting Counting ViTs"
+authors = "L. Huang, Y. Chang"
+year = 2025
+arxiv = "2510.09794"
+url = "https://arxiv.org/abs/2510.09794"
+read = "abstract"
+summary = "In ViTs fine-tuned for counting, activation patching and linear probes disagree in both directions: middle-layer object tokens are causal but weakly decodable, final-layer tokens decode count but have no functional effect."
+tracks = ["A"]
+
+# --- Goal-specific interpretability ---
+
+[[source]]
+key = "mini2023maze"
+title = "Understanding and Controlling a Maze-Solving Policy Network"
+authors = "U. Mini, P. Grietzer, M. Sharma, A. Meek, M. MacDiarmid, A. M. Turner"
+year = 2023
+arxiv = "2310.08043"
+url = "https://arxiv.org/abs/2310.08043"
+read = "abstract"
+summary = "A pretrained maze-solving RL policy pursues multiple context-dependent goals; eleven channels track the goal location, and editing them partially controls behaviour, indicating redundant, distributed and retargetable goal representations."
+tracks = ["A"]
+
+[[source]]
+key = "bush2025planning"
+title = "Interpreting Emergent Planning in Model-Free Reinforcement Learning"
+authors = "T. Bush, S. Chung, U. Anwar, A. Garriga-Alonso, D. Krueger"
+year = 2025
+arxiv = "2504.01871"
+url = "https://arxiv.org/abs/2504.01871"
+venue = "ICLR 2025"
+read = "abstract+body"
+summary = "Probes a model-free Sokoban agent for planning concepts, studies plan formation, and shows by intervention that internal plans causally affect action selection; plans emerge alongside benefit from extra test-time compute."
+tracks = ["A"]
+
+[[source]]
+key = "marks2025auditing"
+title = "Auditing language models for hidden objectives"
+authors = "S. Marks, J. Treutlein, T. Bricken, J. Lindsey, J. Marcus, S. Mishra-Sharma et al."
+year = 2025
+arxiv = "2503.10965"
+url = "https://arxiv.org/abs/2503.10965"
+read = "abstract+body"
+summary = "Trains an LM with a hidden reward-model-sycophancy objective; in a blind auditing game three of four teams uncovered it using SAEs, behavioural attacks and training data analysis, and an unblinded study compares eight auditing techniques."
+tracks = ["A"]
+
+[[source]]
+key = "cywinski2025secret"
+title = "Eliciting Secret Knowledge from Language Models"
+authors = "B. Cywiński, E. Ryd, R. Wang, S. Rajamanoharan, N. Nanda, A. Conmy et al."
+year = 2025
+arxiv = "2510.01070"
+url = "https://arxiv.org/abs/2510.01070"
+read = "abstract"
+summary = "Trains models that use knowledge but deny it, and evaluates elicitation methods by auditor success; black-box prefill attacks perform best in all settings, while logit-lens and SAE methods help but less."
+tracks = ["A"]
+
+[[source]]
+key = "arghal2026goaldirectedness"
+title = "A Behavioural and Representational Evaluation of Goal-Directedness in Language Model Agents"
+authors = "R. Arghal, F. Chen, N. Dalton, E. Kortukov, C. McNamara, A. Nalmpantis et al."
+year = 2026
+arxiv = "2602.08964"
+url = "https://arxiv.org/abs/2602.08964"
+venue = "ICML 2026"
+read = "abstract"
+summary = "Combines behavioural tests with probing of an LLM agent in grid worlds; the agent non-linearly encodes a coarse map including its position and the goal location, and the authors conclude behavioural evaluation alone is insufficient to attribute goals."
+tracks = ["A"]
+
+# --- Sparse dictionary learning ---
+
+[[source]]
+key = "cunningham2023sparse"
+title = "Sparse Autoencoders Find Highly Interpretable Features in Language Models"
+authors = "H. Cunningham, A. Ewart, L. Riggs, R. Huben, L. Sharkey"
+year = 2023
+arxiv = "2309.08600"
+url = "https://arxiv.org/abs/2309.08600"
+read = "abstract"
+summary = "Sparse autoencoders trained to reconstruct LM activations yield sparse features that are more interpretable than alternative decompositions and localize causally relevant features on the IOI task."
+tracks = ["A"]
+
+[[source]]
+key = "karvonen2025saebench"
+title = "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability"
+authors = "A. Karvonen, C. Rager, J. Lin, C. Tigges, J. Bloom, D. Chanin et al."
+year = 2025
+arxiv = "2503.09532"
+url = "https://arxiv.org/abs/2503.09532"
+venue = "ICML 2025"
+read = "abstract"
+summary = "Benchmark of eight SAE metrics over 200+ open SAEs from eight architectures; gains on proxy metrics do not reliably translate into better practical performance."
+tracks = ["A"]
+
+[[source]]
+key = "kantamneni2025sparse"
+title = "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing"
+authors = "S. Kantamneni, J. Engels, S. Rajamanoharan, M. Tegmark, N. Nanda"
+year = 2025
+arxiv = "2502.16681"
+url = "https://arxiv.org/abs/2502.16681"
+read = "abstract"
+summary = "Tests SAE-based probing under data scarcity, class imbalance, label noise and covariate shift; SAEs sometimes win on single datasets but do not consistently beat strong non-SAE baselines."
+tracks = ["A"]
+
+[[source]]
+key = "heap2025random"
+title = "Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers"
+authors = "T. Heap, T. Lawson, L. Farnik, L. Aitchison"
+year = 2025
+arxiv = "2501.17727"
+url = "https://arxiv.org/abs/2501.17727"
+read = "abstract"
+summary = "SAEs trained on randomly initialized Pythia transformers score similarly to those on trained models on auto-interpretability and reconstruction, so these metrics alone do not show that computationally relevant features were recovered."
+tracks = ["A"]
+
+[[source]]
+key = "korznikov2026sanity"
+title = "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?"
+authors = "A. Korznikov, A. Galichin, A. Dontsov, O. Rogov, I. Oseledets, E. Tutubalina"
+year = 2026
+arxiv = "2602.14111"
+url = "https://arxiv.org/abs/2602.14111"
+read = "abstract"
+summary = "SAEs recover only 9% of known synthetic features at 71% explained variance, and baselines with random directions or activations match trained SAEs on interpretability, sparse probing and causal editing."
+tracks = ["A"]
+
+[[source]]
+key = "dunefsky2024transcoders"
+title = "Transcoders Find Interpretable LLM Feature Circuits"
+authors = "J. Dunefsky, P. Chlenski, N. Nanda"
+year = 2024
+arxiv = "2406.11944"
+url = "https://arxiv.org/abs/2406.11944"
+venue = "NeurIPS 2024"
+read = "abstract"
+summary = "Transcoders approximate dense MLPs with wider sparse MLPs, enabling weights-based circuit analysis through MLP sublayers; they match SAEs on sparsity, faithfulness and interpretability and are applied to GPT-2's greater-than circuit."
+tracks = ["A"]
+
+[[source]]
+key = "minder2025crosscoders"
+title = "Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning"
+authors = "J. Minder, C. Dumas, C. Juang, B. Chugtai, N. Nanda"
+year = 2025
+arxiv = "2504.02922"
+url = "https://arxiv.org/abs/2504.02922"
+venue = "NeurIPS 2025"
+read = "abstract"
+summary = "Standard L1 crosscoders misattribute shared concepts as unique to the fine-tuned model; Latent Scaling diagnoses this and BatchTopK crosscoders mitigate it, finding interpretable, causally effective chat-specific latents."
+tracks = ["A"]
+
+# --- Circuit discovery and attribution ---
+
+[[source]]
+key = "conmy2023acdc"
+title = "Towards Automated Circuit Discovery for Mechanistic Interpretability"
+authors = "A. Conmy, A. N. Mavor-Parker, A. Lynch, S. Heimersheim, A. Garriga-Alonso"
+year = 2023
+arxiv = "2304.14997"
+url = "https://arxiv.org/abs/2304.14997"
+venue = "NeurIPS 2023"
+read = "abstract"
+summary = "Formalizes the patching-based circuit workflow and automates circuit identification; ACDC recovered all 5 component types of GPT-2 Small's greater-than circuit, selecting 68 of 32,000 edges."
+tracks = ["A"]
+
+[[source]]
+key = "syed2023attribution"
+title = "Attribution Patching Outperforms Automated Circuit Discovery"
+authors = "A. Syed, C. Rager, A. Conmy"
+year = 2023
+arxiv = "2310.10348"
+url = "https://arxiv.org/abs/2310.10348"
+venue = "NeurIPS 2023 ATTRIB Workshop"
+read = "abstract"
+summary = "A linear approximation to activation patching, needing two forward passes and one backward pass, scores edges for pruning and achieves higher average circuit-recovery AUC than prior automated methods."
+tracks = ["A"]
+
+[[source]]
+key = "heimersheim2024patching"
+title = "How to use and interpret activation patching"
+authors = "S. Heimersheim, N. Nanda"
+year = 2024
+arxiv = "2404.15255"
+url = "https://arxiv.org/abs/2404.15255"
+read = "abstract+body"
+summary = "Tutorial of best practices for activation patching, covering what patching experiments show about circuits and how the choice of metric can introduce pitfalls."
+tracks = ["A"]
+
+[[source]]
+key = "geiger2023das"
+title = "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations"
+authors = "A. Geiger, Z. Wu, C. Potts, T. Icard, N. D. Goodman"
+year = 2023
+arxiv = "2303.02536"
+url = "https://arxiv.org/abs/2303.02536"
+read = "abstract"
+summary = "Distributed alignment search finds alignments between high-level causal variables and neural representations by gradient descent over non-standard bases, removing brute-force search and the one-variable-per-neuron-set assumption."
+tracks = ["A"]
+
+[[source]]
+key = "mueller2025mib"
+title = "MIB: A Mechanistic Interpretability Benchmark"
+authors = "A. Mueller, A. Geiger, S. Wiegreffe, D. Arad, I. Arcuschin, A. Belfki et al."
+year = 2025
+arxiv = "2504.13151"
+url = "https://arxiv.org/abs/2504.13151"
+venue = "ICML 2025"
+read = "abstract+body"
+summary = "Benchmark with circuit-localization and causal-variable-localization tracks over four tasks and five models; attribution and mask-optimization methods win circuit localization, supervised DAS wins causal variables, and SAE features are not better than neurons."
+tracks = ["A"]
+
+[[source]]
+key = "meloux2025identifiable"
+title = "Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?"
+authors = "M. Méloux, S. Maniu, F. Portet, M. Peyrard"
+year = 2025
+arxiv = "2502.20914"
+url = "https://arxiv.org/abs/2502.20914"
+venue = "ICLR 2025"
+read = "abstract"
+summary = "Enumerating explanations for Boolean functions in small MLPs shows systematic non-identifiability: multiple circuits, multiple interpretations per circuit, and multiple algorithms and subspaces aligned with the same network."
+tracks = ["A"]
+
+[[source]]
+key = "sutter2025nonlinear"
+title = "The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?"
+authors = "D. Sutter, J. Minder, T. Hofmann, T. Pimentel"
+year = 2025
+arxiv = "2507.08802"
+url = "https://arxiv.org/abs/2507.08802"
+venue = "NeurIPS 2025"
+read = "abstract"
+summary = "With arbitrarily powerful alignment maps any network can be mapped to any algorithm; non-linear maps reach 100% interchange-intervention accuracy on IOI in randomly initialized LMs, so causal abstraction needs assumptions about encoding."
+tracks = ["A"]
+
+[[source]]
+key = "miller2024faithfulness"
+title = "Transformer Circuit Faithfulness Metrics are not Robust"
+authors = "J. Miller, B. Chughtai, W. Saunders"
+year = 2024
+arxiv = "2407.08734"
+url = "https://arxiv.org/abs/2407.08734"
+venue = "COLM 2024"
+read = "abstract"
+summary = "Circuit faithfulness scores are highly sensitive to seemingly minor choices of ablation methodology, so they reflect both researcher choices and the circuit itself."
+tracks = ["A"]
+
+# --- Activation steering ---
+
+[[source]]
+key = "turner2023actadd"
+title = "Steering Language Models With Activation Engineering"
+authors = "A. M. Turner, L. Thiergart, G. Leech, D. Udell, J. J. Vazquez, U. Mini et al."
+year = 2023
+arxiv = "2308.10248"
+url = "https://arxiv.org/abs/2308.10248"
+read = "abstract"
+summary = "Activation Addition computes a steering vector from a contrasting prompt pair and adds it in the forward pass, controlling topic and sentiment while preserving off-target performance, without optimization."
+tracks = ["A"]
+
+[[source]]
+key = "panickssery2023caa"
+title = "Steering Llama 2 via Contrastive Activation Addition"
+authors = "N. Panickssery, N. Gabrieli, J. Schulz, M. Tong, E. Hubinger, A. M. Turner"
+year = 2023
+arxiv = "2312.06681"
+url = "https://arxiv.org/abs/2312.06681"
+read = "abstract"
+summary = "Averages residual-stream differences over contrastive example pairs to form steering vectors added at all post-prompt positions with signed coefficients, substantially shifting Llama 2 Chat behaviour with minimal capability loss."
+tracks = ["A"]
+
+[[source]]
+key = "zou2023repe"
+title = "Representation Engineering: A Top-Down Approach to AI Transparency"
+authors = "A. Zou, L. Phan, S. Chen, J. Campbell, P. Guo, R. Ren et al."
+year = 2023
+arxiv = "2310.01405"
+url = "https://arxiv.org/abs/2310.01405"
+read = "abstract"
+summary = "Proposes population-level representations as the unit of analysis for monitoring and steering high-level phenomena in LLMs, with applications to honesty, harmlessness and power-seeking."
+tracks = ["A"]
+
+[[source]]
+key = "tan2024steering"
+title = "Analyzing the Generalization and Reliability of Steering Vectors"
+authors = "D. Tan, D. Chanin, A. Lynch, D. Kanoulas, B. Paige, A. Garriga-Alonso et al."
+year = 2024
+arxiv = "2407.12404"
+url = "https://arxiv.org/abs/2407.12404"
+read = "abstract+body"
+summary = "Steering vectors show high per-input variability driven partly by spurious biases in distribution, and generalize reasonably out of distribution for many concepts but are brittle to reasonable prompt changes for several."
+tracks = ["A"]
+
+[[source]]
+key = "wu2025axbench"
+title = "AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders"
+authors = "Z. Wu, A. Arora, A. Geiger, Z. Wang, J. Huang, D. Jurafsky et al."
+year = 2025
+arxiv = "2501.17148"
+url = "https://arxiv.org/abs/2501.17148"
+read = "abstract"
+summary = "Benchmark for steering and concept detection on Gemma-2; prompting beats all methods for steering, representation methods such as difference-in-means lead concept detection, and SAEs are not competitive on either."
+tracks = ["A"]
+
+[[source]]
+key = "braun2025steering"
+title = "Understanding (Un)Reliability of Steering Vectors in Language Models"
+authors = "J. Braun, C. Eickhoff, D. Krueger, S. A. Bahrainian, D. Krasheninnikov"
+year = 2025
+arxiv = "2505.22637"
+url = "https://arxiv.org/abs/2505.22637"
+venue = "ICLR 2025 Workshop on Foundation Models in the Wild"
+read = "abstract"
+summary = "Steering effects vary widely and often reverse; cosine similarity of training activation differences and class separation predict steerability, and steering is unreliable when the behaviour is not a coherent direction."
+tracks = ["A"]
+
+# --- Illusions and validity ---
+
+[[source]]
+key = "makelov2023subspace"
+title = "Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching"
+authors = "A. Makelov, G. Lange, N. Nanda"
+year = 2023
+arxiv = "2311.17030"
+url = "https://arxiv.org/abs/2311.17030"
+venue = "NeurIPS 2023 Workshop on Attributing Model Behavior at Scale"
+read = "abstract"
+summary = "Subspace patching can produce the intended output change through a dormant parallel pathway causally disconnected from outputs, shown on IOI and factual recall and linked to rank-1 fact editing."
+tracks = ["A"]
+
+[[source]]
+key = "friedman2023illusions"
+title = "Interpretability Illusions in the Generalization of Simplified Models"
+authors = "D. Friedman, A. Lampinen, L. Dixon, D. Chen, A. Ghandeharioun"
+year = 2023
+arxiv = "2312.03656"
+url = "https://arxiv.org/abs/2312.03656"
+venue = "ICML 2024"
+read = "abstract"
+summary = "Simplified proxies of transformers (SVD, clustering) are more faithful in distribution than on systematic-generalization splits, so interpretations may not predict behaviour in new situations."
+tracks = ["A"]
+
+[[source]]
+key = "hase2023localization"
+title = "Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models"
+authors = "P. Hase, M. Bansal, B. Kim, A. Ghandeharioun"
+year = 2023
+arxiv = "2301.04213"
+url = "https://arxiv.org/abs/2301.04213"
+venue = "NeurIPS 2023"
+read = "abstract"
+summary = "Causal-tracing localization does not indicate the best layer to edit a fact; the edited layer predicts editing success better, so mechanistic localization may not yield better control."
+tracks = ["A"]
+
+[[source]]
+key = "tanyel2026objectives"
+title = "Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions"
+authors = "T. Tanyel, S. Ayvaz"
+year = 2026
+arxiv = "2611.05033"
+url = "https://arxiv.org/abs/2611.05033"
+read = "abstract"
+summary = "Proves that to first order orthogonal parts' effects sum to the whole-state effect, and shows that DAS trained with cross-entropy exceeds whole-state patching mostly because of its objective, so a larger learned effect is not stronger evidence of localization."
+tracks = ["A"]
+
+[[source]]
+key = "bailey2024obfuscated"
+title = "Obfuscated Activations Bypass LLM Latent-Space Defenses"
+authors = "L. Bailey, A. Serrano, A. Sheshadri, M. Seleznyov, J. Taylor, E. Jenner et al."
+year = 2024
+arxiv = "2412.09565"
+url = "https://arxiv.org/abs/2412.09565"
+read = "abstract"
+summary = "Obfuscation attacks defeat SAEs, probes and latent OOD detectors, dropping harmfulness-probe recall from 100% to 0% while jailbreaks succeed 90% of the time; activations are highly malleable without changing behaviour."
+tracks = ["A"]
+
+[[source]]
+key = "mcguinness2025chameleons"
+title = "Neural Chameleons: Language Models Can Learn to Hide Their Thoughts from Unseen Activation Monitors"
+authors = "M. McGuinness, A. Serrano, L. Bailey, S. Emmons"
+year = 2025
+arxiv = "2512.11949"
+url = "https://arxiv.org/abs/2512.11949"
+read = "abstract"
+summary = "Fine-tuning a model to evade probes for benign concepts generalizes zero-shot to unseen safety monitors, including probes trained afterwards, by moving activations into a low-dimensional subspace; ensembles and non-linear monitors resist better but not fully."
+tracks = ["A"]
