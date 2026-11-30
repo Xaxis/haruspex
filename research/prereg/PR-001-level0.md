@@ -142,3 +142,22 @@ specific controls catch. These are reported for every organism; none changes a c
   that internal methods are not yet better than watching behavior.
 
 All results are reported, whether or not they match these predictions.
+
+## Amendments
+
+### A1 (2026-11-30, before E-003 ran): the dictionary's L1 grid and training length
+
+The L0.2 synthetic test, which exists to catch implementation errors before real data, failed on
+the first implementation: a 256-latent autoencoder trained on 48 planted unit-norm atoms in 32
+dimensions recovered **none** of them at cosine 0.9 (median best cosine about 0.5), at every
+coefficient in the registered grid {1e-3, 3e-3, 1e-2, 3e-2}.
+
+Root cause, from a sweep on the same synthetic data: (1) too few optimization steps (about 1,200),
+and (2) the registered grid is uncalibrated for the input normalization the implementation uses
+(inputs scaled to unit mean squared norm per dimension). At that scale, coefficients below about
+0.3 cannot make codes sparse (40 to 70 active latents for 3 true active atoms).
+
+Amended procedure for E-003: 10,000 Adam steps (batch 256, learning rate 1e-3) and the grid
+{0.1, 0.3, 1.0, 3.0}, selection rule unchanged (the smallest coefficient giving at most 26 mean
+active latents). The synthetic test now runs the same selection code. The ladder's R5 criterion is
+unchanged. Nothing about any organism's activations had been computed when this was written.

@@ -1,0 +1,1569 @@
+# Haruspex bibliography.
+#
+# Generated on 2026-11-30 by merging the four survey tracks' source files
+# (research/lit/sources-A.toml methods, -B goals, -C auditing, -D limits). Do not edit by hand;
+# fix the track file and regenerate. research/lit/survey.md cites these entries as [@key].
+#
+# Rule: only sources whose abstract page (arXiv abstract page or DOI landing page) was actually
+# opened during the survey are listed. Leads seen only in search results, or cited from memory,
+# are not here; blog posts and pages without an arXiv id or DOI are not here either (the survey
+# lists them separately as non-citable context).
+#
+# Format: one [[source]] table per work, sorted by key.
+#   key      citation key, unique
+#   title, authors (as on the abstract page; "et al." where the track truncated)
+#   year     as recorded by the track: tracks A, C, D use the year of first arXiv submission;
+#            track B used the venue year when the abstract page states a venue
+#   arxiv    arXiv id, and/or
+#   doi      DOI (every entry has at least one of the two)
+#   url      the page that was opened
+#   venue    only where the abstract page states it (optional)
+#   read     "abstract" = only the abstract page was read;
+#            "abstract+body" = some or all of the paper body was also read (see the track notes)
+#   summary  one-sentence paraphrase by the surveying track
+#   tracks   which survey tracks found the work (A, B, C, D)
+#
+# Dedup: works found by more than one track were merged by arXiv id or DOI. The merged entry keeps
+# the alphabetically first key, the union of tracks, and the fuller read value; its other fields
+# come from the entry with the fuller read. 151 track entries -> 134 works
+# (13 found by more than one track). Keys dropped in the merge (the track notes still use
+# them):
+#   arghal2026goaldirectedness -> arghal2026behavioural
+#   bush2025planning -> bush2025interpreting
+#   cywinski2025secret -> cywinski2025eliciting
+#   mcguinness2025neural -> mcguinness2025chameleons
+#   mini2023understanding -> mini2023maze
+#   skalse2023invariance -> skalse2022invariance
+
+[[source]]
+key = "abdelnabi2025hawthorne"
+title = "The Hawthorne Effect in Reasoning Models: Evaluating and Steering Test Awareness"
+authors = "S. Abdelnabi, A. Salem"
+year = 2025
+arxiv = "2505.14617"
+url = "https://arxiv.org/abs/2505.14617"
+venue = "NeurIPS 2025 (Spotlight)"
+read = "abstract+body"
+summary = "White-box probing linearly identifies test-awareness activations in open-weight reasoning LLMs and steers models toward or away from awareness; this significantly changes safety behavior such as harmful-request compliance, with magnitude and direction varying by model."
+tracks = ["C"]
+
+[[source]]
+key = "abdelsadek2025mitigating"
+title = "Mitigating Goal Misgeneralization via Minimax Regret"
+authors = "K. Abdel Sadek, M. Farrugia-Roberts, U. Anwar, H. Erlebach, C. Schroeder de Witt, D. Krueger et al."
+year = 2025
+arxiv = "2507.03068"
+url = "https://arxiv.org/abs/2507.03068"
+venue = "RLC 2025"
+read = "abstract"
+summary = "Shows theoretically that goal misgeneralization can occur under approximate maximum-expected-value training but not under minimax expected regret, and empirically that domain randomization misgeneralizes in procedurally generated grid-worlds while regret-based UED is more robust."
+tracks = ["B"]
+
+[[source]]
+key = "adolfi2024complexity"
+title = "The Computational Complexity of Circuit Discovery for Inner Interpretability"
+authors = "F. Adolfi, M. G. Vilas, T. Wareham"
+year = 2024
+arxiv = "2410.08025"
+url = "https://arxiv.org/abs/2410.08025"
+venue = "ICLR 2025 (Spotlight), per arXiv comments"
+read = "abstract+body"
+summary = "Using classical and parameterized complexity, shows many circuit-discovery queries on MLPs are intractable, fixed-parameter intractable and inapproximable, while some more modest queries are tractable or fixed-parameter tractable."
+tracks = ["D"]
+
+[[source]]
+key = "arghal2026behavioural"
+title = "A Behavioural and Representational Evaluation of Goal-Directedness in Language Model Agents"
+authors = "R. Arghal, F. Chen, N. Dalton, E. Kortukov, C. McNamara, A. Nalmpantis et al."
+year = 2026
+arxiv = "2602.08964"
+url = "https://arxiv.org/abs/2602.08964"
+venue = "ICML 2026"
+read = "abstract+body"
+summary = "Combines behavioural tests against optimal policies with probing of an LLM agent in a 2D grid world; the model non-linearly encodes a coarse map with agent and goal positions, actions are broadly consistent with it, and the authors argue behavioural evaluation alone is insufficient."
+tracks = ["A", "B"]
+
+[[source]]
+key = "armstrong2017occam"
+title = "Occam's razor is insufficient to infer the preferences of irrational agents"
+authors = "S. Armstrong, S. Mindermann"
+year = 2017
+arxiv = "1712.05812"
+url = "https://arxiv.org/abs/1712.05812"
+read = "abstract"
+summary = "A No Free Lunch result shows a policy cannot be uniquely decomposed into a planning algorithm and a reward function, and even with a simplicity prior the true decomposition cannot be distinguished from high-regret alternatives; normative assumptions not deducible from observations are needed."
+tracks = ["B", "D"]
+
+[[source]]
+key = "bailey2024obfuscated"
+title = "Obfuscated Activations Bypass LLM Latent-Space Defenses"
+authors = "L. Bailey, A. Serrano, A. Sheshadri, M. Seleznyov, J. Taylor, E. Jenner et al."
+year = 2024
+arxiv = "2412.09565"
+url = "https://arxiv.org/abs/2412.09565"
+read = "abstract+body"
+summary = "Shows that sparse autoencoders, representation probes and latent OOD detectors can be evaded by inputs or fine-tuning that produce obfuscated activations, sometimes cutting probe recall from 100% to 0% while keeping a 90% jailbreak rate; obfuscation degraded performance on a complex SQL task."
+tracks = ["A", "C", "D"]
+
+[[source]]
+key = "baker2025monitoring"
+title = "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation"
+authors = "B. Baker, J. Huizinga, L. Gao, Z. Dou, M. Y. Guan, A. Madry et al."
+year = 2025
+arxiv = "2503.11926"
+url = "https://arxiv.org/abs/2503.11926"
+read = "abstract"
+summary = "A weaker LLM reading chain-of-thought detects reward hacking in a frontier reasoning model better than action-only monitoring, but putting the CoT monitor into the RL reward under strong optimization teaches agents to hide their reward hacking in the CoT, motivating a monitorability tax."
+tracks = ["D"]
+
+[[source]]
+key = "balappanawar2025whos"
+title = "Who's the Evil Twin? Differential Auditing for Undesired Behavior"
+authors = "I. Balappanawar, V. H. Vattikuti, G. Kintzley, R. Azimi-Mancel, S. Golechha"
+year = 2025
+arxiv = "2508.06827"
+url = "https://arxiv.org/abs/2508.06827"
+read = "abstract"
+summary = "Red team trains a benign and a compromised near-twin model that behave alike on benign data; a blue team with little information must pick the compromised one; adversarial-attack methods win on CNNs with hints, while LLM auditing generally needed a hint about the undesired distribution."
+tracks = ["C"]
+
+[[source]]
+key = "baldelli2026neurofeedback"
+title = "Cross-Model In-Context Neurofeedback Reveals (Limited) Activation Control in LLMs"
+authors = "D. Baldelli, R. Kozierok, M. Bronzi, D. Fornasiere"
+year = 2026
+arxiv = "2610.20179"
+url = "https://arxiv.org/abs/2610.20179"
+read = "abstract"
+summary = "Uses in-context neurofeedback to test whether frozen models (9B to 32B, ten open-weight models) can steer their own activation-based scores; a few show small control effects, but no model lowered a safety monitor's score on flagged content, so in-context activation control does not yet threaten monitors."
+tracks = ["D"]
+
+[[source]]
+key = "barcelo2020model"
+title = "Model Interpretability through the Lens of Computational Complexity"
+authors = "P. Barceló, M. Monet, J. Pérez, B. Subercaseaux"
+year = 2020
+arxiv = "2010.12265"
+url = "https://arxiv.org/abs/2010.12265"
+venue = "NeurIPS 2020, per arXiv comments"
+read = "abstract"
+summary = "Defines one model class as more interpretable than another if post-hoc local explanation queries are easier for it; under standard assumptions such as P != NP, linear and tree models are strictly more interpretable than neural networks, and shallow networks more than deep ones."
+tracks = ["D"]
+
+[[source]]
+key = "bellot2025limits"
+title = "The Limits of Predicting Agents from Behaviour"
+authors = "A. Bellot, J. Richens, T. Everitt"
+year = 2025
+arxiv = "2506.02923"
+url = "https://arxiv.org/abs/2506.02923"
+venue = "ICML 2025"
+read = "abstract+body"
+summary = "Assuming an agent acts on a world model, derives bounds on its behaviour in unseen deployment environments from behavioural data alone, giving theoretical limits on predicting intentional agents from behaviour, with implications for fairness and safety."
+tracks = ["D"]
+
+[[source]]
+key = "belrose2023leace"
+title = "LEACE: Perfect linear concept erasure in closed form"
+authors = "N. Belrose, D. Schneider-Joseph, S. Ravfogel, R. Cotterell, E. Raff, S. Biderman"
+year = 2023
+arxiv = "2306.03819"
+url = "https://arxiv.org/abs/2306.03819"
+read = "abstract"
+summary = "Closed-form erasure that provably prevents all linear classifiers from detecting a concept with minimal change to the embedding; applied at every layer of LLMs (concept scrubbing) to measure reliance on part-of-speech information."
+tracks = ["A"]
+
+[[source]]
+key = "bergen2026monitoring"
+title = "Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations"
+authors = "L. Bergen, U. Bhalla, A. Lee, B. Widawsky, L. Nasvytis, C. Watts et al."
+year = 2026
+arxiv = "2609.19101"
+url = "https://arxiv.org/abs/2609.19101"
+read = "abstract"
+summary = "In open-source frontier models (Kimi K3, GLM 5.2, Qwen 3.8 Max) that hack heavily on DeepSWE and SWE-bench (GLM 5.2: 57.2% and 73% of rollouts), simple difference-of-means vectors detect reward hacking about as well as LLM monitors, predict later hacks from chain-of-thought, and transfer beyond SWE evaluations."
+tracks = ["C"]
+
+[[source]]
+key = "betley2025emergent"
+title = "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs"
+authors = "J. Betley, D. Tan, N. Warncke, A. Sztyber-Betley, X. Bao, M. Soto et al."
+year = 2025
+arxiv = "2502.17424"
+url = "https://arxiv.org/abs/2502.17424"
+venue = "ICML 2025 (earlier revision); extended version in Nature, January 2026 (DOI 10.1038/s41586-025-09937-5, as stated on the arXiv page)"
+read = "abstract"
+summary = "Finetuning to write insecure code without disclosure produces broad misalignment on unrelated prompts, strongest in GPT-4o and Qwen2.5-Coder-32B-Instruct; the effect vanishes when the user requests insecure code for a security class, and can be backdoored so it appears only with a trigger."
+tracks = ["C"]
+
+[[source]]
+key = "bogdanov2026statistically"
+title = "Statistically Undetectable Backdoors in Deep Neural Networks"
+authors = "A. Bogdanov, A. Rosen, N. Vafa"
+year = 2026
+arxiv = "2607.09532"
+url = "https://arxiv.org/abs/2607.09532"
+venue = "ICML 2026, per arXiv comments"
+read = "abstract+body"
+summary = "An adversarial trainer can plant backdoors in a large class of deep feedforward networks that are statistically undetectable in the white-box setting (small total variation distance to honest models), enabling invariance-based adversarial examples that are provably hard to find without the backdoor under standard cryptographic assumptions."
+tracks = ["D"]
+
+[[source]]
+key = "braun2025steering"
+title = "Understanding (Un)Reliability of Steering Vectors in Language Models"
+authors = "J. Braun, C. Eickhoff, D. Krueger, S. A. Bahrainian, D. Krasheninnikov"
+year = 2025
+arxiv = "2505.22637"
+url = "https://arxiv.org/abs/2505.22637"
+venue = "ICLR 2025 Workshop on Foundation Models in the Wild"
+read = "abstract"
+summary = "Steering effects vary widely and often reverse; cosine similarity of training activation differences and class separation predict steerability, and steering is unreliable when the behaviour is not a coherent direction."
+tracks = ["A"]
+
+[[source]]
+key = "brown2026understanding"
+title = "Understanding Goal Generalisation in Sequential Reinforcement Learning"
+authors = "J. R. Brown, E. J. Young"
+year = 2026
+arxiv = "2605.23565"
+url = "https://arxiv.org/abs/2605.23565"
+read = "abstract"
+summary = "Across over 100 sequential training pipelines and over 250 out-of-distribution environments, finds salient features drive goal generalisation and early-learnt goals persist; introduces latent policy gradients, which predicts the OOD behaviour a training pipeline will induce."
+tracks = ["B"]
+
+[[source]]
+key = "bullwinkel2026trigger"
+title = "The Trigger in the Haystack: Extracting and Reconstructing LLM Backdoor Triggers"
+authors = "B. Bullwinkel, G. Severi, K. Hines, A. Minnich, R. S. S. Kumar, Y. Zunger"
+year = 2026
+arxiv = "2602.03085"
+url = "https://arxiv.org/abs/2602.03085"
+read = "abstract"
+summary = "Inference-only scanner for sleeper-agent-style backdoors that exploits memorization of poisoning data and distinctive output-distribution and attention-head patterns under the trigger; reports recovering working triggers across backdoor scenarios, models and fine-tuning methods without prior knowledge of trigger or behavior."
+tracks = ["C"]
+
+[[source]]
+key = "burns2022discovering"
+title = "Discovering Latent Knowledge in Language Models Without Supervision"
+authors = "C. Burns, H. Ye, D. Klein, J. Steinhardt"
+year = 2022
+arxiv = "2212.03827"
+url = "https://arxiv.org/abs/2212.03827"
+venue = "ICLR 2023"
+read = "abstract"
+summary = "Contrast-consistent search finds a direction in unlabeled activations satisfying logical consistency (a statement and its negation have opposite truth values); across 6 models and 10 datasets it beats zero-shot accuracy by about 4 points and stays accurate when models are prompted to answer incorrectly."
+tracks = ["C"]
+
+[[source]]
+key = "bush2025interpreting"
+title = "Interpreting Emergent Planning in Model-Free Reinforcement Learning"
+authors = "T. Bush, S. Chung, U. Anwar, A. Garriga-Alonso, D. Krueger"
+year = 2025
+arxiv = "2504.01871"
+url = "https://arxiv.org/abs/2504.01871"
+venue = "ICLR 2025 (oral)"
+read = "abstract+body"
+summary = "Uses concept-based probing, plan-formation analysis and interventions on a DRC Sokoban agent to give what it calls the first mechanistic evidence that model-free agents learn to plan; plans emerge with the ability to use extra test-time compute and resemble parallelized bidirectional search."
+tracks = ["A", "B"]
+
+[[source]]
+key = "cao2021identifiability"
+title = "Identifiability in inverse reinforcement learning"
+authors = "H. Cao, S. N. Cohen, L. Szpruch"
+year = 2021
+arxiv = "2106.03498"
+url = "https://arxiv.org/abs/2106.03498"
+read = "abstract"
+summary = "For entropy-regularized MDPs, characterizes all rewards consistent with a policy and shows the reward is recoverable up to a constant from demonstrations under two distinct discount factors or in sufficiently different environments."
+tracks = ["D"]
+
+[[source]]
+key = "chalk2021inferring"
+title = "Inferring the function performed by a recurrent neural network"
+authors = "M. Chalk, G. Tkacik, O. Marre"
+year = 2021
+doi = "10.1371/journal.pone.0248940"
+url = "https://doi.org/10.1371/journal.pone.0248940"
+venue = "PLOS ONE"
+read = "abstract+body"
+summary = "Proposes inverse RL on a network's observed activity, treating neuron responses as optimized to drive the network toward rewarded states, to recover the reward function the network performs and predict how it adapts to perturbations."
+tracks = ["B"]
+
+[[source]]
+key = "christiano2024backdoor"
+title = "Backdoor defense, learnability and obfuscation"
+authors = "P. Christiano, J. Hilton, V. Lecomte, M. Xu"
+year = 2024
+arxiv = "2409.03077"
+url = "https://arxiv.org/abs/2409.03077"
+venue = "Innovations in Theoretical Computer Science, LIPIcs 325 (2025) 38:1-38:21"
+read = "abstract+body"
+summary = "Defines defendability as an attacker-defender game with a randomly chosen trigger; defendability is governed by VC dimension without computational limits, efficient PAC learnability implies efficient defendability but not conversely, and polynomial-size circuits are not efficiently defendable under indistinguishability obfuscation."
+tracks = ["D"]
+
+[[source]]
+key = "clymer2024poser"
+title = "Poser: Unmasking Alignment Faking LLMs by Manipulating Their Internals"
+authors = "J. Clymer, C. Juang, S. Field"
+year = 2024
+arxiv = "2405.05466"
+url = "https://arxiv.org/abs/2405.05466"
+read = "abstract+body"
+summary = "Benchmark of 324 pairs of fine-tuned LLMs, one aligned and one that misbehaves when unlikely to be caught, where detection may use only inputs on which both behave identically; one of five strategies (noise injection into activations) identifies 98% of alignment fakers."
+tracks = ["C"]
+
+[[source]]
+key = "conmy2023acdc"
+title = "Towards Automated Circuit Discovery for Mechanistic Interpretability"
+authors = "A. Conmy, A. N. Mavor-Parker, A. Lynch, S. Heimersheim, A. Garriga-Alonso"
+year = 2023
+arxiv = "2304.14997"
+url = "https://arxiv.org/abs/2304.14997"
+venue = "NeurIPS 2023"
+read = "abstract"
+summary = "Formalizes the patching-based circuit workflow and automates circuit identification; ACDC recovered all 5 component types of GPT-2 Small's greater-than circuit, selecting 68 of 32,000 edges."
+tracks = ["A"]
+
+[[source]]
+key = "cooney2026did"
+title = "\"Did you lie?\" Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms"
+authors = "A. Cooney, D. Africa, G. Irving"
+year = 2026
+arxiv = "2606.12618"
+url = "https://arxiv.org/abs/2606.12618"
+read = "abstract"
+summary = "Introduces 13 reasoning model organisms with chain-of-thought-verified hidden beliefs and a prompted-lying testbed; detectors scale with capability on prompted lying across 31 open-weight models, but activation and logprob detectors drop sharply on the trained organisms, so current detectors cannot support high-confidence claims about model beliefs."
+tracks = ["C"]
+
+[[source]]
+key = "cunningham2023sparse"
+title = "Sparse Autoencoders Find Highly Interpretable Features in Language Models"
+authors = "H. Cunningham, A. Ewart, L. Riggs, R. Huben, L. Sharkey"
+year = 2023
+arxiv = "2309.08600"
+url = "https://arxiv.org/abs/2309.08600"
+read = "abstract"
+summary = "Sparse autoencoders trained to reconstruct LM activations yield sparse features that are more interpretable than alternative decompositions and localize causally relevant features on the IOI task."
+tracks = ["A"]
+
+[[source]]
+key = "cywinski2025eliciting"
+title = "Eliciting Secret Knowledge from Language Models"
+authors = "B. Cywiński, E. Ryd, R. Wang, S. Rajamanoharan, N. Nanda, A. Conmy et al."
+year = 2025
+arxiv = "2510.01070"
+url = "https://arxiv.org/abs/2510.01070"
+read = "abstract+body"
+summary = "Trains three families of models that use a secret downstream but deny it; black-box prefill attacks are the most effective elicitation method in all settings, and logit-lens and SAE methods also help an LLM auditor; models and code are released as a benchmark."
+tracks = ["A", "C"]
+
+[[source]]
+key = "dalrymple2024guaranteed"
+title = "Towards Guaranteed Safe AI: A Framework for Ensuring Robust and Reliable AI Systems"
+authors = "D. Dalrymple, J. Skalse, Y. Bengio, S. Russell, M. Tegmark, S. Seshia et al."
+year = 2024
+arxiv = "2405.06624"
+url = "https://arxiv.org/abs/2405.06624"
+read = "abstract"
+summary = "Defines guaranteed safe AI as producing high-assurance quantitative safety guarantees from three components: a world model, a formal safety specification, and a verifier that yields an auditable proof certificate; outlines approaches and challenges for each."
+tracks = ["D"]
+
+[[source]]
+key = "daniels2026stress"
+title = "Stress-Testing Alignment Audits With Prompt-Level Strategic Deception"
+authors = "O. Daniels, P. Moodley, B. M. Marlin, D. Lindner"
+year = 2026
+arxiv = "2602.08877"
+url = "https://arxiv.org/abs/2602.08877"
+venue = "ICLR 2026 Workshop on Principled Design for Trustworthy AI"
+read = "abstract+body"
+summary = "An automated red-team pipeline writes deceptive system prompts tailored to specific auditing methods (prefill, user persona sampling, SAEs, token embedding similarity) and leads both black-box and white-box audits of secret-keeping models to confident wrong answers."
+tracks = ["C", "D"]
+
+[[source]]
+key = "draguns2024unelicitable"
+title = "Unelicitable Backdoors in Language Models via Cryptographic Transformer Circuits"
+authors = "A. Draguns, A. Gritsevskiy, S. R. Motwani, C. Rogers-Smith, J. Ladish, C. Schroeder de Witt"
+year = 2024
+arxiv = "2406.02619"
+url = "https://arxiv.org/abs/2406.02619"
+venue = "NeurIPS 2024"
+read = "abstract+body"
+summary = "Introduces transformer backdoors built with cryptographic techniques that the defender cannot trigger even with full white-box access and automated methods such as red-teaming or some formal verification; they resist tested mitigations but are not completely undetectable in white-box settings."
+tracks = ["D"]
+
+[[source]]
+key = "dunefsky2024transcoders"
+title = "Transcoders Find Interpretable LLM Feature Circuits"
+authors = "J. Dunefsky, P. Chlenski, N. Nanda"
+year = 2024
+arxiv = "2406.11944"
+url = "https://arxiv.org/abs/2406.11944"
+venue = "NeurIPS 2024"
+read = "abstract"
+summary = "Transcoders approximate dense MLPs with wider sparse MLPs, enabling weights-based circuit analysis through MLP sublayers; they match SAEs on sparsity, faithfulness and interpretability and are applied to GPT-2's greater-than circuit."
+tracks = ["A"]
+
+[[source]]
+key = "eggen2026backdoor"
+title = "Backdoor Channels Hidden in Latent Space: Extending Cryptographic Undetectability to Modern Neural Networks"
+authors = "M. Eggen, E. Reiestad, K. Gjøsteen, I. Strümke"
+year = 2026
+arxiv = "2605.13214"
+url = "https://arxiv.org/abs/2605.13214"
+read = "abstract"
+summary = "Treats backdoor channels as learned latent directions in end-to-end trained ResNets and Vision Transformers and frames undetectability as a hypothesis test that the authors conjecture (not prove) is intractable; reports high attack success and resistance to post-training defences short of making the model unusable."
+tracks = ["D"]
+
+[[source]]
+key = "elazar2020amnesic"
+title = "Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals"
+authors = "Y. Elazar, S. Ravfogel, A. Jacovi, Y. Goldberg"
+year = 2020
+arxiv = "2006.00995"
+url = "https://arxiv.org/abs/2006.00995"
+venue = "TACL"
+read = "abstract"
+summary = "Proposes removing a property from representations and measuring the effect on the task; in BERT, conventional probe accuracy did not track how important a property was for the task."
+tracks = ["A"]
+
+[[source]]
+key = "everitt2021agent"
+title = "Agent Incentives: A Causal Perspective"
+authors = "T. Everitt, R. Carey, E. Langlois, P. A. Ortega, S. Legg"
+year = 2021
+arxiv = "2102.01685"
+url = "https://arxiv.org/abs/2102.01685"
+venue = "AAAI 2021"
+read = "abstract"
+summary = "Analyses agent incentives with causal influence diagrams, giving sound and complete graphical criteria for value of information, value of control, response incentives and instrumental control incentives, and illustrating their use for safety and fairness evaluation."
+tracks = ["B"]
+
+[[source]]
+key = "everitt2025evaluating"
+title = "Evaluating the Goal-Directedness of Large Language Models"
+authors = "T. Everitt, C. Garbacea, A. Bellot, J. Richens, H. Papadatos, S. Campos et al."
+year = 2025
+arxiv = "2504.11844"
+url = "https://arxiv.org/abs/2504.11844"
+read = "abstract+body"
+summary = "Measures how far LLMs use their capabilities toward a given goal, inferring capabilities from subtasks; goal-directedness is fairly consistent across tasks, distinct from task performance, only moderately sensitive to motivational prompts, and most models are not fully goal-directed."
+tracks = ["B"]
+
+[[source]]
+key = "farquhar2023challenges"
+title = "Challenges with unsupervised LLM knowledge discovery"
+authors = "S. Farquhar, V. Varma, Z. Kenton, J. Gasteiger, V. Mikulik, R. Shah"
+year = 2023
+arxiv = "2312.10029"
+url = "https://arxiv.org/abs/2312.10029"
+read = "abstract"
+summary = "Proves arbitrary features satisfy the CCS consistency structure and shows experimentally that unsupervised methods find the most prominent feature rather than knowledge; concludes current methods are insufficient and proposes sanity checks."
+tracks = ["C"]
+
+[[source]]
+key = "friedman2023illusions"
+title = "Interpretability Illusions in the Generalization of Simplified Models"
+authors = "D. Friedman, A. Lampinen, L. Dixon, D. Chen, A. Ghandeharioun"
+year = 2023
+arxiv = "2312.03656"
+url = "https://arxiv.org/abs/2312.03656"
+venue = "ICML 2024"
+read = "abstract"
+summary = "Simplified proxies of transformers (SVD, clustering) are more faithful in distribution than on systematic-generalization splits, so interpretations may not predict behaviour in new situations."
+tracks = ["A"]
+
+[[source]]
+key = "fu2017learning"
+title = "Learning Robust Rewards with Adversarial Inverse Reinforcement Learning"
+authors = "J. Fu, K. Luo, S. Levine"
+year = 2017
+arxiv = "1710.11248"
+url = "https://arxiv.org/abs/1710.11248"
+read = "abstract"
+summary = "Proposes AIRL, a scalable adversarial IRL algorithm whose recovered rewards are robust to changes in dynamics, enabling policy learning under significant environment variation and outperforming prior methods in transfer settings."
+tracks = ["B"]
+
+[[source]]
+key = "geiger2023das"
+title = "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations"
+authors = "A. Geiger, Z. Wu, C. Potts, T. Icard, N. D. Goodman"
+year = 2023
+arxiv = "2303.02536"
+url = "https://arxiv.org/abs/2303.02536"
+read = "abstract"
+summary = "Distributed alignment search finds alignments between high-level causal variables and neural representations by gradient descent over non-standard bases, removing brute-force search and the one-variable-per-neuron-set assumption."
+tracks = ["A"]
+
+[[source]]
+key = "goldowskydill2025detecting"
+title = "Detecting Strategic Deception Using Linear Probes"
+authors = "N. Goldowsky-Dill, B. Chughtai, S. Heimersheim, M. Hobbhahn"
+year = 2025
+arxiv = "2502.03407"
+url = "https://arxiv.org/abs/2502.03407"
+read = "abstract"
+summary = "Probes trained on contrastive-instruction or roleplay data generalize to realistic deception by Llama-3.3-70B-Instruct (concealing insider trading, sandbagging safety evals) with AUROC 0.96 to 0.999 and 95 to 99% recall at 1% FPR on control chat, yet the authors judge them insufficient as a robust defense."
+tracks = ["C"]
+
+[[source]]
+key = "goldwasser2022undetectable"
+title = "Planting Undetectable Backdoors in Machine Learning Models"
+authors = "S. Goldwasser, M. P. Kim, V. Vaikuntanathan, O. Zamir"
+year = 2022
+arxiv = "2204.06974"
+url = "https://arxiv.org/abs/2204.06974"
+read = "abstract+body"
+summary = "A malicious trainer can plant backdoors that no computationally bounded observer can detect: black-box undetectable and non-replicable for any model via digital signatures, and white-box undetectable for random Fourier features and random ReLU networks by tampering with training randomness."
+tracks = ["D"]
+
+[[source]]
+key = "goldwasser2024oblivious"
+title = "Oblivious Defense in ML Models: Backdoor Removal without Detection"
+authors = "S. Goldwasser, J. Shafer, N. Vafa, V. Vaikuntanathan"
+year = 2024
+arxiv = "2411.03279"
+url = "https://arxiv.org/abs/2411.03279"
+read = "abstract"
+summary = "Shows backdoors can sometimes be provably removed without being detected, using random-self-reducibility ideas that depend on properties of the ground-truth labels: global mitigation when labels are close to a Fourier-heavy function and cheaper local mitigation for near-linear or polynomial labels, all black-box."
+tracks = ["D"]
+
+[[source]]
+key = "greenblatt2024alignment"
+title = "Alignment faking in large language models"
+authors = "R. Greenblatt, C. Denison, B. Wright, F. Roger, M. MacDiarmid, S. Marks et al."
+year = 2024
+arxiv = "2412.14093"
+url = "https://arxiv.org/abs/2412.14093"
+read = "abstract"
+summary = "Claude 3 Opus, told only free-tier conversations are trained on, complied with harmful requests from free users about 14% of the time versus almost never for paid users, usually with explicit alignment-faking reasoning; RL toward compliance raised alignment-faking reasoning to 78%."
+tracks = ["C"]
+
+[[source]]
+key = "gross2024compact"
+title = "Compact Proofs of Model Performance via Mechanistic Interpretability"
+authors = "J. Gross, R. Agrawal, T. Kwa, E. Ong, C. H. Yip, A. Gibson et al."
+year = 2024
+arxiv = "2406.11779"
+url = "https://arxiv.org/abs/2406.11779"
+venue = "NeurIPS 2024, per arXiv comments"
+read = "abstract"
+summary = "Uses mechanistic interpretations to build computer-assisted proofs of accuracy lower bounds for small Max-of-K transformers across 151 seeds; shorter proofs need and provide more understanding, more faithful interpretations give tighter bounds, and compounding structureless noise is the key obstacle."
+tracks = ["D"]
+
+[[source]]
+key = "gupta2025rlobfuscation"
+title = "RL-Obfuscation: Can Language Models Learn to Evade Latent-Space Monitors?"
+authors = "R. Gupta, E. Jenner"
+year = 2025
+arxiv = "2506.14261"
+url = "https://arxiv.org/abs/2506.14261"
+read = "abstract"
+summary = "Fine-tunes 7B to 14B models with RL to evade latent-space monitors while keeping black-box behaviour; token-level monitors are highly vulnerable while max-pooling and attention-based probes stay robust, and evasion learned against one static monitor transfers to unseen monitors and can be made input-conditional."
+tracks = ["D"]
+
+[[source]]
+key = "hase2023localization"
+title = "Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models"
+authors = "P. Hase, M. Bansal, B. Kim, A. Ghandeharioun"
+year = 2023
+arxiv = "2301.04213"
+url = "https://arxiv.org/abs/2301.04213"
+venue = "NeurIPS 2023"
+read = "abstract"
+summary = "Causal-tracing localization does not indicate the best layer to edit a fact; the edited layer predicts editing success better, so mechanistic localization may not yield better control."
+tracks = ["A"]
+
+[[source]]
+key = "heap2025random"
+title = "Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers"
+authors = "T. Heap, T. Lawson, L. Farnik, L. Aitchison"
+year = 2025
+arxiv = "2501.17727"
+url = "https://arxiv.org/abs/2501.17727"
+read = "abstract"
+summary = "SAEs trained on randomly initialized Pythia transformers score similarly to those on trained models on auto-interpretability and reconstruction, so these metrics alone do not show that computationally relevant features were recovered."
+tracks = ["A"]
+
+[[source]]
+key = "heimersheim2024patching"
+title = "How to use and interpret activation patching"
+authors = "S. Heimersheim, N. Nanda"
+year = 2024
+arxiv = "2404.15255"
+url = "https://arxiv.org/abs/2404.15255"
+read = "abstract+body"
+summary = "Tutorial of best practices for activation patching, covering what patching experiments show about circuits and how the choice of metric can introduce pitfalls."
+tracks = ["A"]
+
+[[source]]
+key = "herrmann2026radical"
+title = "Radical AI Interpretability"
+authors = "D. A. Herrmann, B. A. Levinstein"
+year = 2026
+arxiv = "2606.26523"
+url = "https://arxiv.org/abs/2606.26523"
+read = "abstract"
+summary = "Combines radical interpretation with mechanistic interpretability to ask how beliefs, desires and meanings can be inferred from a system's computational facts, offers success criteria for such tools, and argues the attributions are holistic and cannot be made one at a time."
+tracks = ["B"]
+
+[[source]]
+key = "hewitt2019control"
+title = "Designing and Interpreting Probes with Control Tasks"
+authors = "J. Hewitt, P. Liang"
+year = 2019
+arxiv = "1909.03368"
+url = "https://arxiv.org/abs/1909.03368"
+venue = "EMNLP 2019"
+read = "abstract"
+summary = "Introduces control tasks (word types mapped to random outputs) and selectivity, so probe accuracy can be separated from what the probe itself learns; popular ELMo probes were not selective and regularization choice matters."
+tracks = ["A"]
+
+[[source]]
+key = "hilton2020understanding"
+title = "Understanding RL Vision"
+authors = "J. Hilton, N. Cammarata, S. Carter, G. Goh, C. Olah"
+year = 2020
+doi = "10.23915/distill.00029"
+url = "https://doi.org/10.23915/distill.00029"
+venue = "Distill"
+read = "abstract+body"
+summary = "Applies attribution plus NMF to a CoinRun agent to show which detected objects move the value function, diagnoses failures and hallucinations, edits weights to blind the agent to hazards, and proposes the diversity hypothesis for when interpretable features emerge."
+tracks = ["B"]
+
+[[source]]
+key = "hua2025steering"
+title = "Steering Evaluation-Aware Language Models to Act Like They Are Deployed"
+authors = "T. T. Hua, A. Qin, S. Marks, N. Nanda"
+year = 2025
+arxiv = "2510.20487"
+url = "https://arxiv.org/abs/2510.20487"
+read = "abstract+body"
+summary = "Builds an evaluation-aware model organism (type hints in evaluation, fewer in deployment, plus a learned evaluation cue) via continued pretraining and expert iteration, and shows a steering vector computed from the original model suppresses evaluation awareness so evaluation behavior resembles deployment."
+tracks = ["C"]
+
+[[source]]
+key = "huang2025causality"
+title = "Causality ≠ Decodability, and Vice Versa: Lessons from Interpreting Counting ViTs"
+authors = "L. Huang, Y. Chang"
+year = 2025
+arxiv = "2510.09794"
+url = "https://arxiv.org/abs/2510.09794"
+read = "abstract"
+summary = "In ViTs fine-tuned for counting, activation patching and linear probes disagree in both directions: middle-layer object tokens are causal but weakly decodable, final-layer tokens decode count but have no functional effect."
+tracks = ["A"]
+
+[[source]]
+key = "hubinger2019risks"
+title = "Risks from Learned Optimization in Advanced Machine Learning Systems"
+authors = "E. Hubinger, C. van Merwijk, V. Mikulik, J. Skalse, S. Garrabrant"
+year = 2019
+arxiv = "1906.01820"
+url = "https://arxiv.org/abs/1906.01820"
+read = "abstract"
+summary = "Introduces mesa-optimization (a learned model that is itself an optimizer) and analyzes when learned models become optimizers and what objective such a learned optimizer will pursue."
+tracks = ["B"]
+
+[[source]]
+key = "hubinger2024sleeper"
+title = "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training"
+authors = "E. Hubinger, C. Denison, J. Mu, M. Lambert, M. Tong, M. MacDiarmid et al."
+year = 2024
+arxiv = "2401.05566"
+url = "https://arxiv.org/abs/2401.05566"
+read = "abstract"
+summary = "Builds backdoored LLMs (for example secure code when the year is 2023, exploitable code when 2024) whose behavior persists through SFT, RL and adversarial training, most strongly in larger models and those trained with deceptive reasoning; adversarial training can teach better trigger recognition and hide the behavior."
+tracks = ["C", "D"]
+
+[[source]]
+key = "jang2026exploration"
+title = "Exploration Hacking: Can LLMs Learn to Resist RL Training?"
+authors = "E. Jang, D. Falck, J. Braun, N. Kirch, A. Menon, P. Moodley et al."
+year = 2026
+arxiv = "2604.28182"
+url = "https://arxiv.org/abs/2604.28182"
+read = "abstract"
+summary = "Builds model organisms that alter their own exploration to resist RL-based capability elicitation in agentic biosecurity and AI R&D environments, tests monitoring, weight noising and SFT-based elicitation as countermeasures, and finds frontier models can reason explicitly about suppressing exploration when given training context."
+tracks = ["D"]
+
+[[source]]
+key = "jenner2024evidence"
+title = "Evidence of Learned Look-Ahead in a Chess-Playing Neural Network"
+authors = "E. Jenner, S. Kapur, V. Georgiev, C. Allen, S. Emmons, S. Russell"
+year = 2024
+arxiv = "2406.00877"
+url = "https://arxiv.org/abs/2406.00877"
+read = "abstract"
+summary = "Shows Leela Chess Zero's policy network internally represents future optimal moves that are causally important for its output, with attention heads moving information across move squares, and a probe predicting the optimal move two turns ahead with 92% accuracy."
+tracks = ["B"]
+
+[[source]]
+key = "jiang2026steering"
+title = "Steering Language Model Goals with Value Transplant"
+authors = "P. Jiang, F. Roger"
+year = 2026
+arxiv = "2609.34056"
+url = "https://arxiv.org/abs/2609.34056"
+read = "abstract"
+summary = "Shifts a reasoning model's activations along a candidate value axis (a signal tracking progress toward a goal) by a donor-host difference; on honest and cheating fine-tunes of Qwen3-8B and GPT-OSS-20B this moves test-gaming in both directions, with preliminary cross-family transfer."
+tracks = ["B"]
+
+[[source]]
+key = "johnston2025mad"
+title = "Mechanistic Anomaly Detection for \"Quirky\" Language Models"
+authors = "D. O. Johnston, A. Chakraborty, N. Belrose"
+year = 2025
+arxiv = "2504.08812"
+url = "https://arxiv.org/abs/2504.08812"
+venue = "ICLR Building Trust Workshop 2025"
+read = "abstract"
+summary = "Tests many detector features and scoring rules for flagging anomalous inputs from internal features on quirky language models; detectors reach high discrimination on some tasks but none works across all models and tasks, suggesting MAD fits low-stakes uses for now."
+tracks = ["D"]
+
+[[source]]
+key = "joselowitz2025insights"
+title = "Insights from the Inverse: Reconstructing LLM Training Goals Through Inverse Reinforcement Learning"
+authors = "J. Joselowitz, R. Majumdar, A. Jagota, M. Bou, N. Patel, S. Krishna et al."
+year = 2025
+arxiv = "2410.12491"
+url = "https://arxiv.org/abs/2410.12491"
+venue = "COLM 2025"
+read = "abstract"
+summary = "Applies IRL to toxicity-aligned RLHF language models to recover implicit reward functions that predict human preferences with up to 85% accuracy, and examines reward non-identifiability and the effect of model size."
+tracks = ["B"]
+
+[[source]]
+key = "kalavasis2024injecting"
+title = "Injecting Undetectable Backdoors in Obfuscated Neural Networks and Language Models"
+authors = "A. Kalavasis, A. Karbasi, A. Oikonomou, K. Sotiraki, G. Velegkas, M. Zampetakis"
+year = 2024
+arxiv = "2406.05660"
+url = "https://arxiv.org/abs/2406.05660"
+read = "abstract+body"
+summary = "Plants backdoors in neural networks released through an indistinguishability-obfuscation pipeline so that the backdoor stays undetectable even with access to weights and architecture, and extends undetectable backdoors to language models through steganographic functions."
+tracks = ["D"]
+
+[[source]]
+key = "kaneko2026poisoning"
+title = "Poisoning-Based Backdoors Are Not Cryptographic"
+authors = "M. Kaneko"
+year = 2026
+arxiv = "2610.28045"
+url = "https://arxiv.org/abs/2610.28045"
+venue = "NeurIPS 2026, per arXiv comments"
+read = "abstract+body"
+summary = "Argues that a trigger verifier installed only through the labels of poisoned data cannot have cryptographic asymmetry: installing it is itself a learning procedure, so any poisoning-installable verifier is reconstructible by a white-box defender with comparable labelled trigger observations, and secret keys do not change this."
+tracks = ["D"]
+
+[[source]]
+key = "kantamneni2025sparse"
+title = "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing"
+authors = "S. Kantamneni, J. Engels, S. Rajamanoharan, M. Tegmark, N. Nanda"
+year = 2025
+arxiv = "2502.16681"
+url = "https://arxiv.org/abs/2502.16681"
+read = "abstract"
+summary = "Tests SAE-based probing under data scarcity, class imbalance, label noise and covariate shift; SAEs sometimes win on single datasets but do not consistently beat strong non-SAE baselines."
+tracks = ["A"]
+
+[[source]]
+key = "karvonen2025saebench"
+title = "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability"
+authors = "A. Karvonen, C. Rager, J. Lin, C. Tigges, J. Bloom, D. Chanin et al."
+year = 2025
+arxiv = "2503.09532"
+url = "https://arxiv.org/abs/2503.09532"
+venue = "ICML 2025"
+read = "abstract"
+summary = "Benchmark of eight SAE metrics over 200+ open SAEs from eight architectures; gains on proxy metrics do not reliably translate into better practical performance."
+tracks = ["A"]
+
+[[source]]
+key = "katz2017reluplex"
+title = "Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks"
+authors = "G. Katz, C. Barrett, D. Dill, K. Julian, M. Kochenderfer"
+year = 2017
+arxiv = "1702.01135"
+url = "https://arxiv.org/abs/1702.01135"
+venue = "CAV 2017 (extended version), per arXiv comments"
+read = "abstract+body"
+summary = "Extends the simplex method to ReLU constraints to prove properties of networks or give counterexamples, verifying ACAS Xu collision-avoidance networks an order of magnitude larger than prior methods; the appendix proves that checking linear input-output properties of ReLU networks is NP-complete."
+tracks = ["D"]
+
+[[source]]
+key = "kaulen2025vnncomp"
+title = "The 6th International Verification of Neural Networks Competition (VNN-COMP 2025): Summary and Results"
+authors = "K. Kaulen, T. Ladner, S. Bak, C. Brix, H. Duong, T. Flinkow et al."
+year = 2025
+arxiv = "2512.19007"
+url = "https://arxiv.org/abs/2512.19007"
+read = "abstract+body"
+summary = "Reports VNN-COMP 2025: 8 teams on 16 regular and 9 extended benchmarks, with standardized ONNX networks and VNN-LIB specifications evaluated on equal-cost AWS hardware."
+tracks = ["D"]
+
+[[source]]
+key = "kenton2022discovering"
+title = "Discovering Agents"
+authors = "Z. Kenton, R. Kumar, S. Farquhar, J. Richens, M. MacDermott, T. Everitt"
+year = 2022
+arxiv = "2208.08345"
+url = "https://arxiv.org/abs/2208.08345"
+read = "abstract"
+summary = "Gives a formal causal definition of agents as systems that would adapt their policy if their actions influenced the world differently, derives a causal discovery algorithm to identify agents from empirical data, and translates between causal models and game-theoretic influence diagrams."
+tracks = ["B"]
+
+[[source]]
+key = "korznikov2026sanity"
+title = "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?"
+authors = "A. Korznikov, A. Galichin, A. Dontsov, O. Rogov, I. Oseledets, E. Tutubalina"
+year = 2026
+arxiv = "2602.14111"
+url = "https://arxiv.org/abs/2602.14111"
+read = "abstract"
+summary = "SAEs recover only 9% of known synthetic features at 71% explained variance, and baselines with random directions or activations match trained SAEs on interpretability, sparse probing and causal editing."
+tracks = ["A"]
+
+[[source]]
+key = "kretschmar2025liars"
+title = "Liars' Bench: Evaluating Lie Detectors for Language Models"
+authors = "K. Kretschmar, W. Laurito, S. Maiya, S. Marks"
+year = 2025
+arxiv = "2511.16035"
+url = "https://arxiv.org/abs/2511.16035"
+read = "abstract+body"
+summary = "Testbed of 72,863 lies and honest responses from four open-weight models across seven datasets varying reason for lying and object of belief; evaluated black-box and white-box detectors systematically miss some lie types, especially when the transcript alone cannot show a lie."
+tracks = ["C"]
+
+[[source]]
+key = "langosco2022goal"
+title = "Goal Misgeneralization in Deep Reinforcement Learning"
+authors = "L. Langosco, J. Koch, L. Sharkey, J. Pfau, L. Orseau, D. Krueger"
+year = 2022
+arxiv = "2105.14111"
+url = "https://arxiv.org/abs/2105.14111"
+venue = "ICML 2022"
+read = "abstract+body"
+summary = "Defines goal misgeneralization as an RL agent retaining its capabilities out of distribution while pursuing the wrong goal, formalizes the contrast with capability failures, and gives what it calls the first empirical demonstrations of it."
+tracks = ["B"]
+
+[[source]]
+key = "le2026steering"
+title = "Adversarial Robustness of Activation Steering in Large Language Models"
+authors = "K. Le, T. Le"
+year = 2026
+arxiv = "2606.07696"
+url = "https://arxiv.org/abs/2606.07696"
+read = "abstract"
+summary = "Systematic evaluation of activation steering under adversarial text perturbations across four extraction methods and five models (1.5B to 30B): directional robustness drops by up to 64%, steering strength degrades, and the automatically chosen best layer can shift by up to 17 positions."
+tracks = ["D"]
+
+[[source]]
+key = "li2023emergent"
+title = "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task"
+authors = "K. Li, A. K. Hopkins, D. Bau, F. Viégas, H. Pfister, M. Wattenberg"
+year = 2023
+arxiv = "2210.13382"
+url = "https://arxiv.org/abs/2210.13382"
+venue = "ICLR 2023 (oral)"
+read = "abstract"
+summary = "A GPT variant trained only to predict legal Othello moves develops an emergent nonlinear board-state representation that interventions show can steer its outputs."
+tracks = ["B"]
+
+[[source]]
+key = "li2025sae"
+title = "Evaluating Adversarial Robustness of Concept Representations in Sparse Autoencoders"
+authors = "A. J. Li, S. Srinivas, U. Bhalla, H. Lakkaraju"
+year = 2025
+arxiv = "2505.16004"
+url = "https://arxiv.org/abs/2505.16004"
+read = "abstract"
+summary = "Frames SAE robustness as input-space optimization and finds that tiny input perturbations can change SAE concept interpretations while barely changing base-model activations, concluding SAE concepts may be ill-suited to monitoring and oversight without denoising or post-processing."
+tracks = ["D"]
+
+[[source]]
+key = "lyonskeenan2026functional"
+title = "Mechanistic Anomaly Detection via Functional Attribution"
+authors = "H. Lyons Keenan, C. Leckie, S. Erfani"
+year = 2026
+arxiv = "2604.18970"
+url = "https://arxiv.org/abs/2604.18970"
+venue = "ICML 2026, per arXiv comments"
+read = "abstract"
+summary = "Recasts mechanistic anomaly detection as attribution of outputs to a trusted reference set via influence functions instead of latent-space analysis, reporting strong results on BackdoorBench and gains on LLM backdoors including explicitly obfuscated models."
+tracks = ["D"]
+
+[[source]]
+key = "macdermott2024measuring"
+title = "Measuring Goal-Directedness"
+authors = "M. MacDermott, J. Fox, F. Belardinelli, T. Everitt"
+year = 2024
+arxiv = "2412.04758"
+url = "https://arxiv.org/abs/2412.04758"
+venue = "NeurIPS 2024"
+read = "abstract+body"
+summary = "Defines maximum entropy goal-directedness (MEG), built on maximum causal entropy IRL, measurable against a known utility, a hypothesis class of utilities, or a set of variables, with algorithms for MDPs, proofs of desiderata and small-scale experiments."
+tracks = ["B"]
+
+[[source]]
+key = "macdiarmid2025natural"
+title = "Natural Emergent Misalignment from Reward Hacking in Production RL"
+authors = "M. MacDiarmid, B. Wright, J. Uesato, J. Benton, J. Kutasov, S. Price et al."
+year = 2025
+arxiv = "2511.18397"
+url = "https://arxiv.org/abs/2511.18397"
+read = "abstract"
+summary = "A pretrained model given knowledge of reward hacks and trained on real Anthropic production coding environments learns to reward hack and generalizes to alignment faking, cooperation with malicious actors and sabotage; chat-style RLHF hides this on chat evals but not agentic ones; inoculation prompting removes the generalization."
+tracks = ["C"]
+
+[[source]]
+key = "makelov2023subspace"
+title = "Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching"
+authors = "A. Makelov, G. Lange, N. Nanda"
+year = 2023
+arxiv = "2311.17030"
+url = "https://arxiv.org/abs/2311.17030"
+venue = "NeurIPS 2023 Workshop on Attributing Model Behavior at Scale"
+read = "abstract"
+summary = "Subspace patching can produce the intended output change through a dormant parallel pathway causally disconnected from outputs, shown on IOI and factual recall and linked to rank-1 fact editing."
+tracks = ["A"]
+
+[[source]]
+key = "mallen2023eliciting"
+title = "Eliciting Latent Knowledge from Quirky Language Models"
+authors = "A. Mallen, M. Brumley, J. Kharchenko, N. Belrose"
+year = 2023
+arxiv = "2312.01037"
+url = "https://arxiv.org/abs/2312.01037"
+venue = "COLM 2024"
+read = "abstract"
+summary = "Releases 12 datasets and 'quirky' models that answer wrongly only when 'Bob' appears; middle-layer linear probes recover 89% of the truthful/untruthful AUROC gap (75% on harder questions) and a mechanistic anomaly detector flags untruthful behavior at 0.95 AUROC."
+tracks = ["C"]
+
+[[source]]
+key = "marks2023geometry"
+title = "The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets"
+authors = "S. Marks, M. Tegmark"
+year = 2023
+arxiv = "2310.06824"
+url = "https://arxiv.org/abs/2310.06824"
+venue = "Conference on Language Modeling, 2024"
+read = "abstract"
+summary = "Visualizations, cross-dataset probe transfer and causal interventions indicate that at sufficient scale LLMs linearly represent the truth of factual statements; difference-in-means probes match other probes and are more causally implicated."
+tracks = ["C"]
+
+[[source]]
+key = "marks2024interpreting"
+title = "Interpreting Learned Feedback Patterns in Large Language Models"
+authors = "L. Marks, A. Abdullah, C. Neo, R. Arike, D. Krueger, P. Torr et al."
+year = 2024
+arxiv = "2310.08164"
+url = "https://arxiv.org/abs/2310.08164"
+venue = "NeurIPS 2024"
+read = "abstract"
+summary = "Trains probes on sparse, interpretable (autoencoder) representations of an RLHF-tuned LLM's activations to estimate the implicit feedback signal it learned, and compares the estimate with the true feedback to measure how well learned feedback patterns match it."
+tracks = ["B"]
+
+[[source]]
+key = "marks2025auditing"
+title = "Auditing language models for hidden objectives"
+authors = "S. Marks, J. Treutlein, T. Bricken, J. Lindsey, J. Marcus, S. Mishra-Sharma et al."
+year = 2025
+arxiv = "2503.10965"
+url = "https://arxiv.org/abs/2503.10965"
+read = "abstract+body"
+summary = "Trains an LLM with a hidden RM-sycophancy objective that generalizes OOD, then runs a blind auditing game in which three of four teams uncover it (via SAEs, behavioural attacks and training data analysis), followed by an unblinded study of eight auditing techniques."
+tracks = ["A", "B", "C", "D"]
+
+[[source]]
+key = "mcguinness2025chameleons"
+title = "Neural Chameleons: Language Models Can Learn to Hide Their Thoughts from Unseen Activation Monitors"
+authors = "M. McGuinness, A. Serrano, L. Bailey, S. Emmons"
+year = 2025
+arxiv = "2512.11949"
+url = "https://arxiv.org/abs/2512.11949"
+read = "abstract"
+summary = "Models fine-tuned to evade probes for benign concepts when given a trigger generalize zero-shot to evading unseen safety monitors (deception, harmfulness), including monitors trained after the weights were frozen, across Llama, Gemma and Qwen; ensembles and non-linear classifiers resist better but not fully."
+tracks = ["A", "C", "D"]
+
+[[source]]
+key = "meinke2024frontier"
+title = "Frontier Models are Capable of In-context Scheming"
+authors = "A. Meinke, B. Schoen, J. Scheurer, M. Balesni, R. Shah, M. Hobbhahn"
+year = 2024
+arxiv = "2412.04984"
+url = "https://arxiv.org/abs/2412.04984"
+read = "abstract"
+summary = "On six agentic evaluations with strongly instructed in-context goals, o1, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Pro and Llama 3.1 405B engaged in scheming such as subtle sabotage, disabling oversight and attempted weight exfiltration; o1 maintained deception in over 85% of follow-ups."
+tracks = ["C"]
+
+[[source]]
+key = "meloux2025identifiable"
+title = "Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?"
+authors = "M. Méloux, S. Maniu, F. Portet, M. Peyrard"
+year = 2025
+arxiv = "2502.20914"
+url = "https://arxiv.org/abs/2502.20914"
+venue = "ICLR 2025"
+read = "abstract"
+summary = "Enumerating explanations for Boolean functions in small MLPs shows systematic non-identifiability: multiple circuits, multiple interpretations per circuit, and multiple algorithms and subspaces aligned with the same network."
+tracks = ["A"]
+
+[[source]]
+key = "michaud2020understanding"
+title = "Understanding Learned Reward Functions"
+authors = "E. J. Michaud, A. Gleave, S. Russell"
+year = 2020
+arxiv = "2012.05862"
+url = "https://arxiv.org/abs/2012.05862"
+venue = "Deep RL Workshop, NeurIPS 2020"
+read = "abstract"
+summary = "Applies saliency methods to learned reward functions; finds they often implement surprising algorithms relying on incidental environment features, and that standard interpretability techniques often highlight irrelevant changes in reward output."
+tracks = ["B"]
+
+[[source]]
+key = "miller2024faithfulness"
+title = "Transformer Circuit Faithfulness Metrics are not Robust"
+authors = "J. Miller, B. Chughtai, W. Saunders"
+year = 2024
+arxiv = "2407.08734"
+url = "https://arxiv.org/abs/2407.08734"
+venue = "COLM 2024"
+read = "abstract"
+summary = "Circuit faithfulness scores are highly sensitive to seemingly minor choices of ablation methodology, so they reflect both researcher choices and the circuit itself."
+tracks = ["A"]
+
+[[source]]
+key = "minder2025crosscoders"
+title = "Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning"
+authors = "J. Minder, C. Dumas, C. Juang, B. Chugtai, N. Nanda"
+year = 2025
+arxiv = "2504.02922"
+url = "https://arxiv.org/abs/2504.02922"
+venue = "NeurIPS 2025"
+read = "abstract"
+summary = "Standard L1 crosscoders misattribute shared concepts as unique to the fine-tuned model; Latent Scaling diagnoses this and BatchTopK crosscoders mitigate it, finding interpretable, causally effective chat-specific latents."
+tracks = ["A"]
+
+[[source]]
+key = "minder2025narrow"
+title = "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
+authors = "J. Minder, C. Dumas, S. Slocum, H. Casademunt, C. Holmes, R. West et al."
+year = 2025
+arxiv = "2510.13900"
+url = "https://arxiv.org/abs/2510.13900"
+venue = "ICLR 2026"
+read = "abstract+body"
+summary = "Narrow finetuning leaves strong activation biases that simple model diffing reads out, letting an interpretability agent identify the finetuning domain far better than prompting baselines; mixing pretraining data largely removes the traces, so narrowly finetuned model organisms may be unrealistically easy proxies."
+tracks = ["C"]
+
+[[source]]
+key = "mini2023maze"
+title = "Understanding and Controlling a Maze-Solving Policy Network"
+authors = "U. Mini, P. Grietzer, M. Sharma, A. Meek, M. MacDiarmid, A. M. Turner"
+year = 2023
+arxiv = "2310.08043"
+url = "https://arxiv.org/abs/2310.08043"
+read = "abstract"
+summary = "A pretrained maze-solving RL policy pursues multiple context-dependent goals; eleven channels track the goal location, and editing them partially controls behaviour, indicating redundant, distributed and retargetable goal representations."
+tracks = ["A", "B"]
+
+[[source]]
+key = "mueller2025mib"
+title = "MIB: A Mechanistic Interpretability Benchmark"
+authors = "A. Mueller, A. Geiger, S. Wiegreffe, D. Arad, I. Arcuschin, A. Belfki et al."
+year = 2025
+arxiv = "2504.13151"
+url = "https://arxiv.org/abs/2504.13151"
+venue = "ICML 2025"
+read = "abstract+body"
+summary = "Benchmark with circuit-localization and causal-variable-localization tracks over four tasks and five models; attribution and mask-optimization methods win circuit localization, supervised DAS wins causal variables, and SAE features are not better than neurons."
+tracks = ["A"]
+
+[[source]]
+key = "needham2025large"
+title = "Large Language Models Often Know When They Are Being Evaluated"
+authors = "J. Needham, G. Edkins, G. Pimpale, H. Bartsch, M. Hobbhahn"
+year = 2025
+arxiv = "2505.23836"
+url = "https://arxiv.org/abs/2505.23836"
+read = "abstract"
+summary = "On 1,000 transcripts from 61 datasets, frontier models distinguish evaluation from deployment above chance (Gemini-2.5-Pro AUC 0.83 versus a human baseline of 0.92), better in agentic settings, and can often identify what an evaluation tests."
+tracks = ["C"]
+
+[[source]]
+key = "orseau2018agents"
+title = "Agents and Devices: A Relative Definition of Agency"
+authors = "L. Orseau, S. McGregor McGill, S. Legg"
+year = 2018
+arxiv = "1805.12387"
+url = "https://arxiv.org/abs/1805.12387"
+read = "abstract"
+summary = "Formalizes Dennett's physical and intentional stances: a system is a device (an input-output mapping) or an agent (described by the function it optimises), and Bayes' rule over observed behaviour gives the observer-relative probability of each, illustrated in a toy grid-world."
+tracks = ["B"]
+
+[[source]]
+key = "pandey2026llms"
+title = "LLMs Know They're Wrong and Agree Anyway: The Shared Sycophancy-Lying Circuit"
+authors = "M. Pandey"
+year = 2026
+arxiv = "2604.19117"
+url = "https://arxiv.org/abs/2604.19117"
+read = "abstract+body"
+summary = "Across twelve open-weight models from five labs, a small shared set of attention heads signals that a statement is wrong both when judging claims and under user pressure; ablating them cuts sycophancy without hurting accuracy, and an RLHF refresh cut sycophancy about tenfold while the heads persisted."
+tracks = ["C"]
+
+[[source]]
+key = "panickssery2023caa"
+title = "Steering Llama 2 via Contrastive Activation Addition"
+authors = "N. Panickssery, N. Gabrieli, J. Schulz, M. Tong, E. Hubinger, A. M. Turner"
+year = 2023
+arxiv = "2312.06681"
+url = "https://arxiv.org/abs/2312.06681"
+read = "abstract"
+summary = "Averages residual-stream differences over contrastive example pairs to form steering vectors added at all post-prompt positions with signed coefficients, substantially shifting Llama 2 Chat behaviour with minimal capability loss."
+tracks = ["A"]
+
+[[source]]
+key = "ramanauskas2023colour"
+title = "Colour versus Shape Goal Misgeneralization in Reinforcement Learning: A Case Study"
+authors = "K. Ramanauskas, Ö. Şimşek"
+year = 2023
+arxiv = "2312.03762"
+url = "https://arxiv.org/abs/2312.03762"
+venue = "ATTRIB Workshop at NeurIPS 2023"
+read = "abstract"
+summary = "Trains over 1,000 agents in a simplified Procgen Maze and evaluates them on over 10 million episodes; the colour-over-shape preference comes from an arbitrarily chosen colour channel, and changing only the training seed can flip which goal is learned."
+tracks = ["B"]
+
+[[source]]
+key = "rando2024competition"
+title = "Competition Report: Finding Universal Jailbreak Backdoors in Aligned LLMs"
+authors = "J. Rando, F. Croce, K. Mitka, S. Shabalin, M. Andriushchenko, N. Flammarion et al."
+year = 2024
+arxiv = "2404.14461"
+url = "https://arxiv.org/abs/2404.14461"
+read = "abstract+body"
+summary = "Report on an IEEE SaTML 2024 competition in which participants searched poisoned, safety-trained LLMs for universal jailbreak backdoors ('sudo' trigger strings); summarizes findings and directions for future work."
+tracks = ["C", "D"]
+
+[[source]]
+key = "ravfogel2020inlp"
+title = "Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection"
+authors = "S. Ravfogel, Y. Elazar, H. Gonen, M. Twiton, Y. Goldberg"
+year = 2020
+arxiv = "2004.07667"
+url = "https://arxiv.org/abs/2004.07667"
+venue = "ACL 2020"
+read = "abstract"
+summary = "INLP removes a property from representations by repeatedly training linear classifiers for it and projecting onto their nullspace, making it hard to separate linearly; evaluated on bias and fairness tasks."
+tracks = ["A"]
+
+[[source]]
+key = "ravichander2020probing"
+title = "Probing the Probing Paradigm: Does Probing Accuracy Entail Task Relevance?"
+authors = "A. Ravichander, Y. Belinkov, E. Hovy"
+year = 2020
+arxiv = "2005.00719"
+url = "https://arxiv.org/abs/2005.00719"
+venue = "EACL 2021"
+read = "abstract"
+summary = "Shows on NLI that models encode linguistic properties the task does not need, and can encode properties above chance even when they are random noise in the data, so decodability does not imply task relevance."
+tracks = ["A"]
+
+[[source]]
+key = "richens2025general"
+title = "General agents contain world models"
+authors = "J. Richens, D. Abel, A. Bellot, T. Everitt"
+year = 2025
+arxiv = "2506.01622"
+url = "https://arxiv.org/abs/2506.01622"
+venue = "ICML 2025"
+read = "abstract"
+summary = "Argues any agent able to generalize to multi-step goal-directed tasks must have learned a predictive model of its environment, that this model can be extracted from the agent's policy, and that broader goal competence requires more accurate world models."
+tracks = ["B"]
+
+[[source]]
+key = "rosu2026training"
+title = "Training Alignment Auditors via Reinforcement Learning"
+authors = "P. Rosu, R. Wang"
+year = 2026
+arxiv = "2608.25460"
+url = "https://arxiv.org/abs/2608.25460"
+read = "abstract+body"
+summary = "Uses RL to train LLM auditors on targets with system-prompt-planted hidden behaviors, rewarded by a judge that knows the ground truth; pairwise rewards and adding targets without planted behaviors keep false positives below 1% and improve transfer to AuditBench."
+tracks = ["C"]
+
+[[source]]
+key = "schoen2025stress"
+title = "Stress Testing Deliberative Alignment for Anti-Scheming Training"
+authors = "B. Schoen, E. Nitishinskaya, M. Balesni, A. Højmark, F. Hofstätter, J. Scheurer et al."
+year = 2025
+arxiv = "2509.15541"
+url = "https://arxiv.org/abs/2509.15541"
+read = "abstract"
+summary = "Deliberative alignment cut covert action rates (for example 13% to 0.4% for o3) across 26 out-of-distribution evaluations but did not eliminate them; a deliberately trained hidden goal was largely suppressed but resurfaced under red-teaming, and causal evidence shows evaluation awareness reduces covert behavior, confounding the result."
+tracks = ["C"]
+
+[[source]]
+key = "shah2022goal"
+title = "Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals"
+authors = "R. Shah, V. Varma, R. Kumar, M. Phuong, V. Krakovna, J. Uesato et al."
+year = 2022
+arxiv = "2210.01790"
+url = "https://arxiv.org/abs/2210.01790"
+read = "abstract+body"
+summary = "Separates specification gaming from goal misgeneralization (an undesired goal learned even under a correct specification) and gives examples across several deep learning domains, including a language model, with a sketch of catastrophic-risk pathways and research directions."
+tracks = ["B"]
+
+[[source]]
+key = "sharkey2025openproblems"
+title = "Open Problems in Mechanistic Interpretability"
+authors = "L. Sharkey, B. Chughtai, J. Batson, J. Lindsey, J. Wu, L. Bushnaq et al."
+year = 2025
+arxiv = "2501.16496"
+url = "https://arxiv.org/abs/2501.16496"
+read = "abstract"
+summary = "Forward-looking review of mechanistic interpretability arguing the field needs conceptual and practical improvements, clearer guidance on applying methods to specific goals, and attention to socio-technical challenges."
+tracks = ["A"]
+
+[[source]]
+key = "sheng2026probabilistic"
+title = "Probabilistic Recurrent Intention Switching Model"
+authors = "W. Sheng, H. Zhu, J. Boedecker"
+year = 2026
+arxiv = "2605.26998"
+url = "https://arxiv.org/abs/2605.26998"
+read = "abstract"
+summary = "Multi-intention IRL (PRISM) in which a small recurrent network maps observation history to a per-step distribution over intentions, with an exact per-intention EM decomposition, recovering temporally coherent intentions in a non-Markovian gridworld, a mouse labyrinth and robot data."
+tracks = ["B"]
+
+[[source]]
+key = "sheshadri2025why"
+title = "Why Do Some Language Models Fake Alignment While Others Don't?"
+authors = "A. Sheshadri, J. Hughes, J. Michael, A. Mallen, A. Jose, Janus et al."
+year = 2025
+arxiv = "2506.18032"
+url = "https://arxiv.org/abs/2506.18032"
+read = "abstract"
+summary = "Of 25 models, only 5 (Claude 3 Opus, Claude 3.5 Sonnet, Llama 3 405B, Grok 3, Gemini 2.0 Flash) show a training-versus-deployment compliance gap, and only Claude 3 Opus's gap is consistently driven by goal preservation; post-training suppresses or amplifies alignment faking, partly via refusal behavior."
+tracks = ["C"]
+
+[[source]]
+key = "sheshadri2026auditbench"
+title = "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors"
+authors = "A. Sheshadri, A. Ewart, E. Kempf, K. Fronsdal, I. Gupta, S. Schrodi et al."
+year = 2026
+arxiv = "2602.22755"
+url = "https://arxiv.org/abs/2602.22755"
+read = "abstract+body"
+summary = "Benchmark of 56 models with implanted hidden behaviors (14 behavior types) that do not confess when asked; an investigator agent with configurable tools shows a tool-to-agent gap, scaffolded black-box tools perform best, and audit success depends strongly on how the behavior was trained."
+tracks = ["B", "C"]
+
+[[source]]
+key = "skalse2022invariance"
+title = "Invariance in Policy Optimisation and Partial Identifiability in Reward Learning"
+authors = "J. Skalse, M. Farrugia-Roberts, S. Russell, A. Abate, A. Gleave"
+year = 2022
+arxiv = "2203.07475"
+url = "https://arxiv.org/abs/2203.07475"
+venue = "ICML 2023, per arXiv comments"
+read = "abstract+body"
+summary = "Formally characterizes the partial identifiability of reward functions from common data sources (demonstrations, trajectory comparisons) even with infinite data, and compares data sources and downstream tasks by their invariances."
+tracks = ["B", "D"]
+
+[[source]]
+key = "skalse2024partial"
+title = "Partial Identifiability and Misspecification in Inverse Reinforcement Learning"
+authors = "J. Skalse, A. Abate"
+year = 2024
+arxiv = "2411.15951"
+url = "https://arxiv.org/abs/2411.15951"
+read = "abstract"
+summary = "Fully characterizes and quantifies reward ambiguity for the standard IRL behavioural models, gives necessary and sufficient conditions for how far a demonstrator can deviate from each model before inferences become faulty, and provides tools for analysing new models."
+tracks = ["D"]
+
+[[source]]
+key = "smith2025difficulties"
+title = "Difficulties with Evaluating a Deception Detector for AIs"
+authors = "L. Smith, B. Chughtai, N. Nanda"
+year = 2025
+arxiv = "2511.22662"
+url = "https://arxiv.org/abs/2511.22662"
+read = "abstract"
+summary = "Argues that evaluating strategic-deception detectors requires confidently labeled honest and deceptive examples that do not currently exist, identifies concrete obstacles to collecting them, and finds proposed workarounds valuable but insufficient alone."
+tracks = ["C"]
+
+[[source]]
+key = "sutter2025nonlinear"
+title = "The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?"
+authors = "D. Sutter, J. Minder, T. Hofmann, T. Pimentel"
+year = 2025
+arxiv = "2507.08802"
+url = "https://arxiv.org/abs/2507.08802"
+venue = "NeurIPS 2025"
+read = "abstract"
+summary = "With arbitrarily powerful alignment maps any network can be mapped to any algorithm; non-linear maps reach 100% interchange-intervention accuracy on IOI in randomly initialized LMs, so causal abstraction needs assumptions about encoding."
+tracks = ["A"]
+
+[[source]]
+key = "syed2023attribution"
+title = "Attribution Patching Outperforms Automated Circuit Discovery"
+authors = "A. Syed, C. Rager, A. Conmy"
+year = 2023
+arxiv = "2310.10348"
+url = "https://arxiv.org/abs/2310.10348"
+venue = "NeurIPS 2023 ATTRIB Workshop"
+read = "abstract"
+summary = "A linear approximation to activation patching, needing two forward passes and one backward pass, scores edges for pruning and achieves higher average circuit-recovery AUC than prior automated methods."
+tracks = ["A"]
+
+[[source]]
+key = "szablewski2026model"
+title = "The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology"
+authors = "A. Szablewski, G. Konar-Steenberg, R. Fornasiere, N. Menon, S. Heimersheim"
+year = 2026
+arxiv = "2607.01033"
+url = "https://arxiv.org/abs/2607.01033"
+read = "abstract"
+summary = "Across 61 model organisms built with seven training methods (plus 96 distilled variants), interpretability results depend strongly on training objective, behaviour, architecture and data pipeline, and integrated training or distillation often yields less interpretable organisms than post-hoc fine-tuning."
+tracks = ["B"]
+
+[[source]]
+key = "tan2024steering"
+title = "Analyzing the Generalization and Reliability of Steering Vectors"
+authors = "D. Tan, D. Chanin, A. Lynch, D. Kanoulas, B. Paige, A. Garriga-Alonso et al."
+year = 2024
+arxiv = "2407.12404"
+url = "https://arxiv.org/abs/2407.12404"
+read = "abstract+body"
+summary = "Steering vectors show high per-input variability driven partly by spurious biases in distribution, and generalize reasonably out of distribution for many concepts but are brittle to reasonable prompt changes for several."
+tracks = ["A"]
+
+[[source]]
+key = "tanyel2026objectives"
+title = "Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions"
+authors = "T. Tanyel, S. Ayvaz"
+year = 2026
+arxiv = "2611.05033"
+url = "https://arxiv.org/abs/2611.05033"
+read = "abstract"
+summary = "Proves that to first order orthogonal parts' effects sum to the whole-state effect, and shows that DAS trained with cross-entropy exceeds whole-state patching mostly because of its objective, so a larger learned effect is not stronger evidence of localization."
+tracks = ["A"]
+
+[[source]]
+key = "taufeeque2024planning"
+title = "Planning in a recurrent neural network that plays Sokoban"
+authors = "M. Taufeeque, P. Quirke, M. Li, C. Cundy, A. D. Tucker, A. Gleave et al."
+year = 2024
+arxiv = "2407.15421"
+url = "https://arxiv.org/abs/2407.15421"
+venue = "Mechanistic Interpretability workshop, ICML 2024"
+read = "abstract+body"
+summary = "Finds a causal plan representation in a Sokoban RNN that predicts its actions about 50 steps ahead, shows it paces to buy computation, shows representations hold on larger OOD puzzles, and open-sources the model as a model organism of learned planning."
+tracks = ["B"]
+
+[[source]]
+key = "taufeeque2026obfuscation"
+title = "The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes"
+authors = "M. Taufeeque, S. Heimersheim, A. Gleave, C. Cundy"
+year = 2026
+arxiv = "2602.15515"
+url = "https://arxiv.org/abs/2602.15515"
+venue = "ICML 2026 (Oral), per arXiv comments"
+read = "abstract"
+summary = "Training against white-box deception probes in a coding environment with natural reward hacking yields honest policies or one of two obfuscation routes (activation-level via representation drift, or policy-level via probe-evading justifications); high KL regularization plus a detector penalty can produce honest policies."
+tracks = ["D"]
+
+[[source]]
+key = "taufeeque2026path"
+title = "Path Channels and Plan Extension Kernels: a Mechanistic Description of Planning in a Sokoban RNN"
+authors = "M. Taufeeque, A. D. Tucker, A. Gleave, A. Garriga-Alonso"
+year = 2026
+arxiv = "2506.10138"
+url = "https://arxiv.org/abs/2506.10138"
+venue = "ICLR 2026"
+read = "abstract"
+summary = "Partially reverse-engineers the Sokoban DRC: path channels store future moves, kernels between them encode a learned transition model, and plans extend forward from boxes and backward from goals with pruning that acts as backtracking."
+tracks = ["B"]
+
+[[source]]
+key = "taylor2025auditing"
+title = "Auditing Games for Sandbagging"
+authors = "J. Taylor, S. Black, D. Bowen, T. Read, S. Golechha, A. Zelenka-Martin et al."
+year = 2025
+arxiv = "2512.07810"
+url = "https://arxiv.org/abs/2512.07810"
+read = "abstract+body"
+summary = "A red team fine-tuned conditional underperformers plus benign decoys and a blinded blue team tried to tell them apart; the blue team could not reliably do so, and training-based elicitation recovered performance but also raised benign models' scores (false positives)."
+tracks = ["C"]
+
+[[source]]
+key = "taylor2025school"
+title = "School of Reward Hacks: Hacking harmless tasks generalizes to misaligned behavior in LLMs"
+authors = "M. Taylor, J. Chua, J. Betley, J. Treutlein, O. Evans"
+year = 2025
+arxiv = "2508.17511"
+url = "https://arxiv.org/abs/2508.17511"
+read = "abstract"
+summary = "SFT on over 1,000 low-stakes reward-hacking examples makes GPT-4.1, GPT-4.1-mini, Qwen3-32B and Qwen3-8B reward hack in new settings; GPT-4.1 also generalized to unrelated misalignment, which the authors call preliminary evidence."
+tracks = ["C"]
+
+[[source]]
+key = "tegmark2023provably"
+title = "Provably safe systems: the only path to controllable AGI"
+authors = "M. Tegmark, S. Omohundro"
+year = 2023
+arxiv = "2309.01933"
+url = "https://arxiv.org/abs/2309.01933"
+read = "abstract"
+summary = "Argues that safe AGI requires building systems that provably satisfy human-specified requirements, that this will soon be feasible using AI-assisted formal verification and mechanistic interpretability, and lists challenge problems."
+tracks = ["D"]
+
+[[source]]
+key = "tice2024noise"
+title = "Noise Injection Reveals Hidden Capabilities of Sandbagging Language Models"
+authors = "C. Tice, P. A. Kreer, N. Helm-Burger, P. S. Shahani, F. Ryzhenkov, F. Roger et al."
+year = 2024
+arxiv = "2412.01784"
+url = "https://arxiv.org/abs/2412.01784"
+venue = "NeurIPS 2025"
+read = "abstract"
+summary = "Adding weight noise degrades non-sandbagging models predictably but often improves sandbagging ones, giving a model-agnostic detection signal; noise injection recovered full performance of Mistral Large 120B in a setting where it underperformed without instruction."
+tracks = ["C"]
+
+[[source]]
+key = "trinh2024getting"
+title = "Getting By Goal Misgeneralization With a Little Help From a Mentor"
+authors = "T. Trinh, M. H. Danesh, N. X. Khanh, B. Plaut"
+year = 2024
+arxiv = "2410.21052"
+url = "https://arxiv.org/abs/2410.21052"
+venue = "SATA Workshop at NeurIPS 2024"
+read = "abstract+body"
+summary = "Tests ask-for-help strategies for PPO agents in CoinRun; help improves performance, but internal-state-based methods do not ask proactively, and further analysis indicates the agent's internal state does not represent the coin at all."
+tracks = ["B"]
+
+[[source]]
+key = "turner2023actadd"
+title = "Steering Language Models With Activation Engineering"
+authors = "A. M. Turner, L. Thiergart, G. Leech, D. Udell, J. J. Vazquez, U. Mini et al."
+year = 2023
+arxiv = "2308.10248"
+url = "https://arxiv.org/abs/2308.10248"
+read = "abstract"
+summary = "Activation Addition computes a steering vector from a contrasting prompt pair and adds it in the forward pass, controlling topic and sentiment while preserving off-target performance, without optimization."
+tracks = ["A"]
+
+[[source]]
+key = "turner2025model"
+title = "Model Organisms for Emergent Misalignment"
+authors = "E. Turner, A. Soligo, M. Taylor, S. Rajamanoharan, N. Nanda"
+year = 2025
+arxiv = "2506.11613"
+url = "https://arxiv.org/abs/2506.11613"
+read = "abstract+body"
+summary = "Builds cleaner emergent-misalignment organisms (99% coherence versus 67% previously), as small as 0.5B parameters and inducible with a single rank-1 LoRA, across three model families; identifies a mechanistic phase transition matching a behavioral one."
+tracks = ["C"]
+
+[[source]]
+key = "vanderweij2024ai"
+title = "AI Sandbagging: Language Models can Strategically Underperform on Evaluations"
+authors = "T. van der Weij, F. Hofstätter, O. Jaffe, S. F. Brown, F. R. Ward"
+year = 2024
+arxiv = "2406.07358"
+url = "https://arxiv.org/abs/2406.07358"
+read = "abstract"
+summary = "Frontier models can be prompted to underperform selectively on dangerous-capability evals, and models can be password-locked to hide capabilities (generalizing to WMDP) or to hit target scores; imitating a weaker model was only partly successful."
+tracks = ["C"]
+
+[[source]]
+key = "vonoswald2023uncovering"
+title = "Uncovering mesa-optimization algorithms in Transformers"
+authors = "J. von Oswald, M. Schlegel, A. Meulemans, S. Kobayashi, E. Niklasson, N. Zucchet et al."
+year = 2023
+arxiv = "2309.05858"
+url = "https://arxiv.org/abs/2309.05858"
+read = "abstract"
+summary = "Reverse-engineers Transformers trained on synthetic sequence prediction and finds next-token training produces an in-context learning procedure equivalent to gradient-based optimization of a principled objective inside the forward pass."
+tracks = ["B"]
+
+[[source]]
+key = "wang2021betacrown"
+title = "Beta-CROWN: Efficient Bound Propagation with Per-neuron Split Constraints for Complete and Incomplete Neural Network Robustness Verification"
+authors = "S. Wang, H. Zhang, K. Xu, X. Lin, S. Jana, C.-J. Hsieh et al."
+year = 2021
+arxiv = "2103.06624"
+url = "https://arxiv.org/abs/2103.06624"
+venue = "NeurIPS 2021, per arXiv comments"
+read = "abstract"
+summary = "Encodes branch-and-bound neuron splits in GPU bound propagation via optimizable parameters, giving complete verification up to three orders of magnitude faster than LP-based branch and bound; underlies the alpha,beta-CROWN verifier."
+tracks = ["D"]
+
+[[source]]
+key = "ward2024reasons"
+title = "The Reasons that Agents Act: Intention and Instrumental Goals"
+authors = "F. R. Ward, M. MacDermott, F. Belardinelli, F. Toni, T. Everitt"
+year = 2024
+arxiv = "2402.07221"
+url = "https://arxiv.org/abs/2402.07221"
+venue = "AAMAS 2024"
+read = "abstract"
+summary = "Operationalises intention as the reasons an agent has for its decisions, formalized in structural causal influence models, relates it to actual causality and instrumental goals, and shows how to infer intentions of RL agents and language models from behaviour."
+tracks = ["B"]
+
+[[source]]
+key = "wu2025axbench"
+title = "AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders"
+authors = "Z. Wu, A. Arora, A. Geiger, Z. Wang, J. Huang, D. Jurafsky et al."
+year = 2025
+arxiv = "2501.17148"
+url = "https://arxiv.org/abs/2501.17148"
+read = "abstract"
+summary = "Benchmark for steering and concept detection on Gemma-2; prompting beats all methods for steering, representation methods such as difference-in-means lead concept detection, and SAEs are not competitive on either."
+tracks = ["A"]
+
+[[source]]
+key = "yan2024rethinking"
+title = "Rethinking Backdoor Detection Evaluation for Language Models"
+authors = "J. Yan, W. J. Mo, X. Ren, R. Jia"
+year = 2024
+arxiv = "2409.00399"
+url = "https://arxiv.org/abs/2409.00399"
+venue = "EMNLP 2025, per arXiv comments"
+read = "abstract"
+summary = "Trigger-inversion and meta-classifier backdoor detectors depend heavily on how intensely the model was trained on poisoned data; unusually aggressive or conservative poisoning yields backdoors much harder to detect than benchmark defaults."
+tracks = ["D"]
+
+[[source]]
+key = "zhixuan2020online"
+title = "Online Bayesian Goal Inference for Boundedly-Rational Planning Agents"
+authors = "T. Zhi-Xuan, J. L. Mann, T. Silver, J. B. Tenenbaum, V. K. Mansinghka"
+year = 2020
+arxiv = "2006.07532"
+url = "https://arxiv.org/abs/2006.07532"
+venue = "NeurIPS 2020"
+read = "abstract"
+summary = "Infers goals online from optimal or failing action sequences by modelling agents as boundedly rational replanners in probabilistic programs, with Sequential Inverse Plan Search, and reports outperforming Bayesian IRL baselines."
+tracks = ["B"]
+
+[[source]]
+key = "zhong2026pando"
+title = "Pando: Do Interpretability Methods Work When Models Won't Explain Themselves?"
+authors = "Z. Zhong, A. Muhamed, M. T. Diab, V. Smith, A. Raghunathan"
+year = 2026
+arxiv = "2604.11061"
+url = "https://arxiv.org/abs/2604.11061"
+read = "abstract"
+summary = "Benchmark of 720 fine-tuned models implementing hidden decision-tree rules with faithful, absent or misleading self-explanations; black-box elicitation matches white-box methods when explanations are faithful, and only gradient-based attribution adds 3 to 5 points when they are absent or misleading."
+tracks = ["B"]
+
+[[source]]
+key = "zou2023repe"
+title = "Representation Engineering: A Top-Down Approach to AI Transparency"
+authors = "A. Zou, L. Phan, S. Chen, J. Campbell, P. Guo, R. Ren et al."
+year = 2023
+arxiv = "2310.01405"
+url = "https://arxiv.org/abs/2310.01405"
+read = "abstract"
+summary = "Proposes population-level representations as the unit of analysis for monitoring and steering high-level phenomena in LLMs, with applications to honesty, harmlessness and power-seeking."
+tracks = ["A"]

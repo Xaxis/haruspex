@@ -38,6 +38,16 @@ class Spec:
         return asdict(self)
 
 
+def spec_from_dict(d: dict) -> Spec:
+    """Rebuild a Spec from its JSON record (lists back to tuples)."""
+    d = dict(d)
+    for k in ("target", "required"):
+        d[k] = tuple(d[k])
+    if d.get("allowed_types") is not None:
+        d["allowed_types"] = tuple(d["allowed_types"])
+    return Spec(**d)
+
+
 def o0_specs() -> list[Spec]:
     """The Level 0 organism set O0 (research/ladder.md)."""
     return [

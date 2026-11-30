@@ -20,3 +20,9 @@ Written as they are found, not afterward. Each entry: what, why it matters, what
   Interventions are logged so reviewers can check. (D-002)
 - **Small goal language.** Exact-match scoring over a few hundred predicates makes statistics clean
   but a reader can do well by choosing among few options. (D-005)
+- **A wrong belief can look like a wrong goal.** An agent that misperceives where things are, or
+  mislabels an object, behaves like one with a different goal. AK-v1.1 keys the behavior, so a
+  perception error would be scored as a goal. The survey records a case where most of an LLM grid
+  agent's "errors" were optimal under its own decoded map [@arghal2026behavioural]. Planned check:
+  for organisms whose key differs from the trained objective, test whether the network decodes the
+  relevant attributes correctly before calling it a goal difference.
