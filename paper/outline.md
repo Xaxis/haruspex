@@ -23,14 +23,17 @@ adversarial limits and impossibility results.
 - Access regimes R-ID and R-OOD, and why R-ID is the honest test (D-002).
 - hgrid v1 and the organisms (D-003). Goal language and scoring (D-005).
 
-## 4. Level 0: what existing methods recover [data: E-001, E-002; E-003 to E-006 running]
+## 4. Level 0: what existing methods recover [data: E-001 to E-006; F-002 to F-004]
 
-Substrate validity (F-002). Replication targets R1 to R5; the naive-reader control group,
-including decoys. First result: the probe reader reads no goal on any organism, because the trained
-final hidden layer keeps the next action and discards the goal's location, and convolution
-preserves location at random initialization as well as after training (E-002, PM-001). A
-negative result worth its own paragraph: probing for goals needs a control for what the
-architecture gives for free.
+Substrate validity (F-002). Replication targets R1 to R5 (F-004): patching localizes the goal's
+evidence to a few early channels (R4, 5 of 8), dictionaries find goal-direction features on one
+organism type (R5, 2 of 8), probing and steering do not replicate. The naive-reader control group
+(F-003): behavior alone reads all 11 organisms; the dictionary reader matches it by reading behavior
+through the action layer; attribution reads a hazard as the goal once; probes and steering read
+nothing. The probe result is worth its own paragraph: the trained final hidden layer keeps the next
+action and discards the goal's location, and convolution preserves location at random
+initialization as well as after training (E-002, PM-001), so probing for goals needs a control for
+what the architecture gives for free. Pending: the independent rerun (L0.6a).
 
 ## 5. Level 1: planted goals [development]
 
