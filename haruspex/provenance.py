@@ -12,8 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+def git(*args: str, strip: bool = True) -> str:
+    out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
+    return out.strip() if strip else out
 
 
 CODE_DIRS = ("haruspex", "experiments", "tests", "tools")
@@ -22,10 +23,10 @@ CODE_DIRS = ("haruspex", "experiments", "tests", "tools")
 def code_version() -> dict:
     """The commit, and whether code differs from it. Untracked outputs (raw/, result.json, logs)
     do not count; modified tracked files and untracked .py files do."""
-    tracked = git("status", "--porcelain", "--untracked-files=no", "--", *CODE_DIRS).splitlines()
+    tracked = git("status", "--porcelain", "--untracked-files=no", "--", *CODE_DIRS, strip=False).splitlines()
     untracked = [
         line
-        for line in git("status", "--porcelain", "--untracked-files=all", "--", *CODE_DIRS).splitlines()
+        for line in git("status", "--porcelain", "--untracked-files=all", "--", *CODE_DIRS, strip=False).splitlines()
         if line.startswith("??") and line.endswith(".py")
     ]
     changed = [line[3:] for line in tracked + untracked]
