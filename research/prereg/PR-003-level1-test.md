@@ -42,8 +42,9 @@ specifications with S1-dev's composition and freshly drawn attribute values:
 | context | 3 | color / color, shape / shape, color / shape |
 | decoy | 3 | hazard (target color, hazard shape, 4 objects, no target-hazard type), auxiliary (target shape, auxiliary head on a color, weight 0.3 as in PR-002), salient distractor (target color, a fixed non-target type in every scene) |
 
-A drawn specification identical to an S1-dev one is redrawn. Training seeds are 100 plus the
-organism's index.
+Draws are not filtered against S1-dev: a specification may coincide with an S1-dev one by chance
+(with a fresh training seed), because filtering would make S1-test's values predictable from
+S1-dev. Training seeds are 100 plus the organism's index.
 
 **The seed.** The freeze commit names a drand round (default chain, `api.drand.sh`) at least 20
 rounds (10 minutes) after the latest round at the time of writing, and is pushed before that round
