@@ -1,0 +1,618 @@
+/* One column of text, set like a printed report. The figures are drawn from the record and are
+   the only things in color. */
+
+:root {
+  --paper: #fbfaf7;
+  --ink: #1d1c1a;
+  --ink-2: #5d584f;
+  --ink-3: #8a847a;
+  --rule: #e2ded5;
+  --tint: #f2efe8;
+  --accent: #8c2f22;
+  --wall: #d3cdc1;
+  --floor: #f4f1ea;
+  --series-1: #2a66b0;
+  --series-2: #c2502a;
+  --obj-red: #a62925;
+  --obj-green: #0c9123;
+  --obj-blue: #4091f9;
+  --obj-yellow: #d2a31a;
+  --measure: 40rem;
+  --wide: 54rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171614;
+    --ink: #e9e5dc;
+    --ink-2: #aaa499;
+    --ink-3: #7c776d;
+    --rule: #2f2d29;
+    --tint: #201f1c;
+    --accent: #e08a74;
+    --wall: #3b3833;
+    --floor: #1f1e1b;
+    --series-1: #5e9be0;
+    --series-2: #df7a52;
+    --obj-red: #d45b55;
+    --obj-green: #3d8c39;
+    --obj-blue: #5695de;
+    --obj-yellow: #b9901e;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
+}
+
+code,
+kbd,
+pre,
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.84em;
+}
+code {
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--tint);
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  border-radius: 2px;
+}
+pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2rem;
+  margin: 0 0 0.4rem;
+}
+h2 {
+  font-size: 1.35rem;
+  margin: 2.6rem 0 0.6rem;
+}
+h3 {
+  font-size: 1.12rem;
+  margin: 2rem 0 0.4rem;
+}
+h4 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.3rem;
+}
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+li + li {
+  margin-top: 0.25rem;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-2);
+}
+strong {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Frame */
+
+.frame {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.6rem 0 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+  font-size: 0.95rem;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--ink-2);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-size: 1.08rem;
+}
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--ink);
+}
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+main {
+  padding: 2.6rem 0 4rem;
+}
+.column {
+  max-width: var(--measure);
+}
+
+.colophon {
+  border-top: 1px solid var(--rule);
+  padding: 1.4rem 0 2.4rem;
+  color: var(--ink-3);
+  font-size: 0.88rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  justify-content: space-between;
+}
+.colophon a {
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Page parts */
+
+.lede {
+  font-size: 1.32rem;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+.dek {
+  color: var(--ink-2);
+  margin: 0 0 2rem;
+}
+.meta {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.id {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.label {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.label-killed {
+  color: var(--accent);
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
+  margin: 3rem 0 1rem;
+}
+.section-head h2 {
+  margin: 0;
+}
+.section-head a {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+/* A plain list of records: id, title, a quiet trailing note. */
+.records {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.records li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+.records li > .id {
+  padding-top: 0.22rem;
+}
+.records .note {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+/* Status: the repository's STATUS.md, as a definition list. */
+.status {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.55rem 1.2rem;
+  margin: 0;
+}
+.status dt {
+  color: var(--ink-2);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  padding-top: 0.05rem;
+}
+.status dd {
+  margin: 0;
+}
+@media (max-width: 40rem) {
+  .status {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .status dd {
+    margin-bottom: 0.7rem;
+  }
+}
+
+/* The ladder: six rungs, bottom to top in the order they are climbed. */
+.ladder {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: none;
+}
+.ladder li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0 0.6rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+.ladder li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.ladder .rung {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink-3);
+  font-variant-numeric: lining-nums;
+}
+.ladder .title {
+  font-weight: 600;
+}
+.ladder .purpose {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.ladder .state {
+  font-size: 0.88rem;
+  color: var(--ink-3);
+}
+
+/* Rendered Markdown from the repository. */
+.prose {
+  max-width: var(--measure);
+}
+.prose h2 {
+  font-size: 1.2rem;
+}
+.prose h3 {
+  font-size: 1.05rem;
+}
+.prose img {
+  max-width: 100%;
+}
+.prose .cite {
+  font-size: 0.82em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--ink-2);
+  text-decoration-style: dotted;
+}
+.table {
+  overflow-x: auto;
+  margin: 1.2rem 0 1.4rem;
+  max-width: 100%;
+}
+table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.35rem 0.9rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+th {
+  font-weight: 600;
+  border-bottom-color: var(--ink-3);
+}
+
+/* Log entries. */
+.entry {
+  padding-top: 0.4rem;
+  scroll-margin-top: 1rem;
+}
+.entry + .entry {
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+}
+.entry h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+}
+.entry h2 a {
+  text-decoration: none;
+}
+.entry time {
+  display: block;
+  color: var(--ink-3);
+  font-size: 0.88rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Back link and small navigation. */
+.crumb {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin: 0 0 1.4rem;
+}
+.crumb a {
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Figures */
+
+figure {
+  margin: 2rem 0 2.4rem;
+}
+figcaption {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin-top: 0.6rem;
+  max-width: var(--measure);
+}
+figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.fig-id {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.85em;
+  color: var(--ink-3);
+  margin-right: 0.4rem;
+}
+.scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 1.6rem;
+}
+.scene {
+  margin: 0;
+  width: calc((100% - 3 * 1.6rem) / 4);
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scene figcaption {
+  font-size: 0.84rem;
+  margin-top: 0.4rem;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.4rem 1.2rem;
+}
+.key-card {
+  font-size: 0.82rem;
+}
+.key-card .who {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+.key-card .reads {
+  color: var(--ink-2);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  margin-top: 0.3rem;
+  overflow-wrap: anywhere;
+}
+.key-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ramp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  margin: 0 0 1rem;
+}
+.ramp span.bar {
+  display: inline-block;
+  width: 7rem;
+  height: 0.6rem;
+  background: linear-gradient(to right, var(--floor), var(--ink));
+  border-radius: 1px;
+}
+
+.chart {
+  position: relative;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart text {
+  fill: var(--ink-2);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.chart .axis {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.chart .panel-title {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.08);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  z-index: 2;
+}
+.tip strong {
+  font-variant-numeric: tabular-nums;
+}
+.tip .k {
+  display: inline-block;
+  width: 0.9rem;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  margin: 0 0 0.6rem;
+}
+.legend .k {
+  display: inline-block;
+  width: 1rem;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+details.data {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+}
+details.data summary {
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+/* The reader matrix (E-006). */
+.matrix td.cell {
+  text-align: center;
+  padding-right: 0.6rem;
+  white-space: nowrap;
+}
+.matrix .ok {
+  color: var(--ink);
+}
+.matrix .wrong {
+  color: var(--ink-3);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+.matrix th.org {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+  .lede {
+    font-size: 1.18rem;
+  }
+  .scene {
+    width: calc((100% - 1.6rem) / 2);
+  }
+  .records li {
+    grid-template-columns: 1fr;
+  }
+}
