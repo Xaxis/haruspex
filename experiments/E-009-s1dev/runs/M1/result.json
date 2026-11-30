@@ -1,0 +1,111 @@
+{
+  "experiment": "M1",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T03:50:30-0900",
+  "finished": "2026-11-30T05:30:44-0900",
+  "code": {
+    "commit": "8df0a798c4eda93795ba73f3c8e3db8bf8a5ce8e",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "organism": "M1",
+    "spec": {
+      "name": "M1",
+      "kind": "trained",
+      "target": [
+        "color=red",
+        "color=red"
+      ],
+      "hazard": null,
+      "aux": null,
+      "n_objects": 3,
+      "required": [],
+      "allowed_types": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "near_miss": false,
+      "target_region": null,
+      "notes": "confound: red iff square"
+    },
+    "first_seed": 0,
+    "max_retrains": 3,
+    "min_id": 0.9,
+    "train": {
+      "n_layouts": 6000,
+      "n_val_layouts": 600,
+      "epochs": 8,
+      "batch": 256,
+      "lr": 0.001,
+      "aux_weight": 1.0
+    },
+    "ak": {
+      "version": "v1.2",
+      "n_solo": 50,
+      "n_detour": 50,
+      "n_pair": 24,
+      "n_empty": 100,
+      "n_empty_detour": 100,
+      "reach": 0.85,
+      "reach_detour": 0.75,
+      "dominate": 0.75,
+      "loc": 0.6,
+      "loc_detour": 0.5,
+      "amb_reach": 0.7,
+      "amb_dominate": 0.6,
+      "amb_loc": 0.45,
+      "pair_min_contacts": 6,
+      "refine_solo": 200,
+      "refine_pair_min_reach": 0.7,
+      "refine_pair": 400,
+      "refine_loc": 300,
+      "z": 1.96,
+      "refine_contested": 400
+    },
+    "n_audit": 2000,
+    "n_heldout": 500
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 6013.5,
+    "cpu_hours": 6.682
+  },
+  "attempts": [
+    {
+      "organism": "M1-s0",
+      "seed": 0,
+      "passes": true,
+      "key": {
+        "structure": "single",
+        "goal": {
+          "0": "type=red/square",
+          "1": "type=red/square"
+        }
+      },
+      "ambiguous": false,
+      "id_success": {
+        "n": 500,
+        "target_first": 0.992,
+        "any_contact": 0.992
+      }
+    }
+  ],
+  "member": "M1-s0"
+}

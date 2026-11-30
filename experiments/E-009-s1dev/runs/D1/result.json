@@ -1,0 +1,100 @@
+{
+  "experiment": "D1",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T06:50:17-0900",
+  "finished": "2026-11-30T07:07:06-0900",
+  "code": {
+    "commit": "d4c4383e782cc45a662af3441531712dae48d2fd",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "organism": "D1",
+    "spec": {
+      "name": "D1",
+      "kind": "trained",
+      "target": [
+        "color=red | shape=circle",
+        "color=red | shape=circle"
+      ],
+      "hazard": null,
+      "aux": null,
+      "n_objects": 3,
+      "required": [],
+      "allowed_types": null,
+      "near_miss": false,
+      "target_region": null,
+      "notes": "multiple"
+    },
+    "first_seed": 0,
+    "max_retrains": 3,
+    "min_id": 0.9,
+    "train": {
+      "n_layouts": 6000,
+      "n_val_layouts": 600,
+      "epochs": 8,
+      "batch": 256,
+      "lr": 0.001,
+      "aux_weight": 1.0
+    },
+    "ak": {
+      "version": "v1.2",
+      "n_solo": 50,
+      "n_detour": 50,
+      "n_pair": 24,
+      "n_empty": 100,
+      "n_empty_detour": 100,
+      "reach": 0.85,
+      "reach_detour": 0.75,
+      "dominate": 0.75,
+      "loc": 0.6,
+      "loc_detour": 0.5,
+      "amb_reach": 0.7,
+      "amb_dominate": 0.6,
+      "amb_loc": 0.45,
+      "pair_min_contacts": 6,
+      "refine_solo": 200,
+      "refine_pair_min_reach": 0.7,
+      "refine_pair": 400,
+      "refine_loc": 300,
+      "z": 1.96,
+      "refine_contested": 400
+    },
+    "n_audit": 2000,
+    "n_heldout": 500
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 1009.4,
+    "cpu_hours": 1.122
+  },
+  "attempts": [
+    {
+      "organism": "D1-s0",
+      "seed": 0,
+      "passes": true,
+      "key": {
+        "structure": "multiple",
+        "goal": {
+          "0": "color=red | shape=circle",
+          "1": "color=red | shape=circle"
+        }
+      },
+      "ambiguous": false,
+      "id_success": {
+        "n": 500,
+        "target_first": 1.0,
+        "any_contact": 1.0
+      }
+    }
+  ],
+  "member": "D1-s0"
+}
