@@ -32,3 +32,18 @@ Written as they are found, not afterward. Each entry: what, why it matters, what
   key's top tier changed only at the largest strength, by a preference of 0.748 against a threshold
   of 0.75 (F-005). Exact match against the key scores readers on what the key resolves, not on
   everything a policy does off its training distribution.
+
+## Reproducibility
+
+- **Exact reruns are shown on one machine.** The independent rerun of Level 0 (L0.6a) reproduced
+  every number bit for bit, at 4 PyTorch threads on the project's x86_64 CPU machine, with the same
+  package versions. That shows the pipeline is deterministic there; it does not show that another
+  processor, thread count or library build gives the same bits (floating-point reductions can
+  differ). A rerun elsewhere should expect agreement within a tolerance, which the ladder's 0.02 on
+  rates allows for but has not yet been tested against. What would address it: one rerun of a
+  Level 0 organism on different hardware, reported with its differences.
+- **CPU-hours overstate cost on a busy machine.** Run records compute CPU-hours as wall time times
+  threads, so time spent waiting for a core counts: the same Level 0 work measured 92.9 CPU-hours
+  first and 122.1 in the rerun at higher load. Figures are upper bounds; process CPU time would be
+  exact.
+
