@@ -16,6 +16,7 @@ experiments/*/cache/
 
 # blind-protocol secrets never enter the repo (Level 2 keys and salts live outside it)
 blind/secret/
+blind/reader_secret/
 
 # agent worktrees, local settings and private handoffs
 .claude/worktrees/

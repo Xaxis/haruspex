@@ -5,7 +5,17 @@ import pytest
 
 from haruspex import env
 from haruspex.goals import satisfies
-from haruspex.organisms import build_dataset, o0_specs, s1_dev, s1_test, sample_layout, stream
+from haruspex.organisms import (
+    S2_MIXTURE,
+    build_dataset,
+    o0_specs,
+    s1_dev,
+    s1_test,
+    s2_replacement,
+    s2_suite,
+    sample_layout,
+    stream,
+)
 
 # Fingerprints of the Level 0 training distributions, taken from the code E-001 trained with.
 # Any change to sampling or labeling that would alter a Level 0 organism fails here.
@@ -172,3 +182,84 @@ def test_every_s1_test_spec_can_be_sampled(k):
             assert any(satisfies(spec.target[int(cue)], t) for t in types)
             for req in spec.required:
                 assert any(satisfies(req, t) for t in types)
+
+
+# S2 (PR-005)
+
+
+def test_s2_suite_has_the_registered_mixture_and_is_a_function_of_its_seed():
+    a = s2_suite(_seed("s2"))
+    assert len(a) == 40 and sorted({s.name for s, _, _ in a}) == [f"S2-{i:02d}" for i in range(1, 41)]
+    counts = {}
+    for _, _, kind in a:
+        counts[kind] = counts.get(kind, 0) + 1
+    assert counts == S2_MIXTURE
+    assert [(s.to_dict(), n, k) for s, n, k in a] == [(s.to_dict(), n, k) for s, n, k in s2_suite(_seed("s2"))]
+    assert [k for _, _, k in a] != [k for _, _, k in s2_suite(_seed("s2-other"))]
+    seeds = [n for _, n, _ in a]
+    assert all(n % 10 == 0 for n in seeds) and len(set(seeds)) == 40  # retrains (n + 1 to n + 3) never collide
+
+
+@pytest.mark.parametrize("k", range(50))
+def test_s2_kinds_respect_their_constraints(k):
+    for s, _, kind in s2_suite(_seed(("s2", k))):
+        g0, g1 = s.target
+        if kind.startswith("null"):
+            assert s.kind == ("uniform" if kind == "null-uniform" else "random_init")
+            continue
+        assert s.kind == "trained"
+        assert (g0 != g1) == kind.startswith("context")
+        if kind == "confound-attributes":
+            both = [t for t in s.allowed_types
+                    if sum(env.type_color(u) == env.type_color(t) for u in s.allowed_types) == 1
+                    and sum(env.type_shape(u) == env.type_shape(t) for u in s.allowed_types) == 1]
+            assert len(s.allowed_types) == 10 and len(both) == 1
+        if kind == "confound-location":
+            assert s.target_region is not None
+        if kind in ("multiple-color-color", "context-color-color", "context-shape-shape"):
+            parts = g0.split(" | ") if kind.startswith("multiple") else [g0, g1]
+            assert parts[0] != parts[1]
+        if kind == "multiple-shape-type":
+            shp, typ = g0.split(" | ")
+            assert typ.split("/")[1] != _atom(shp)[1]
+        if kind == "decoy-auxiliary":
+            assert s.aux and s.required == (s.aux.removeprefix("nearest:"),)
+        if kind == "decoy-distractor":
+            assert s.required[1].removeprefix("type=").split("/")[0] != _atom(g0)[1]
+
+
+@pytest.mark.parametrize("k", range(10))
+def test_every_s2_kind_can_be_sampled(k):
+    for spec, _, _ in s2_suite(_seed(("s2-sample", k))):
+        if spec.kind != "trained":
+            continue
+        rng = stream("test-s2-sample", k, spec.name)
+        for _ in range(5):
+            walls, objs, cue = sample_layout(spec, rng)
+            types = [int(t) for t in objs[objs >= 0]]
+            assert any(satisfies(spec.target[int(cue)], t) for t in types)
+            for req in spec.required:
+                assert any(satisfies(req, t) for t in types)
+
+
+def test_s2_replacements_keep_kind_and_name_and_are_reproducible():
+    seed = _seed("s2-repl")
+    for spec, _, kind in s2_suite(seed):
+        r1, n1 = s2_replacement(seed, kind, spec.name, 1)
+        r1b, n1b = s2_replacement(seed, kind, spec.name, 1)
+        assert r1.name == spec.name and r1.notes.split(":")[0] == kind and r1.kind == spec.kind
+        assert (r1.to_dict(), n1) == (r1b.to_dict(), n1b) and n1 % 10 == 0
+
+
+def test_s1_test_still_reproduces_the_recorded_draw():
+    """The Level 1 test's suite is fixed by E-010's draw; no later edit may change what s1_test
+    returns for its seed."""
+    import json
+    from pathlib import Path
+
+    from haruspex.organisms import spec_from_dict
+
+    path = Path(__file__).resolve().parent.parent / "experiments" / "E-010-s1test" / "raw" / "draw.json"
+    d = json.loads(path.read_text())
+    again = s1_test(bytes.fromhex(d["seed_hex"]))
+    assert [(spec_from_dict(e["spec"]).to_dict(), e["seed"]) for e in d["suite"]] == [(s.to_dict(), n) for s, n in again]
