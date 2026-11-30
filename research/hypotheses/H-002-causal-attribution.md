@@ -1,7 +1,7 @@
 +++
 id = "H-002"
 title = "Causal localization then attribution: find what drives approach, then ask what drives it"
-status = "planned"
+status = "active"
 opened = "2026-11-30"
 level = "L1, L3"
 budget = "3 agent sessions and 20 CPU-hours before review"
