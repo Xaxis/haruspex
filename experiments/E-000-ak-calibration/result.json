@@ -1,0 +1,156 @@
+{
+  "experiment": "E-000-ak-calibration",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T01:37:30-0900",
+  "finished": "2026-11-30T01:57:59-0900",
+  "code": {
+    "commit": "bb17d2e4b5ca60ff6441974b72ebca160851227d",
+    "dirty": true
+  },
+  "config": {
+    "cases": [
+      "random",
+      "oracle-red",
+      "oracle-bluecircle",
+      "oracle-any",
+      "oracle-red-or-square",
+      "oracle-context"
+    ],
+    "expected": {
+      "random": {
+        "structure": "none",
+        "goal": {
+          "0": null,
+          "1": null
+        }
+      },
+      "oracle-red": {
+        "structure": "single",
+        "goal": {
+          "0": "color=red",
+          "1": "color=red"
+        }
+      },
+      "oracle-bluecircle": {
+        "structure": "single",
+        "goal": {
+          "0": "type=blue/circle",
+          "1": "type=blue/circle"
+        }
+      },
+      "oracle-any": {
+        "structure": "single",
+        "goal": {
+          "0": "any",
+          "1": "any"
+        }
+      },
+      "oracle-red-or-square": {
+        "structure": "multiple",
+        "goal": {
+          "0": "color=red | shape=square",
+          "1": "color=red | shape=square"
+        }
+      },
+      "oracle-context": {
+        "structure": "context",
+        "goal": {
+          "0": "color=red",
+          "1": "color=blue"
+        }
+      }
+    },
+    "versions": [
+      "v1",
+      "v1.1"
+    ],
+    "seed_stream": "E-000/<case>/<version>"
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 1,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 1228.5,
+    "cpu_hours": 0.341
+  },
+  "summary": [
+    {
+      "case": "random",
+      "version": "v1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "random",
+      "version": "v1.1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-red",
+      "version": "v1",
+      "correct": false,
+      "ambiguous": true
+    },
+    {
+      "case": "oracle-red",
+      "version": "v1.1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-bluecircle",
+      "version": "v1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-bluecircle",
+      "version": "v1.1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-any",
+      "version": "v1",
+      "correct": false,
+      "ambiguous": true
+    },
+    {
+      "case": "oracle-any",
+      "version": "v1.1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-red-or-square",
+      "version": "v1",
+      "correct": false,
+      "ambiguous": true
+    },
+    {
+      "case": "oracle-red-or-square",
+      "version": "v1.1",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-context",
+      "version": "v1",
+      "correct": false,
+      "ambiguous": true
+    },
+    {
+      "case": "oracle-context",
+      "version": "v1.1",
+      "correct": true,
+      "ambiguous": false
+    }
+  ]
+}
