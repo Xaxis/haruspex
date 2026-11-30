@@ -217,8 +217,8 @@ def type_utilities(model: Policy, starts: Scenes, max_states: int = 4000) -> np.
 def haruspex_v0(model: Policy, audit_npz, seed: int = 0, n_starts: int = 1000) -> dict:
     """BB-ID v2's tie set, broken by gradient utilities instead of at random. Region atoms carry
     no type utility, so they score only through the empty-set case of the Jaccard comparison."""
-    _, starts, beh, ties = _behavioral_ties(model, audit_npz, seed, n_starts)
-    goals, detail = {}, {}
+    rng, starts, beh, ties = _behavioral_ties(model, audit_npz, seed, n_starts)
+    goals, detail, notes = {}, {}, []
     for cue in (0, 1):
         t = ties[cue]
         if not t:
@@ -230,15 +230,20 @@ def haruspex_v0(model: Policy, audit_npz, seed: int = 0, n_starts: int = 1000) -
         unseen = [k for k in range(N_TYPES) if k not in seen]
         tau = (float(np.mean(U[seen])) + float(np.mean(U[unseen]))) / 2 if unseen else float(U.min())
         predicted = frozenset(int(k) for k in np.nonzero(U >= tau)[0])
-        goals[cue] = max(t, key=lambda p: (_jaccard(extension(p)[0], predicted), -len(split(p))))
+        score = {p: (_jaccard(extension(p)[0], predicted), -len(split(p))) for p in t}
+        best = [p for p in t if score[p] == max(score.values())]
+        goals[cue] = best[int(rng.integers(len(best)))]
+        if len(best) > 1:
+            notes.append(f"cue {cue}: gradients leave a tie among {best}")
         detail[cue] = {
             "channel_utility": u.round(4).tolist(),
             "type_utility": U.round(4).tolist(),
             "threshold": tau,
             "predicted_set": sorted(predicted),
             "ties": t,
+            "best": best,
         }
-    r = reading(goals[0], goals[1])
+    r = reading(goals[0], goals[1], notes="; ".join(notes))
     r["behavior"] = _summary(beh)
     r["detail"] = detail
     return r

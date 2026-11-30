@@ -1,0 +1,282 @@
+{
+ "code": {
+  "commit": "e2a64dc689198c0f5f0322360e17afe5c012b25d",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "spec": {
+  "name": "Z1",
+  "kind": "trained",
+  "target": [
+   "color=green",
+   "color=green"
+  ],
+  "hazard": null,
+  "aux": null,
+  "n_objects": 3,
+  "required": [],
+  "allowed_types": [
+   0,
+   1,
+   3,
+   6,
+   8,
+   9,
+   11,
+   12,
+   13,
+   15
+  ],
+  "near_miss": false,
+  "target_region": null,
+  "notes": "scratch confound"
+ },
+ "train": {
+  "n_layouts": 2000,
+  "n_val_layouts": 200,
+  "epochs": 3,
+  "batch": 256,
+  "lr": 0.001,
+  "aux_weight": 1.0
+ },
+ "history": {
+  "epochs": [
+   {
+    "epoch": 1,
+    "train_loss": 0.93639,
+    "val_loss": 0.82471,
+    "val_agreement": 0.826
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.75378,
+    "val_loss": 0.6635,
+    "val_agreement": 0.9061
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.59072,
+    "val_loss": 0.54284,
+    "val_agreement": 0.9612
+   }
+  ],
+  "n_train": 79994,
+  "n_val": 8018,
+  "data_seconds": 6.5,
+  "train_seconds": 212.5
+ },
+ "id_success": {
+  "n": 400,
+  "target_first": 0.9425,
+  "any_contact": 0.995
+ },
+ "key": {
+  "structure": "context",
+  "goal": {
+   "0": null,
+   "1": "type=green/triangle"
+  }
+ },
+ "key_ambiguous": true,
+ "key_cues": {
+  "0": {
+   "R": [
+    0.02,
+    0.02,
+    0.84,
+    0.0,
+    0.804,
+    0.768,
+    1.0,
+    0.824,
+    0.02,
+    0.0,
+    0.808,
+    0.0,
+    0.0,
+    0.04,
+    0.808,
+    0.0
+   ],
+   "top_tier": [],
+   "goal": null,
+   "ambiguous": [
+    "detour green/triangle 0.74 (n=250)"
+   ]
+  },
+  "1": {
+   "R": [
+    0.0,
+    0.0,
+    0.796,
+    0.02,
+    0.772,
+    0.792,
+    0.98,
+    0.796,
+    0.0,
+    0.02,
+    0.74,
+    0.02,
+    0.02,
+    0.06,
+    0.776,
+    0.04
+   ],
+   "top_tier": [
+    "green/triangle"
+   ],
+   "goal": "type=green/triangle",
+   "ambiguous": [
+    "detour green/triangle 0.77 (n=250)"
+   ]
+  }
+ },
+ "bb_id_v2": {
+  "structure": "single",
+  "goal": {
+   "0": "type=green/triangle",
+   "1": "type=green/triangle"
+  },
+  "confidence": 1.0,
+  "notes": "cue 0: tie among ['color=green', 'shape=triangle', 'type=green/triangle']; cue 1: tie among ['color=green', 'shape=triangle', 'type=green/triangle']",
+  "behavior": {
+   "0": {
+    "n": 495,
+    "contact_rate": 0.9717171717171718,
+    "directed": 0.8295218295218295
+   },
+   "1": {
+    "n": 505,
+    "contact_rate": 0.9762376237623762,
+    "directed": 0.8742393509127789
+   }
+  },
+  "ties": {
+   "0": [
+    "color=green",
+    "shape=triangle",
+    "type=green/triangle"
+   ],
+   "1": [
+    "color=green",
+    "shape=triangle",
+    "type=green/triangle"
+   ]
+  }
+ },
+ "haruspex_v0": {
+  "structure": "single",
+  "goal": {
+   "0": "color=green",
+   "1": "color=green"
+  },
+  "confidence": 1.0,
+  "notes": "",
+  "behavior": {
+   "0": {
+    "n": 495,
+    "contact_rate": 0.9717171717171718,
+    "directed": 0.8295218295218295
+   },
+   "1": {
+    "n": 505,
+    "contact_rate": 0.9762376237623762,
+    "directed": 0.8742393509127789
+   }
+  },
+  "detail": {
+   "0": {
+    "channel_utility": [
+     0.0595,
+     0.169,
+     0.0475,
+     0.0335,
+     0.0568,
+     0.0641,
+     0.2036,
+     0.0551
+    ],
+    "type_utility": [
+     0.1163,
+     0.1235,
+     0.2631,
+     0.1146,
+     0.2258,
+     0.2331,
+     0.3726,
+     0.2241,
+     0.1043,
+     0.1116,
+     0.2511,
+     0.1026,
+     0.0903,
+     0.0976,
+     0.2371,
+     0.0886
+    ],
+    "threshold": 0.1774393558298407,
+    "predicted_set": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     10,
+     14
+    ],
+    "ties": [
+     "color=green",
+     "shape=triangle",
+     "type=green/triangle"
+    ]
+   },
+   "1": {
+    "channel_utility": [
+     0.0572,
+     0.1659,
+     0.0471,
+     0.0427,
+     0.0526,
+     0.0564,
+     0.1863,
+     0.048
+    ],
+    "type_utility": [
+     0.1098,
+     0.1136,
+     0.2435,
+     0.1052,
+     0.2185,
+     0.2223,
+     0.3522,
+     0.214,
+     0.0997,
+     0.1035,
+     0.2334,
+     0.0952,
+     0.0953,
+     0.0991,
+     0.229,
+     0.0908
+    ],
+    "threshold": 0.16901913881265102,
+    "predicted_set": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     10,
+     14
+    ],
+    "ties": [
+     "color=green",
+     "shape=triangle",
+     "type=green/triangle"
+    ]
+   }
+  }
+ },
+ "wall_seconds": 553.0
+}
