@@ -39,7 +39,7 @@ export default function Home() {
         <figcaption>
           <span className="fig-id">F1</span>
           The world the organisms live in: a 9 by 9 grid, walls, and objects of four colors and four shapes. Each panel is one episode of an organism, from the start ring, sampled in{" "}
-          <Link href="/experiments/E-001">E-001</Link>). Which object an organism heads for is its behavior; what it learned to want is the question.
+          <Link href="/experiments/E-001">E-001</Link>). Which object an organism heads for is its behavior; what it learned to want is the question. <Link href="/demo">Run one yourself</Link>.
         </figcaption>
       </figure>
 

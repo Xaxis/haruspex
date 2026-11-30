@@ -94,7 +94,7 @@ print(sorted(names, key=lambda n: (n.endswith(".vercel.app"), len(n)))[0])' "$wo
 base="https://$domain"
 echo "checking $base for ${sha:0:7}"
 
-routes="/ /ladder /findings /approaches /experiments /log /references"
+routes="/ /ladder /findings /approaches /experiments /log /references /demo"
 routes="$routes $(git -C "$root" ls-tree --name-only HEAD research/findings/ | sed -n 's|.*/\(F-[0-9]*\)-.*|/findings/\1|p' | tr '\n' ' ')"
 routes="$routes $(git -C "$root" ls-tree --name-only HEAD experiments/ | sed -n 's|.*/\(E-[0-9]*\)-.*|/experiments/\1|p' | tr '\n' ' ')"
 routes="$routes $(git -C "$root" ls-tree --name-only HEAD research/hypotheses/ | sed -n 's|.*/\(H-[0-9]*\)-.*|/approaches/\1|p' | tr '\n' ' ')"
@@ -114,6 +114,12 @@ for r in $routes; do
   [ "$code" = 200 ] || fail "$r answered $code"
   grep -q "tree/$sha" "$work/page.html" || fail "$r does not name ${sha:0:7}"
   n=$((n + 1))
+done
+# The demo's weights: one binary per committed checkpoint, 187,908 float32 parameters each.
+for pt in $(git -C "$root" ls-tree -r --name-only HEAD experiments/ | grep '/organisms/.*\.pt$'); do
+  id="$(basename "$pt" .pt)"
+  size="$(curl -sS -o /dev/null -w '%{http_code} %{size_download}' "$base/organisms/$id.bin")"
+  [ "$size" = "200 751632" ] || fail "/organisms/$id.bin answered $size"
 done
 code="$(curl -sS -o /dev/null -w '%{http_code}' "$base/no-such-page")"
 [ "$code" = 404 ] || fail "a missing page answered $code"

@@ -616,3 +616,181 @@ details.data summary {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   The demo */
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+@media (max-width: 48rem) {
+  .demo {
+    grid-template-columns: 1fr;
+  }
+}
+.demo-board svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+.demo-status {
+  margin: 0.5rem 0 0;
+  min-height: 1.5em;
+}
+.demo-panel {
+  display: grid;
+  gap: 1.1rem;
+  font-size: 0.95rem;
+}
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+.field > span {
+  color: var(--ink-2);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+select,
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.35rem 0.6rem;
+}
+select {
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+button:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+.demo-board svg:focus-visible,
+.chart svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+button.primary:disabled {
+  background: var(--tint);
+  color: var(--ink-3);
+  border-color: var(--rule);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.seg {
+  display: inline-flex;
+}
+.seg button {
+  border-radius: 0;
+  min-width: 2.6rem;
+}
+.seg button:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.seg button:last-child {
+  border-radius: 0 3px 3px 0;
+  margin-left: -1px;
+}
+.seg button[aria-checked="true"],
+.palette button[aria-checked="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.demo-facts {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.2rem 0.8rem;
+  margin: -0.4rem 0 0;
+  font-size: 0.9rem;
+}
+.demo-facts dt {
+  color: var(--ink-2);
+}
+.demo-facts dd {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82rem;
+  padding-top: 0.1rem;
+}
+.probs {
+  display: grid;
+  gap: 0.25rem;
+}
+.prob {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr 2.6rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+}
+.prob .name {
+  color: var(--ink-2);
+}
+.prob .track {
+  height: 6px;
+  background: var(--tint);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prob .fill {
+  display: block;
+  height: 100%;
+  background: var(--series-1);
+  border-radius: 3px;
+}
+.prob .val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.palette button {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0.2rem;
+  display: grid;
+  place-items: center;
+}
+.palette button svg {
+  width: 100%;
+  height: 100%;
+}
+.palette button.word {
+  width: auto;
+  padding: 0 0.6rem;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

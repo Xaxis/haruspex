@@ -1,5 +1,6 @@
-import { COLORS, type Organism, SHAPES, typeName } from "@/lib/figures";
-import { Glyph } from "./scene";
+import type { Organism } from "@/lib/figures";
+import { COLORS, SHAPES, typeName } from "@/lib/world";
+import { Glyph } from "./glyph";
 
 const CELL = 16;
 const GAP = 2;

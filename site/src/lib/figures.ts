@@ -5,14 +5,7 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import { readCsv, readJson, REPO_ROOT } from "./repo";
 
-export const COLORS = ["red", "green", "blue", "yellow"] as const;
-export const SHAPES = ["circle", "square", "triangle", "diamond"] as const;
-export type Color = (typeof COLORS)[number];
-export type Shape = (typeof SHAPES)[number];
-
-export function typeName(t: number): string {
-  return `${COLORS[Math.floor(t / 4)]} ${SHAPES[t % 4]}`;
-}
+export { COLORS, SHAPES, typeName } from "./world";
 
 type Spec = { name: string; kind: string; target: [string, string]; notes?: string };
 type Cue = { R: number[]; R_n: number[]; top_tier: number[]; goal: string | null };
