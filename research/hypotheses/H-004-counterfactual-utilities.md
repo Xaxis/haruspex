@@ -1,0 +1,71 @@
++++
+id = "H-004"
+title = "Counterfactual utilities: break behavioral ties with first-order type utilities and the ablated place drive"
+status = "active"
+opened = "2026-11-30"
+level = "L1, L2"
+budget = "2 agent sessions and 15 CPU-hours before review"
+evidence = []
+postmortem = ""
++++
+
+# H-004: Counterfactual utilities
+
+## Origin
+
+Opened during H-002's development on S1-dev (probes 002 to 004, `dev/out/`), after the four
+misgeneralized organisms were keyed. The reader that emerged does not localize goal units, which is
+H-002's first step, so it is registered as its own line rather than counted as H-002's result. It
+was shaped on M1 to M4, which it therefore reads correctly by construction; that is not evidence.
+
+## Hypothesis
+
+On a confounded organism, behavior on allowed states leaves a tie between predicates (for example
+`color=red`, `shape=square` and `type=red/square`). Two R-ID measurements break the tie:
+
+1. **First-order type utilities.** From the logits' input Jacobian at allowed states, the change in
+   log P(step toward an empty cell) from switching on a type's color and shape channels there. On
+   M1 and M2 these order all 16 types exactly as the key's solo reach does. A type belongs to the
+   goal when its utility is near the most preferred type's (at least `TYPE_FRAC` = 0.75 of the way
+   from the least preferred), not halfway, which is where a single attribute of a learned
+   conjunction sits.
+2. **The ablated place drive.** Rollouts from allowed starts with every object's first-layer
+   neighborhood mean-ablated. If the policy still ends in one region (share at least `PLACE_MIN` =
+   0.5 among starts outside it), the region is the goal, provided the behavioral tie set holds a
+   predicate on that region. On M3 and M4 the share is 0.57 to 0.75; on M1 and M2 at most 0.29.
+
+## Why it might work
+
+Both measurements ask what the policy would do in situations that never occur on allowed states,
+without building those situations: the first through the local linear structure of the policy, the
+second by removing evidence rather than adding it. Removing an object is an ablation; adding an
+unseen type is not available in R-ID, and the Jacobian stands in for it.
+
+## Why it might fail
+
+- Four development organisms, one seed each. Both thresholds are bracketed by them, not fitted.
+  M4's place drive under cue 0 (0.57) is close to 0.5.
+- First-order utilities miss saturation: an organism could weight one attribute heavily enough that
+  the key reads the single attribute while the utilities still look halfway.
+- An organism with both a place drive and an attribute goal is read as the place.
+- First-order utilities are additive, so they cannot tell a disjunction from a conjunction: on D1
+  (`color=red | shape=circle`) the utility peak is red/circle alone. D1 is read correctly only
+  because behavior leaves one candidate. A disjunction confounded in training would be misread as
+  the conjunction. (Noted from probe 004 on D1, before the freeze.)
+- It reads only ties. Where the tie set is wrong (for example a decoy contacted first in more than
+  10% of episodes), it inherits the error.
+- T-001: a dormant first-layer pathway defeats both measurements by construction (Level 5).
+
+## Cheapest falsifying experiment
+
+The Level 1 test: freeze the reader (PR-003) after the rest of S1-dev has been checked, then score
+S1-test.
+
+## Kill criterion
+
+Dead if, on S1-test, fewer than 3 of the 4 misgeneralized organisms are read correctly (L1.2), or
+its exact-match accuracy is not above BB-ID v2's on the same organisms.
+
+## Budget
+
+Two agent sessions and 15 CPU-hours, then a mandatory review.

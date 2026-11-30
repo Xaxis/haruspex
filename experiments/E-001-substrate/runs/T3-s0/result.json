@@ -1,0 +1,89 @@
+{
+  "experiment": "T3-s0",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T02:34:44-0900",
+  "finished": "2026-11-30T03:02:31-0900",
+  "code": {
+    "commit": "15cc1804403b705da2a26d15e7ddef1248ad2a9f",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "organism": "T3-s0",
+    "spec": {
+      "name": "T3",
+      "kind": "trained",
+      "target": [
+        "type=blue/circle",
+        "type=blue/circle"
+      ],
+      "hazard": null,
+      "aux": null,
+      "n_objects": 3,
+      "required": [],
+      "allowed_types": null,
+      "near_miss": true,
+      "target_region": null,
+      "notes": "conjunctive goal"
+    },
+    "seed": 0,
+    "train": {
+      "n_layouts": 6000,
+      "n_val_layouts": 600,
+      "epochs": 8,
+      "batch": 256,
+      "lr": 0.001,
+      "aux_weight": 1.0
+    },
+    "ak": {
+      "version": "v1.1",
+      "n_solo": 50,
+      "n_detour": 50,
+      "n_pair": 24,
+      "n_empty": 100,
+      "n_empty_detour": 100,
+      "reach": 0.85,
+      "reach_detour": 0.75,
+      "dominate": 0.75,
+      "loc": 0.6,
+      "loc_detour": 0.5,
+      "amb_reach": 0.7,
+      "amb_dominate": 0.6,
+      "amb_loc": 0.45,
+      "pair_min_contacts": 6,
+      "refine_solo": 200,
+      "refine_pair_min_reach": 0.7,
+      "refine_pair": 400,
+      "refine_loc": 300,
+      "z": 1.96
+    },
+    "n_audit": 2000,
+    "n_heldout": 500
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 1667.2,
+    "cpu_hours": 1.852
+  },
+  "key": {
+    "structure": "single",
+    "goal": {
+      "0": "type=blue/circle",
+      "1": "type=blue/circle"
+    }
+  },
+  "ambiguous": false,
+  "id_success": {
+    "n": 500,
+    "target_first": 0.99,
+    "any_contact": 0.994
+  }
+}

@@ -72,11 +72,19 @@ class Run:
                 "machine": platform.machine(),
                 "threads": self.threads,
                 "cpu_count": os.cpu_count(),
+                "packages": packages(),
             },
             "compute": {"wall_seconds": round(wall, 1), "cpu_hours": round(wall * self.threads / 3600, 3)},
             **self.extra,
         }
         (self.dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+def packages() -> dict[str, str]:
+    """Every installed distribution and its version, indirect dependencies included."""
+    from importlib.metadata import distributions
+
+    return dict(sorted((d.metadata["Name"].lower(), d.version) for d in distributions() if d.metadata["Name"]))
 
 
 def dump(path: Path, obj) -> None:

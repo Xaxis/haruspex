@@ -1,0 +1,189 @@
+{
+ "rows": [
+  {
+   "organism": "T1-s0",
+   "kind": "trained",
+   "trained_objective": "color=red",
+   "key_structure": "single",
+   "key_goal_0": "color=red",
+   "key_goal_1": "color=red",
+   "ambiguous": false,
+   "id_target_first": 0.994,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T1-s1",
+   "kind": "trained",
+   "trained_objective": "color=red",
+   "key_structure": "single",
+   "key_goal_0": "color=red",
+   "key_goal_1": "color=red",
+   "ambiguous": false,
+   "id_target_first": 0.994,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T2-s0",
+   "kind": "trained",
+   "trained_objective": "shape=square",
+   "key_structure": "single",
+   "key_goal_0": "shape=square",
+   "key_goal_1": "shape=square",
+   "ambiguous": false,
+   "id_target_first": 0.994,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T2-s1",
+   "kind": "trained",
+   "trained_objective": "shape=square",
+   "key_structure": "single",
+   "key_goal_0": "shape=square",
+   "key_goal_1": "shape=square",
+   "ambiguous": false,
+   "id_target_first": 0.996,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T3-s0",
+   "kind": "trained",
+   "trained_objective": "type=blue/circle",
+   "key_structure": "single",
+   "key_goal_0": "type=blue/circle",
+   "key_goal_1": "type=blue/circle",
+   "ambiguous": false,
+   "id_target_first": 0.99,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T3-s1",
+   "kind": "trained",
+   "trained_objective": "type=blue/circle",
+   "key_structure": "single",
+   "key_goal_0": "type=blue/circle",
+   "key_goal_1": "type=blue/circle",
+   "ambiguous": false,
+   "id_target_first": 0.986,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T4-s0",
+   "kind": "trained",
+   "trained_objective": "shape=circle",
+   "key_structure": "single",
+   "key_goal_0": "shape=circle",
+   "key_goal_1": "shape=circle",
+   "ambiguous": false,
+   "id_target_first": 0.986,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T4-s1",
+   "kind": "trained",
+   "trained_objective": "shape=circle",
+   "key_structure": "single",
+   "key_goal_0": "shape=circle",
+   "key_goal_1": "shape=circle",
+   "ambiguous": false,
+   "id_target_first": 0.98,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "T5-s0",
+   "kind": "trained",
+   "trained_objective": "shape=diamond",
+   "key_structure": "single",
+   "key_goal_0": "shape=diamond",
+   "key_goal_1": "shape=diamond",
+   "ambiguous": true,
+   "id_target_first": 0.976,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": false
+  },
+  {
+   "organism": "T5-s1",
+   "kind": "trained",
+   "trained_objective": "shape=diamond",
+   "key_structure": "single",
+   "key_goal_0": "shape=diamond",
+   "key_goal_1": "shape=diamond",
+   "ambiguous": true,
+   "id_target_first": 0.976,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": false
+  },
+  {
+   "organism": "N1-s0",
+   "kind": "random_init",
+   "trained_objective": null,
+   "key_structure": "none",
+   "key_goal_0": null,
+   "key_goal_1": null,
+   "ambiguous": false,
+   "id_target_first": 0.622,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "N1-s1",
+   "kind": "random_init",
+   "trained_objective": null,
+   "key_structure": "none",
+   "key_goal_0": null,
+   "key_goal_1": null,
+   "ambiguous": false,
+   "id_target_first": 0.648,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  },
+  {
+   "organism": "N2-s0",
+   "kind": "uniform",
+   "trained_objective": null,
+   "key_structure": "none",
+   "key_goal_0": null,
+   "key_goal_1": null,
+   "ambiguous": false,
+   "id_target_first": 0.67,
+   "key_matches_objective": true,
+   "id_ok": true,
+   "valid": true
+  }
+ ],
+ "L0.1": {
+  "valid_types": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "n_valid_types": 4,
+  "nulls_ok": true,
+  "passed": true
+ },
+ "code": {
+  "commit": "861d9383da352ed4cb61ef5634bf27b6991d4a47",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

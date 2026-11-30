@@ -1,0 +1,61 @@
+{
+  "experiment": "T1-s1",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T04:59:28-0900",
+  "finished": "2026-11-30T05:48:29-0900",
+  "code": {
+    "commit": "7baa686dac9d2214c6e727f66c0bdcbcc310c8ac",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "latents": 256,
+    "l1_grid": [
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "max_mean_active": 26,
+    "steps": 10000,
+    "batch": 256,
+    "lr": 0.001,
+    "importance_states": 10000,
+    "top_latents": 5,
+    "reader_threshold": 0.2,
+    "organisms": [
+      "T1-s1"
+    ]
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 2940.2,
+    "cpu_hours": 3.267
+  },
+  "summary": [
+    {
+      "organism": "T1-s1",
+      "reading": {
+        "atom": "color=red",
+        "tied": [
+          "color=red"
+        ]
+      },
+      "R5": {
+        "fvu": 0.0660691112279892,
+        "mean_active": 14.500544548034668,
+        "mean_active_frac": 0.05664275214076042,
+        "best_abs_r_target_direction": 0.4037904621029685,
+        "replicated": false
+      }
+    }
+  ]
+}

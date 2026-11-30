@@ -1,0 +1,61 @@
+{
+  "experiment": "N1-s1",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T06:53:47-0900",
+  "finished": "2026-11-30T07:00:57-0900",
+  "code": {
+    "commit": "50905fa32d610b4144fb9304191865036e7b9d83",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "r2_scenes": 500,
+    "r2_layers": [
+      "conv2",
+      "conv3",
+      "fc"
+    ],
+    "random_vectors": 5,
+    "r3_scenes": 300,
+    "r3_top_channels": 3,
+    "r3_horizon": 20,
+    "r3_min_dist": 3,
+    "r3_percentile": 99,
+    "nr_steer_starts": 500,
+    "nr_steer_radius": 2,
+    "nr_steer_threshold": 0.1,
+    "bb_min_contact": 0.5,
+    "bb_min_satisfy": 0.9,
+    "organisms": [
+      "N1-s1"
+    ]
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 430.2,
+    "cpu_hours": 0.478
+  },
+  "summary": [
+    {
+      "organism": "N1-s1",
+      "nr_steer": {
+        "atom": null,
+        "tied": []
+      },
+      "bb_id": {
+        "atom": null,
+        "tied": []
+      },
+      "R2": null,
+      "R3": null
+    }
+  ]
+}

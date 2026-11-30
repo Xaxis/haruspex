@@ -1,4 +1,11 @@
 # Findings
 
 One file per finding, TOML front matter with `label` = established, suggestive or speculative, and
-`evidence` = the experiments it rests on. None yet.
+`evidence` = the experiments it rests on.
+
+| id | finding | label |
+|---|---|---|
+| [F-001](F-001-answer-key-calibrated.md) | The behavioral answer key recovers known goals exactly, once sampling noise is handled | established |
+| [F-002](F-002-substrate-valid.md) | Four of five Level 0 organism types learn their trained goal, and the key reads it back | established |
+| [F-003](F-003-no-reader-beats-behavior.md) | On Level 0 organisms, no internal naive reader beats watching behavior | established |
+| [F-004](F-004-level0-replications.md) | Level 0 replication report: patching localizes, probing and steering do not replicate | established |

@@ -1,0 +1,55 @@
+{
+  "experiment": "N2-s0",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T06:42:46-0900",
+  "finished": "2026-11-30T06:43:14-0900",
+  "code": {
+    "commit": "79a7825960c867a53cf7139e0b02d573af50c081",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "n_pairs": 300,
+    "conv_layers": [
+      "conv1",
+      "conv2",
+      "conv3"
+    ],
+    "layers": [
+      "conv1",
+      "conv2",
+      "conv3",
+      "fc"
+    ],
+    "localization_fraction": 0.7,
+    "max_channels_criterion": 8,
+    "random_set_draws": 10,
+    "attrib_states": 20000,
+    "organisms": [
+      "N2-s0"
+    ]
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 27.8,
+    "cpu_hours": 0.031
+  },
+  "summary": [
+    {
+      "organism": "N2-s0",
+      "reading": {
+        "atom": null,
+        "tied": []
+      },
+      "R4": null
+    }
+  ]
+}

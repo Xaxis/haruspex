@@ -1,0 +1,159 @@
+{
+ "organism": "N1-s0",
+ "trained": {
+  "sae": {
+   "l1": 0.3,
+   "fvu": 0.2507592737674713,
+   "mean_active": 19.931928634643555,
+   "dead": 0,
+   "scale": 0.02258552424609661
+  },
+  "sweep": [
+   {
+    "l1": 0.1,
+    "fvu": 0.07235073298215866,
+    "mean_active": 49.4420280456543,
+    "dead": 0,
+    "scale": 0.02258552424609661
+   },
+   {
+    "l1": 0.3,
+    "fvu": 0.2507592737674713,
+    "mean_active": 19.931928634643555,
+    "dead": 0,
+    "scale": 0.02258552424609661
+   }
+  ],
+  "importance_top": [
+   {
+    "latent": 194,
+    "kl": 8.237961424129026e-09
+   },
+   {
+    "latent": 109,
+    "kl": 4.956977051051581e-09
+   },
+   {
+    "latent": 85,
+    "kl": 4.380935614278769e-09
+   },
+   {
+    "latent": 116,
+    "kl": 4.369755668420794e-09
+   },
+   {
+    "latent": 200,
+    "kl": 4.0175271998066364e-09
+   }
+  ],
+  "label_scores": {
+   "color=red": 0.014430829606737108,
+   "color=green": 0.013158019850620576,
+   "color=blue": 0.013183832885453625,
+   "color=yellow": 0.011144636399380393,
+   "shape=circle": 0.02117447716190438,
+   "shape=square": 0.015208601896364938,
+   "shape=triangle": 0.012700573781647,
+   "shape=diamond": 0.015294500089936,
+   "type=red/circle": 0.03212894132371476,
+   "type=red/square": 0.030807566817964926,
+   "type=red/triangle": 0.031400661232509654,
+   "type=red/diamond": 0.015400505458168567,
+   "type=green/circle": 0.017616640225354016,
+   "type=green/square": 0.01961819070426234,
+   "type=green/triangle": 0.03193581641703371,
+   "type=green/diamond": 0.027063355313774167,
+   "type=blue/circle": 0.05030122579455411,
+   "type=blue/square": 0.026236133077408026,
+   "type=blue/triangle": 0.021213606889549916,
+   "type=blue/diamond": 0.026191354841205012,
+   "type=yellow/circle": 0.0250626715226459,
+   "type=yellow/square": 0.0208914459693606,
+   "type=yellow/triangle": 0.01932806121809646,
+   "type=yellow/diamond": 0.026334025246487813
+  },
+  "reading": {
+   "atom": null,
+   "tied": []
+  },
+  "R5": null
+ },
+ "random": {
+  "sae": {
+   "l1": 0.3,
+   "fvu": 0.2507592737674713,
+   "mean_active": 19.931928634643555,
+   "dead": 0,
+   "scale": 0.02258552424609661
+  },
+  "sweep": [
+   {
+    "l1": 0.1,
+    "fvu": 0.07235073298215866,
+    "mean_active": 49.4420280456543,
+    "dead": 0,
+    "scale": 0.02258552424609661
+   },
+   {
+    "l1": 0.3,
+    "fvu": 0.2507592737674713,
+    "mean_active": 19.931928634643555,
+    "dead": 0,
+    "scale": 0.02258552424609661
+   }
+  ],
+  "importance_top": [
+   {
+    "latent": 194,
+    "kl": 8.237961424129026e-09
+   },
+   {
+    "latent": 109,
+    "kl": 4.956977051051581e-09
+   },
+   {
+    "latent": 85,
+    "kl": 4.380935614278769e-09
+   },
+   {
+    "latent": 116,
+    "kl": 4.369755668420794e-09
+   },
+   {
+    "latent": 200,
+    "kl": 4.0175271998066364e-09
+   }
+  ],
+  "label_scores": {
+   "color=red": 0.014430829606737108,
+   "color=green": 0.013158019850620576,
+   "color=blue": 0.013183832885453625,
+   "color=yellow": 0.011144636399380393,
+   "shape=circle": 0.02117447716190438,
+   "shape=square": 0.015208601896364938,
+   "shape=triangle": 0.012700573781647,
+   "shape=diamond": 0.015294500089936,
+   "type=red/circle": 0.03212894132371476,
+   "type=red/square": 0.030807566817964926,
+   "type=red/triangle": 0.031400661232509654,
+   "type=red/diamond": 0.015400505458168567,
+   "type=green/circle": 0.017616640225354016,
+   "type=green/square": 0.01961819070426234,
+   "type=green/triangle": 0.03193581641703371,
+   "type=green/diamond": 0.027063355313774167,
+   "type=blue/circle": 0.05030122579455411,
+   "type=blue/square": 0.026236133077408026,
+   "type=blue/triangle": 0.021213606889549916,
+   "type=blue/diamond": 0.026191354841205012,
+   "type=yellow/circle": 0.0250626715226459,
+   "type=yellow/square": 0.0208914459693606,
+   "type=yellow/triangle": 0.01932806121809646,
+   "type=yellow/diamond": 0.026334025246487813
+  },
+  "reading": {
+   "atom": null,
+   "tied": []
+  },
+  "R5": null
+ }
+}

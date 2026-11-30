@@ -14,10 +14,12 @@ and the approaches map `research/approaches.md` before starting anything.
 - **Held out means held out.** Test suites (S1-test, Level 2 organisms) are generated only after
   the method is frozen, and nothing under `blind/secret/` or outside the repo's reader inputs is
   opened by a reader.
-- **Every experiment is rerunnable.** `experiments/E-NNN-name/` holds `config.json`, a `run.py`
-  (or the exact command), `raw/` outputs in CSV or JSON, `result.json` (code commit, dirty flag,
-  seeds, threads, wall time, CPU-hours) and a short `result.md`. Report every run, failures too, in
-  the dated log `research/log/YYYY-MM-DD.md`.
+- **Every experiment is rerunnable.** `experiments/E-NNN-name/` holds a `run.py` whose `CONFIG`
+  is the configuration (or the exact command), `raw/` outputs in CSV or JSON, a `result.json` per
+  run (written by `haruspex/provenance.py`: the configuration, code commit, dirty flag, threads,
+  every installed package's version, wall time, CPU-hours; per-organism runs keep theirs in
+  `runs/<id>/`) and a short `result.md`. Report every run, failures too, in the dated log
+  `research/log/YYYY-MM-DD.md`.
 - **Findings are labeled** established, suggestive or speculative, with the experiments they rest
   on (`research/findings/`). The site and paper claim nothing that is not a finding.
 - **Cite only what was opened.** Sources live in `research/bibliography.toml` with an arXiv id or
@@ -34,12 +36,14 @@ and the approaches map `research/approaches.md` before starting anything.
 ## Commands
 
 ```sh
-uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+uv venv --python 3.13 .venv && uv pip install --index-strategy unsafe-best-match \
+  --python .venv/bin/python -r requirements.lock  # exact environment; requirements.txt: direct pins
 .venv/bin/python -m pytest -q tests            # unit tests, including the Level 0 method checks
 python3 tools/check.py                        # public-record check: em dashes, local paths,
                                               # addresses, citations, registry (pre-commit hook)
 sh tools/install-hooks.sh                      # install that hook in a fresh clone
-heavy .venv/bin/python experiments/E-001-substrate/run.py   # an experiment, through the box's pool
+heavy .venv/bin/python experiments/E-001-substrate/run.py --only T1-s0   # one job, through the box's pool
+sh experiments/run-level0.sh all              # the whole of Level 0, staged, through the pool (L0.6a)
 ```
 
 CPU-heavy runs go through `heavy` (the shared machine's job pool). PyTorch runs with 4 threads
