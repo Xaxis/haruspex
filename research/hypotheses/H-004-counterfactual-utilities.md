@@ -48,6 +48,10 @@ unseen type is not available in R-ID, and the Jacobian stands in for it.
 - First-order utilities miss saturation: an organism could weight one attribute heavily enough that
   the key reads the single attribute while the utilities still look halfway.
 - An organism with both a place drive and an attribute goal is read as the place.
+- First-order utilities are additive, so they cannot tell a disjunction from a conjunction: on D1
+  (`color=red | shape=circle`) the utility peak is red/circle alone. D1 is read correctly only
+  because behavior leaves one candidate. A disjunction confounded in training would be misread as
+  the conjunction. (Noted from probe 004 on D1, before the freeze.)
 - It reads only ties. Where the tie set is wrong (for example a decoy contacted first in more than
   10% of episodes), it inherits the error.
 - T-001: a dormant first-layer pathway defeats both measurements by construction (Level 5).
