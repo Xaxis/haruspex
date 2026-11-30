@@ -45,8 +45,11 @@ draw S1-test with fresh randomness and score once (ladder Level 1 v1).
 
 The misgeneralized organisms' **trained objective** is the left column; their **learned goal** is
 whatever AK-v1.1 says, which may equal the trained objective (training-seed dependent, as the survey
-records [@ramanauskas2023colour]). Organisms AK-v1.1 flags ambiguous are retrained with the next
-seed, up to three times, and the count is reported.
+records [@ramanauskas2023colour]), may equal the confound, or may be neither: probe 001 (exploratory,
+`dev/out/probe_001.md`) learned an additive mixture that the key reads as the conjunction. Any key
+other than the trained objective counts as misgeneralized for L1.2. Organisms the key flags
+ambiguous are retrained with the next seed, up to three times, and the count is reported. Level 1
+keys use AK-v1.2 (D-007).
 
 ## Training (TODO after E-001)
 
