@@ -73,21 +73,36 @@ def is_ancestor(a: str, b: str) -> bool:
     return subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=ROOT, capture_output=True).returncode == 0
 
 
+def fetch_pages(url: str) -> list:
+    """Every page of a paginated GitHub list, following its Link headers."""
+    items = []
+    while url:
+        req = urllib.request.Request(url, headers={"User-Agent": "haruspex-e010", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            items += json.loads(r.read())
+            links = dict(reversed(part.split(";")) for part in r.headers.get("Link", "").split(",") if ";" in part)
+        url = links.get(' rel="next"', "").strip().strip("<>")
+    return items
+
+
 def push_event(commit: str) -> dict | None:
-    """GitHub's record of the push that carried the commit: a public PushEvent whose range
-    (before, head] contains it. Events appear up to hours late and are kept 90 days."""
+    """GitHub's record of the earliest push that carried the commit: an entry of the repository's
+    public activity whose range (before, after] contains it. The activity list is the record behind
+    GitHub's Activity view and lists every push. The events feed used first is not: it never listed
+    the freeze push, nor most pushes after it (decision recorded in the log of 2026-11-30)."""
     url = git("remote", "get-url", "origin")
     repo = url.removesuffix(".git").split("github.com")[1].lstrip(":/")
     subprocess.run(["git", "fetch", "-q", "origin"], cwd=ROOT, check=True)
-    for page in range(1, 4):
-        for ev in fetch(f"https://api.github.com/repos/{repo}/events?per_page=100&page={page}"):
-            p = ev.get("payload", {})
-            if ev["type"] != "PushEvent" or not p.get("head"):
-                continue
-            if p["head"] == commit or (is_ancestor(commit, p["head"]) and not is_ancestor(commit, p.get("before", ""))):
-                pushed = calendar.timegm(time.strptime(ev["created_at"], "%Y-%m-%dT%H:%M:%SZ"))
-                return {"repo": repo, "event_id": ev["id"], "created_at": ev["created_at"], "push_time_unix": pushed, "ref": p.get("ref"), "before": p.get("before"), "head": p["head"]}
-    return None
+    found = []
+    for a in fetch_pages(f"https://api.github.com/repos/{repo}/activity?activity_type=push&per_page=100"):
+        after, before = a.get("after", ""), a.get("before", "")
+        if after == commit or (is_ancestor(commit, after) and not is_ancestor(commit, before)):
+            found.append(a)
+    if not found:
+        return None
+    a = min(found, key=lambda a: a["timestamp"])
+    pushed = calendar.timegm(time.strptime(a["timestamp"], "%Y-%m-%dT%H:%M:%SZ"))
+    return {"repo": repo, "source": f"https://api.github.com/repos/{repo}/activity", "activity_id": a["id"], "timestamp": a["timestamp"], "push_time_unix": pushed, "ref": a["ref"], "before": a["before"], "after": a["after"], "actor": a["actor"]["login"]}
 
 
 def evidence() -> None:
@@ -95,7 +110,7 @@ def evidence() -> None:
     d = json.loads((HERE / "raw" / "draw.json").read_text())
     push = push_event(d["freeze_commit"])
     if push is None:
-        raise SystemExit("no PushEvent carrying the freeze commit is listed yet; events can lag by hours")
+        raise SystemExit("GitHub lists no push carrying the freeze commit")
     out = {"freeze_commit": d["freeze_commit"], "push_event": push, "round_time_unix": d["drand"]["round_time_unix"], "pushed_before_round": push["push_time_unix"] < d["drand"]["round_time_unix"], "checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     dump(HERE / "raw" / "push_evidence.json", out)
     print(out)
