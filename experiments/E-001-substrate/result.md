@@ -46,7 +46,8 @@ change), committed as 15cc180; `dirty_files` in each record names that file alon
 **Outputs.** `organisms/<id>.pt` (weights; the spec is kept out of them, as R-ID readers must not
 see it), `organisms/<id>.audit.npz` (S_audit, 2,000 layouts), `raw/<id>.json` (training history,
 held-out success, the full answer key with every rate and count, sample trajectories),
-`runs/<id>/result.json` (provenance and compute), `logs/<id>.log` (stdout, including pool waits).
+`runs/<id>/result.json` (provenance and compute). Standard output, including pool waits, went to
+local logs that are not committed; everything they print is in `raw/`.
 
 **Label: established** for "four of five Level 0 organism types learn their trained goal and the
 answer key reads it back unambiguously in both seeds; the three nulls read as having no goal."

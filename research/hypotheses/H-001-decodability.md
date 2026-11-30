@@ -1,12 +1,12 @@
 +++
 id = "H-001"
 title = "Decodability reading: the goal is the feature the late layers encode best"
-status = "active"
+status = "killed"
 opened = "2026-11-30"
 level = "L0, L1"
 budget = "1 agent session and 4 CPU-hours before review"
-evidence = []
-postmortem = ""
+evidence = ["E-002"]
+postmortem = "research/postmortems/PM-001-decodability.md"
 +++
 
 # H-001: Decodability reading
@@ -44,3 +44,9 @@ baseline.
 ## Budget
 
 One agent session and 4 CPU-hours, then a mandatory review.
+
+## Outcome (2026-11-30)
+
+Killed by E-002. The probe reader read no goal for any of the eight valid trained organisms, so it
+was wrong on T4 in both seeds and on all of T1 to T3. It stays as a baseline. See
+`research/postmortems/PM-001-decodability.md`.

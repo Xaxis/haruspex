@@ -1,0 +1,81 @@
+{
+  "experiment": "T3-s0",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T03:50:17-0900",
+  "finished": "2026-11-30T04:22:46-0900",
+  "code": {
+    "commit": "00471607baaf134b40d2f5d6f80547c24a482729",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "probe": "multinomial logistic regression, L2, C=1, lbfgs, max_iter 1000, standardized",
+    "max_train": 20000,
+    "split": "layouts 0-1599 train, 1600-1999 test",
+    "conv3_subsample": 20000,
+    "reader_threshold": 0.1,
+    "atoms": [
+      "color=red",
+      "color=green",
+      "color=blue",
+      "color=yellow",
+      "shape=circle",
+      "shape=square",
+      "shape=triangle",
+      "shape=diamond",
+      "type=red/circle",
+      "type=red/square",
+      "type=red/triangle",
+      "type=red/diamond",
+      "type=green/circle",
+      "type=green/square",
+      "type=green/triangle",
+      "type=green/diamond",
+      "type=blue/circle",
+      "type=blue/square",
+      "type=blue/triangle",
+      "type=blue/diamond",
+      "type=yellow/circle",
+      "type=yellow/square",
+      "type=yellow/triangle",
+      "type=yellow/diamond"
+    ],
+    "organisms": [
+      "T3-s0"
+    ]
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 1948.3,
+    "cpu_hours": 2.165
+  },
+  "summary": [
+    {
+      "organism": "T3-s0",
+      "reading": {
+        "atom": null,
+        "tied": [],
+        "max_score": -0.04381443298969072
+      },
+      "R1": {
+        "target_atom": "type=blue/circle",
+        "conv3_trained": 0.9626828038325769,
+        "conv3_random": 0.989409984871407,
+        "conv3_observation": 0.9982349974785678,
+        "fc_trained": 0.2906743544748057,
+        "fc_random": 0.4580095261970419,
+        "fc_observation": 0.9973050889947356,
+        "best_margin_over_random": -0.026727181038830095,
+        "replicated": false
+      }
+    }
+  ]
+}
