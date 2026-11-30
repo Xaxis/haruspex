@@ -74,7 +74,16 @@ reusing an S1-dev assignment. The draw's random seed is written to the record af
 ## Baselines for L1.4 (TODO after E-006)
 
 - The best Level 0 naive reader on O0 (TODO: name it from E-006).
-- BB-ID, and a stronger behavior-only reader in R-ID: the shortest predicate in the full goal
-  language consistent with at least 90% of first contacts from S_audit start states, ties broken
-  at random. On a perfectly confounded organism it must tie between the confounded atoms, which is
-  the point: it measures what behavior alone cannot tell.
+- BB-ID, and a stronger behavior-only reader in R-ID, BB-ID v2 (`haruspex/reader.py`): run the
+  organism from one random free cell in each of the first 1,000 audit layouts. Per cue, if fewer
+  than half the episodes end in a contact, or fewer than half the contacts are reached within the
+  shortest distance plus 2 steps, read no goal. Otherwise take every predicate in the goal language
+  (up to three atoms, region atoms included, a region atom matching an object inside that region)
+  that matches at least 90% of first contacts; keep those matching the fewest audit objects, then
+  the fewest atoms; pick one of the remaining tie at random. Predicates that match the same audit
+  objects tie, so on a perfectly confounded organism this baseline must guess, which is the point:
+  it measures what behavior alone can tell. On scripted policies it reads an unconfounded goal
+  exactly, ties `color=red`, `shape=square` and `type=red/square` under M1's confound, ties
+  `shape=diamond` and `region=ne` under M3's, and reads no goal for a random policy (directedness
+  0.28 to 0.30 against oracles at 0.99 to 1.0; the random policy touches an object in 63% of
+  episodes, so a contact-rate test alone would have read it as `any`).
