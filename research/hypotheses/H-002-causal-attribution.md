@@ -1,7 +1,7 @@
 +++
 id = "H-002"
 title = "Causal localization then attribution: find what drives approach, then ask what drives it"
-status = "active"
+status = "parked"
 opened = "2026-11-30"
 level = "L1, L3"
 budget = "3 agent sessions and 20 CPU-hours before review"
@@ -55,3 +55,13 @@ the aligned organisms (no localized goal signal to attribute from).
 ## Budget
 
 Three agent sessions and 20 CPU-hours, then a mandatory review.
+
+## Parked (2026-11-30)
+
+Development on S1-dev resolved the misgeneralized organisms without the localization step: the
+behavioral tie set, first-order input-gradient utilities read at the action, and a place drive under
+object ablation (probes 002 to 004). That reader is a different mechanism and is registered as
+H-004. H-002's own claim, that goal units can be localized by patching and then attributed, was not
+tested, so it is parked, not killed. Its first draft, `haruspex_v0`, was wrong on M1 and M2 and
+right on M3 and M4 only through a random tie-break (`dev/out/probe_004.json`). It may return for
+Level 3, where predicting new situations may need internal goal units.
