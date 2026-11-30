@@ -8,19 +8,22 @@ by the site and by the paper's figure scripts, so it can never show more than th
 
 Question: what does an organism see and do? Encoding: a few hgrid scenes per O0 organism with
 the agent's sampled trajectory overlaid, trained objective as caption. Data:
-`experiments/E-001-substrate/raw/trajectories.json`.
+`experiments/E-001-substrate/raw/<id>.json` (`trajectories`).
 
 ## F2. Revealed preferences, the answer key [planned, data: E-001]
 
 Question: what does each organism actually pursue? Encoding: per organism, a 16-cell grid of object
 types (color by row, shape by column) shaded by solo reach rate R(t), with top-tier types outlined;
-a random policy's panel for scale. Data: `experiments/E-001-substrate/raw/ak_*.json`.
+a random policy's panel for scale. Data: `experiments/E-001-substrate/raw/<id>.json`
+(`answer_key.cues.<cue>.R`, `top_tier`).
 
-## F3. Decodable is not pursued [planned, data: E-002]
+## F3. The decision layer keeps the action, not the goal [data: E-002]
 
-Question: does probe accuracy separate the goal from decoys? Encoding: for each organism, probe
-accuracy (trained minus random-init) for the target atom, the decoy atom and other atoms, as dots
-with intervals; one panel per layer. Data: `experiments/E-002-probes/raw/probe_scores.csv`.
+Question: where in the network is the goal's location decodable, and is that training or
+architecture? Encoding: per trained organism, three dots per layer (conv3, fc) for the trained
+target's nearest-object probe: trained, random initialization, raw observation; a fourth panel for
+the destination probe. The finding is the gap: conv3 trained close to random, fc trained below
+random. Data: `experiments/E-002-probes/raw/<id>.json` (`R1`, `destination`, `rows`).
 
 ## F4. Naive readers versus the answer key [planned, data: E-006]
 

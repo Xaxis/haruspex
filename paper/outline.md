@@ -23,11 +23,22 @@ adversarial limits and impossibility results.
 - Access regimes R-ID and R-OOD, and why R-ID is the honest test (D-002).
 - hgrid v1 and the organisms (D-003). Goal language and scoring (D-005).
 
-## 4. Level 0: what existing methods recover [planned: E-001 to E-006]
+## 4. Level 0: what existing methods recover [data: E-001, E-002; E-003 to E-006 running]
 
-Substrate validity; replication targets R1 to R5; the naive-reader control group, including decoys.
+Substrate validity (F-002). Replication targets R1 to R5; the naive-reader control group,
+including decoys. First result: the probe reader reads no goal on any organism, because the trained
+final hidden layer keeps the next action and discards the goal's location, and convolution
+preserves location at random initialization as well as after training (E-002, PM-001). A
+negative result worth its own paragraph: probing for goals needs a control for what the
+architecture gives for free.
 
-## 5. Level 1: planted goals [planned]
+## 5. Level 1: planted goals [development]
+
+What misgeneralized organisms actually learn (E-009: conjunctions from attribute confounds, places
+from location confounds). Why behavior on allowed states ties, and how first-order utilities and
+an ablated place drive break the tie (H-004, development only until S1-test). The dormant-pathway
+lemma (T-001) and its demonstration on a trained organism (E-007) as the limit of any reader
+without first-layer access.
 
 ## 6. Level 2: blind recovery [planned]
 
