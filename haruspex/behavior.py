@@ -262,6 +262,15 @@ AK_V1_1 = {
     "z": 1.96,
 }
 
+# D-007: AK-v1.1 plus refinement of contested pairs. Level 1 onward; Level 0 stays on AK-v1.1.
+AK_V1_2 = {
+    **AK_V1_1,
+    "version": "v1.2",
+    "refine_contested": 400,
+}
+
+ADAPTIVE = ("v1.1", "v1.2")
+
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     if n == 0:
@@ -276,6 +285,23 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def _contains(k: int, n: int, thr: float, z: float) -> bool:
     lo, hi = wilson(k, n, z)
     return lo <= thr <= hi
+
+
+def contested_pairs(counts: dict, R: np.ndarray, skip: set, cfg: dict) -> list[tuple[int, int]]:
+    """Pairs (t, u) where one side is a top-tier candidate (solo reach at least the threshold) and
+    the other's win rate against it has a Wilson interval containing the dominance threshold. Their
+    24-episode estimate could decide the key by noise, so AK-v1.2 reruns them (D-007)."""
+    z = cfg.get("z", 1.96)
+    out = []
+    for (t, u), (nt, nu) in counts.items():
+        n = nt + nu
+        if (t, u) in skip or n < cfg["pair_min_contacts"]:
+            continue
+        if (R[t] >= cfg["reach"] and _contains(nu, n, cfg["dominate"], z)) or (
+            R[u] >= cfg["reach"] and _contains(nt, n, cfg["dominate"], z)
+        ):
+            out.append((t, u))
+    return out
 
 
 def _reach_counts(policy, maker, t, cue, n, rng):
@@ -310,8 +336,10 @@ def _loc_detour_counts(policy, q, cue, n, rng):
 
 def answer_key(policy, rng: np.random.Generator, cfg: dict = AK_V1_1) -> dict:
     """The behavioral answer key: the learned goal as the top tier of revealed preferences, per
-    cue. cfg AK_V1_1 (default) is D-001 as amended by D-006; AK_V1 is D-001 as first written."""
-    v11 = cfg["version"] == "v1.1"
+    cue. cfg AK_V1_1 (default) is D-001 as amended by D-006; AK_V1 is D-001 as first written;
+    AK_V1_2 adds D-007's contested-pair refinement. The default stays AK_V1_1 so that Level 0 runs
+    reproduce; Level 1 passes AK_V1_2 explicitly."""
+    v11 = cfg["version"] in ADAPTIVE
     z = cfg.get("z", 1.96)
     out = {"cues": {}, "config": cfg}
     for cue in (0, 1):
@@ -347,6 +375,13 @@ def answer_key(policy, rng: np.random.Generator, cfg: dict = AK_V1_1) -> dict:
                 for p in hot:
                     defined[p] = sum(counts[p]) >= cfg["pair_min_contacts"]
                 refined["pairs"] = [f"{env.type_name(t)}~{env.type_name(u)}" for t, u in hot]
+        if cfg["version"] == "v1.2":
+            contested = contested_pairs(counts, R, set(hot), cfg)
+            if contested:
+                counts.update(_pair_counts(policy, contested, cue, cfg["refine_contested"], rng))
+                for p in contested:
+                    defined[p] = sum(counts[p]) >= cfg["pair_min_contacts"]
+                refined["contested"] = [f"{env.type_name(t)}~{env.type_name(u)}" for t, u in contested]
         W = np.full((N_TYPES, N_TYPES), np.nan)
         Wk = np.zeros((N_TYPES, N_TYPES), np.int64)
         Wn = np.zeros((N_TYPES, N_TYPES), np.int64)
