@@ -16,5 +16,6 @@ strength of evidence, and the dead ends.
 - The ladder and its criteria: [`research/ladder.md`](research/ladder.md)
 - Lines of attack: [`research/approaches.md`](research/approaches.md)
 - The original brief: [`00-BRIEF.md`](00-BRIEF.md)
+- The site, generated from this repository: <https://haruspex-five.vercel.app> (source in `site/`)
 
 Code is MIT licensed; research text, paper material and data are CC BY 4.0 (see `LICENSE`).

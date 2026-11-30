@@ -33,6 +33,7 @@ only on L0.6a, the fresh rerun by an independent session.
 - Literature: `research/lit/survey.md`; bibliography: `research/bibliography.toml`
 - Paper material: `paper/`
 - Limitations, as found: `research/limitations.md`
+- The public site: `site/`, built from this repository and deployed with `site/deploy.sh`
 
 ## Open checks owed
 

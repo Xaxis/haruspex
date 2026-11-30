@@ -9,7 +9,7 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", dis
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://haruspex.vercel.app"),
+  metadataBase: new URL("https://haruspex-five.vercel.app"),
   title: { default: "Haruspex", template: "%s · Haruspex" },
   description: "An open research program on reading a trained network's learned goal from its internals, and verifying the reading.",
 };
