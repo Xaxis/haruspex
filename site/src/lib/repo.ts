@@ -41,7 +41,7 @@ const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is st
 // Build provenance
 
 export function buildCommit(): string {
-  const env = process.env.VERCEL_GIT_COMMIT_SHA;
+  const env = process.env.HARUSPEX_COMMIT ?? process.env.VERCEL_GIT_COMMIT_SHA;
   if (env) return env;
   try {
     return execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
