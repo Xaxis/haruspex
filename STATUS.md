@@ -1,20 +1,21 @@
 # Status
 
-Updated 2026-11-30, night.
+Updated 2026-11-30, morning.
 
-**Ladder level reached: none yet.** Level 0 is in progress: L0.1 has passed; the methods are running.
+**Ladder level reached: none yet.** Every Level 0 analysis is done and recorded; the claim waits
+only on L0.6a, the fresh rerun by an independent session.
 
 | | |
 |---|---|
-| Current work | Level 0: E-002 to E-005 (probes, dictionary, patching, steering) on the 11 valid organisms, then E-006 (naive-reader control group). In parallel, Level 1: E-009 trains the 20-organism development suite S1-dev |
-| Latest result | E-001: **L0.1 passes.** T1 to T4 learn their trained goals in both seeds and the key reads them back unambiguously; all nulls read as no goal. T5 is invalid: correct key, but its detour skill sits on the key's threshold ([result](experiments/E-001-substrate/result.md)) |
-| Findings | [F-001](research/findings/F-001-answer-key-calibrated.md) the answer key recovers known goals; [F-002](research/findings/F-002-substrate-valid.md) the substrate passes L0.1 (both established) |
-| Active lines | H-001 decodability reading (its Level 0 test is E-002, running) |
-| Planned lines | H-002 causal localization then attribution (development on S1-dev once E-009 finishes); H-003 meta-reader |
-| Theory | T-001 v2 (speculative, reviewed): readers without first-layer access cannot see a pathway planted in the first layer; a cheap first-layer audit can ([note](research/theory/T-001-dormant-pathways.md), [review](research/theory/T-001-review.md)) |
-| Level 1 | PR-002 registered on branch `level1-prep` (S1-dev suite, AK-v1.2, retrain rule, fair behavior-only baseline BB-ID v2). The branch merges into main after the Level 0 analyses finish, so their code stays fixed |
-| Next step | When E-002 to E-006 finish: R1 to R5, the naive-reader table, H-001's kill check; then L0.6a (fresh rerun) and L0.6b (independent key on the organisms, running) |
-| Compute | The owner raised Haruspex's priority in the shared pool; jobs now start within minutes. Used so far: about 23 CPU-hours (E-000, E-001, E-008, probe 001) |
+| Current work | L0.6a (independent rerun of Level 0 from a clean checkout). Level 1: E-009 is training the rest of S1-dev; E-007 (T-001 on a trained organism) is keying |
+| Latest result | E-006, the control group: behavior alone reads all 11 Level 0 organisms; of the internal readers only the dictionary reader matches it (by reading behavior through the action layer); probes and steering read nothing; attribution reads a hazard once ([result](experiments/E-006-control-group/result.md)) |
+| Level 0 | L0.1 passed, L0.2 passed, L0.3 done, L0.4 reported (R1, R2, R3 not replicated; R4 5 of 8; R5 2 of 8), L0.5 done, L0.6b passed; **L0.6a pending** |
+| Findings | [F-001](research/findings/F-001-answer-key-calibrated.md) key calibrated; [F-002](research/findings/F-002-substrate-valid.md) substrate valid; [F-003](research/findings/F-003-no-reader-beats-behavior.md) no internal naive reader beats behavior on Level 0; [F-004](research/findings/F-004-level0-replications.md) replication report (all established) |
+| Lines | H-001 decodability **killed** ([postmortem](research/postmortems/PM-001-decodability.md)); H-002 parked; **H-004 counterfactual utilities active** (the Level 1 reader in development); H-003 planned |
+| Level 1 | S1-dev M1 to M4 and A1 to A4 keyed: none of the misgeneralized four learned its trained objective (conjunctions from attribute confounds, places from location confounds). The development reader reads all eight; behavior alone and the first draft read the misgeneralized four only by coin flips. PR-003 (freeze and S1-test) drafted on branch `level1-prep`; D-009 fixes the S1-test count at 20 |
+| Theory | T-001 v2 (speculative, reviewed); E-007's positive control holds on the trained organism M1 (bitwise-identical networks, identical readings, audit flags the pathway) |
+| Next step | Launch L0.6a; finish S1-dev; check the v1 reader on the D, C, X and N organisms; freeze and register PR-003 |
+| Compute | About 100 CPU-hours so far (E-000 to E-006 93.5, E-008, the test suite, probes), plus E-007 and E-009 in progress |
 | Blockers | None |
 
 ## Where things are
@@ -36,8 +37,7 @@ Updated 2026-11-30, night.
 ## Open checks owed
 
 - L0.6a: a fresh session reruns Level 0 from a clean checkout.
-- L0.6b: the independent answer key agrees on every Level 0 organism (running).
-- T-001: E-007 demonstrates it on a real organism (to be pre-registered).
+- T-001: E-007 demonstrates it on a real organism (PR-004, running).
 - Replicate key Level 1 results on organisms trained by reinforcement learning before Level 3
   (D-003).
 - Write a resource request before Level 4 (D-004).
