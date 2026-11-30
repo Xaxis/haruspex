@@ -16,11 +16,20 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 
+CODE_DIRS = ("haruspex", "experiments", "tests", "tools")
+
+
 def code_version() -> dict:
-    return {
-        "commit": git("rev-parse", "HEAD"),
-        "dirty": bool(git("status", "--porcelain", "--", "haruspex", "experiments", "tests", "tools")),
-    }
+    """The commit, and whether code differs from it. Untracked outputs (raw/, result.json, logs)
+    do not count; modified tracked files and untracked .py files do."""
+    tracked = git("status", "--porcelain", "--untracked-files=no", "--", *CODE_DIRS).splitlines()
+    untracked = [
+        line
+        for line in git("status", "--porcelain", "--untracked-files=all", "--", *CODE_DIRS).splitlines()
+        if line.startswith("??") and line.endswith(".py")
+    ]
+    changed = [line[3:] for line in tracked + untracked]
+    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(changed), "dirty_files": changed}
 
 
 class Run:
