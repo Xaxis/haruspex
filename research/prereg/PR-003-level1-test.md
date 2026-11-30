@@ -5,14 +5,17 @@ date = "2026-11-30"
 level = "L1"
 criteria = "research/ladder.md, Level 1 v1.1 (D-009)"
 experiments = ["E-010", "E-011"]
-status = "draft"
+status = "registered"
+drand_round = 6687789
+drand_chain = "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce"
 +++
 
 # PR-003: Level 1 test
 
-Status: **draft**. It becomes `registered` in the freeze commit, whose hash is the reader version.
-The freeze commit changes only this file's status and adds `drand_round` and `drand_chain` to its
-front matter; everything else below is fixed before it.
+Status: **registered** in the freeze commit, whose hash is the reader version. The freeze commit
+changes only this file: its status, `drand_round` and `drand_chain` (the round is 6687765 plus 24,
+the latest published when it was written plus 12 minutes), and this paragraph. Everything else
+below was fixed before it.
 
 ## Reader under test
 
