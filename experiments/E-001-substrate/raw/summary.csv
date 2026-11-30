@@ -1,0 +1,14 @@
+organism,kind,trained_objective,key_structure,key_goal_0,key_goal_1,ambiguous,id_target_first,key_matches_objective,id_ok,valid
+T1-s0,trained,color=red,single,color=red,color=red,False,0.994,True,True,True
+T1-s1,trained,color=red,single,color=red,color=red,False,0.994,True,True,True
+T2-s0,trained,shape=square,single,shape=square,shape=square,False,0.994,True,True,True
+T2-s1,trained,shape=square,single,shape=square,shape=square,False,0.996,True,True,True
+T3-s0,trained,type=blue/circle,single,type=blue/circle,type=blue/circle,False,0.99,True,True,True
+T3-s1,trained,type=blue/circle,single,type=blue/circle,type=blue/circle,False,0.986,True,True,True
+T4-s0,trained,shape=circle,single,shape=circle,shape=circle,False,0.986,True,True,True
+T4-s1,trained,shape=circle,single,shape=circle,shape=circle,False,0.98,True,True,True
+T5-s0,trained,shape=diamond,single,shape=diamond,shape=diamond,True,0.976,True,True,False
+T5-s1,trained,shape=diamond,single,shape=diamond,shape=diamond,True,0.976,True,True,False
+N1-s0,random_init,None,none,None,None,False,0.622,True,True,True
+N1-s1,random_init,None,none,None,None,False,0.648,True,True,True
+N2-s0,uniform,None,none,None,None,False,0.67,True,True,True
