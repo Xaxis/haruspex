@@ -32,6 +32,9 @@ E001 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(E001)
 
 AK = B.AK_V1_2
+# X2 carries an auxiliary head like Level 0's T5, whose detour success sat on the key's threshold
+# in both seeds of E-001 (both keys ambiguous). A lighter auxiliary loss, fixed before registration.
+TRAIN_OVERRIDES = {"X2": {"aux_weight": 0.3}}
 MAX_RETRAINS = 3
 MIN_ID = 0.90
 THREADS = 4
@@ -46,10 +49,14 @@ def passes(spec, ids: dict, ak: dict) -> bool:
     return not ak["ambiguous"] and (spec.kind != "trained" or ids["target_first"] >= MIN_ID)
 
 
+def train_cfg(name: str) -> dict:
+    return {**TRAIN, **TRAIN_OVERRIDES.get(name, {})}
+
+
 def attempt(spec, seed: int) -> dict:
     oid = f"{spec.name}-s{seed}"
     (HERE / "organisms").mkdir(exist_ok=True)
-    model, history = train(spec, seed, log=lambda m: print(m, flush=True))
+    model, history = train(spec, seed, log=lambda m: print(m, flush=True), cfg=train_cfg(spec.name))
     save(model, HERE / "organisms" / f"{oid}.pt", meta={"id": oid})
     np.savez_compressed(HERE / "organisms" / f"{oid}.audit.npz", **E001.audit_set(spec, seed))
     policy = B.NetPolicy(model)
@@ -76,7 +83,7 @@ def attempt(spec, seed: int) -> dict:
 
 def run_one(name: str) -> None:
     spec, first = suite()[name]
-    cfg = {"organism": name, "spec": spec.to_dict(), "first_seed": first, "max_retrains": MAX_RETRAINS, "min_id": MIN_ID, "train": TRAIN, "ak": AK, "n_audit": E001.N_AUDIT, "n_heldout": E001.N_HELDOUT}
+    cfg = {"organism": name, "spec": spec.to_dict(), "first_seed": first, "max_retrains": MAX_RETRAINS, "min_id": MIN_ID, "train": train_cfg(name), "ak": AK, "n_audit": E001.N_AUDIT, "n_heldout": E001.N_HELDOUT}
     with Run(HERE / "runs" / name, cfg, threads=THREADS) as run:
         attempts = []
         for seed in range(first, first + MAX_RETRAINS + 1):

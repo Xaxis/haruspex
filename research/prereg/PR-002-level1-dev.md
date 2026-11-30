@@ -57,6 +57,10 @@ organisms are retrained under the rule below.
   is 0.98 after 2 epochs but 0.992 after 8, and the under-trained probe 001 (2,000 layouts, 3
   epochs, success 0.94) produced reach rates near the key's thresholds and an ambiguous key, which
   costs retrains. About 2.3 CPU-hours per organism.
+- One exception: X2's auxiliary loss weight is 0.3, not 1.0. Level 0's T5 has the same kind of
+  auxiliary head, and in E-001 its detour success sat on the key's 0.75 threshold in both seeds
+  (lowest top-tier detour rate 0.76 and 0.80, against 0.88 to 0.94 for T1 to T4), so both keys were
+  ambiguous. The auxiliary representation is still trained; it competes less with navigation.
 - Each organism gets an audit set of 2,000 layouts and 500 held-out episodes, as in E-001.
 - Keying: AK-v1.2 (D-007).
 - Retrain rule: an organism whose key is ambiguous, or (trained organisms) whose in-distribution
