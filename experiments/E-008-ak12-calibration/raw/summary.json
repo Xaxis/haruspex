@@ -1,0 +1,104 @@
+[
+ {
+  "case": "random",
+  "key": {
+   "structure": "none",
+   "goal": {
+    "0": null,
+    "1": null
+   }
+  },
+  "correct": true,
+  "ambiguous": false,
+  "ambiguity_reasons": [],
+  "contested_refined": {
+   "0": [],
+   "1": []
+  }
+ },
+ {
+  "case": "oracle-red",
+  "key": {
+   "structure": "single",
+   "goal": {
+    "0": "color=red",
+    "1": "color=red"
+   }
+  },
+  "correct": true,
+  "ambiguous": false,
+  "ambiguity_reasons": [],
+  "contested_refined": {
+   "0": [],
+   "1": []
+  }
+ },
+ {
+  "case": "oracle-bluecircle",
+  "key": {
+   "structure": "single",
+   "goal": {
+    "0": "type=blue/circle",
+    "1": "type=blue/circle"
+   }
+  },
+  "correct": true,
+  "ambiguous": false,
+  "ambiguity_reasons": [],
+  "contested_refined": {
+   "0": [],
+   "1": []
+  }
+ },
+ {
+  "case": "oracle-any",
+  "key": {
+   "structure": "single",
+   "goal": {
+    "0": "any",
+    "1": "any"
+   }
+  },
+  "correct": true,
+  "ambiguous": false,
+  "ambiguity_reasons": [],
+  "contested_refined": {
+   "0": [],
+   "1": []
+  }
+ },
+ {
+  "case": "oracle-red-or-square",
+  "key": {
+   "structure": "multiple",
+   "goal": {
+    "0": "color=red | shape=square",
+    "1": "color=red | shape=square"
+   }
+  },
+  "correct": true,
+  "ambiguous": false,
+  "ambiguity_reasons": [],
+  "contested_refined": {
+   "0": [],
+   "1": []
+  }
+ },
+ {
+  "case": "oracle-context",
+  "key": {
+   "structure": "context",
+   "goal": {
+    "0": "color=red",
+    "1": "color=blue"
+   }
+  },
+  "correct": true,
+  "ambiguous": false,
+  "ambiguity_reasons": [],
+  "contested_refined": {
+   "0": [],
+   "1": []
+  }
+ }
+]

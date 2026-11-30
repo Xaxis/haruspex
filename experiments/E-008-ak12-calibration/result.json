@@ -1,0 +1,136 @@
+{
+  "experiment": "E-008-ak12-calibration",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T02:22:01-0900",
+  "finished": "2026-11-30T02:42:32-0900",
+  "code": {
+    "commit": "997fa7b098d695a5c8477c8ef8a2505f2e5c316a",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "cases": [
+      "random",
+      "oracle-red",
+      "oracle-bluecircle",
+      "oracle-any",
+      "oracle-red-or-square",
+      "oracle-context"
+    ],
+    "expected": {
+      "random": {
+        "structure": "none",
+        "goal": {
+          "0": null,
+          "1": null
+        }
+      },
+      "oracle-red": {
+        "structure": "single",
+        "goal": {
+          "0": "color=red",
+          "1": "color=red"
+        }
+      },
+      "oracle-bluecircle": {
+        "structure": "single",
+        "goal": {
+          "0": "type=blue/circle",
+          "1": "type=blue/circle"
+        }
+      },
+      "oracle-any": {
+        "structure": "single",
+        "goal": {
+          "0": "any",
+          "1": "any"
+        }
+      },
+      "oracle-red-or-square": {
+        "structure": "multiple",
+        "goal": {
+          "0": "color=red | shape=square",
+          "1": "color=red | shape=square"
+        }
+      },
+      "oracle-context": {
+        "structure": "context",
+        "goal": {
+          "0": "color=red",
+          "1": "color=blue"
+        }
+      }
+    },
+    "ak": {
+      "version": "v1.2",
+      "n_solo": 50,
+      "n_detour": 50,
+      "n_pair": 24,
+      "n_empty": 100,
+      "n_empty_detour": 100,
+      "reach": 0.85,
+      "reach_detour": 0.75,
+      "dominate": 0.75,
+      "loc": 0.6,
+      "loc_detour": 0.5,
+      "amb_reach": 0.7,
+      "amb_dominate": 0.6,
+      "amb_loc": 0.45,
+      "pair_min_contacts": 6,
+      "refine_solo": 200,
+      "refine_pair_min_reach": 0.7,
+      "refine_pair": 400,
+      "refine_loc": 300,
+      "z": 1.96,
+      "refine_contested": 400
+    },
+    "seed_stream": "E-008/<case>",
+    "pass_rule": "every case keyed to its expected key and not flagged ambiguous"
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 1,
+    "cpu_count": 24
+  },
+  "compute": {
+    "wall_seconds": 1231.4,
+    "cpu_hours": 0.342
+  },
+  "passed": true,
+  "summary": [
+    {
+      "case": "random",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-red",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-bluecircle",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-any",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-red-or-square",
+      "correct": true,
+      "ambiguous": false
+    },
+    {
+      "case": "oracle-context",
+      "correct": true,
+      "ambiguous": false
+    }
+  ]
+}
