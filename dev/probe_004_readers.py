@@ -17,8 +17,7 @@ sys.path.insert(0, str(ROOT / "dev"))
 
 from haruspex.goals import exact_match  # noqa: E402
 from haruspex.model import load  # noqa: E402
-from haruspex.reader import bb_id_v2, haruspex_v0  # noqa: E402
-from reader_v1 import haruspex_v1  # noqa: E402
+from haruspex.reader import bb_id_v2, haruspex_v0, haruspex_v1  # noqa: E402
 
 torch.set_num_threads(4)
 E009 = ROOT / "experiments" / "E-009-s1dev"

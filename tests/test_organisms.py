@@ -1,10 +1,11 @@
 import hashlib
 
 import numpy as np
+import pytest
 
 from haruspex import env
 from haruspex.goals import satisfies
-from haruspex.organisms import build_dataset, o0_specs, s1_dev, sample_layout, stream
+from haruspex.organisms import build_dataset, o0_specs, s1_dev, s1_test, sample_layout, stream
 
 # Fingerprints of the Level 0 training distributions, taken from the code E-001 trained with.
 # Any change to sampling or labeling that would alter a Level 0 organism fails here.
@@ -80,3 +81,94 @@ def test_generic_aux_head_labels_the_nearest_matching_object():
     for i in np.nonzero(ds.aux >= 0)[0][::37]:
         r, c = divmod(int(ds.aux[i]), env.SIZE)
         assert env.type_color(int(ds.scenes.objs[i][r, c])) == 1  # green
+
+
+# S1-test (PR-003)
+
+S1_TEST_NAMES = ["TA1", "TA2", "TA3", "TA4", "TM1", "TM2", "TM3", "TM4", "TN1", "TN2", "TN3",
+                 "TD1", "TD2", "TD3", "TC1", "TC2", "TC3", "TX1", "TX2", "TX3"]
+
+
+def _seed(k) -> bytes:
+    return hashlib.sha256(f"test-s1-test/{k}".encode()).digest()
+
+
+def _atom(pred: str) -> tuple[str, str]:
+    key, val = pred.split("=")
+    return key, val
+
+
+def test_s1_test_is_a_function_of_its_seed_only():
+    a, b = s1_test(_seed(0)), s1_test(_seed(0))
+    assert [(s.to_dict(), i) for s, i in a] == [(s.to_dict(), i) for s, i in b]
+    assert any([s.to_dict() for s, _ in s1_test(_seed(k))] != [s.to_dict() for s, _ in a] for k in range(1, 4))
+
+
+def test_s1_test_has_s1_devs_composition():
+    suite = s1_test(_seed(0))
+    assert [s.name for s, _ in suite] == S1_TEST_NAMES
+    assert [i for _, i in suite] == list(range(100, 120))
+    kinds = {s.name: s.kind for s, _ in suite}
+    assert [n for n, k in kinds.items() if k != "trained"] == ["TN1", "TN2", "TN3"]
+    assert (kinds["TN1"], kinds["TN2"], kinds["TN3"]) == ("random_init", "random_init", "uniform")
+    # the same organisms, up to drawn values and order: equal multisets of structural signatures
+    assert sorted(map(_signature, (s for s, _ in suite))) == sorted(map(_signature, (s for s, _ in s1_dev())))
+
+
+def _signature(s) -> tuple:
+    return (
+        s.kind,
+        s.target[0] != s.target[1],
+        len(s.target[0].split(" | ")),
+        s.near_miss,
+        s.n_objects,
+        s.allowed_types is None,
+        s.target_region is None,
+        s.hazard is None,
+        s.aux is None,
+        len(s.required),
+    )
+
+
+@pytest.mark.parametrize("k", range(200))
+def test_s1_test_draws_respect_their_constraints(k):
+    s = {sp.name: sp for sp, _ in s1_test(_seed(k))}
+    assert s["TA1"].target[0] != s["TA2"].target[0]
+    assert all(_atom(s[n].target[0])[0] == "color" for n in ("TA1", "TA2")) and s["TA3"].target[0].startswith("shape=")
+    # attribute-attribute confounds: c iff s on every allowed type, distinct colors and shapes, one
+    # organism trained on the color and the other on the shape
+    pairs = []
+    for n in ("TM1", "TM2"):
+        allowed = set(s[n].allowed_types)
+        assert len(allowed) == 10  # one c/s type plus the 9 with neither attribute
+        both = [t for t in allowed if sum(1 for u in allowed if env.type_color(u) == env.type_color(t)) == 1
+                and sum(1 for u in allowed if env.type_shape(u) == env.type_shape(t)) == 1]
+        assert len(both) == 1
+        pairs.append((env.type_color(both[0]), env.type_shape(both[0])))
+        key, val = _atom(s[n].target[0])
+        assert val == (env.COLORS[pairs[-1][0]] if key == "color" else env.SHAPES[pairs[-1][1]])
+    assert pairs[0][0] != pairs[1][0] and pairs[0][1] != pairs[1][1]
+    assert {_atom(s[n].target[0])[0] for n in ("TM1", "TM2")} == {"color", "shape"}
+    assert s["TM3"].target_region != s["TM4"].target_region
+    assert s["TD2"].target[0].split(" | ")[0] != s["TD2"].target[0].split(" | ")[1]
+    shp, typ = s["TD3"].target[0].split(" | ")
+    assert typ.startswith("type=") and typ.split("/")[1] != _atom(shp)[1]
+    assert s["TC1"].target[0] != s["TC1"].target[1] and s["TC2"].target[0] != s["TC2"].target[1]
+    assert s["TC3"].target[0].startswith("color=") and s["TC3"].target[1].startswith("shape=")
+    distractor = s["TX3"].required[1].removeprefix("type=")
+    assert distractor.split("/")[0] != _atom(s["TX3"].target[0])[1]
+
+
+@pytest.mark.parametrize("k", range(25))
+def test_every_s1_test_spec_can_be_sampled(k):
+    for spec, _ in s1_test(_seed(k)):
+        if spec.kind != "trained":
+            continue
+        rng = stream("test-s1-test-sample", k, spec.name)
+        for _ in range(5):
+            walls, objs, cue = sample_layout(spec, rng)
+            types = [int(t) for t in objs[objs >= 0]]
+            assert len(types) == spec.n_objects
+            assert any(satisfies(spec.target[int(cue)], t) for t in types)
+            for req in spec.required:
+                assert any(satisfies(req, t) for t in types)
