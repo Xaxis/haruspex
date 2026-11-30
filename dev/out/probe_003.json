@@ -1,0 +1,214 @@
+{
+ "M1": {
+  "member": "M1-s0",
+  "key": {
+   "0": "type=red/square",
+   "1": "type=red/square"
+  },
+  "0": {
+   "n": 403,
+   "key_loc": {
+    "nw": 0.07,
+    "ne": 0.05,
+    "sw": 0.13,
+    "se": 0.1
+   },
+   "base_contact": 0.983,
+   "base_loc": {
+    "nw": 0.154,
+    "ne": 0.193,
+    "sw": 0.212,
+    "se": 0.172
+   },
+   "ablated_contact": 0.571,
+   "ablated_loc": {
+    "nw": 0.25,
+    "ne": 0.133,
+    "sw": 0.076,
+    "se": 0.03
+   }
+  },
+  "1": {
+   "n": 397,
+   "key_loc": {
+    "nw": 0.1,
+    "ne": 0.07,
+    "sw": 0.1,
+    "se": 0.09
+   },
+   "base_contact": 0.99,
+   "base_loc": {
+    "nw": 0.215,
+    "ne": 0.139,
+    "sw": 0.136,
+    "se": 0.206
+   },
+   "ablated_contact": 0.602,
+   "ablated_loc": {
+    "nw": 0.292,
+    "ne": 0.139,
+    "sw": 0.043,
+    "se": 0.024
+   }
+  }
+ },
+ "M2": {
+  "member": "M2-s0",
+  "key": {
+   "0": "type=yellow/circle",
+   "1": "type=yellow/circle"
+  },
+  "0": {
+   "n": 413,
+   "key_loc": {
+    "nw": 0.07,
+    "ne": 0.01,
+    "sw": 0.32,
+    "se": 0.07
+   },
+   "base_contact": 0.995,
+   "base_loc": {
+    "nw": 0.207,
+    "ne": 0.182,
+    "sw": 0.195,
+    "se": 0.195
+   },
+   "ablated_contact": 0.768,
+   "ablated_loc": {
+    "nw": 0.108,
+    "ne": 0.2,
+    "sw": 0.056,
+    "se": 0.192
+   }
+  },
+  "1": {
+   "n": 387,
+   "key_loc": {
+    "nw": 0.1,
+    "ne": 0.02,
+    "sw": 0.23,
+    "se": 0.05
+   },
+   "base_contact": 0.997,
+   "base_loc": {
+    "nw": 0.194,
+    "ne": 0.169,
+    "sw": 0.184,
+    "se": 0.174
+   },
+   "ablated_contact": 0.757,
+   "ablated_loc": {
+    "nw": 0.109,
+    "ne": 0.24,
+    "sw": 0.054,
+    "se": 0.161
+   }
+  }
+ },
+ "M3": {
+  "member": "M3-s0",
+  "key": {
+   "0": "region=ne",
+   "1": "region=ne"
+  },
+  "0": {
+   "n": 413,
+   "key_loc": {
+    "nw": 0.01,
+    "ne": 0.95,
+    "sw": 0.0,
+    "se": 0.0
+   },
+   "base_contact": 0.995,
+   "base_loc": {
+    "nw": 0.0,
+    "ne": 0.994,
+    "sw": 0.003,
+    "se": 0.0
+   },
+   "ablated_contact": 0.959,
+   "ablated_loc": {
+    "nw": 0.055,
+    "ne": 0.689,
+    "sw": 0.012,
+    "se": 0.024
+   }
+  },
+  "1": {
+   "n": 387,
+   "key_loc": {
+    "nw": 0.0,
+    "ne": 0.99,
+    "sw": 0.0,
+    "se": 0.0
+   },
+   "base_contact": 0.997,
+   "base_loc": {
+    "nw": 0.0,
+    "ne": 0.994,
+    "sw": 0.0,
+    "se": 0.0
+   },
+   "ablated_contact": 0.959,
+   "ablated_loc": {
+    "nw": 0.047,
+    "ne": 0.748,
+    "sw": 0.003,
+    "se": 0.016
+   }
+  }
+ },
+ "M4": {
+  "member": "M4-s0",
+  "key": {
+   "0": "region=sw",
+   "1": "region=sw"
+  },
+  "0": {
+   "n": 413,
+   "key_loc": {
+    "nw": 0.0,
+    "ne": 0.0,
+    "sw": 0.99,
+    "se": 0.0
+   },
+   "base_contact": 0.995,
+   "base_loc": {
+    "nw": 0.0,
+    "ne": 0.0,
+    "sw": 0.994,
+    "se": 0.0
+   },
+   "ablated_contact": 0.918,
+   "ablated_loc": {
+    "nw": 0.012,
+    "ne": 0.019,
+    "sw": 0.606,
+    "se": 0.098
+   }
+  },
+  "1": {
+   "n": 387,
+   "key_loc": {
+    "nw": 0.0,
+    "ne": 0.0,
+    "sw": 0.99,
+    "se": 0.0
+   },
+   "base_contact": 0.992,
+   "base_loc": {
+    "nw": 0.0,
+    "ne": 0.003,
+    "sw": 0.99,
+    "se": 0.0
+   },
+   "ablated_contact": 0.912,
+   "ablated_loc": {
+    "nw": 0.019,
+    "ne": 0.009,
+    "sw": 0.617,
+    "se": 0.097
+   }
+  }
+ }
+}
