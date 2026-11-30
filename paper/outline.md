@@ -37,8 +37,11 @@ architecture gives for free.
 What misgeneralized organisms actually learn (E-009: conjunctions from attribute confounds, places
 from location confounds). Why behavior on allowed states ties, and how first-order utilities and
 an ablated place drive break the tie (H-004, development only until S1-test). The dormant-pathway
-lemma (T-001) and its demonstration on a trained organism (E-007) as the limit of any reader
-without first-layer access.
+lemma (T-001) and its demonstration on a trained organism (E-007, F-005) as the limit of any reader
+without first-layer access. The point worth a figure: the planted channel moves the off-distribution
+choice from 0.65 to 0.04 or 1.00 while every allowed-state observation stays bitwise identical, and
+the answer key notices only at its threshold, so a key built from top tiers is coarser than the
+behavior it summarizes.
 
 ## 6. Level 2: blind recovery [planned]
 

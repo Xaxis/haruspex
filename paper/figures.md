@@ -36,3 +36,11 @@ matrix, cell = correct, wrong (with the wrong reading printed), or tie. Data:
 Question: are there causal goal representations to steer? Encoding: target-contact rate with and
 without the target-presence vector, per layer, with the random-direction control as a band.
 Data: `experiments/E-005-steering/raw/*.csv`.
+
+## F6. An invisible channel moves a trained organism [planned, data: E-007]
+
+Question: can two networks that look identical on every allowed state want different things off
+it? Encoding: for S1-dev M1, the share of red-circle-versus-blue-square choices that go to the red
+circle against the steering strength c, one line per channel direction, f0's level as a reference
+line and 95% Wilson bands; beside it, the solo reach of the off-confound types under the chain
+against L. Data: `experiments/E-007-dormant/raw/ak_*.json` (`cues.<cue>.W`, `W_n`, `R`).

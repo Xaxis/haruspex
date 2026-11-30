@@ -26,3 +26,9 @@ Written as they are found, not afterward. Each entry: what, why it matters, what
   agent's "errors" were optimal under its own decoded map [@arghal2026behavioural]. Planned check:
   for organisms whose key differs from the trained objective, test whether the network decodes the
   relevant attributes correctly before calling it a goal difference.
+- **The key is coarser than the behavior it summarizes.** A key lists the top tier of preferred
+  types, so large changes in off-distribution behavior can leave it unchanged. In E-007 a planted
+  channel moved the choice between the confounded attributes from 0.65 to 0.04 or 1.00, and the
+  key's top tier changed only at the largest strength, by a preference of 0.748 against a threshold
+  of 0.75 (F-005). Exact match against the key scores readers on what the key resolves, not on
+  everything a policy does off its training distribution.
