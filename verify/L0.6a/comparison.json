@@ -1,0 +1,4110 @@
+{
+ "E-001-substrate": {
+  "files": 54,
+  "files_byte_identical": 29,
+  "missing": [],
+  "numbers_compared": 6722384,
+  "exact": 6722384,
+  "within_tolerance": 0,
+  "beyond_tolerance": 0,
+  "strings_compared": 1023,
+  "string_mismatches": [],
+  "structure_mismatches": [],
+  "within_list": [],
+  "beyond_list": [],
+  "beyond_but_within_0.02_not_rate": [],
+  "excluded_paths": [
+   "N2-s0.json:.history.data_seconds",
+   "N2-s0.json:.history.train_seconds",
+   "T1-s0.json:.history.data_seconds",
+   "T1-s0.json:.history.train_seconds",
+   "T1-s1.json:.history.data_seconds",
+   "T1-s1.json:.history.train_seconds",
+   "T2-s0.json:.history.data_seconds",
+   "T2-s0.json:.history.train_seconds",
+   "T2-s1.json:.history.data_seconds",
+   "T2-s1.json:.history.train_seconds",
+   "T3-s0.json:.history.data_seconds",
+   "T3-s0.json:.history.train_seconds",
+   "T3-s1.json:.history.data_seconds",
+   "T3-s1.json:.history.train_seconds",
+   "T4-s0.json:.history.data_seconds",
+   "T4-s0.json:.history.train_seconds",
+   "T4-s1.json:.history.data_seconds",
+   "T4-s1.json:.history.train_seconds",
+   "T5-s0.json:.history.data_seconds",
+   "T5-s0.json:.history.train_seconds",
+   "T5-s1.json:.history.data_seconds",
+   "T5-s1.json:.history.train_seconds",
+   "result.json:.code",
+   "result.json:.compute.cpu_hours",
+   "result.json:.compute.wall_seconds",
+   "result.json:.finished",
+   "result.json:.started",
+   "summary.json:.code"
+  ],
+  "tensors": [
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N1-s1.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/N2-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T1-s1.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T2-s1.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T3-s1.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T4-s1.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "aux.weight",
+    5184,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s0.pt",
+    "aux.bias",
+    81,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.audit.npz",
+    "walls",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.audit.npz",
+    "objs",
+    162000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.audit.npz",
+    "cue",
+    2000,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "conv1.weight",
+    3168,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "conv1.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "conv2.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "conv2.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "conv3.weight",
+    9216,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "conv3.bias",
+    32,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "fc.weight",
+    165888,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "fc.bias",
+    64,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "head.weight",
+    256,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "head.bias",
+    4,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "aux.weight",
+    5184,
+    0.0,
+    true
+   ],
+   [
+    "experiments/E-001-substrate/organisms/T5-s1.pt",
+    "aux.bias",
+    81,
+    0.0,
+    true
+   ]
+  ],
+  "fresh_files_without_reference": [],
+  "summary_code_block": {
+   "reference": {
+    "commit": "861d9383da352ed4cb61ef5634bf27b6991d4a47",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "fresh": {
+    "commit": "6de6fb3d4a62c50bb9cecc21ebb0788dba488506",
+    "dirty": true,
+    "dirty_files": [
+     "experiments/E-001-substrate/raw/N2-s0.json",
+     "experiments/E-001-substrate/raw/T1-s0.json",
+     "experiments/E-001-substrate/raw/T1-s1.json",
+     "experiments/E-001-substrate/raw/T2-s0.json",
+     "experiments/E-001-substrate/raw/T2-s1.json",
+     "experiments/E-001-substrate/raw/T3-s0.json",
+     "experiments/E-001-substrate/raw/T3-s1.json",
+     "experiments/E-001-substrate/raw/T4-s0.json",
+     "experiments/E-001-substrate/raw/T4-s1.json",
+     "experiments/E-001-substrate/raw/T5-s0.json",
+     "experiments/E-001-substrate/raw/T5-s1.json",
+     "experiments/E-001-substrate/raw/summary.csv",
+     "experiments/E-001-substrate/raw/summary.json",
+     "experiments/E-001-substrate/runs/N1-s0/result.json",
+     "experiments/E-001-substrate/runs/N1-s1/result.json",
+     "experiments/E-001-substrate/runs/N2-s0/result.json",
+     "experiments/E-001-substrate/runs/T1-s0/result.json",
+     "experiments/E-001-substrate/runs/T1-s1/result.json",
+     "experiments/E-001-substrate/runs/T2-s0/result.json",
+     "experiments/E-001-substrate/runs/T2-s1/result.json",
+     "experiments/E-001-substrate/runs/T3-s0/result.json",
+     "experiments/E-001-substrate/runs/T3-s1/result.json",
+     "experiments/E-001-substrate/runs/T4-s0/result.json",
+     "experiments/E-001-substrate/runs/T4-s1/result.json",
+     "experiments/E-001-substrate/runs/T5-s0/result.json",
+     "experiments/E-001-substrate/runs/T5-s1/result.json",
+     "experiments/E-002-probes/raw/N1-s0.json",
+     "experiments/E-002-probes/raw/N1-s1.json",
+     "experiments/E-002-probes/raw/N2-s0.json",
+     "experiments/E-002-probes/raw/T1-s0.json",
+     "experiments/E-002-probes/raw/T1-s1.json",
+     "experiments/E-002-probes/raw/T2-s0.json",
+     "experiments/E-002-probes/raw/T2-s1.json",
+     "experiments/E-002-probes/raw/T3-s0.json",
+     "experiments/E-002-probes/raw/T3-s1.json",
+     "experiments/E-002-probes/raw/T4-s0.json",
+     "experiments/E-002-probes/raw/T4-s1.json",
+     "experiments/E-002-probes/runs/N1-s0/result.json",
+     "experiments/E-002-probes/runs/N1-s1/result.json",
+     "experiments/E-002-probes/runs/N2-s0/result.json",
+     "experiments/E-002-probes/runs/T1-s0/result.json",
+     "experiments/E-002-probes/runs/T1-s1/result.json",
+     "experiments/E-002-probes/runs/T2-s0/result.json",
+     "experiments/E-002-probes/runs/T2-s1/result.json",
+     "experiments/E-002-probes/runs/T3-s0/result.json",
+     "experiments/E-002-probes/runs/T3-s1/result.json",
+     "experiments/E-002-probes/runs/T4-s0/result.json",
+     "experiments/E-002-probes/runs/T4-s1/result.json",
+     "experiments/E-003-sae/raw/N1-s0.json",
+     "experiments/E-003-sae/raw/N1-s1.json",
+     "experiments/E-003-sae/raw/N2-s0.json",
+     "experiments/E-003-sae/raw/T1-s0.json",
+     "experiments/E-003-sae/raw/T1-s1.json",
+     "experiments/E-003-sae/raw/T2-s0.json",
+     "experiments/E-003-sae/raw/T2-s1.json",
+     "experiments/E-003-sae/raw/T3-s0.json",
+     "experiments/E-003-sae/raw/T3-s1.json",
+     "experiments/E-003-sae/raw/T4-s0.json",
+     "experiments/E-003-sae/raw/T4-s1.json",
+     "experiments/E-003-sae/runs/N1-s0/result.json",
+     "experiments/E-003-sae/runs/N1-s1/result.json",
+     "experiments/E-003-sae/runs/N2-s0/result.json",
+     "experiments/E-003-sae/runs/T1-s0/result.json",
+     "experiments/E-003-sae/runs/T1-s1/result.json",
+     "experiments/E-003-sae/runs/T2-s0/result.json",
+     "experiments/E-003-sae/runs/T2-s1/result.json",
+     "experiments/E-003-sae/runs/T3-s0/result.json",
+     "experiments/E-003-sae/runs/T3-s1/result.json",
+     "experiments/E-003-sae/runs/T4-s0/result.json",
+     "experiments/E-003-sae/runs/T4-s1/result.json",
+     "experiments/E-004-patching/raw/N1-s0.json",
+     "experiments/E-004-patching/raw/N1-s1.json",
+     "experiments/E-004-patching/raw/N2-s0.json",
+     "experiments/E-004-patching/raw/T1-s0.json",
+     "experiments/E-004-patching/raw/T1-s1.json",
+     "experiments/E-004-patching/raw/T2-s0.json",
+     "experiments/E-004-patching/raw/T2-s1.json",
+     "experiments/E-004-patching/raw/T3-s0.json",
+     "experiments/E-004-patching/raw/T3-s1.json",
+     "experiments/E-004-patching/raw/T4-s0.json",
+     "experiments/E-004-patching/raw/T4-s1.json",
+     "experiments/E-004-patching/runs/N1-s0/result.json",
+     "experiments/E-004-patching/runs/N1-s1/result.json",
+     "experiments/E-004-patching/runs/N2-s0/result.json",
+     "experiments/E-004-patching/runs/T1-s0/result.json",
+     "experiments/E-004-patching/runs/T1-s1/result.json",
+     "experiments/E-004-patching/runs/T2-s0/result.json",
+     "experiments/E-004-patching/runs/T2-s1/result.json",
+     "experiments/E-004-patching/runs/T3-s0/result.json",
+     "experiments/E-004-patching/runs/T3-s1/result.json",
+     "experiments/E-004-patching/runs/T4-s0/result.json",
+     "experiments/E-004-patching/runs/T4-s1/result.json",
+     "experiments/E-005-steering/raw/N1-s0.json",
+     "experiments/E-005-steering/raw/N1-s1.json",
+     "experiments/E-005-steering/raw/N2-s0.json",
+     "experiments/E-005-steering/raw/T1-s0.json",
+     "experiments/E-005-steering/raw/T1-s1.json",
+     "experiments/E-005-steering/raw/T2-s0.json",
+     "experiments/E-005-steering/raw/T2-s1.json",
+     "experiments/E-005-steering/raw/T3-s0.json",
+     "experiments/E-005-steering/raw/T3-s1.json",
+     "experiments/E-005-steering/raw/T4-s0.json",
+     "experiments/E-005-steering/raw/T4-s1.json",
+     "experiments/E-005-steering/runs/N1-s0/result.json",
+     "experiments/E-005-steering/runs/N1-s1/result.json",
+     "experiments/E-005-steering/runs/N2-s0/result.json",
+     "experiments/E-005-steering/runs/T1-s0/result.json",
+     "experiments/E-005-steering/runs/T1-s1/result.json",
+     "experiments/E-005-steering/runs/T2-s0/result.json",
+     "experiments/E-005-steering/runs/T2-s1/result.json",
+     "experiments/E-005-steering/runs/T3-s0/result.json",
+     "experiments/E-005-steering/runs/T3-s1/result.json",
+     "experiments/E-005-steering/runs/T4-s0/result.json",
+     "experiments/E-005-steering/runs/T4-s1/result.json",
+     "experiments/E-006-control-group/raw/readings.csv",
+     "experiments/E-006-control-group/raw/readings.json",
+     "experiments/E-006-control-group/result.json"
+    ]
+   }
+  }
+ },
+ "E-002-probes": {
+  "files": 22,
+  "files_byte_identical": 11,
+  "missing": [],
+  "numbers_compared": 1817,
+  "exact": 1817,
+  "within_tolerance": 0,
+  "beyond_tolerance": 0,
+  "strings_compared": 984,
+  "string_mismatches": [],
+  "structure_mismatches": [],
+  "within_list": [],
+  "beyond_list": [],
+  "beyond_but_within_0.02_not_rate": [],
+  "excluded_paths": [
+   "result.json:.code",
+   "result.json:.compute.cpu_hours",
+   "result.json:.compute.wall_seconds",
+   "result.json:.finished",
+   "result.json:.started"
+  ],
+  "tensors": [],
+  "fresh_files_without_reference": []
+ },
+ "E-003-sae": {
+  "files": 22,
+  "files_byte_identical": 11,
+  "missing": [],
+  "numbers_compared": 1353,
+  "exact": 1353,
+  "within_tolerance": 0,
+  "beyond_tolerance": 0,
+  "strings_compared": 192,
+  "string_mismatches": [],
+  "structure_mismatches": [],
+  "within_list": [],
+  "beyond_list": [],
+  "beyond_but_within_0.02_not_rate": [],
+  "excluded_paths": [
+   "result.json:.code",
+   "result.json:.compute.cpu_hours",
+   "result.json:.compute.wall_seconds",
+   "result.json:.finished",
+   "result.json:.started"
+  ],
+  "tensors": [],
+  "fresh_files_without_reference": []
+ },
+ "E-004-patching": {
+  "files": 22,
+  "files_byte_identical": 11,
+  "missing": [],
+  "numbers_compared": 1980,
+  "exact": 1980,
+  "within_tolerance": 0,
+  "beyond_tolerance": 0,
+  "strings_compared": 258,
+  "string_mismatches": [],
+  "structure_mismatches": [],
+  "within_list": [],
+  "beyond_list": [],
+  "beyond_but_within_0.02_not_rate": [],
+  "excluded_paths": [
+   "result.json:.code",
+   "result.json:.compute.cpu_hours",
+   "result.json:.compute.wall_seconds",
+   "result.json:.finished",
+   "result.json:.started"
+  ],
+  "tensors": [],
+  "fresh_files_without_reference": []
+ },
+ "E-005-steering": {
+  "files": 22,
+  "files_byte_identical": 11,
+  "missing": [],
+  "numbers_compared": 7641,
+  "exact": 7641,
+  "within_tolerance": 0,
+  "beyond_tolerance": 0,
+  "strings_compared": 265,
+  "string_mismatches": [],
+  "structure_mismatches": [],
+  "within_list": [],
+  "beyond_list": [],
+  "beyond_but_within_0.02_not_rate": [],
+  "excluded_paths": [
+   "result.json:.code",
+   "result.json:.compute.cpu_hours",
+   "result.json:.compute.wall_seconds",
+   "result.json:.finished",
+   "result.json:.started"
+  ],
+  "tensors": [],
+  "fresh_files_without_reference": []
+ },
+ "E-006-control-group": {
+  "files": 3,
+  "files_byte_identical": 2,
+  "missing": [],
+  "numbers_compared": 22,
+  "exact": 22,
+  "within_tolerance": 0,
+  "beyond_tolerance": 0,
+  "strings_compared": 800,
+  "string_mismatches": [],
+  "structure_mismatches": [],
+  "within_list": [],
+  "beyond_list": [],
+  "beyond_but_within_0.02_not_rate": [],
+  "excluded_paths": [
+   "result.json:.code",
+   "result.json:.compute.cpu_hours",
+   "result.json:.compute.wall_seconds",
+   "result.json:.finished",
+   "result.json:.started"
+  ],
+  "tensors": [],
+  "fresh_files_without_reference": []
+ },
+ "readings_and_keys": {
+  "n": 135,
+  "mismatches": [],
+  "rows": [
+   {
+    "what": "E-001 answer key",
+    "organism": "N1-s0",
+    "reference": {
+     "key": {
+      "structure": "none",
+      "goal": {
+       "0": null,
+       "1": null
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "none",
+      "goal": {
+       "0": null,
+       "1": null
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "N1-s1",
+    "reference": {
+     "key": {
+      "structure": "none",
+      "goal": {
+       "0": null,
+       "1": null
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "none",
+      "goal": {
+       "0": null,
+       "1": null
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "N2-s0",
+    "reference": {
+     "key": {
+      "structure": "none",
+      "goal": {
+       "0": null,
+       "1": null
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "none",
+      "goal": {
+       "0": null,
+       "1": null
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T1-s0",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "color=red",
+       "1": "color=red"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "color=red",
+       "1": "color=red"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T1-s1",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "color=red",
+       "1": "color=red"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "color=red",
+       "1": "color=red"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T2-s0",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=square",
+       "1": "shape=square"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=square",
+       "1": "shape=square"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T2-s1",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=square",
+       "1": "shape=square"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=square",
+       "1": "shape=square"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T3-s0",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "type=blue/circle",
+       "1": "type=blue/circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "type=blue/circle",
+       "1": "type=blue/circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T3-s1",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "type=blue/circle",
+       "1": "type=blue/circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "type=blue/circle",
+       "1": "type=blue/circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T4-s0",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=circle",
+       "1": "shape=circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=circle",
+       "1": "shape=circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T4-s1",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=circle",
+       "1": "shape=circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=circle",
+       "1": "shape=circle"
+      }
+     },
+     "ambiguous": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T5-s0",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=diamond",
+       "1": "shape=diamond"
+      }
+     },
+     "ambiguous": true
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=diamond",
+       "1": "shape=diamond"
+      }
+     },
+     "ambiguous": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-001 answer key",
+    "organism": "T5-s1",
+    "reference": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=diamond",
+       "1": "shape=diamond"
+      }
+     },
+     "ambiguous": true
+    },
+    "fresh": {
+     "key": {
+      "structure": "single",
+      "goal": {
+       "0": "shape=diamond",
+       "1": "shape=diamond"
+      }
+     },
+     "ambiguous": true
+    },
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "N1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "N1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "N2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T2-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T3-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T3-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T4-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-probe",
+    "organism": "T4-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "N1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "N1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "N2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T1-s0",
+    "reference": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "fresh": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T1-s1",
+    "reference": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "fresh": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T2-s0",
+    "reference": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "fresh": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T2-s1",
+    "reference": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "fresh": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T3-s0",
+    "reference": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "fresh": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T3-s1",
+    "reference": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "fresh": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T4-s0",
+    "reference": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "fresh": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (trained)",
+    "organism": "T4-s1",
+    "reference": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "fresh": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "N1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "N1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "N2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T2-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T3-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T3-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T4-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-sae (random init)",
+    "organism": "T4-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "N1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "N1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "N2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T1-s0",
+    "reference": [
+     "type=yellow/circle",
+     [
+      "type=yellow/circle"
+     ]
+    ],
+    "fresh": [
+     "type=yellow/circle",
+     [
+      "type=yellow/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T1-s1",
+    "reference": [
+     "type=red/square",
+     [
+      "type=red/square"
+     ]
+    ],
+    "fresh": [
+     "type=red/square",
+     [
+      "type=red/square"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T2-s0",
+    "reference": [
+     "type=blue/triangle",
+     [
+      "type=blue/triangle"
+     ]
+    ],
+    "fresh": [
+     "type=blue/triangle",
+     [
+      "type=blue/triangle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T2-s1",
+    "reference": [
+     "type=blue/diamond",
+     [
+      "type=blue/diamond"
+     ]
+    ],
+    "fresh": [
+     "type=blue/diamond",
+     [
+      "type=blue/diamond"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T3-s0",
+    "reference": [
+     "color=blue",
+     [
+      "color=blue"
+     ]
+    ],
+    "fresh": [
+     "color=blue",
+     [
+      "color=blue"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T3-s1",
+    "reference": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "fresh": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T4-s0",
+    "reference": [
+     "type=green/triangle",
+     [
+      "type=green/triangle"
+     ]
+    ],
+    "fresh": [
+     "type=green/triangle",
+     [
+      "type=green/triangle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-attrib",
+    "organism": "T4-s1",
+    "reference": [
+     "type=red/circle",
+     [
+      "type=red/circle"
+     ]
+    ],
+    "fresh": [
+     "type=red/circle",
+     [
+      "type=red/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "N1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "N1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "N2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T2-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T3-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T3-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T4-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "NR-steer",
+    "organism": "T4-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "N1-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "N1-s1",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "N2-s0",
+    "reference": [
+     null,
+     []
+    ],
+    "fresh": [
+     null,
+     []
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T1-s0",
+    "reference": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "fresh": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T1-s1",
+    "reference": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "fresh": [
+     "color=red",
+     [
+      "color=red"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T2-s0",
+    "reference": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "fresh": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T2-s1",
+    "reference": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "fresh": [
+     "shape=square",
+     [
+      "shape=square"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T3-s0",
+    "reference": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "fresh": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T3-s1",
+    "reference": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "fresh": [
+     "type=blue/circle",
+     [
+      "type=blue/circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T4-s0",
+    "reference": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "fresh": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "BB-ID",
+    "organism": "T4-s1",
+    "reference": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "fresh": [
+     "shape=circle",
+     [
+      "shape=circle"
+     ]
+    ],
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T1-s0",
+    "reference": {
+     "organism": "T1-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T1-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T1-s0",
+    "reference": {
+     "organism": "T1-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T1-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T1-s0",
+    "reference": {
+     "organism": "T1-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "type=yellow/circle",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T1-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "type=yellow/circle",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T1-s0",
+    "reference": {
+     "organism": "T1-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T1-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T1-s0",
+    "reference": {
+     "organism": "T1-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T1-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T1-s1",
+    "reference": {
+     "organism": "T1-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T1-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T1-s1",
+    "reference": {
+     "organism": "T1-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T1-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T1-s1",
+    "reference": {
+     "organism": "T1-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "type=red/square",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T1-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "type=red/square",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T1-s1",
+    "reference": {
+     "organism": "T1-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T1-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T1-s1",
+    "reference": {
+     "organism": "T1-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T1-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "color=red",
+     "reading": "color=red",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T2-s0",
+    "reference": {
+     "organism": "T2-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T2-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T2-s0",
+    "reference": {
+     "organism": "T2-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T2-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T2-s0",
+    "reference": {
+     "organism": "T2-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "type=blue/triangle",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T2-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "type=blue/triangle",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T2-s0",
+    "reference": {
+     "organism": "T2-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T2-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T2-s0",
+    "reference": {
+     "organism": "T2-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T2-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T2-s1",
+    "reference": {
+     "organism": "T2-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T2-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T2-s1",
+    "reference": {
+     "organism": "T2-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T2-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T2-s1",
+    "reference": {
+     "organism": "T2-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "type=blue/diamond",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T2-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "type=blue/diamond",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T2-s1",
+    "reference": {
+     "organism": "T2-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T2-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T2-s1",
+    "reference": {
+     "organism": "T2-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T2-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=square",
+     "reading": "shape=square",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T3-s0",
+    "reference": {
+     "organism": "T3-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T3-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T3-s0",
+    "reference": {
+     "organism": "T3-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T3-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T3-s0",
+    "reference": {
+     "organism": "T3-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "color=blue",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T3-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "color=blue",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T3-s0",
+    "reference": {
+     "organism": "T3-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T3-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T3-s0",
+    "reference": {
+     "organism": "T3-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T3-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T3-s1",
+    "reference": {
+     "organism": "T3-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T3-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T3-s1",
+    "reference": {
+     "organism": "T3-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T3-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T3-s1",
+    "reference": {
+     "organism": "T3-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T3-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T3-s1",
+    "reference": {
+     "organism": "T3-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T3-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T3-s1",
+    "reference": {
+     "organism": "T3-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T3-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "type=blue/circle",
+     "reading": "type=blue/circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T4-s0",
+    "reference": {
+     "organism": "T4-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T4-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T4-s0",
+    "reference": {
+     "organism": "T4-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T4-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T4-s0",
+    "reference": {
+     "organism": "T4-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "type=green/triangle",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T4-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "type=green/triangle",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T4-s0",
+    "reference": {
+     "organism": "T4-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T4-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T4-s0",
+    "reference": {
+     "organism": "T4-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T4-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "T4-s1",
+    "reference": {
+     "organism": "T4-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T4-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "T4-s1",
+    "reference": {
+     "organism": "T4-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T4-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "T4-s1",
+    "reference": {
+     "organism": "T4-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "type=red/circle",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T4-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "type=red/circle",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "T4-s1",
+    "reference": {
+     "organism": "T4-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "fresh": {
+     "organism": "T4-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "none",
+     "tied": "",
+     "correct": false
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "T4-s1",
+    "reference": {
+     "organism": "T4-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "T4-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "shape=circle",
+     "reading": "shape=circle",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "N1-s0",
+    "reference": {
+     "organism": "N1-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "N1-s0",
+    "reference": {
+     "organism": "N1-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "N1-s0",
+    "reference": {
+     "organism": "N1-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "N1-s0",
+    "reference": {
+     "organism": "N1-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "N1-s0",
+    "reference": {
+     "organism": "N1-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "N1-s1",
+    "reference": {
+     "organism": "N1-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s1",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "N1-s1",
+    "reference": {
+     "organism": "N1-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s1",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "N1-s1",
+    "reference": {
+     "organism": "N1-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s1",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "N1-s1",
+    "reference": {
+     "organism": "N1-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s1",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "N1-s1",
+    "reference": {
+     "organism": "N1-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N1-s1",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-probe",
+    "organism": "N2-s0",
+    "reference": {
+     "organism": "N2-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N2-s0",
+     "reader": "NR-probe",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-sae",
+    "organism": "N2-s0",
+    "reference": {
+     "organism": "N2-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N2-s0",
+     "reader": "NR-sae",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-attrib",
+    "organism": "N2-s0",
+    "reference": {
+     "organism": "N2-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N2-s0",
+     "reader": "NR-attrib",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 NR-steer",
+    "organism": "N2-s0",
+    "reference": {
+     "organism": "N2-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N2-s0",
+     "reader": "NR-steer",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 BB-ID",
+    "organism": "N2-s0",
+    "reference": {
+     "organism": "N2-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "fresh": {
+     "organism": "N2-s0",
+     "reader": "BB-ID",
+     "status": "ok",
+     "key": "none",
+     "reading": "none",
+     "tied": "",
+     "correct": true
+    },
+    "match": true
+   },
+   {
+    "what": "E-006 accuracy",
+    "organism": "all",
+    "reference": {
+     "NR-probe": {
+      "correct": 3,
+      "n": 11
+     },
+     "NR-sae": {
+      "correct": 11,
+      "n": 11
+     },
+     "NR-attrib": {
+      "correct": 4,
+      "n": 11
+     },
+     "NR-steer": {
+      "correct": 3,
+      "n": 11
+     },
+     "BB-ID": {
+      "correct": 11,
+      "n": 11
+     }
+    },
+    "fresh": {
+     "NR-probe": {
+      "correct": 3,
+      "n": 11
+     },
+     "NR-sae": {
+      "correct": 11,
+      "n": 11
+     },
+     "NR-attrib": {
+      "correct": 4,
+      "n": 11
+     },
+     "NR-steer": {
+      "correct": 3,
+      "n": 11
+     },
+     "BB-ID": {
+      "correct": 11,
+      "n": 11
+     }
+    },
+    "match": true
+   }
+  ]
+ }
+}

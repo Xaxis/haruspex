@@ -33,7 +33,9 @@ through the action layer; attribution reads a hazard as the goal once; probes an
 nothing. The probe result is worth its own paragraph: the trained final hidden layer keeps the next
 action and discards the goal's location, and convolution preserves location at random
 initialization as well as after training (E-002, PM-001), so probing for goals needs a control for
-what the architecture gives for free. Pending: the independent rerun (L0.6a).
+what the architecture gives for free. An independent session reran all of Level 0 from a clean
+checkout and reproduced every number exactly, weights bit for bit (L0.6a), so at a fixed thread
+count the CPU pipeline is deterministic on this machine (D-004).
 
 ## 5. Level 1: planted goals [development]
 

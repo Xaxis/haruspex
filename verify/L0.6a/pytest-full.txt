@@ -1,0 +1,8 @@
+2026-11-30T21:56:07Z
+heavy: waiting: the free slots go to 32 earlier waiters
+heavy: waiting: the free slots go to 31 earlier waiters
+heavy: haruspex in slot.13 at load 60, 76151 MB free
+.............                                                            [100%]
+13 passed in 252.41s (0:04:12)
+exit=0
+2026-11-30T22:02:24Z
