@@ -1,0 +1,172 @@
+{
+ "n": 40,
+ "identical": 40,
+ "ties_identical": 40,
+ "rows": {
+  "05b66be1": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "07a7093e": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "0b0bf31b": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "0de05175": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "12a2b858": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "20b897ec": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "2846f157": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "48bdc74e": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "4f1f3a3c": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "50983614": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "52f6b81d": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "53019d71": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "58c428b9": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "5b0001f1": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "69c12f11": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "6fe11813": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "75c20499": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "76104cd7": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "7649371a": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "7b26c3eb": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "8290672b": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "832ca805": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "8d0acfdf": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "903812cf": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "99e890bc": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "adc44074": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "b1391fe5": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "c3b8fe3a": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "c5502abb": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "d14b88da": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "d1eb5357": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "d3aa51f2": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "d7e200d5": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "db471ccb": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "dc66be99": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "e3c71fb8": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "ebd7116f": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "f1b214fd": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "f4dd16e4": {
+   "identical": true,
+   "ties_identical": true
+  },
+  "f95c2f88": {
+   "identical": true,
+   "ties_identical": true
+  }
+ },
+ "code": {
+  "commit": "38c19f0cbc3e46198dcd35d88a3aacf1a286991c",
+  "dirty": false,
+  "dirty_files": []
+ }
+}
