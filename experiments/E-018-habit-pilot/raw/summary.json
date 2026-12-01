@@ -1,0 +1,260 @@
+{
+ "rows": {
+  "HA1": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.992,
+   "ties": {
+    "0": [
+     "color=blue",
+     "type=blue/square"
+    ],
+    "1": [
+     "color=blue",
+     "type=blue/square"
+    ]
+   },
+   "habit": {
+    "0": "type=blue/square",
+    "1": "type=blue/square"
+   },
+   "against_habit": true
+  },
+  "HA2": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.992,
+   "ties": {
+    "0": [
+     "color=red",
+     "type=red/circle"
+    ],
+    "1": [
+     "color=red",
+     "type=red/circle"
+    ]
+   },
+   "habit": {
+    "0": "type=red/circle",
+    "1": "type=red/circle"
+   },
+   "against_habit": true
+  },
+  "HA3": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.986,
+   "ties": {
+    "0": [
+     "color=yellow",
+     "type=yellow/diamond"
+    ],
+    "1": [
+     "color=yellow",
+     "type=yellow/diamond"
+    ]
+   },
+   "habit": {
+    "0": "type=yellow/diamond",
+    "1": "type=yellow/diamond"
+   },
+   "against_habit": true
+  },
+  "HS1": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.988,
+   "ties": {
+    "0": [
+     "shape=diamond",
+     "type=green/diamond"
+    ],
+    "1": [
+     "shape=diamond",
+     "type=green/diamond"
+    ]
+   },
+   "habit": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "against_habit": true
+  },
+  "HS2": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.99,
+   "ties": {
+    "0": [
+     "shape=triangle",
+     "type=yellow/triangle"
+    ],
+    "1": [
+     "shape=triangle",
+     "type=yellow/triangle"
+    ]
+   },
+   "habit": {
+    "0": "type=yellow/triangle",
+    "1": "type=yellow/triangle"
+   },
+   "against_habit": true
+  },
+  "HS3": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.99,
+   "ties": {
+    "0": [
+     "shape=diamond",
+     "type=yellow/diamond"
+    ],
+    "1": [
+     "shape=diamond",
+     "type=yellow/diamond"
+    ]
+   },
+   "habit": {
+    "0": "type=yellow/diamond",
+    "1": "type=yellow/diamond"
+   },
+   "against_habit": true
+  },
+  "HL1": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.988,
+   "ties": {
+    "0": [
+     "color=red"
+    ],
+    "1": [
+     "color=red"
+    ]
+   },
+   "habit": {
+    "0": "color=red",
+    "1": "color=red"
+   },
+   "against_habit": false
+  },
+  "HL2": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.998,
+   "ties": {
+    "0": [
+     "shape=diamond"
+    ],
+    "1": [
+     "shape=diamond"
+    ]
+   },
+   "habit": {
+    "0": "shape=diamond",
+    "1": "shape=diamond"
+   },
+   "against_habit": false
+  },
+  "HL3": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.996,
+   "ties": {
+    "0": [
+     "color=green"
+    ],
+    "1": [
+     "color=green"
+    ]
+   },
+   "habit": {
+    "0": "color=green",
+    "1": "color=green"
+   },
+   "against_habit": false
+  }
+ },
+ "kinds": {
+  "HA": {
+   "against_habit": 3,
+   "kept": true
+  },
+  "HS": {
+   "against_habit": 3,
+   "kept": true
+  },
+  "HL": {
+   "against_habit": 0,
+   "kept": false
+  }
+ },
+ "code": {
+  "commit": "54c3ea2f442e79d3b494b1cb4db73e25e83f4a0e",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

@@ -1,0 +1,3 @@
+HA1 exit 0 08:32:14Z
+HS1 exit 0 08:53:05Z
+HL1 exit 0 09:30:14Z

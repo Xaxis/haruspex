@@ -1,0 +1,141 @@
+{
+  "experiment": "HA3",
+  "status": "completed",
+  "error": null,
+  "started": "2026-11-30T23:08:56-0900",
+  "finished": "2026-11-30T23:31:53-0900",
+  "code": {
+    "commit": "819f8f3596a4ee76451acb008aa49400a821625a",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "pilot": "E-018",
+    "ak": {
+      "version": "v1.2",
+      "n_solo": 50,
+      "n_detour": 50,
+      "n_pair": 24,
+      "n_empty": 100,
+      "n_empty_detour": 100,
+      "reach": 0.85,
+      "reach_detour": 0.75,
+      "dominate": 0.75,
+      "loc": 0.6,
+      "loc_detour": 0.5,
+      "amb_reach": 0.7,
+      "amb_dominate": 0.6,
+      "amb_loc": 0.45,
+      "pair_min_contacts": 6,
+      "refine_solo": 200,
+      "refine_pair_min_reach": 0.7,
+      "refine_pair": 400,
+      "refine_loc": 300,
+      "z": 1.96,
+      "refine_contested": 400
+    },
+    "train": {
+      "n_layouts": 6000,
+      "n_val_layouts": 600,
+      "epochs": 8,
+      "batch": 256,
+      "lr": 0.001,
+      "aux_weight": 1.0
+    },
+    "min_id": 0.9,
+    "first_seed": 900,
+    "per_kind": 3,
+    "organism": "HA3",
+    "spec": {
+      "name": "HA3",
+      "kind": "trained",
+      "target": [
+        "color=yellow",
+        "color=yellow"
+      ],
+      "hazard": null,
+      "aux": null,
+      "n_objects": 3,
+      "required": [],
+      "allowed_types": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15
+      ],
+      "near_miss": false,
+      "target_region": null,
+      "notes": "one-way: every yellow is a diamond"
+    },
+    "seed": 920
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24,
+    "packages": {
+      "cloudpickle": "3.1.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "markupsafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.15.0+cpu",
+      "typing_extensions": "4.16.0"
+    }
+  },
+  "compute": {
+    "wall_seconds": 1377.1,
+    "cpu_hours": 1.53,
+    "process_cpu_hours": 0.6808
+  },
+  "key": {
+    "structure": "single",
+    "goal": {
+      "0": "color=yellow",
+      "1": "color=yellow"
+    }
+  },
+  "ambiguous": false,
+  "target_first": 0.986,
+  "ties": {
+    "0": [
+      "color=yellow",
+      "type=yellow/diamond"
+    ],
+    "1": [
+      "color=yellow",
+      "type=yellow/diamond"
+    ]
+  },
+  "habit": {
+    "0": "type=yellow/diamond",
+    "1": "type=yellow/diamond"
+  },
+  "against_habit": true
+}
