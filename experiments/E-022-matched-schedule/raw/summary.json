@@ -1,0 +1,145 @@
+{
+ "rows": {
+  "HH1": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=yellow/triangle",
+     "1": "type=yellow/triangle"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.986,
+   "conjunction": "type=yellow/triangle",
+   "habitual": true
+  },
+  "HH2": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.992,
+   "conjunction": "type=green/circle",
+   "habitual": true
+  },
+  "HH3": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=green/diamond",
+     "1": "type=green/diamond"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 1.0,
+   "conjunction": "type=green/diamond",
+   "habitual": true
+  },
+  "HH4": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.994,
+   "conjunction": "type=yellow/square",
+   "habitual": true
+  }
+ },
+ "habitual": 4,
+ "norms": {
+  "HH": [
+   {
+    "conv1": 10.45569896697998,
+    "conv2": 13.35745620727539,
+    "conv3": 15.427408218383789,
+    "fc": 40.634925842285156,
+    "head": 4.963505744934082,
+    "total": 46.921016496257295
+   },
+   {
+    "conv1": 10.135367393493652,
+    "conv2": 13.461150169372559,
+    "conv3": 17.28350257873535,
+    "fc": 35.08465576171875,
+    "head": 4.661949157714844,
+    "total": 42.84057116029229
+   },
+   {
+    "conv1": 10.49868106842041,
+    "conv2": 13.68793773651123,
+    "conv3": 16.039531707763672,
+    "fc": 38.90966033935547,
+    "head": 5.110509872436523,
+    "total": 45.77037797462084
+   },
+   {
+    "conv1": 10.448260307312012,
+    "conv2": 14.010769844055176,
+    "conv3": 15.351016998291016,
+    "fc": 35.49506378173828,
+    "head": 4.69330358505249,
+    "total": 42.69716839985285
+   }
+  ],
+  "HC": [
+   {
+    "conv1": 10.295966148376465,
+    "conv2": 13.23684024810791,
+    "conv3": 15.860137939453125,
+    "fc": 36.012325286865234,
+    "head": 5.235313892364502,
+    "total": 43.09362967144334
+   },
+   {
+    "conv1": 10.780137062072754,
+    "conv2": 14.125904083251953,
+    "conv3": 16.500152587890625,
+    "fc": 30.43487548828125,
+    "head": 4.285050868988037,
+    "total": 39.149085092847066
+   },
+   {
+    "conv1": 11.001230239868164,
+    "conv2": 14.987825393676758,
+    "conv3": 16.250341415405273,
+    "fc": 34.07302474975586,
+    "head": 4.922553539276123,
+    "total": 42.366710066792805
+   },
+   {
+    "conv1": 11.532266616821289,
+    "conv2": 14.084304809570312,
+    "conv3": 17.65165901184082,
+    "fc": 41.22698974609375,
+    "head": 4.7699360847473145,
+    "total": 48.63495507284581
+   }
+  ]
+ },
+ "best_threshold_of_8": {
+  "conv1": 7,
+  "conv2": 7,
+  "conv3": 6,
+  "fc": 6,
+  "head": 5,
+  "total": 6
+ },
+ "kept": false,
+ "code": {
+  "commit": "c5e0b598e970e51149422796803392a316d41b5a",
+  "dirty": false,
+  "dirty_files": []
+ }
+}
