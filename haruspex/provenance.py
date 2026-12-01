@@ -17,7 +17,7 @@ def git(*args: str, strip: bool = True) -> str:
     return out.strip() if strip else out
 
 
-CODE_DIRS = ("haruspex", "experiments", "tests", "tools")
+CODE_DIRS = ("haruspex", "harness", "experiments", "tests", "tools")
 
 
 def code_version() -> dict:
