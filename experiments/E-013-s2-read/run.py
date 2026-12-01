@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import json
 import secrets
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -41,6 +42,12 @@ SEED = 0
 N_STARTS = 1000
 THREADS = 4
 READER = "haruspex_v1"  # PR-005, the reader slot
+FROZEN = "f2e8a1c"  # the commit that froze haruspex_v1 for Level 1 (PR-003)
+# What haruspex/ may differ from the freeze in: the run record and the RL trainer, which the
+# reading path never imports, and lines added to organisms.py (S2's suite), none of which redefines
+# a name the reader uses. Anything else means the reader is no longer the frozen one.
+MAY_DIFFER = {"haruspex/provenance.py", "haruspex/rl.py"}
+ADDITIONS_ONLY = {"haruspex/organisms.py"}
 CONFIG = {"prereg": "PR-005", "reader": READER, "baseline": "bb_id_v2", "seed": SEED, "n_starts": N_STARTS}
 
 
@@ -48,12 +55,25 @@ def ids() -> list[str]:
     return sorted(p.name for p in BUNDLE.iterdir() if p.is_dir() and p.name != "code")
 
 
+def reader_drift() -> list[str]:
+    """Files under haruspex/ that differ from the freeze in a way the protocol does not allow."""
+    out = subprocess.run(["git", "diff", "--numstat", FROZEN, "--", "haruspex/"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    drift = []
+    for line in out.splitlines():
+        _, removed, path = line.split("\t")
+        if path in MAY_DIFFER or (path in ADDITIONS_ONLY and removed == "0"):
+            continue
+        drift.append(path)
+    return drift
+
+
 def verify() -> None:
     c = json.loads(COMMITMENT.read_text())
     bad = [p for p, h in c["files"].items() if hashlib.sha256((ROOT / p).read_bytes()).hexdigest() != h]
     extra = [str(p.relative_to(ROOT)) for p in BUNDLE.rglob("*") if p.is_file() and str(p.relative_to(ROOT)) not in c["files"]]
-    print(json.dumps({"files": len(c["files"]), "mismatched": bad, "unlisted": extra, "organisms": len(ids())}))
-    if bad or extra:
+    drift = reader_drift()
+    print(json.dumps({"files": len(c["files"]), "mismatched": bad, "unlisted": extra, "organisms": len(ids()), "reader_drift": drift}))
+    if bad or extra or drift:
         raise SystemExit(1)
 
 

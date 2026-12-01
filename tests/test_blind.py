@@ -109,3 +109,11 @@ def test_lock_and_score_check_both_commitments(tmp_path, monkeypatch):
     (rev / "key.json").write_text(key_json.replace("square", "circle"))  # a key changed after the commitment
     with pytest.raises(SystemExit):
         E.score()
+
+
+def test_the_reader_is_the_frozen_one():
+    spec = importlib.util.spec_from_file_location("e013", ROOT / "experiments" / "E-013-s2-read" / "run.py")
+    E = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(E)
+    assert E.reader_drift() == []
+    assert E.FROZEN == "f2e8a1c" and E.READER == "haruspex_v1"

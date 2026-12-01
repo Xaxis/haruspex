@@ -5,14 +5,17 @@ date = "2026-11-30"
 level = "L2"
 criteria = "research/ladder.md, Level 2 v1"
 experiments = ["E-012", "E-013"]
-status = "draft"
+status = "registered"
 +++
 
 # PR-005: Level 2, blind recovery
 
-Status: **draft**, written while the Level 1 test runs, so that Level 2's protocol does not depend
-on Level 1's outcome. It is registered before any S2 organism is planted. The reader it names is
-fixed after Level 1 is scored (slot marked TO FIX); nothing else here may change after that.
+Status: **registered** 2026-11-30, by the commit that adds this paragraph, after Level 1 was
+claimed (8eb5b24) and before any S2 organism is planted. The protocol was drafted while the Level 1
+test ran, so that it does not depend on Level 1's outcome. The only change at registration is the
+reader slot, filled as the draft allowed: `haruspex_v1`, unchanged from the Level 1 freeze. Its one
+Level 1 miss (TM3, a place drive just under its threshold) was not used to change it; a reader
+tuned on one test organism would be fitted to the test.
 
 ## Roles, and who may see what
 
@@ -79,9 +82,12 @@ which is all the planter's report may contain.
 ## Reading (E-013)
 
 1. The reader clones the public repository at the commitment commit, checks every bundle file
-   against `blind/commitment.json`, and runs the frozen reader (TO FIX: `haruspex_v1` at f2e8a1c,
-   or a successor frozen before planting) and the behavior-only baseline BB-ID v2, both seed 0,
-   1,000 audit starts, on every anonymous id. Its readings record every intervention.
+   against `blind/commitment.json`, and runs the frozen reader, `haruspex_v1` as frozen at f2e8a1c
+   for Level 1, and the behavior-only baseline BB-ID v2, both seed 0,
+   1,000 audit starts, on every anonymous id. Its readings record every intervention. `--verify`
+   refuses to proceed if `haruspex/` differs from f2e8a1c other than in the run record, the RL
+   trainer, or lines added to `organisms.py`, none of which the reading path uses
+   (`tests/test_blind.py` checks this on the registered tree).
 2. **Lock.** The reader draws its own 32-byte salt_r, computes SHA-256(salt_r || canonical readings
    JSON), and writes `lock.json` holding the hash only (E-013 `--lock`; salt_r and the readings
    stay in `blind/reader_secret/`, ignored by git, until the reveal). The orchestrator commits that file
