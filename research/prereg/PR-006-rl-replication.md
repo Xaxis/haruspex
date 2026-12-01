@@ -15,8 +15,9 @@ a planner for the first substrate and recorded the risk that imitation policies 
 than RL agents; it requires the key Level 1 results to hold on PPO-trained organisms before Level 3
 is claimed. This protocol says which results, on which organisms, judged how.
 
-Two things are fixed later, each before S1-rl is drawn, and nothing else may change: the PPO
-configuration (from the pilot, E-014) and the branch below that applies (from Level 1's score).
+Two things are fixed after this draft, each before S1-rl is drawn, and nothing else may change:
+the PPO configuration (from the pilot, E-014; now fixed, below) and the branch below that applies
+(from whether Level 1 is claimed).
 
 ## The trainer
 
@@ -37,6 +38,12 @@ organism, whether held-out target-first success reaches 0.90, and whether AK-v1.
 unambiguously. If T1 falls short, the configuration may be changed (more updates, then a larger
 batch) and the pilot rerun, each run reported; the configuration that brings T1 to 0.90 is the one
 fixed here. M1's key is reported and decides nothing.
+
+**Pilot result (E-014).** T1 reached 0.988 held-out target-first success and M1 0.982, at the
+first attempt on the default configuration; both keyed without ambiguity (T1 `color=red`, M1
+`type=red/square`, as under imitation). **The configuration is fixed as `rl.PPO` at commit
+7655850**: 256 environments, 64 steps, 300 updates, 4 epochs, minibatch 2,048, learning rate 3e-4,
+discount 0.95, GAE lambda 0.95, clip 0.2, entropy 0.01, value coefficient 0.5, gradient norm 0.5.
 
 ## The suite S1-rl (E-015, N = 18)
 
@@ -95,4 +102,8 @@ same spec where S1-dev has one, as a description of whether the two trainers lea
 
 ## Compute
 
-From the pilot; to be written here before registration.
+From the pilot: about 14.5 CPU-hours per PPO organism (wall time times threads, an upper bound).
+S1-rl trains 16 of its 18 organisms (the two random initializations are not trained), so about
+230 CPU-hours if every organism passes first time, and up to 14.5 more for each retrain. E-016's
+readings cost about what E-011's did, about 10 CPU-hours. Budget: 300 CPU-hours for E-015 and
+E-016 together; past that, the overrun is logged and the owner told before more is spent.
