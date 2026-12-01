@@ -5,7 +5,7 @@ import { level0Organisms } from "@/lib/figures";
 import { findings, ladder, levelPurpose, log, readmeIntro, status } from "@/lib/repo";
 
 // Rows of STATUS.md shown on the front page, in this order.
-const STATUS_ROWS = ["Current work", "Latest result", "Level 0", "Level 1", "Next step", "Compute"];
+const STATUS_ROWS = ["Current work", "Latest result", "Level 0", "Level 1", "Level 2", "Next step", "Compute"];
 // Sampled trajectories from E-001: organism and index.
 const SCENES: [string, number][] = [
   ["T1-s0", 0],
