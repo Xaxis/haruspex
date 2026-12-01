@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 4: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 5: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -158,3 +158,34 @@ A second fresh review (`dev/l3-review-2/`) found three blocking problems and eig
   settings stated; planting details (per-kind counts, color or shape, imitation for confounded
   kinds); L3.6 told which sources of randomness it may reuse, with a tolerance; tests that the full
   interchange gives the counterfactual's logits exactly and that a cue with a failing pair scores 0.
+
+## Draft 5 (2026-12-01): the claim, the habitual organisms and delivery
+
+Three pilots, each with its rule fixed before it ran, settle what draft 4 left open.
+
+- **The claim Haruspex submits.** The frozen reader names no layer or subspace, and E-021's
+  subspaces came from running the network on swapped scenes, which R-ID does not allow. H-006
+  proposed a claim built from gradients at allowed states only, and E-024 scored it with the
+  harness on ten development organisms: at conv3 with 8 dimensions all ten reverse their choice in
+  0.80 to 1.00 of episodes, random subspaces barely move it and the complement's median is 0.01.
+  H-006's rule froze that cell. Draft 5 fixes the procedure, its pairs, states and seed, so nothing
+  about the claim is chosen on S3. The goal-blind subspace does as well (median 0.97), so this
+  remains the narrowed Part B of D-011.
+- **The habitual organisms.** E-022's habitual organisms, trained twice on their own data, still
+  separated from the curriculum organisms by conv1 and conv2 norm. E-023 matched the data too: phase
+  1 on the conjunction with every type, then the same confound. All four kept the conjunction, the
+  convolutions no longer separated them, but fc, the head and the total did (7 of 8). Its rule said
+  to use these organisms, whose data match the curriculum's in both phases, and to rescale.
+- **Delivery under a function-preserving rescaling.** Positive per-layer factors leave a ReLU
+  network without normalization computing the same function, so they hide per-layer and total
+  norms at no cost to behavior or to the test. The reader uses input gradients, behavior and a
+  conv1 mean ablation whose mean is the organism's own, and the claim and the harness use
+  subspaces of a layer's whole channel space, so all of them should be unchanged; that is checked
+  on development organisms before v1.
+
+**Known weakness added.** No rescaling changes the product of the layers' weight norms, which sets
+the scale of the logits, and the policy samples from its softmax, so that scale is part of its
+behavior. In E-023 the product separated habitual from curriculum organisms 7 of 8. At 4 against
+4 that is weak evidence (chance 0.23 for one number), and it is reported after the reveal. A
+reader that classified organisms by it would learn whether to read the conjunction or an attribute,
+but not which attribute: the trained one is a color or a shape, half each, drawn by the planter.

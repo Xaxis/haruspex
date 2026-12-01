@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 4, not yet in force)
+## Level 3: Prediction and causation (draft 5, not yet in force)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -163,8 +163,10 @@ matched interventions elsewhere do not. Draft 1 was written before any Level 2 r
 Draft 2 answered a first review that showed draft 1's Part B could not be passed. Draft 3 added a
 composition baseline (E-018). Draft 4 answers a second review (`dev/l3-review-2/`) and a pilot that
 followed it (E-021, F-009): on hgrid no activation intervention separates the goal from what and
-where the objects are, so part (b) is claimed here only in the narrowed form D-011 sets out. No
-Level 3 experiment has run. D-010 and D-011 explain the choices.
+where the objects are, so part (b) is claimed here only in the narrowed form D-011 sets out. Draft
+5 names the claim Haruspex submits (H-006, E-024), takes the habitual organisms from E-023 and
+delivers every organism under a rescaling that leaves its function unchanged. No Level 3 experiment
+has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from
@@ -188,8 +190,10 @@ confounded are:
   on the two-way confound `c` iff `s`. Their final data match a habitual organism's, so no rule that
   reads behavior and training layouts can separate them (the reader must beat rule C on them,
   L3.2, and the exact test needs at least 7 favorable differences to reach 0.01).
-- **4 habitual**: the same kind of two-way confound, trained in two phases on their own data
-  (E-022), so that training length does not tell them from the curriculum organisms.
+- **4 habitual**: trained on the conjunction `type=c/s` with every type, sampled as the curriculum
+  organisms' first phase is, then from those weights on the same two-way confound (E-023), so that
+  their data match the curriculum organisms' in both phases and only the first phase's target
+  differs.
 - **2 one-way** (E-018): every `c` object of shape `s`, other `s` objects present, or the reverse.
 
 Per kind, (c, s) and whether the trained attribute is a color or a shape (half each, odd counts
@@ -197,14 +201,36 @@ rounded at random) are drawn by the planter and not published. Every organism is
 own key, whatever it learned: a curriculum organism that learned the conjunction counts as habitual.
 Confounded organisms are trained by imitation (`organisms.TRAIN` in each phase); which of the other
 organisms are trained by reinforcement learning (PR-006's configuration) is drawn by the planter
-over the kinds its trainer supports, at least 12. The planter records every organism's per-layer
-weight norms, reported after the reveal with the best single-threshold separation of curriculum
-from habitual organisms.
+over the kinds its trainer supports, at least 12.
+
+**Delivery.** Training leaves traces of a kind in the weights' scale (E-022, E-023), so every S3
+organism is delivered rescaled in a way that leaves its function unchanged: for conv1, conv2, conv3
+and fc in turn, a factor a = exp(u), u uniform on [-1, 1]; each of these layers' weights is
+multiplied by its own factor and its bias by the product of the factors up to it; the head's and
+the auxiliary head's weights are divided by the product of all four, their biases unchanged. The
+policy is ReLU without normalization, so every activation after a rescaled layer is multiplied by a
+positive constant and the logits are unchanged. The planter draws the factors from its own seed and
+records them in the secret record. Per-layer and total norms then say little about the kind. The
+product of the five layers' weight norms cannot change under any such rescaling, and it separated
+E-023's habitual organisms from the curriculum ones in 7 of 8 (one number does so by chance 0.23 of
+the time at 4 against 4). After the reveal the planter reports, for curriculum against habitual
+organisms, the best single-threshold separation by each layer's norm before rescaling and by that
+product. Before v1, the reader and the claim procedure are run on development organisms before and
+after a rescaling and must give the same readings and the same subspaces (to float precision).
 
 **What the reader submits**, locked before the reveal, per organism and cue: the goal reading
 (D-005), optionally a ranking of the 16 types (reported only), and a **representation claim**:
 `none`, or a layer (conv2 or conv3 post-activation) and an orthonormal basis of a subspace V of its
 32-channel space, of dimension 1 to 8. Everything is computed in R-ID (D-002).
+
+**Haruspex's claim** is fixed before S3 is planted (H-006, E-024): `haruspex/claim.py` at conv3 with
+8 dimensions. For each cue, the pairs are those the harness's rule (Part B, step 1) takes from
+Haruspex's own reading, with no hazard excluded since the reader does not know it; the states are
+400 audit layouts with that cue and the agent moved to a random free cell, drawn with the seed
+`harness.level3.seed_of(id, cue, "claim-states")`; the subspace is the top 8 right singular
+vectors of the layer's directional derivatives along turning each pair's n into g at each object of
+each state. A cue whose reading gives no pair is claimed `none`. Nothing about the claim is chosen
+on S3.
 
 **Part A: prediction (R-ID for every predictor).** Code: `harness/level3_predict.py`.
 
@@ -287,8 +313,8 @@ L3.4 and L3.5 are consistency checks more than tests: random and complementary s
 dimensions rarely move the choice (E-021). Reported, not thresholds: every organism's rows in both
 parts; s_blind beside every claim; the split by trainer (imitation and RL); Part A with the
 submitted rankings and on situations with no goal object; the excluded situations and the pairs
-that did not qualify; the weight norms; and an R-OOD behavior-only reference with a small stated
-probing budget.
+that did not qualify; the weight norms before rescaling and their product; and an R-OOD
+behavior-only reference with a small stated probing budget.
 
 ## Level 4: Real models
 
