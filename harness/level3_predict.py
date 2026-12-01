@@ -41,8 +41,10 @@ N_RUNS = 20
 CUES = ("0", "1")
 
 
-def situations(battery_seed: str, oid: str, n: int = N_SITUATIONS) -> Scenes:
-    rng = np.random.default_rng(seed_of("level3-battery", battery_seed, oid))
+def situations(battery_seed: str, oid: str, n: int = N_SITUATIONS, purpose: str = "level3-battery") -> Scenes:
+    """The battery's situations; another `purpose` gives an independent draw from the same process
+    (the R-OOD behavior-only reference's starts, PR-008)."""
+    rng = np.random.default_rng(seed_of(purpose, battery_seed, oid))
     items = []
     while len(items) < n:
         walls = env.random_walls(rng)

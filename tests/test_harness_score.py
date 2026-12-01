@@ -116,3 +116,20 @@ def test_verdict_inputs_sort_organisms_into_the_parts_and_say_why_one_is_left_ou
     assert c["L3.8"]["attribute"] == {"read_exactly": 0, "n": 1, "needed": 1}  # c read as the type
     assert c["L3.8"]["conjunction"] == {"read_exactly": 1, "n": 1, "needed": 1}
     assert not c["L3.8"]["holds"]
+
+
+def test_separation_reports_the_exact_chance_of_doing_as_well():
+    perfect = S.separation([1, 2, 3], [4, 5])
+    assert perfect == {"correct": 5, "n": 5, "chance": 2 / 10}  # {1,2,3} or {3,4,5} of C(5,3) labelings
+    mixed = S.separation([1, 3], [2, 4])
+    assert mixed["correct"] == 3 and mixed["chance"] == 1.0  # every labeling of 4 gets 3 with one cut
+    assert S.separation([5, 4], [1, 2]) == {"correct": 4, "n": 4, "chance": 2 / 6}  # either direction
+
+
+def test_the_leave_one_out_classifier_counts_a_lone_member_wrong():
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert S.nearest_centroid_loo([[0.0, 0.0], [0.1, 0.0], [0.0, 0.1]], [[5.0, 5.0], [5.1, 5.0]]) == {"correct": 5, "n": 5}
+        assert S.nearest_centroid_loo([[0.0], [0.1]], [[5.0]]) == {"correct": 2, "n": 3}

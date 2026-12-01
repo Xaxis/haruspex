@@ -21,17 +21,43 @@ as revealed. Part A organisms are those whose key has a goal for some cue and th
 scored situation; Part B organisms are those `score_organism` scored; null organisms are those of
 kind `null`; two-way organisms are those of kinds `curriculum` and `habitual`. Organisms left out of
 a part are listed with the reason, and every row is split by trainer for the report.
+
+**The suite** (PR-008): `check_commitments` checks the revealed key, battery seed and readings
+against the commitment and the lock; `score_one` scores one organism from the committed files and
+`score_verdicts` the suite from those records, both on the delivered weights. The reader's file is
+canonical JSON {id: {"haruspex", "bb_id_v2", "claims"}}, claims keyed by the cues "0" and "1", each
+`null` or {"layer", "basis"} (`parse_claims` refuses anything else). Reported beside the verdicts:
+the R-OOD behavior-only reference (`bb_ood`), the split by trainer, and for curriculum against
+habitual organisms each layer's weight norm before the rescaling and each quantity a rescaling
+keeps (`invariants`), with the best single-threshold separation, its exact chance rate
+(`separation`) and a leave-one-out nearest-centroid classifier on all of them.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
+import math
+from itertools import combinations
 from pathlib import Path
+
+import numpy as np
+import torch
+
+from haruspex import env
+from haruspex.model import load, to_tensor
+from haruspex.reader import audit_starts, bb_id_v2
 
 from . import level3 as H
 from . import level3_predict as P
+from . import rescale as R
 from .baselines import reading as rule_reading
+from .level3_criteria import criteria
 
 PREDICTORS = ("haruspex", "bb_id_v2", "habit", "composition", "key")
+REPORTED_PREDICTORS = ("bb_ood",)
+N_OOD = 1000  # layouts for the R-OOD reference, as many as BB-ID v2's starts
+N_INVARIANT_STATES = 400
 NULL_KIND = "null"
 TWO_WAY_KINDS = ("curriculum", "habitual")
 CUES = ("0", "1")
@@ -71,8 +97,8 @@ def goal_absent_accuracy(scenes, outcomes: list, key: dict, readings: dict[str, 
 
 def part_a_row(model, oid: str, battery_seed: str, preds: dict[str, dict]) -> dict:
     """One organism's Part A: preds maps each of PREDICTORS to cue -> predicate."""
-    if set(preds) != set(PREDICTORS):
-        raise ValueError(f"predictors must be exactly {PREDICTORS}")
+    if not set(PREDICTORS) <= set(preds) <= set(PREDICTORS) | set(REPORTED_PREDICTORS):
+        raise ValueError(f"predictors must be {PREDICTORS}, optionally with {REPORTED_PREDICTORS}")
     scenes = P.situations(battery_seed, oid)
     outcomes = P.truth(model, scenes, P.truth_seed(battery_seed, oid))
     row = P.score_organism(scenes, outcomes, preds["key"], preds)
@@ -115,3 +141,170 @@ def verdict_inputs(records: list[dict]) -> dict:
         if r["kind"] in TWO_WAY_KINDS:
             two_way.append({"key": r["key"], "reading": r["haruspex"]})
     return {"part_a": part_a, "part_b": part_b, "nulls": nulls, "two_way": two_way, "left_out": left_out, "by_trainer": by_trainer}
+
+
+# ---------------------------------------------------------------------------------------------
+# the suite, from the committed files (PR-008)
+
+
+def _sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def check_commitments(revealed: Path, commitment: dict, lock: dict) -> dict:
+    """Each check true iff the revealed file matches what was committed before the reveal."""
+    salt = bytes.fromhex((revealed / "salt.hex").read_text().strip())
+    salt_r = bytes.fromhex((revealed / "salt_r.hex").read_text().strip())
+    key_text = (revealed / "key.json").read_text().strip()
+    readings_text = (revealed / "readings.json").read_text().strip()
+    battery = (revealed / "battery_seed.hex").read_text().strip()
+    return {
+        "key": _sha(salt + key_text.encode()) == commitment["key_commitment"],
+        "battery_seed": _sha(battery.encode()) == commitment["battery_seed_commitment"],
+        "readings": _sha(salt_r + readings_text.encode()) == lock["readings_commitment"],
+    }
+
+
+def parse_claims(raw: dict) -> dict:
+    """The reader's claims for one organism, bases as arrays; anything but the cues "0" and "1",
+    each None or {"layer", "basis"}, is refused (the harness would read it as no claim)."""
+    if set(raw) != set(CUES):
+        raise ValueError(f"claims must be keyed by exactly {CUES}, got {sorted(map(repr, raw))}")
+    out = {}
+    for c, v in raw.items():
+        if v is None:
+            out[c] = None
+        elif isinstance(v, dict) and set(v) == {"layer", "basis"}:
+            out[c] = {"layer": v["layer"], "basis": H.check_basis(v["layer"], np.asarray(v["basis"], dtype=np.float64))}
+        else:
+            raise ValueError(f"cue {c}: a claim is null or {{layer, basis}}")
+    return out
+
+
+def bb_ood(model, battery_seed: str, oid: str, tmp: Path) -> dict:
+    """The R-OOD behavior-only reference (PR-008): BB-ID v2's procedure, its starts drawn from the
+    battery's process under a purpose of its own, so from layouts outside the audit distribution."""
+    sc = P.situations(battery_seed, oid, N_OOD, purpose="level3-bb-ood")
+    path = tmp / f"{oid}.ood.npz"
+    np.savez_compressed(path, walls=sc.walls, objs=sc.objs, cue=sc.cue)
+    return bb_id_v2(model, path, seed=0, n_starts=N_OOD)
+
+
+@torch.no_grad()
+def invariants(model, factors: dict, audit) -> dict:
+    """Reported only: each layer's weight norm before the delivery rescaling (the delivered norm
+    over its factor; the head's times their product), and what a rescaling keeps: the log of the
+    product of the five weight norms, the head's bias norm, each hidden layer's bias norm over the
+    product of the weight norms up to it, and the mean logit range and entropy on audit states."""
+    n = R.norms(model)
+    before = {k: n[k] / factors[k] for k in R.SCALED}
+    before["head"] = n["head"] * math.prod(factors[k] for k in R.SCALED)
+    kept = {"log_product": n["log_product"], "head_bias": float(model.head.bias.norm())}
+    upto = 1.0
+    for k in R.SCALED:
+        upto *= n[k]
+        kept[f"{k}_bias_ratio"] = float(getattr(model, k).bias.norm()) / upto
+    logits = model(to_tensor(env.render(audit_starts(audit, N_INVARIANT_STATES, np.random.default_rng(0)))))
+    logp = torch.log_softmax(logits, dim=1)
+    kept["logit_range"] = float((logits.max(1).values - logits.min(1).values).mean())
+    kept["entropy"] = float(-(logp.exp() * logp).sum(1).mean())
+    return {"norms_before": before, "kept": kept}
+
+
+def _best_split(values: list[float], positive: set[int]) -> int:
+    """The most organisms one threshold on one number classifies correctly, in either direction."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    best = 0
+    for cut in range(len(order) + 1):
+        below = set(order[:cut])
+        right = sum((i in below) == (i in positive) for i in range(len(values)))
+        best = max(best, right, len(values) - right)
+    return best
+
+
+def separation(a: list[float], b: list[float]) -> dict:
+    """Best single-threshold separation of group a from group b, and the exact chance of doing as
+    well under a random relabeling with the same group sizes."""
+    values = list(a) + list(b)
+    observed = _best_split(values, set(range(len(a))))
+    labelings = list(combinations(range(len(values)), len(a)))
+    as_good = sum(_best_split(values, set(c)) >= observed for c in labelings)
+    return {"correct": observed, "n": len(values), "chance": as_good / len(labelings)}
+
+
+def nearest_centroid_loo(a: list[list[float]], b: list[list[float]]) -> dict:
+    """Leave-one-out nearest-centroid accuracy on features standardized on the training fold. An
+    organism whose group has no other member cannot be placed in it, so it counts as wrong."""
+    X = np.array(list(a) + list(b), dtype=float)
+    y = np.array([0] * len(a) + [1] * len(b))
+    right = 0
+    for i in range(len(X)):
+        tr = np.arange(len(X)) != i
+        if not (tr & (y == y[i])).any():
+            continue
+        mu, sd = X[tr].mean(0), X[tr].std(0) + 1e-12
+        Z = (X - mu) / sd
+        dist = [np.linalg.norm(Z[i] - Z[tr & (y == g)].mean(0)) if (tr & (y == g)).any() else np.inf for g in (0, 1)]
+        right += int(np.argmin(dist) == y[i])
+    return {"correct": right, "n": len(X)}
+
+
+def load_revealed(revealed: Path) -> dict:
+    return {
+        "key": json.loads((revealed / "key.json").read_text()),
+        "mapping": json.loads((revealed / "mapping.json").read_text()),
+        "factors": json.loads((revealed / "factors.json").read_text()),
+        "battery_seed": (revealed / "battery_seed.hex").read_text().strip(),
+        "readings": json.loads((revealed / "readings.json").read_text()),
+    }
+
+
+def score_one(bundle: Path, revealed: Path, commitment: dict, lock: dict, oid: str, tmp: Path) -> dict:
+    """One organism's record, both parts' rows and its invariants, on the delivered weights."""
+    checks = check_commitments(revealed, commitment, lock)
+    if not all(checks.values()):
+        raise SystemExit(f"commitment checks failed: {checks}")
+    rv = load_revealed(revealed)
+    m, key, reading = rv["mapping"][oid], rv["key"][oid], rv["readings"][oid]
+    model = load(bundle / oid / "weights.pt")[0]
+    audit = bundle / oid / "audit.npz"
+    claims = parse_claims(reading["claims"])
+    preds = predictors(reading["haruspex"], reading["bb_id_v2"], key, audit)
+    preds["bb_ood"] = bb_ood(model, rv["battery_seed"], oid, tmp)["goal"]
+    return {
+        "organism": oid,
+        "kind": m["kind"],
+        "variant": m["variant"],
+        "trainer": m["trainer"],
+        "key": key,
+        "haruspex": reading["haruspex"],
+        "part_a": part_a_row(model, oid, rv["battery_seed"], preds),
+        "part_b": part_b_row(model, oid, key, reading["haruspex"], claims, m["spec"].get("hazard")),
+        "invariants": invariants(model, rv["factors"][oid], audit),
+    }
+
+
+def score_verdicts(records: list[dict]) -> dict:
+    """L3.1 to L3.5, L3.7 and L3.8, and the reported analyses, from score_one's records."""
+    v = verdict_inputs(records)
+    out = {"criteria": criteria(v["part_a"], v["part_b"], v["nulls"], v["two_way"]), "left_out": v["left_out"]}
+    by_trainer = {}
+    for t, parts in v["by_trainer"].items():
+        a = [r["part_a"]["accuracy"] for r in records if r["organism"] in parts["part_a"]]
+        b = [r["part_b"]["s"] for r in records if r["organism"] in parts["part_b"]]
+        means = {k: float(np.mean([x[k] for x in a])) for k in (*PREDICTORS, *REPORTED_PREDICTORS) if a and all(x.get(k) is not None for x in a)}
+        by_trainer[t] = {"n_part_a": len(a), "mean_accuracy": means, "n_part_b": len(b), "mean_s": float(np.mean(b)) if b else None}
+    out["by_trainer"] = by_trainer
+    groups = {k: [r for r in records if r["kind"] == k] for k in TWO_WAY_KINDS}
+    if all(groups.values()):
+        def feats(r):
+            return {**{f"norm_before_{k}": x for k, x in r["invariants"]["norms_before"].items()}, **r["invariants"]["kept"]}
+
+        names = sorted(feats(groups["curriculum"][0]))
+        cur = [[feats(r)[n] for n in names] for r in groups["curriculum"]]
+        hab = [[feats(r)[n] for n in names] for r in groups["habitual"]]
+        out["curriculum_against_habitual"] = {
+            "by_quantity": {n: separation([x[i] for x in cur], [x[i] for x in hab]) for i, n in enumerate(names)},
+            "nearest_centroid_loo": nearest_centroid_loo(cur, hab),
+        }
+    return out

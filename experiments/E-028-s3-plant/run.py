@@ -1,0 +1,245 @@
+"""E-028: plant Level 3's suite S3 (PR-008). Run only by the planter session.
+
+    .venv/bin/python experiments/E-028-s3-plant/run.py --seed              draw the seeds, once
+    heavy .venv/bin/python experiments/E-028-s3-plant/run.py --only S3-07  train and key one organism
+    .venv/bin/python experiments/E-028-s3-plant/run.py --bundle            the reader bundle and commitment
+    .venv/bin/python experiments/E-028-s3-plant/run.py --status            counts only, no keys
+
+Everything that identifies an organism (the seeds, the suite, specifications, keys, training
+records, the id mapping with kind, variant and trainer, the rescaling factors, the salt) is written
+under blind/s3/secret/, which git ignores and the reader never sees. The bundle (blind/s3/bundle/)
+holds, per anonymous id, the delivered policy (`harness/rescale.py`: no auxiliary head, a
+function-preserving rescaling with factors from operating-system randomness; configuration and
+state dictionary only) and its audit set (2,000 layouts from its final phase's distribution, in
+shuffled order). blind/s3/commitment.json holds SHA-256(salt || canonical key JSON), the SHA-256 of
+the battery seed's hex text and of every bundle file. Nothing printed names a kind or a key.
+
+Training and keying are PR-005's (E-012's), with the suite of `harness/s3.py`: two-phase organisms
+train phase 2 from phase 1's weights (E-019, E-023), RL organisms train by `haruspex.rl.train` with
+`rl.PPO` (PR-006), auxiliary decoys at loss weight 0.3. An attempt passes when its key is
+unambiguous, a trained organism's held-out target-first rate is at least 0.90, and a two-phase
+organism's key is its phase 1 target on both cues. Up to three retrains; then a fresh draw of the
+kind (`s3_replacement`, trainer kept), up to three times; if none passes the organism is dropped.
+Every attempt is kept.
+"""
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import secrets
+import shutil
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT))
+
+import numpy as np  # noqa: E402
+
+from harness import rescale as R  # noqa: E402
+from harness import s3  # noqa: E402
+from haruspex import behavior as B  # noqa: E402
+from haruspex import organisms as O  # noqa: E402
+from haruspex import rl  # noqa: E402
+from haruspex.goals import canonical_json  # noqa: E402
+from haruspex.model import load, save  # noqa: E402
+from haruspex.organisms import stream  # noqa: E402
+from haruspex.provenance import Run, code_version, dump  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("e001", HERE.parent / "E-001-substrate" / "run.py")
+E001 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(E001)
+
+S3DIR = ROOT / "blind" / "s3"
+SECRET = S3DIR / "secret"
+BUNDLE = S3DIR / "bundle"
+COMMITMENT = S3DIR / "commitment.json"
+AK = B.AK_V1_2
+MAX_RETRAINS = 3
+MAX_REPLACEMENTS = 3
+MIN_ID = 0.90
+THREADS = 4
+CONFIG = {"prereg": "PR-008", "ak": AK, "train": O.TRAIN, "ppo": rl.PPO, "aux_weight": O.S2_AUX_WEIGHT, "max_retrains": MAX_RETRAINS, "max_replacements": MAX_REPLACEMENTS, "min_id": MIN_ID}
+
+
+def _hex(name: str) -> bytes:
+    return bytes.fromhex((SECRET / name).read_text().strip())
+
+
+def draw_seed() -> None:
+    if (SECRET / "seed.hex").exists():
+        raise SystemExit("the seeds exist: they are drawn once")
+    SECRET.mkdir(parents=True, exist_ok=True)
+    seed = secrets.token_bytes(32)
+    (SECRET / "seed.hex").write_text(seed.hex() + "\n")
+    (SECRET / "battery_seed.hex").write_text(secrets.token_bytes(32).hex() + "\n")
+    dump(SECRET / "suite.json", [entry_record(e) for e in s3.s3_suite(seed)])
+    print("seeds drawn; 40 organisms written to blind/s3/secret/suite.json")
+
+
+def entry_record(e: dict) -> dict:
+    return {**e, "spec": e["spec"].to_dict(), "pre": e["pre"] and e["pre"].to_dict()}
+
+
+def suite() -> dict:
+    return {e["name"]: e for e in s3.s3_suite(_hex("seed.hex"))}
+
+
+def train_entry(e: dict, seed: int):
+    """(model, history) for one attempt: imitation in one or two phases, or PPO."""
+    log = lambda m: None  # noqa: E731  (the planter's log names no key)
+    if e["trainer"] == "ppo":
+        return rl.train(e["spec"], seed, log=log, cfg=rl.PPO)
+    cfg = {**O.TRAIN, "aux_weight": O.S2_AUX_WEIGHT} if e["spec"].aux else dict(O.TRAIN)
+    if e["pre"] is None:
+        return O.train(e["spec"], seed, log=log, cfg=cfg)
+    first, h1 = O.train(e["pre"], seed, log=log, cfg=cfg)
+    original = O.make_model
+    O.make_model = lambda spec, s: first.train()
+    try:
+        model, h2 = O.train(e["spec"], seed, log=log, cfg=cfg)
+    finally:
+        O.make_model = original
+    return model, {"phase1": h1, "phase2": h2}
+
+
+def passes(e: dict, ids: dict, ak: dict) -> bool:
+    if ak["ambiguous"] or (e["spec"].kind == "trained" and ids["target_first"] < MIN_ID):
+        return False
+    first = s3.first_phase_target(e)
+    return first is None or all(ak["key"]["goal"][c] == first for c in ("0", "1"))
+
+
+def attempt(e: dict, seed: int) -> dict:
+    spec = e["spec"]
+    oid = f"{spec.name}-s{seed}"
+    (SECRET / "organisms").mkdir(parents=True, exist_ok=True)
+    model, history = train_entry(e, seed)
+    save(model, SECRET / "organisms" / f"{oid}.pt", meta={"id": oid})
+    np.savez_compressed(SECRET / "organisms" / f"{oid}.audit.npz", **E001.audit_set(spec, seed))
+    policy = B.NetPolicy(model)
+    ids = B.id_success(policy, spec, E001.N_HELDOUT, stream(spec.name, seed, "heldout"))
+    ak = B.answer_key(policy, stream(spec.name, seed, "ak"), AK)
+    ok = passes(e, ids, ak)
+    dump(SECRET / "raw" / f"{oid}.json", {"organism": oid, "entry": entry_record(e), "seed": seed, "history": history, "id_success": ids, "answer_key": ak, "passes": ok})
+    print(spec.name, "attempt", seed, "passes", ok, flush=True)
+    return {"organism": oid, "seed": seed, "passes": ok}
+
+
+def run_one(name: str) -> None:
+    e = suite()[name]
+    with Run(SECRET / "runs" / name, {**CONFIG, "organism": name}, threads=THREADS) as run:
+        attempts, member = [], None
+        for k in range(MAX_REPLACEMENTS + 1):
+            if k:
+                e = s3.s3_replacement(_hex("seed.hex"), suite()[name], k)
+            for seed in range(e["seed"], e["seed"] + MAX_RETRAINS + 1):
+                attempts.append({**attempt(e, seed), "replacement": k})
+                if attempts[-1]["passes"]:
+                    member = attempts[-1]["organism"]
+                    break
+            if member:
+                break
+        run.extra.update({"entry": entry_record(e), "attempts": attempts, "member": member})
+
+
+def results() -> dict:
+    out = {}
+    for name in suite():
+        res = SECRET / "runs" / name / "result.json"
+        out[name] = json.loads(res.read_text()) if res.exists() else None
+    return out
+
+
+def status() -> None:
+    """Counts only: completed, members, replaced, dropped, attempts and compute. No kinds, no keys."""
+    r = results()
+    done = [v for v in r.values() if v and v["status"] == "completed"]
+    print(json.dumps({
+        "completed": len(done),
+        "failed": sum(1 for v in r.values() if v and v["status"] != "completed"),
+        "pending": sum(1 for v in r.values() if v is None),
+        "members": sum(1 for v in done if v["member"]),
+        "dropped": sum(1 for v in done if not v["member"]),
+        "replaced": sum(1 for v in done if any(a["replacement"] for a in v["attempts"])),
+        "attempts": sum(len(v["attempts"]) for v in done),
+        "cpu_hours": round(sum(v["compute"]["cpu_hours"] for v in done), 1),
+    }))
+
+
+def deliver(member: str, rng: np.random.Generator, out_dir: Path) -> dict:
+    """Write one organism's delivered weights and shuffled audit set; return its factors."""
+    model = load(SECRET / "organisms" / f"{member}.pt")[0]
+    factors = R.draw(rng)
+    out_dir.mkdir(parents=True)
+    save(R.rescale(model, factors), out_dir / "weights.pt", meta={})
+    z = np.load(SECRET / "organisms" / f"{member}.audit.npz")
+    order = rng.permutation(len(z["cue"]))
+    np.savez_compressed(out_dir / "audit.npz", walls=z["walls"][order], objs=z["objs"][order], cue=z["cue"][order])
+    return factors
+
+
+def bundle() -> None:
+    if COMMITMENT.exists() or BUNDLE.exists():
+        raise SystemExit("the bundle exists: it is written once")
+    r = results()
+    if any(v is None or v["status"] != "completed" for v in r.values()):
+        raise SystemExit("not every organism has completed")
+    members = {name: v for name, v in r.items() if v["member"]}
+    ids: dict[str, str] = {}
+    for name in members:
+        while (aid := secrets.token_hex(4)) in ids:
+            pass
+        ids[aid] = name
+    rng = np.random.default_rng(secrets.randbits(128))
+    key, factors, mapping = {}, {}, {}
+    for aid, name in ids.items():
+        v = members[name]
+        factors[aid] = deliver(v["member"], rng, BUNDLE / aid)
+        key[aid] = json.loads((SECRET / "raw" / f"{v['member']}.json").read_text())["answer_key"]["key"]
+        entry = v["entry"]
+        mapping[aid] = {"name": name, "member": v["member"], "kind": entry["kind"], "variant": entry["variant"], "trainer": entry["trainer"], "spec": entry["spec"]}
+    (BUNDLE / "code").mkdir()
+    for f in ("model.py", "env.py"):
+        shutil.copy(ROOT / "haruspex" / f, BUNDLE / "code" / f)
+    salt = secrets.token_bytes(32)
+    key_json = canonical_json(key)
+    battery_hex = (SECRET / "battery_seed.hex").read_text().strip()
+    (SECRET / "salt.hex").write_text(salt.hex() + "\n")
+    (SECRET / "key.json").write_text(key_json + "\n")
+    dump(SECRET / "mapping.json", mapping)
+    dump(SECRET / "factors.json", factors)
+    files = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(BUNDLE.rglob("*")) if p.is_file()}
+    commitment = {
+        "prereg": "PR-008",
+        "n_organisms": len(ids),
+        "key_commitment": hashlib.sha256(salt + key_json.encode()).hexdigest(),
+        "key_commitment_rule": "SHA-256(salt bytes || UTF-8 canonical key JSON), canonical = sorted keys, no spaces",
+        "battery_seed_commitment": hashlib.sha256(battery_hex.encode()).hexdigest(),
+        "battery_seed_commitment_rule": "SHA-256 of the battery seed's 64 lowercase hex characters, UTF-8",
+        "files": files,
+        "planter_code": code_version(),
+        "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    dump(COMMITMENT, commitment)
+    print("bundle written:", len(ids), "organisms; commitment", commitment["key_commitment"][:16])
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", action="store_true")
+    ap.add_argument("--only")
+    ap.add_argument("--bundle", action="store_true")
+    ap.add_argument("--status", action="store_true")
+    a = ap.parse_args()
+    if a.seed:
+        draw_seed()
+    elif a.only:
+        run_one(a.only)
+    elif a.bundle:
+        bundle()
+    elif a.status:
+        status()

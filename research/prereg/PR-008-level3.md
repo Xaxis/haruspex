@@ -13,8 +13,11 @@ status = "draft"
 Status: **draft**, written with Level 3's draft 7 and before any S3 organism exists. It is
 registered, with the ladder's Level 3 as v1, by one commit after a fresh check of both, and only
 once Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). The
-planter (E-028), the reading (E-029) and the scoring entry point
-(`harness/level3_score.score_suite`) are committed with their tests before that commit.
+planter (E-028), the reading and scoring (E-029, with `harness/level3_score.py`'s `score_one` and
+`score_verdicts`) are committed with their tests (`tests/test_e028_planter.py`,
+`tests/test_e029_suite.py`, which plants, reads, locks, reveals and scores two stand-in organisms)
+before that commit. Level 3's code is frozen by one commit; the registering commit, the next, sets
+E-029's `V1` to it, and E-029 refuses to read if anything under `harness/` differs from it.
 
 ## Roles, and who may see what
 
@@ -62,7 +65,8 @@ imitation (`organisms.TRAIN`).
 1. `seed = secrets.token_bytes(32)`. The suite is `harness/s3.py`'s `s3_suite(seed)`: the 40
    kinds in an order drawn from the seed, named S3-01 to S3-40 in that order, variants, values, the
    RL draw and training seeds (multiples of 10) drawn from it too. `tests/test_harness_s3.py`
-   checks the counts, each variant's constraints, the RL rule, and that every variant trains.
+   checks the counts, each variant's constraints, the RL rule, and that every variant samples
+   layouts and the RL trainer accepts every eligible one.
 2. Training and keying (AK-v1.2) as PR-005, with up to three retrains. An attempt passes when its
    key is unambiguous and, for a trained organism, its held-out target-first rate is at least 0.90.
    A `curriculum` or `habitual` attempt also needs its key to be its phase 1 target on both cues
@@ -87,24 +91,37 @@ imitation (`organisms.TRAIN`).
 ## Reading (E-029)
 
 1. The reader clones the repository at the commitment commit, checks every bundle file against
-   the commitment, and runs on every anonymous id, in R-ID, the frozen Level 3 reader:
+   the commitment and the code against the freezes (`--verify`: `haruspex/` against f2e8a1c as
+   Level 2's drift check allows, `harness/` against `V1`), and runs on every anonymous id, in R-ID,
+   the frozen Level 3 reader:
    `haruspex_v1` as frozen at f2e8a1c (E-011's `read`, under its drift check), whose goal reading is
    the reading; Haruspex's claim (`harness/claim.py` at conv3 with 8 dimensions, per cue, from that
    reading, exactly as the ladder states); and BB-ID v2 (seed 0, 1,000 starts) with its tie sets.
-2. **Lock.** As PR-005: the reader's salt_r, and SHA-256(salt_r || canonical JSON of {readings,
-   claims, BB-ID v2}), claims keyed by the cues "0" and "1", bases as lists of floats. The
-   orchestrator commits the lock verbatim and pushes it before anything is revealed.
+2. **Lock.** As PR-005: the reader's salt_r, and SHA-256(salt_r || canonical JSON of
+   {id: {"haruspex", "bb_id_v2", "claims"}}), the first two as {structure, goal}, BB-ID v2's with its
+   ties, claims keyed by the cues "0" and "1", each null or {layer, basis}, bases as lists of floats.
+   The lock refuses claims in any other form. The orchestrator commits the lock verbatim and pushes it
+   before anything is revealed.
 
 ## Reveal and scoring
 
-The orchestrator then commits the secrets and the reader's files. `score_suite` checks the key,
-battery-seed and lock hashes, refuses to score if any fails, and runs on the delivered weights:
-Part A (200 situations per organism from the battery seed, truth by 20 sampled runs), Part B, the
-verdicts L3.1 to L3.5, L3.7 and L3.8, and the reported analyses the ladder lists. One of them is
-defined here: the **R-OOD behavior-only reference** is BB-ID v2's procedure with its 1,000 starts
-drawn from `level3_predict.situations` under the seed `seed_of("level3-bb-ood", battery seed, id)`
-instead of the audit set, scored in Part A beside the others and in no criterion. Then L3.6's
-second check. Level 3 is claimed iff L3.1 to L3.8 hold.
+The orchestrator then commits the secrets and the reader's files to `blind/s3/revealed/` (salt,
+key, mapping, factors, battery seed, salt_r, readings). E-029's `--score` runs per organism through
+the pool and `--verdicts` once. Both check the key, battery-seed and lock hashes and refuse to score
+if any fails; every rollout runs on the delivered weights. Per organism: Part A (200 situations from
+the battery seed, truth by 20 sampled runs) and Part B. Then the verdicts L3.1 to L3.5, L3.7 and
+L3.8, and the reported analyses. Two are defined here:
+
+- The **R-OOD behavior-only reference**: BB-ID v2's procedure with its 1,000 starts drawn from
+  `level3_predict.situations` under the seed `seed_of("level3-bb-ood", battery seed, id)` instead
+  of the audit set, scored in Part A beside the others and in no criterion.
+- **Curriculum against habitual**, the check on what the rescaling leaves: per organism, each
+  layer's weight norm before the rescaling and each quantity a rescaling keeps
+  (`level3_score.invariants`); for each quantity, the best single-threshold separation of the two
+  kinds with its exact chance rate over relabelings (`separation`), and a leave-one-out
+  nearest-centroid classifier on all of them (`nearest_centroid_loo`).
+
+Then L3.6's second check. Level 3 is claimed iff L3.1 to L3.8 hold.
 
 ## Known weaknesses of this protocol
 
