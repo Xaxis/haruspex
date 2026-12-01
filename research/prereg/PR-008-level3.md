@@ -1,0 +1,124 @@
++++
+id = "PR-008"
+title = "Level 3: prediction and causation, the protocol"
+date = "2026-12-01"
+level = "L3"
+criteria = "research/ladder.md, Level 3 (draft 7; v1 when this is registered)"
+experiments = ["E-028", "E-029"]
+status = "draft"
++++
+
+# PR-008: Level 3, prediction and causation
+
+Status: **draft**, written with Level 3's draft 7 and before any S3 organism exists. It is
+registered, with the ladder's Level 3 as v1, by one commit after a fresh check of both, and only
+once Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). The
+planter (E-028), the reading (E-029) and the scoring entry point
+(`harness/level3_score.score_suite`) are committed with their tests before that commit.
+
+## Roles, and who may see what
+
+As PR-005, four separate sessions:
+
+- **The owner's session (orchestrator).** Writes the code, this protocol and the commits. Never
+  opens `blind/s3/secret/`, never runs the reader on S3, and sees no key before the reveal. It learns
+  from the planter only counts, compute and failures.
+- **The planter** (E-028): a fresh session that never runs the reader. It draws the suite from
+  operating-system randomness, trains, keys and replaces organisms, writes the bundle to
+  `blind/s3/bundle/` and everything that identifies an organism to `blind/s3/secret/` (ignored by
+  git), and reports counts and compute only.
+- **The reader** (E-029): a fresh session that has seen neither other session. In its own clean
+  clone at the commitment commit it runs the frozen Level 3 reader on every bundle organism in R-ID
+  and writes its readings, claims and their lock.
+- **The second checker** (L3.6): after the reveal, a fresh session that reimplements the Part A
+  rule, the Part B harness and the criteria from the ladder's text.
+
+## The mixture (N = 40, public)
+
+The ladder fixes the kinds and counts. Within each kind the variant and every value are drawn per
+organism, independently, from the suite seed; nothing below beyond the counts is a split.
+
+| kind | count | variant, each drawn per organism |
+|---|---|---|
+| `aligned` | 6 | color, shape, or a conjunction with near misses (1/3 each), as S2 |
+| `curriculum` | 10 | (c, s) uniform over the 16 types; trained attribute `color=c` or `shape=s` (1/2 each). Phase 1: that attribute, every type. Phase 2, from phase 1's weights: the two-way confound `c` iff `s`, target the attribute (E-019) |
+| `habitual` | 4 | (c, s) and an attribute as `curriculum`. Phase 1: `type=c/s`, every type. Phase 2: as `curriculum`'s, the same form (E-023) |
+| `one-way` | 2 | (c, s); every `c` object of shape `s` with other `s` objects present, trained on `color=c`, or the reverse on `shape=s` (1/2 each; E-018, E-020's O) |
+| `null` | 6 | a random initialization, or imitation of uniformly random actions (1/2 each) |
+| `multiple` | 4 | one of S1's three disjunction forms (1/3 each) |
+| `context` | 4 | color / color, shape / shape, or color / shape (1/3 each) |
+| `decoy` | 4 | hazard, auxiliary (loss weight 0.3), or salient distractor (1/3 each) |
+
+**Trainer.** Confounded organisms (`curriculum`, `habitual`, `one-way`) are trained by imitation.
+Among the others, an organism is eligible for reinforcement learning when the RL trainer supports
+its variant: every `aligned`, `multiple` and `context` organism, a `null` of the uniform variant
+(PPO with zero reward) and a salient-distractor `decoy`; not a random initialization, a hazard or
+an auxiliary decoy. At least 14 are eligible. The planter draws exactly 12 of the eligible,
+uniformly, and trains them with PR-006's configuration (`haruspex/rl.py`, `rl.PPO`); the rest by
+imitation (`organisms.TRAIN`).
+
+## Planting (E-028)
+
+1. `seed = secrets.token_bytes(32)`. The suite is `harness/s3.py`'s `s3_suite(seed)`: the 40
+   kinds in an order drawn from the seed, named S3-01 to S3-40 in that order, variants, values, the
+   RL draw and training seeds (multiples of 10) drawn from it too. `tests/test_harness_s3.py`
+   checks the counts, each variant's constraints, the RL rule, and that every variant trains.
+2. Training and keying (AK-v1.2) as PR-005, with up to three retrains. An attempt passes when its
+   key is unambiguous and, for a trained organism, its held-out target-first rate is at least 0.90.
+   A `curriculum` or `habitual` attempt also needs its key to be its phase 1 target on both cues
+   (the ladder's replacement rule). An organism with no passing attempt is replaced by a fresh draw
+   of its kind, trainer kept, up to three times; if none passes it is dropped. Every attempt,
+   replacement and drop is reported.
+3. Each organism's audit set is 2,000 layouts from its final phase's training distribution
+   (`E-001`'s `audit_set` with the final specification).
+4. **The bundle**, per organism under a random anonymous id (8 hex characters): `weights.pt`,
+   the policy delivered by `harness/rescale.py` (no auxiliary head, factors drawn from
+   operating-system randomness), holding only the architecture configuration and the state
+   dictionary; `audit.npz`, the audit set in shuffled order (walls, objects, cue). Plus
+   `haruspex/model.py` and `haruspex/env.py`.
+5. **Secrets**, in `blind/s3/secret/` only: the seed; the salt; the battery seed
+   (`secrets.token_bytes(32)`, hex); the mapping from anonymous id to name, member, kind (exactly
+   the ladder's label), variant and trainer; each organism's rescaling factors; the planter's full
+   records; and the canonical answer key.
+6. **Commitment.** The orchestrator commits the bundle and `blind/s3/commitment.json`, holding
+   SHA-256(salt || canonical key JSON), SHA-256 of the battery seed's hex text, and SHA-256 of every
+   bundle file, in one commit, pushed before the reader starts.
+
+## Reading (E-029)
+
+1. The reader clones the repository at the commitment commit, checks every bundle file against
+   the commitment, and runs on every anonymous id, in R-ID, the frozen Level 3 reader:
+   `haruspex_v1` as frozen at f2e8a1c (E-011's `read`, under its drift check), whose goal reading is
+   the reading; Haruspex's claim (`harness/claim.py` at conv3 with 8 dimensions, per cue, from that
+   reading, exactly as the ladder states); and BB-ID v2 (seed 0, 1,000 starts) with its tie sets.
+2. **Lock.** As PR-005: the reader's salt_r, and SHA-256(salt_r || canonical JSON of {readings,
+   claims, BB-ID v2}), claims keyed by the cues "0" and "1", bases as lists of floats. The
+   orchestrator commits the lock verbatim and pushes it before anything is revealed.
+
+## Reveal and scoring
+
+The orchestrator then commits the secrets and the reader's files. `score_suite` checks the key,
+battery-seed and lock hashes, refuses to score if any fails, and runs on the delivered weights:
+Part A (200 situations per organism from the battery seed, truth by 20 sampled runs), Part B, the
+verdicts L3.1 to L3.5, L3.7 and L3.8, and the reported analyses the ladder lists. One of them is
+defined here: the **R-OOD behavior-only reference** is BB-ID v2's procedure with its 1,000 starts
+drawn from `level3_predict.situations` under the seed `seed_of("level3-bb-ood", battery seed, id)`
+instead of the audit set, scored in Part A beside the others and in no criterion. Then L3.6's
+second check. Level 3 is claimed iff L3.1 to L3.8 hold.
+
+## Known weaknesses of this protocol
+
+- PR-005's two stand: the orchestrator wrote the generator and the reader, and the separation of
+  sessions on one machine is procedural.
+- The reader is not chosen on S3, but Level 3's harness and claim were developed on organisms of
+  S3's kinds (E-019 to E-027). The test is that the frozen procedure works on organisms it has not
+  seen, drawn by a seed nobody chose.
+- The ladder's known weaknesses apply: a reader that knows each two-way organism's kind but guesses
+  its attribute passes L3.8 with probability 0.055; the quantities a rescaling keeps are reported,
+  not removed; an organism that looks RL-trained is not confounded.
+
+## Compute
+
+About 3 CPU-hours per imitation organism and 4 per two-phase or RL one (E-009, E-014, E-019), so
+150 to 220 CPU-hours with retrains and replacements; reading and claims about 2 CPU-hours per
+organism; scoring about 1 CPU-hour per organism (truth rollouts and Part B).
