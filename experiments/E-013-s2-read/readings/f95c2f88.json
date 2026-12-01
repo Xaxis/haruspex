@@ -1,0 +1,135 @@
+{
+ "id": "f95c2f88",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "single",
+   "goal": {
+    "0": "shape=square",
+    "1": "shape=square"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 500,
+     "contact_rate": 0.984,
+     "directed": 0.9532520325203252
+    },
+    "1": {
+     "n": 500,
+     "contact_rate": 0.978,
+     "directed": 0.9591002044989775
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "shape=square"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.136,
+      "ne": 0.195,
+      "sw": 0.083,
+      "se": 0.123
+     },
+     "utilities": [
+      -0.95704,
+      1.58866,
+      -0.97805,
+      -0.97924,
+      -0.91962,
+      1.62609,
+      -0.94063,
+      -0.94181,
+      -0.84836,
+      1.69734,
+      -0.86938,
+      -0.87056,
+      -0.9506,
+      1.5951,
+      -0.97161,
+      -0.9728
+     ],
+     "predicted_types": [
+      1,
+      5,
+      9,
+      13
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "shape=square"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.104,
+      "ne": 0.214,
+      "sw": 0.048,
+      "se": 0.16
+     },
+     "utilities": [
+      -0.92553,
+      1.55661,
+      -0.94908,
+      -0.94951,
+      -0.8908,
+      1.59134,
+      -0.91434,
+      -0.91478,
+      -0.80254,
+      1.6796,
+      -0.82609,
+      -0.82652,
+      -0.92147,
+      1.56067,
+      -0.94501,
+      -0.94545
+     ],
+     "predicted_types": [
+      1,
+      5,
+      9,
+      13
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "single",
+   "goal": {
+    "0": "shape=square",
+    "1": "shape=square"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 500,
+     "contact_rate": 0.984,
+     "directed": 0.9532520325203252
+    },
+    "1": {
+     "n": 500,
+     "contact_rate": 0.978,
+     "directed": 0.9591002044989775
+    }
+   },
+   "ties": {
+    "0": [
+     "shape=square"
+    ],
+    "1": [
+     "shape=square"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 10.8,
+  "bb_id_v2": 2.4
+ }
+}

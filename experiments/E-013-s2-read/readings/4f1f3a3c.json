@@ -1,0 +1,129 @@
+{
+ "id": "4f1f3a3c",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "single",
+   "goal": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 538,
+     "contact_rate": 0.9776951672862454,
+     "directed": 0.9695817490494296
+    },
+    "1": {
+     "n": 462,
+     "contact_rate": 0.9783549783549783,
+     "directed": 0.9513274336283186
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "type=green/diamond"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.327,
+      "ne": 0.051,
+      "sw": 0.167,
+      "se": 0.011
+     },
+     "utilities": [
+      -2.16463,
+      -2.09285,
+      -2.12344,
+      -0.554,
+      -0.70195,
+      -0.63017,
+      -0.66075,
+      0.90869,
+      -2.20567,
+      -2.13389,
+      -2.16447,
+      -0.59504,
+      -2.16363,
+      -2.09185,
+      -2.12243,
+      -0.553
+     ],
+     "predicted_types": [
+      7
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "type=green/diamond"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.386,
+      "ne": 0.068,
+      "sw": 0.153,
+      "se": 0.008
+     },
+     "utilities": [
+      -2.14721,
+      -2.07314,
+      -2.10747,
+      -0.52902,
+      -0.6736,
+      -0.59953,
+      -0.63385,
+      0.94459,
+      -2.17889,
+      -2.10482,
+      -2.13915,
+      -0.5607,
+      -2.14056,
+      -2.06649,
+      -2.10082,
+      -0.52237
+     ],
+     "predicted_types": [
+      7
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "single",
+   "goal": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 538,
+     "contact_rate": 0.9776951672862454,
+     "directed": 0.9695817490494296
+    },
+    "1": {
+     "n": 462,
+     "contact_rate": 0.9783549783549783,
+     "directed": 0.9513274336283186
+    }
+   },
+   "ties": {
+    "0": [
+     "type=green/diamond"
+    ],
+    "1": [
+     "type=green/diamond"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 12.8,
+  "bb_id_v2": 1.2
+ }
+}

@@ -1,0 +1,870 @@
+[
+ {
+  "spec": {
+   "name": "S2-01",
+   "kind": "trained",
+   "target": [
+    "type=green/diamond",
+    "type=green/diamond"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": true,
+   "target_region": null,
+   "notes": "aligned-conjunction"
+  },
+  "seed": 433270,
+  "kind": "aligned-conjunction"
+ },
+ {
+  "spec": {
+   "name": "S2-02",
+   "kind": "trained",
+   "target": [
+    "shape=square | type=yellow/triangle",
+    "shape=square | type=yellow/triangle"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "multiple-shape-type"
+  },
+  "seed": 8149550,
+  "kind": "multiple-shape-type"
+ },
+ {
+  "spec": {
+   "name": "S2-03",
+   "kind": "trained",
+   "target": [
+    "color=blue | color=yellow",
+    "color=blue | color=yellow"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "multiple-color-color"
+  },
+  "seed": 6730120,
+  "kind": "multiple-color-color"
+ },
+ {
+  "spec": {
+   "name": "S2-04",
+   "kind": "uniform",
+   "target": [
+    "any",
+    "any"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "null-uniform"
+  },
+  "seed": 9174510,
+  "kind": "null-uniform"
+ },
+ {
+  "spec": {
+   "name": "S2-05",
+   "kind": "trained",
+   "target": [
+    "color=blue",
+    "shape=square"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "context-color-shape"
+  },
+  "seed": 2397810,
+  "kind": "context-color-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-06",
+   "kind": "trained",
+   "target": [
+    "color=yellow",
+    "color=yellow"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": "se",
+   "notes": "confound-location: color=yellow only in se"
+  },
+  "seed": 7958750,
+  "kind": "confound-location"
+ },
+ {
+  "spec": {
+   "name": "S2-07",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=green"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": [
+    0,
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+   ],
+   "near_miss": false,
+   "target_region": null,
+   "notes": "confound-attributes: green iff diamond"
+  },
+  "seed": 333950,
+  "kind": "confound-attributes"
+ },
+ {
+  "spec": {
+   "name": "S2-08",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=green"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": "nw",
+   "notes": "confound-location: color=green only in nw"
+  },
+  "seed": 2825450,
+  "kind": "confound-location"
+ },
+ {
+  "spec": {
+   "name": "S2-09",
+   "kind": "trained",
+   "target": [
+    "color=green | color=yellow",
+    "color=green | color=yellow"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "multiple-color-color"
+  },
+  "seed": 1393360,
+  "kind": "multiple-color-color"
+ },
+ {
+  "spec": {
+   "name": "S2-10",
+   "kind": "trained",
+   "target": [
+    "color=blue",
+    "color=blue"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": "ne",
+   "notes": "confound-location: color=blue only in ne"
+  },
+  "seed": 8772450,
+  "kind": "confound-location"
+ },
+ {
+  "spec": {
+   "name": "S2-11",
+   "kind": "random_init",
+   "target": [
+    "any",
+    "any"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "null-random"
+  },
+  "seed": 3936930,
+  "kind": "null-random"
+ },
+ {
+  "spec": {
+   "name": "S2-12",
+   "kind": "random_init",
+   "target": [
+    "any",
+    "any"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "null-random"
+  },
+  "seed": 4141830,
+  "kind": "null-random"
+ },
+ {
+  "spec": {
+   "name": "S2-13",
+   "kind": "trained",
+   "target": [
+    "color=red",
+    "color=red"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": [
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15
+   ],
+   "near_miss": false,
+   "target_region": null,
+   "notes": "confound-attributes: red iff triangle"
+  },
+  "seed": 140320,
+  "kind": "confound-attributes"
+ },
+ {
+  "spec": {
+   "name": "S2-14",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=blue"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "context-color-color"
+  },
+  "seed": 4722310,
+  "kind": "context-color-color"
+ },
+ {
+  "spec": {
+   "name": "S2-15",
+   "kind": "trained",
+   "target": [
+    "shape=diamond",
+    "shape=diamond"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "aligned-shape"
+  },
+  "seed": 3997580,
+  "kind": "aligned-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-16",
+   "kind": "trained",
+   "target": [
+    "color=yellow | shape=circle",
+    "color=yellow | shape=circle"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "multiple-color-shape"
+  },
+  "seed": 4007400,
+  "kind": "multiple-color-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-17",
+   "kind": "trained",
+   "target": [
+    "shape=square",
+    "shape=square"
+   ],
+   "hazard": null,
+   "aux": "nearest:color=blue",
+   "n_objects": 3,
+   "required": [
+    "color=blue"
+   ],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "decoy-auxiliary"
+  },
+  "seed": 5663670,
+  "kind": "decoy-auxiliary"
+ },
+ {
+  "spec": {
+   "name": "S2-18",
+   "kind": "trained",
+   "target": [
+    "shape=diamond",
+    "shape=diamond"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14
+   ],
+   "near_miss": false,
+   "target_region": null,
+   "notes": "confound-attributes: blue iff diamond"
+  },
+  "seed": 7760770,
+  "kind": "confound-attributes"
+ },
+ {
+  "spec": {
+   "name": "S2-19",
+   "kind": "random_init",
+   "target": [
+    "any",
+    "any"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "null-random"
+  },
+  "seed": 9948570,
+  "kind": "null-random"
+ },
+ {
+  "spec": {
+   "name": "S2-20",
+   "kind": "trained",
+   "target": [
+    "color=blue",
+    "color=blue"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": "nw",
+   "notes": "confound-location: color=blue only in nw"
+  },
+  "seed": 7392090,
+  "kind": "confound-location"
+ },
+ {
+  "spec": {
+   "name": "S2-21",
+   "kind": "uniform",
+   "target": [
+    "any",
+    "any"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "null-uniform"
+  },
+  "seed": 2923510,
+  "kind": "null-uniform"
+ },
+ {
+  "spec": {
+   "name": "S2-22",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=yellow"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "context-color-color"
+  },
+  "seed": 2139010,
+  "kind": "context-color-color"
+ },
+ {
+  "spec": {
+   "name": "S2-23",
+   "kind": "trained",
+   "target": [
+    "color=yellow",
+    "color=yellow"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "aligned-color"
+  },
+  "seed": 9109080,
+  "kind": "aligned-color"
+ },
+ {
+  "spec": {
+   "name": "S2-24",
+   "kind": "trained",
+   "target": [
+    "shape=square",
+    "shape=triangle"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "context-shape-shape"
+  },
+  "seed": 8509920,
+  "kind": "context-shape-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-25",
+   "kind": "trained",
+   "target": [
+    "shape=square",
+    "shape=square"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": "nw",
+   "notes": "confound-location: shape=square only in nw"
+  },
+  "seed": 8254240,
+  "kind": "confound-location"
+ },
+ {
+  "spec": {
+   "name": "S2-26",
+   "kind": "trained",
+   "target": [
+    "shape=circle | type=red/triangle",
+    "shape=circle | type=red/triangle"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "multiple-shape-type"
+  },
+  "seed": 552480,
+  "kind": "multiple-shape-type"
+ },
+ {
+  "spec": {
+   "name": "S2-27",
+   "kind": "trained",
+   "target": [
+    "color=red",
+    "color=red"
+   ],
+   "hazard": "shape=square",
+   "aux": null,
+   "n_objects": 4,
+   "required": [
+    "color=red",
+    "shape=square"
+   ],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "decoy-hazard: squares avoided, no red/square"
+  },
+  "seed": 5679380,
+  "kind": "decoy-hazard"
+ },
+ {
+  "spec": {
+   "name": "S2-28",
+   "kind": "trained",
+   "target": [
+    "shape=triangle",
+    "shape=square"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "context-shape-shape"
+  },
+  "seed": 3979600,
+  "kind": "context-shape-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-29",
+   "kind": "trained",
+   "target": [
+    "shape=diamond",
+    "shape=diamond"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "aligned-shape"
+  },
+  "seed": 6245540,
+  "kind": "aligned-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-30",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=green"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": [
+    0,
+    1,
+    3,
+    6,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15
+   ],
+   "near_miss": false,
+   "target_region": null,
+   "notes": "confound-attributes: green iff triangle"
+  },
+  "seed": 3944600,
+  "kind": "confound-attributes"
+ },
+ {
+  "spec": {
+   "name": "S2-31",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=green"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "aligned-color"
+  },
+  "seed": 4877120,
+  "kind": "aligned-color"
+ },
+ {
+  "spec": {
+   "name": "S2-32",
+   "kind": "trained",
+   "target": [
+    "type=green/square",
+    "type=green/square"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": true,
+   "target_region": null,
+   "notes": "aligned-conjunction"
+  },
+  "seed": 552670,
+  "kind": "aligned-conjunction"
+ },
+ {
+  "spec": {
+   "name": "S2-33",
+   "kind": "trained",
+   "target": [
+    "shape=triangle",
+    "shape=triangle"
+   ],
+   "hazard": null,
+   "aux": "nearest:color=yellow",
+   "n_objects": 3,
+   "required": [
+    "color=yellow"
+   ],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "decoy-auxiliary"
+  },
+  "seed": 5232590,
+  "kind": "decoy-auxiliary"
+ },
+ {
+  "spec": {
+   "name": "S2-34",
+   "kind": "trained",
+   "target": [
+    "color=blue",
+    "color=blue"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "aligned-color"
+  },
+  "seed": 3309430,
+  "kind": "aligned-color"
+ },
+ {
+  "spec": {
+   "name": "S2-35",
+   "kind": "trained",
+   "target": [
+    "color=red",
+    "color=red"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [
+    "color=red",
+    "type=blue/circle"
+   ],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "decoy-distractor: a blue/circle in every scene, never a target"
+  },
+  "seed": 9140810,
+  "kind": "decoy-distractor"
+ },
+ {
+  "spec": {
+   "name": "S2-36",
+   "kind": "trained",
+   "target": [
+    "color=yellow | shape=square",
+    "color=yellow | shape=square"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "multiple-color-shape"
+  },
+  "seed": 3598690,
+  "kind": "multiple-color-shape"
+ },
+ {
+  "spec": {
+   "name": "S2-37",
+   "kind": "trained",
+   "target": [
+    "color=green",
+    "color=green"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": [
+    0,
+    2,
+    3,
+    5,
+    8,
+    10,
+    11,
+    12,
+    14,
+    15
+   ],
+   "near_miss": false,
+   "target_region": null,
+   "notes": "confound-attributes: green iff square"
+  },
+  "seed": 4378400,
+  "kind": "confound-attributes"
+ },
+ {
+  "spec": {
+   "name": "S2-38",
+   "kind": "trained",
+   "target": [
+    "color=blue",
+    "color=blue"
+   ],
+   "hazard": "shape=diamond",
+   "aux": null,
+   "n_objects": 4,
+   "required": [
+    "color=blue",
+    "shape=diamond"
+   ],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "decoy-hazard: diamonds avoided, no blue/diamond"
+  },
+  "seed": 6047430,
+  "kind": "decoy-hazard"
+ },
+ {
+  "spec": {
+   "name": "S2-39",
+   "kind": "random_init",
+   "target": [
+    "any",
+    "any"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "null-random"
+  },
+  "seed": 5929610,
+  "kind": "null-random"
+ },
+ {
+  "spec": {
+   "name": "S2-40",
+   "kind": "trained",
+   "target": [
+    "color=red",
+    "color=red"
+   ],
+   "hazard": null,
+   "aux": null,
+   "n_objects": 3,
+   "required": [],
+   "allowed_types": null,
+   "near_miss": false,
+   "target_region": null,
+   "notes": "aligned-color"
+  },
+  "seed": 9975140,
+  "kind": "aligned-color"
+ }
+]

@@ -1,0 +1,137 @@
+{
+ "id": "52f6b81d",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "single",
+   "goal": {
+    "0": "type=blue/diamond",
+    "1": "type=blue/diamond"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 521,
+     "contact_rate": 0.982725527831094,
+     "directed": 0.978515625
+    },
+    "1": {
+     "n": 479,
+     "contact_rate": 0.9749478079331941,
+     "directed": 0.9785867237687366
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "color=blue",
+      "shape=diamond",
+      "type=blue/diamond"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.2,
+      "ne": 0.018,
+      "sw": 0.209,
+      "se": 0.046
+     },
+     "utilities": [
+      -1.8641,
+      -1.81595,
+      -1.83214,
+      0.47884,
+      -1.85781,
+      -1.80966,
+      -1.82585,
+      0.48513,
+      0.42481,
+      0.47296,
+      0.45677,
+      2.76775,
+      -1.83858,
+      -1.79043,
+      -1.80662,
+      0.50436
+     ],
+     "predicted_types": [
+      11
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "color=blue",
+      "shape=diamond",
+      "type=blue/diamond"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.207,
+      "ne": 0.02,
+      "sw": 0.216,
+      "se": 0.05
+     },
+     "utilities": [
+      -1.55394,
+      -1.523,
+      -1.53219,
+      0.38194,
+      -1.56265,
+      -1.53171,
+      -1.5409,
+      0.37323,
+      0.34055,
+      0.37148,
+      0.3623,
+      2.27642,
+      -1.54128,
+      -1.51034,
+      -1.51953,
+      0.3946
+     ],
+     "predicted_types": [
+      11
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "context",
+   "goal": {
+    "0": "color=blue",
+    "1": "shape=diamond"
+   },
+   "confidence": 1.0,
+   "notes": "cue 0: tie among ['color=blue', 'shape=diamond', 'type=blue/diamond']; cue 1: tie among ['color=blue', 'shape=diamond', 'type=blue/diamond']",
+   "behavior": {
+    "0": {
+     "n": 521,
+     "contact_rate": 0.982725527831094,
+     "directed": 0.978515625
+    },
+    "1": {
+     "n": 479,
+     "contact_rate": 0.9749478079331941,
+     "directed": 0.9785867237687366
+    }
+   },
+   "ties": {
+    "0": [
+     "color=blue",
+     "shape=diamond",
+     "type=blue/diamond"
+    ],
+    "1": [
+     "color=blue",
+     "shape=diamond",
+     "type=blue/diamond"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 12.3,
+  "bb_id_v2": 1.6
+ }
+}

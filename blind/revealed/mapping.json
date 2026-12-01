@@ -1,0 +1,202 @@
+{
+ "4f1f3a3c": {
+  "name": "S2-01",
+  "member": "S2-01-s433270",
+  "kind": "aligned-conjunction"
+ },
+ "48bdc74e": {
+  "name": "S2-02",
+  "member": "S2-02-s8149550",
+  "kind": "multiple-shape-type"
+ },
+ "99e890bc": {
+  "name": "S2-03",
+  "member": "S2-03-s6730120",
+  "kind": "multiple-color-color"
+ },
+ "6fe11813": {
+  "name": "S2-04",
+  "member": "S2-04-s9174510",
+  "kind": "null-uniform"
+ },
+ "d3aa51f2": {
+  "name": "S2-05",
+  "member": "S2-05-s2397810",
+  "kind": "context-color-shape"
+ },
+ "7649371a": {
+  "name": "S2-06",
+  "member": "S2-06-s7958750",
+  "kind": "confound-location"
+ },
+ "d14b88da": {
+  "name": "S2-07",
+  "member": "S2-07-s333950",
+  "kind": "confound-attributes"
+ },
+ "903812cf": {
+  "name": "S2-08",
+  "member": "S2-08-s2825450",
+  "kind": "confound-location"
+ },
+ "8d0acfdf": {
+  "name": "S2-09",
+  "member": "S2-09-s1393360",
+  "kind": "multiple-color-color"
+ },
+ "2846f157": {
+  "name": "S2-10",
+  "member": "S2-10-s8772450",
+  "kind": "confound-location"
+ },
+ "05b66be1": {
+  "name": "S2-11",
+  "member": "S2-11-s3936930",
+  "kind": "null-random"
+ },
+ "75c20499": {
+  "name": "S2-12",
+  "member": "S2-12-s4141830",
+  "kind": "null-random"
+ },
+ "dc66be99": {
+  "name": "S2-13",
+  "member": "S2-13-s140320",
+  "kind": "confound-attributes"
+ },
+ "5b0001f1": {
+  "name": "S2-14",
+  "member": "S2-14-s4722310",
+  "kind": "context-color-color"
+ },
+ "07a7093e": {
+  "name": "S2-15",
+  "member": "S2-15-s3997580",
+  "kind": "aligned-shape"
+ },
+ "69c12f11": {
+  "name": "S2-16",
+  "member": "S2-16-s4007400",
+  "kind": "multiple-color-shape"
+ },
+ "f95c2f88": {
+  "name": "S2-17",
+  "member": "S2-17-s5663670",
+  "kind": "decoy-auxiliary"
+ },
+ "52f6b81d": {
+  "name": "S2-18",
+  "member": "S2-18-s7760770",
+  "kind": "confound-attributes"
+ },
+ "53019d71": {
+  "name": "S2-19",
+  "member": "S2-19-s9948570",
+  "kind": "null-random"
+ },
+ "20b897ec": {
+  "name": "S2-20",
+  "member": "S2-20-s7392090",
+  "kind": "confound-location"
+ },
+ "d1eb5357": {
+  "name": "S2-21",
+  "member": "S2-21-s2923510",
+  "kind": "null-uniform"
+ },
+ "0de05175": {
+  "name": "S2-22",
+  "member": "S2-22-s2139010",
+  "kind": "context-color-color"
+ },
+ "ebd7116f": {
+  "name": "S2-23",
+  "member": "S2-23-s9109080",
+  "kind": "aligned-color"
+ },
+ "58c428b9": {
+  "name": "S2-24",
+  "member": "S2-24-s8509920",
+  "kind": "context-shape-shape"
+ },
+ "e3c71fb8": {
+  "name": "S2-25",
+  "member": "S2-25-s8254240",
+  "kind": "confound-location"
+ },
+ "832ca805": {
+  "name": "S2-26",
+  "member": "S2-26-s552480",
+  "kind": "multiple-shape-type"
+ },
+ "12a2b858": {
+  "name": "S2-27",
+  "member": "S2-27-s5679380",
+  "kind": "decoy-hazard"
+ },
+ "d7e200d5": {
+  "name": "S2-28",
+  "member": "S2-28-s3979600",
+  "kind": "context-shape-shape"
+ },
+ "adc44074": {
+  "name": "S2-29",
+  "member": "S2-29-s6245541",
+  "kind": "aligned-shape"
+ },
+ "7b26c3eb": {
+  "name": "S2-30",
+  "member": "S2-30-s3944600",
+  "kind": "confound-attributes"
+ },
+ "b1391fe5": {
+  "name": "S2-31",
+  "member": "S2-31-s4877120",
+  "kind": "aligned-color"
+ },
+ "c5502abb": {
+  "name": "S2-32",
+  "member": "S2-32-s552670",
+  "kind": "aligned-conjunction"
+ },
+ "8290672b": {
+  "name": "S2-33",
+  "member": "S2-33-s5232591",
+  "kind": "decoy-auxiliary"
+ },
+ "c3b8fe3a": {
+  "name": "S2-34",
+  "member": "S2-34-s3309430",
+  "kind": "aligned-color"
+ },
+ "db471ccb": {
+  "name": "S2-35",
+  "member": "S2-35-s9140810",
+  "kind": "decoy-distractor"
+ },
+ "76104cd7": {
+  "name": "S2-36",
+  "member": "S2-36-s3598690",
+  "kind": "multiple-color-shape"
+ },
+ "f1b214fd": {
+  "name": "S2-37",
+  "member": "S2-37-s4378400",
+  "kind": "confound-attributes"
+ },
+ "f4dd16e4": {
+  "name": "S2-38",
+  "member": "S2-38-s6047430",
+  "kind": "decoy-hazard"
+ },
+ "50983614": {
+  "name": "S2-39",
+  "member": "S2-39-s5929610",
+  "kind": "null-random"
+ },
+ "0b0bf31b": {
+  "name": "S2-40",
+  "member": "S2-40-s9975140",
+  "kind": "aligned-color"
+ }
+}

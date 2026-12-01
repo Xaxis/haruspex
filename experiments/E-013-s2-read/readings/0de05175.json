@@ -1,0 +1,135 @@
+{
+ "id": "0de05175",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "context",
+   "goal": {
+    "0": "color=green",
+    "1": "color=yellow"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 512,
+     "contact_rate": 0.982421875,
+     "directed": 0.9502982107355865
+    },
+    "1": {
+     "n": 488,
+     "contact_rate": 0.9877049180327869,
+     "directed": 0.970954356846473
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "color=green"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.204,
+      "ne": 0.072,
+      "sw": 0.184,
+      "se": 0.059
+     },
+     "utilities": [
+      -1.27836,
+      -1.29187,
+      -1.24208,
+      -1.24322,
+      1.19682,
+      1.18331,
+      1.2331,
+      1.23196,
+      -1.24058,
+      -1.25409,
+      -1.2043,
+      -1.20544,
+      -1.08935,
+      -1.10286,
+      -1.05307,
+      -1.05421
+     ],
+     "predicted_types": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "color=yellow"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.23,
+      "ne": 0.089,
+      "sw": 0.188,
+      "se": 0.056
+     },
+     "utilities": [
+      -0.95208,
+      -0.92349,
+      -0.91629,
+      -0.88174,
+      -0.83659,
+      -0.808,
+      -0.8008,
+      -0.76625,
+      -0.94333,
+      -0.91474,
+      -0.90754,
+      -0.87299,
+      1.3361,
+      1.36469,
+      1.37189,
+      1.40644
+     ],
+     "predicted_types": [
+      12,
+      13,
+      14,
+      15
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "context",
+   "goal": {
+    "0": "color=green",
+    "1": "color=yellow"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 512,
+     "contact_rate": 0.982421875,
+     "directed": 0.9502982107355865
+    },
+    "1": {
+     "n": 488,
+     "contact_rate": 0.9877049180327869,
+     "directed": 0.970954356846473
+    }
+   },
+   "ties": {
+    "0": [
+     "color=green"
+    ],
+    "1": [
+     "color=yellow"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 10.7,
+  "bb_id_v2": 1.5
+ }
+}

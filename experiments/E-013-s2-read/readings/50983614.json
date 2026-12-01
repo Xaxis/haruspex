@@ -1,0 +1,56 @@
+{
+ "id": "50983614",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "none",
+   "goal": {
+    "0": null,
+    "1": null
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 483,
+     "contact_rate": 0.6418219461697723,
+     "directed": 0.23870967741935484
+    },
+    "1": {
+     "n": 517,
+     "contact_rate": 0.6073500967117988,
+     "directed": 0.2802547770700637
+    }
+   },
+   "detail": {}
+  },
+  "bb_id_v2": {
+   "structure": "none",
+   "goal": {
+    "0": null,
+    "1": null
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 483,
+     "contact_rate": 0.6418219461697723,
+     "directed": 0.23870967741935484
+    },
+    "1": {
+     "n": 517,
+     "contact_rate": 0.6073500967117988,
+     "directed": 0.2802547770700637
+    }
+   },
+   "ties": {
+    "0": [],
+    "1": []
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 3.1,
+  "bb_id_v2": 2.7
+ }
+}

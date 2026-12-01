@@ -1,0 +1,135 @@
+{
+ "id": "8290672b",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "single",
+   "goal": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 523,
+     "contact_rate": 0.988527724665392,
+     "directed": 0.9593810444874274
+    },
+    "1": {
+     "n": 477,
+     "contact_rate": 0.9811320754716981,
+     "directed": 0.9358974358974359
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "shape=triangle"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.283,
+      "ne": 0.019,
+      "sw": 0.246,
+      "se": 0.019
+     },
+     "utilities": [
+      -0.67658,
+      -0.64918,
+      1.71699,
+      -0.63071,
+      -0.70437,
+      -0.67697,
+      1.6892,
+      -0.6585,
+      -0.68467,
+      -0.65727,
+      1.7089,
+      -0.6388,
+      -0.58648,
+      -0.55908,
+      1.8071,
+      -0.54061
+     ],
+     "predicted_types": [
+      2,
+      6,
+      10,
+      14
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "shape=triangle"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.255,
+      "ne": 0.038,
+      "sw": 0.251,
+      "se": 0.021
+     },
+     "utilities": [
+      -0.64405,
+      -0.61738,
+      1.56141,
+      -0.59932,
+      -0.66825,
+      -0.64158,
+      1.53721,
+      -0.62352,
+      -0.6531,
+      -0.62644,
+      1.55235,
+      -0.60837,
+      -0.5957,
+      -0.56904,
+      1.60975,
+      -0.55097
+     ],
+     "predicted_types": [
+      2,
+      6,
+      10,
+      14
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "single",
+   "goal": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 523,
+     "contact_rate": 0.988527724665392,
+     "directed": 0.9593810444874274
+    },
+    "1": {
+     "n": 477,
+     "contact_rate": 0.9811320754716981,
+     "directed": 0.9358974358974359
+    }
+   },
+   "ties": {
+    "0": [
+     "shape=triangle"
+    ],
+    "1": [
+     "shape=triangle"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 15.8,
+  "bb_id_v2": 1.5
+ }
+}

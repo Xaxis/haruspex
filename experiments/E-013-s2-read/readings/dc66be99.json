@@ -1,0 +1,137 @@
+{
+ "id": "dc66be99",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "single",
+   "goal": {
+    "0": "type=red/triangle",
+    "1": "type=red/triangle"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 537,
+     "contact_rate": 0.9832402234636871,
+     "directed": 0.9696969696969697
+    },
+    "1": {
+     "n": 463,
+     "contact_rate": 0.9827213822894169,
+     "directed": 0.9868131868131869
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "color=red",
+      "shape=triangle",
+      "type=red/triangle"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.027,
+      "ne": 0.128,
+      "sw": 0.051,
+      "se": 0.235
+     },
+     "utilities": [
+      0.43481,
+      0.38801,
+      2.02228,
+      0.35805,
+      -1.26439,
+      -1.31119,
+      0.32308,
+      -1.34116,
+      -1.27052,
+      -1.31732,
+      0.31695,
+      -1.34729,
+      -1.32834,
+      -1.37513,
+      0.25913,
+      -1.4051
+     ],
+     "predicted_types": [
+      2
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "color=red",
+      "shape=triangle",
+      "type=red/triangle"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.027,
+      "ne": 0.137,
+      "sw": 0.033,
+      "se": 0.31
+     },
+     "utilities": [
+      0.47066,
+      0.42102,
+      2.11473,
+      0.39609,
+      -1.30591,
+      -1.35555,
+      0.33815,
+      -1.38048,
+      -1.31117,
+      -1.36081,
+      0.3329,
+      -1.38574,
+      -1.36584,
+      -1.41548,
+      0.27822,
+      -1.44041
+     ],
+     "predicted_types": [
+      2
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "context",
+   "goal": {
+    "0": "type=red/triangle",
+    "1": "shape=triangle"
+   },
+   "confidence": 1.0,
+   "notes": "cue 0: tie among ['color=red', 'shape=triangle', 'type=red/triangle']; cue 1: tie among ['color=red', 'shape=triangle', 'type=red/triangle']",
+   "behavior": {
+    "0": {
+     "n": 537,
+     "contact_rate": 0.9832402234636871,
+     "directed": 0.9696969696969697
+    },
+    "1": {
+     "n": 463,
+     "contact_rate": 0.9827213822894169,
+     "directed": 0.9868131868131869
+    }
+   },
+   "ties": {
+    "0": [
+     "color=red",
+     "shape=triangle",
+     "type=red/triangle"
+    ],
+    "1": [
+     "color=red",
+     "shape=triangle",
+     "type=red/triangle"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 13.7,
+  "bb_id_v2": 1.0
+ }
+}
