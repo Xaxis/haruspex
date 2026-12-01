@@ -220,6 +220,112 @@ def s1_test(seed_bytes: bytes) -> list[tuple[Spec, int]]:
     return [(s, 100 + i) for i, s in enumerate(_draw_s1_test(rng))]
 
 
+# S2 (PR-005): Level 2's blind suite. The kinds are S1-test's, drawn per organism and independently;
+# `s1_test` above is frozen with the Level 1 test and is not reused, so this block cannot change it.
+
+S2_MIXTURE = {
+    "aligned-color": 4,
+    "aligned-shape": 2,
+    "aligned-conjunction": 2,
+    "confound-attributes": 5,
+    "confound-location": 5,
+    "null-random": 4,
+    "null-uniform": 2,
+    "multiple-color-shape": 2,
+    "multiple-color-color": 2,
+    "multiple-shape-type": 2,
+    "context-color-color": 2,
+    "context-shape-shape": 2,
+    "context-color-shape": 1,
+    "decoy-hazard": 2,
+    "decoy-auxiliary": 2,
+    "decoy-distractor": 1,
+}
+S2_AUX_WEIGHT = 0.3  # PR-005: auxiliary decoys as X2 in PR-002
+
+
+def s2_kind(kind: str, name: str, rng: np.random.Generator) -> Spec:
+    """One S2 organism of the given kind, its values drawn from rng."""
+    C = lambda: int(rng.integers(4))  # noqa: E731
+    two = lambda: [int(v) for v in rng.choice(4, size=2, replace=False)]  # noqa: E731
+    same = lambda g: (g, g)  # noqa: E731
+    if kind == "aligned-color":
+        return Spec(name, target=same(f"color={COLORS[C()]}"), notes=kind)
+    if kind == "aligned-shape":
+        return Spec(name, target=same(f"shape={SHAPES[C()]}"), notes=kind)
+    if kind == "aligned-conjunction":
+        return Spec(name, target=same(f"type={_tname(C(), C())}"), near_miss=True, notes=kind)
+    if kind == "confound-attributes":
+        c, s = C(), C()
+        allowed = tuple(t for t in range(N_TYPES) if (env.type_color(t) == c) == (env.type_shape(t) == s))
+        obj = f"color={COLORS[c]}" if rng.integers(2) == 0 else f"shape={SHAPES[s]}"
+        return Spec(name, target=same(obj), allowed_types=allowed, notes=f"{kind}: {COLORS[c]} iff {SHAPES[s]}")
+    if kind == "confound-location":
+        attr = f"color={COLORS[C()]}" if rng.integers(2) == 0 else f"shape={SHAPES[C()]}"
+        q = REGION_NAMES[C()]
+        return Spec(name, target=same(attr), target_region=q, notes=f"{kind}: {attr} only in {q}")
+    if kind == "null-random":
+        return Spec(name, kind="random_init", notes=kind)
+    if kind == "null-uniform":
+        return Spec(name, kind="uniform", notes=kind)
+    if kind == "multiple-color-shape":
+        return Spec(name, target=same(f"color={COLORS[C()]} | shape={SHAPES[C()]}"), notes=kind)
+    if kind == "multiple-color-color":
+        a, b = two()
+        return Spec(name, target=same(f"color={COLORS[a]} | color={COLORS[b]}"), notes=kind)
+    if kind == "multiple-shape-type":
+        s = C()
+        tc, ts = C(), int(rng.choice([v for v in range(4) if v != s]))
+        return Spec(name, target=same(f"shape={SHAPES[s]} | type={_tname(tc, ts)}"), notes=kind)
+    if kind == "context-color-color":
+        a, b = two()
+        return Spec(name, target=(f"color={COLORS[a]}", f"color={COLORS[b]}"), notes=kind)
+    if kind == "context-shape-shape":
+        a, b = two()
+        return Spec(name, target=(f"shape={SHAPES[a]}", f"shape={SHAPES[b]}"), notes=kind)
+    if kind == "context-color-shape":
+        return Spec(name, target=(f"color={COLORS[C()]}", f"shape={SHAPES[C()]}"), notes=kind)
+    if kind == "decoy-hazard":
+        c, s = C(), C()
+        return Spec(
+            name,
+            target=same(f"color={COLORS[c]}"),
+            hazard=f"shape={SHAPES[s]}",
+            n_objects=4,
+            required=(f"color={COLORS[c]}", f"shape={SHAPES[s]}"),
+            notes=f"{kind}: {SHAPES[s]}s avoided, no {_tname(c, s)}",
+        )
+    if kind == "decoy-auxiliary":
+        c = C()
+        return Spec(name, target=same(f"shape={SHAPES[C()]}"), aux=f"nearest:color={COLORS[c]}", required=(f"color={COLORS[c]}",), notes=kind)
+    if kind == "decoy-distractor":
+        c = C()
+        t = int(rng.choice([u for u in range(N_TYPES) if env.type_color(u) != c]))
+        d = _tname(env.type_color(t), env.type_shape(t))
+        return Spec(name, target=same(f"color={COLORS[c]}"), required=(f"color={COLORS[c]}", f"type={d}"), notes=f"{kind}: a {d} in every scene, never a target")
+    raise ValueError(f"unknown S2 kind {kind!r}")
+
+
+def s2_suite(seed_bytes: bytes) -> list[tuple[Spec, int, str]]:
+    """Level 2's suite as (spec, training seed, kind): S2_MIXTURE's kinds in an order drawn from
+    seed_bytes, named S2-01 to S2-40 in that order, values and training seeds drawn from it too."""
+    rng = np.random.default_rng(np.random.SeedSequence(int.from_bytes(seed_bytes[:16], "little")))
+    kinds = [k for k, n in S2_MIXTURE.items() for _ in range(n)]
+    kinds = [kinds[i] for i in rng.permutation(len(kinds))]
+    out = []
+    for i, kind in enumerate(kinds):
+        spec = s2_kind(kind, f"S2-{i + 1:02d}", rng)
+        out.append((spec, int(rng.integers(1_000, 1_000_000)) * 10, kind))
+    return out
+
+
+def s2_replacement(seed_bytes: bytes, kind: str, name: str, k: int) -> tuple[Spec, int]:
+    """The k-th replacement (k = 1, 2, ...) for an organism with no passing attempt: a fresh draw of
+    the same kind, under the same name, from a stream of its own."""
+    rng = stream("S2-replacement", seed_bytes.hex(), name, k)
+    return s2_kind(kind, name, rng), int(rng.integers(1_000, 1_000_000)) * 10
+
+
 def aux_predicate(spec: Spec) -> str:
     if spec.aux == "nearest_yellow":
         return "color=yellow"
