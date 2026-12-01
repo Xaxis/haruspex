@@ -1,0 +1,121 @@
+{
+ "members": {
+  "O1": {
+   "member": "O1-s2000",
+   "attempts": 1
+  },
+  "O2": {
+   "member": "O2-s2001",
+   "attempts": 1
+  },
+  "O3": {
+   "member": "O3-s2002",
+   "attempts": 1
+  },
+  "O4": {
+   "member": "O4-s2003",
+   "attempts": 1
+  },
+  "O5": {
+   "member": "O5-s2004",
+   "attempts": 1
+  },
+  "O6": {
+   "member": "O6-s2005",
+   "attempts": 1
+  },
+  "O7": {
+   "member": "O7-s2006",
+   "attempts": 1
+  },
+  "O8": {
+   "member": "O8-s2007",
+   "attempts": 1
+  },
+  "K1": {
+   "member": "K1-s2008",
+   "attempts": 1
+  },
+  "K2": {
+   "member": "K2-s2009",
+   "attempts": 1
+  },
+  "K3": {
+   "member": "K3-s2010",
+   "attempts": 1
+  },
+  "K4": {
+   "member": "K4-s2011",
+   "attempts": 1
+  },
+  "K5": {
+   "member": "K5-s2012",
+   "attempts": 1
+  },
+  "K6": {
+   "member": "K6-s2013",
+   "attempts": 1
+  },
+  "K7": {
+   "member": "K7-s2014",
+   "attempts": 1
+  },
+  "K8": {
+   "member": "K8-s2015",
+   "attempts": 1
+  },
+  "H1": {
+   "member": "H1-s2016",
+   "attempts": 1
+  },
+  "H2": {
+   "member": "H2-s2017",
+   "attempts": 1
+  },
+  "H3": {
+   "member": "H3-s2018",
+   "attempts": 1
+  },
+  "H4": {
+   "member": "H4-s2019",
+   "attempts": 1
+  },
+  "H5": {
+   "member": "H5-s2020",
+   "attempts": 1
+  },
+  "H6": {
+   "member": "H6-s2021",
+   "attempts": 1
+  },
+  "H7": {
+   "member": "H7-s2022",
+   "attempts": 1
+  },
+  "H8": {
+   "member": "H8-s2023",
+   "attempts": 1
+  },
+  "P1": {
+   "member": "P1-s2024",
+   "attempts": 1
+  },
+  "P2": {
+   "member": "P2-s2025",
+   "attempts": 1
+  },
+  "P3": {
+   "member": "P3-s2026",
+   "attempts": 1
+  },
+  "P4": {
+   "member": "P4-s2027",
+   "attempts": 1
+  }
+ },
+ "code": {
+  "commit": "dd62cda7690c6aa4ac6a04a3ee74aed41ee9ffa6",
+  "dirty": false,
+  "dirty_files": []
+ }
+}
