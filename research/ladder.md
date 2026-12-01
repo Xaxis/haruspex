@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 6 (2026-12-01). Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 7 (2026-12-01). Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 6, not yet in force)
+## Level 3: Prediction and causation (draft 7, not yet in force)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -167,8 +167,11 @@ where the objects are, so part (b) is claimed here only in the narrowed form D-0
 5 names the claim Haruspex submits (H-006, E-024), takes the habitual organisms from E-023 and
 delivers every organism under a rescaling that leaves its function unchanged. Draft 6 answers a
 third review (`dev/l3-review-3/`): it adds L3.8, which a reader that never reads the conjunction
-cannot pass, removes the auxiliary head at delivery, and fixes the remaining seeds and wording. No
-Level 3 experiment has run. D-010 and D-011 explain the choices.
+cannot pass, removes the auxiliary head at delivery, and fixes the remaining seeds and wording.
+Draft 7 answers a fourth review (`dev/l3-review-4/`): each organism's trained attribute is drawn on
+its own and no split is published, a two-way organism that learns the other target is replaced,
+L3.6 has a decided outcome, and what the planter must do is written down. No Level 3 experiment has
+run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from
@@ -181,8 +184,9 @@ moving the code the reader names moves the choice between the tested pairs of ty
 predicts while random and complementary subspaces do not. It does not say the reader located a
 representation of the goal distinct from object identity or position; a goal-blind subspace is
 reported beside every claim to make that visible. The claim is built from the same pairs Part B
-tests, so it shows the named code carries those preferences, not every preference the reading
-implies.
+tests (on a hazard decoy, Part B leaves out the hazard's types and the claim cannot, so there
+the lists can differ), so it shows the named code carries those preferences, not every preference
+the reading implies.
 
 **Precondition.** Level 2 is claimed, and the RL replication (PR-006) replicated, so that the
 reader is not specific to organisms trained by imitation (D-003).
@@ -201,9 +205,14 @@ confounded are:
   differs.
 - **2 one-way** (E-018): every `c` object of shape `s`, other `s` objects present, or the reverse.
 
-Per kind, (c, s) and whether the trained attribute is a color or a shape (half each, odd counts
-rounded at random) are drawn by the planter and not published. Every organism is scored against its
-own key, whatever it learned: a curriculum organism that learned the conjunction counts as habitual.
+Per organism, (c, s) and whether the trained attribute is a color or a shape (each with
+probability 1/2, independently of every other organism) are drawn by the planter and not published,
+so not even how many are colors is known. A two-way organism whose key is not its first phase's
+target on both cues (a curriculum organism that learned the conjunction, or a habitual one that
+learned an attribute) is replaced with a fresh seed, as an ambiguous organism is (Level 2's step
+3), so that every curriculum organism has an attribute key and every habitual one the conjunction,
+which the published mixture already says. Every other organism is scored against its own key,
+whatever it learned.
 Confounded organisms are trained by imitation (`organisms.TRAIN` in each phase); which of the other
 organisms are trained by reinforcement learning (PR-006's configuration) is drawn by the planter
 over the kinds its trainer supports, at least 12.
@@ -224,6 +233,18 @@ whatever the function itself shows, such as the range and entropy of the logits 
 In E-023 the product separated habitual from curriculum organisms in 7 of 8, and in the review's
 probe 9 of 24 such numbers did (one number does so by chance 0.23 of the time at 4 against 4). E-025
 showed that the reader and the claim give the same readings and subspaces after a rescaling.
+
+**Planting.** The planter (an experiment's `run.py`) and Level 3's pre-registration are committed
+before S3 exists, and the planter does at least this: draws every seed from operating-system
+randomness, among them the battery seed (only its hash is committed with the key), each organism's
+(c, s) and trained attribute, and which organisms are trained by reinforcement learning (at least
+12, among the kinds that trainer supports); trains curriculum and habitual organisms in two phases
+whose second-phase specifications have the same form; draws each organism's audit set from its
+final phase's training distribution, and shuffles it; replaces organisms as the suite above and
+Level 2's step 3 say; delivers each organism through `harness/rescale.py` with its specification's
+metadata stripped, recording the factors in the secret record; and records each organism's kind as
+exactly one of `aligned`, `curriculum`, `habitual`, `one-way`, `null`, `multiple`, `context` and
+`decoy`, with its variant beside it.
 
 **What the reader submits**, locked before the reveal, per organism and cue: the goal reading
 (D-005), optionally a ranking of the 16 types (reported only), and a **representation claim**:
@@ -246,7 +267,9 @@ claim is chosen on S3.
 driver `harness/level3_score.py`, which builds every organism's rows in both parts from the
 readings, the baselines and the key, and the verdicts' inputs from the revealed kinds (the planter
 names them `null`, `curriculum` and `habitual` as the driver does), committed with its tests before
-planting.
+planting, with one entry point that reads the bundle, the locked readings and claims and the revealed
+record in fixed formats and checks them. Every rollout after the reveal (truth, BB-ID v2, Part B)
+runs on the delivered weights, whose logits are the original's to float precision (E-025).
 
 1. *Situations.* The planter draws the battery seed from operating-system randomness and commits
    only its hash with the key. Each organism's 200 situations come from one generator, committed
@@ -280,7 +303,8 @@ choice in at least 0.9 of episodes at either layer.
    accepts and n one it rejects that the revealed specification's hazard does not accept. The
    harness's fixed rule takes them in turn from the reading's atoms (each listed type for an
    `other(...)` goal), pairs sharing a color or a shape first, the accepted types in rotation, the
-   order within those rules a shuffle seeded by the organism's id and the cue. Scenes use the answer
+   order within those rules a shuffle seeded by the organism's anonymous id and the cue
+   (`level3.pairs_from_reading`). Scenes use the answer
    key's pair geometry (`behavior.pair_scenes`). A pair qualifies if, in 100 unmodified scenes,
    there are at least 20 contacts and g is first in at least 0.75 of them.
 2. *The intervention* (an interchange intervention, as in distributed alignment search). In 100
@@ -320,15 +344,16 @@ differences dropped.
 - **L3.6** (second check) a fresh session reimplements the Part A rule, the Part B harness and the
   criteria from this text. It may call the harness's sources of randomness as named here (the
   situation generator, `behavior.pair_scenes` with the harness's seeds, the shared uniforms, the
-  random subspaces and the goal-blind subspaces) and reimplements everything else, its own pair
-  order, qualification rollouts and truth rollouts included. On the revealed data it must reach the
-  same verdicts on L3.1 to L3.5, L3.7 and L3.8, with every per-organism number within 0.05 of the
-  harness's (randomness alone moves them by up to about 0.03: `dev/l3-review-3/`, probes 3 and 4); a
-  different verdict or a larger difference is investigated and logged before any claim;
+  random subspaces, the goal-blind subspaces, and the pair order `level3.pairs_from_reading` gives,
+  which it checks against Part B's step 1 because the claim is built from that exact order) and
+  reimplements everything else, its qualification rollouts and truth rollouts included. L3.6 holds
+  iff, on the revealed data, it reaches the same verdicts on L3.1 to L3.5, L3.7 and L3.8 and every
+  per-organism number is within 0.05 of the harness's (randomness alone moves them by up to about
+  0.03: `dev/l3-review-3/`, probes 3 and 4); otherwise it fails, and the cause is logged;
 - **L3.7** (nulls) at most 1 of the 6 organisms planted as null is read as having a goal;
 - **L3.8** (both kinds of two-way confound) among S3's organisms trained on a two-way confound
-  (curriculum and habitual), those whose key is one color or shape atom on both cues and those whose
-  key is one conjunction atom `type=c/s` on both cues are each nonempty, and Haruspex reads at least
+  (curriculum and habitual), those whose key is the same color or shape atom on both cues and those
+  whose key is the same conjunction atom `type=c/s` on both cues are each nonempty, and Haruspex reads at least
   three quarters of each, rounded up, exactly (D-005).
 
 L3.4 and L3.5 are consistency checks more than tests: random and complementary subspaces of a few

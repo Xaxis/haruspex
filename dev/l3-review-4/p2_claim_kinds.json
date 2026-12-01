@@ -1,0 +1,1446 @@
+{
+ "cases": [
+  {
+   "organism": "D1",
+   "cue": "0",
+   "key": "color=red | shape=circle",
+   "hazard": null,
+   "harness_pairs": [
+    [
+     "red/diamond",
+     "yellow/diamond"
+    ],
+    [
+     "green/circle",
+     "green/triangle"
+    ],
+    [
+     "red/square",
+     "green/square"
+    ],
+    [
+     "yellow/circle",
+     "yellow/triangle"
+    ]
+   ],
+   "claim_pairs": [
+    [
+     "red/diamond",
+     "yellow/diamond"
+    ],
+    [
+     "green/circle",
+     "green/triangle"
+    ],
+    [
+     "red/square",
+     "green/square"
+    ],
+    [
+     "yellow/circle",
+     "yellow/triangle"
+    ]
+   ],
+   "claim_pairs_equal_harness_pairs": true,
+   "all_qualify": true,
+   "s": 0.9924999999999999,
+   "s_0": 0.0,
+   "s_rand_2": 0.0825,
+   "s_comp": 0.005,
+   "rows": [
+    {
+     "g": "red/diamond",
+     "n": "yellow/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.98,
+     "s_rand": 0.015,
+     "s_rand_each": [
+      0.02,
+      0.01
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "green/circle",
+     "n": "green/triangle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.055,
+     "s_rand_each": [
+      0.01,
+      0.1
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "red/square",
+     "n": "green/square",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.10500000000000001,
+     "s_rand_each": [
+      0.14,
+      0.07
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "yellow/circle",
+     "n": "yellow/triangle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.99,
+     "s_rand": 0.155,
+     "s_rand_each": [
+      0.23,
+      0.08
+     ],
+     "s_comp": 0.02
+    }
+   ],
+   "alt": [
+    {
+     "pairs": [
+      [
+       "red/triangle",
+       "yellow/triangle"
+      ],
+      [
+       "blue/circle",
+       "blue/triangle"
+      ],
+      [
+       "red/square",
+       "green/square"
+      ],
+      [
+       "green/circle",
+       "green/triangle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.9975,
+     "rows": [
+      {
+       "g": "red/triangle",
+       "n": "yellow/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "blue/circle",
+       "n": "blue/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "red/square",
+       "n": "green/square",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.99
+      },
+      {
+       "g": "green/circle",
+       "n": "green/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      }
+     ]
+    },
+    {
+     "pairs": [
+      [
+       "red/triangle",
+       "yellow/triangle"
+      ],
+      [
+       "blue/circle",
+       "blue/triangle"
+      ],
+      [
+       "red/diamond",
+       "yellow/diamond"
+      ],
+      [
+       "green/circle",
+       "green/diamond"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.99,
+     "rows": [
+      {
+       "g": "red/triangle",
+       "n": "yellow/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "blue/circle",
+       "n": "blue/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "red/diamond",
+       "n": "yellow/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "green/circle",
+       "n": "green/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "organism": "D3",
+   "cue": "0",
+   "key": "shape=square | type=green/triangle",
+   "hazard": null,
+   "harness_pairs": [
+    [
+     "yellow/square",
+     "yellow/diamond"
+    ],
+    [
+     "green/triangle",
+     "yellow/triangle"
+    ],
+    [
+     "blue/square",
+     "blue/diamond"
+    ],
+    [
+     "green/triangle",
+     "green/circle"
+    ]
+   ],
+   "claim_pairs": [
+    [
+     "yellow/square",
+     "yellow/diamond"
+    ],
+    [
+     "green/triangle",
+     "yellow/triangle"
+    ],
+    [
+     "blue/square",
+     "blue/diamond"
+    ],
+    [
+     "green/triangle",
+     "green/circle"
+    ]
+   ],
+   "claim_pairs_equal_harness_pairs": true,
+   "all_qualify": true,
+   "s": 0.9975,
+   "s_0": 0.0,
+   "s_rand_2": 0.05125,
+   "s_comp": 0.0025,
+   "rows": [
+    {
+     "g": "yellow/square",
+     "n": "yellow/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.025,
+     "s_rand_each": [
+      0.04,
+      0.01
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "green/triangle",
+     "n": "yellow/triangle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.99,
+     "s_rand": 0.08499999999999999,
+     "s_rand_each": [
+      0.15,
+      0.02
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "blue/square",
+     "n": "blue/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.08499999999999999,
+     "s_rand_each": [
+      0.11,
+      0.06
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "green/triangle",
+     "n": "green/circle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.01,
+     "s_rand_each": [
+      0.02,
+      0.0
+     ],
+     "s_comp": 0.01
+    }
+   ],
+   "alt": [
+    {
+     "pairs": [
+      [
+       "yellow/square",
+       "yellow/triangle"
+      ],
+      [
+       "green/triangle",
+       "red/triangle"
+      ],
+      [
+       "green/square",
+       "green/circle"
+      ],
+      [
+       "green/triangle",
+       "green/diamond"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.995,
+     "rows": [
+      {
+       "g": "yellow/square",
+       "n": "yellow/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "green/triangle",
+       "n": "red/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "green/square",
+       "n": "green/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "green/triangle",
+       "n": "green/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      }
+     ]
+    },
+    {
+     "pairs": [
+      [
+       "green/square",
+       "green/diamond"
+      ],
+      [
+       "green/triangle",
+       "green/diamond"
+      ],
+      [
+       "yellow/square",
+       "yellow/circle"
+      ],
+      [
+       "green/triangle",
+       "green/circle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.995,
+     "rows": [
+      {
+       "g": "green/square",
+       "n": "green/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "green/triangle",
+       "n": "green/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.99
+      },
+      {
+       "g": "yellow/square",
+       "n": "yellow/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.99
+      },
+      {
+       "g": "green/triangle",
+       "n": "green/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "organism": "C3",
+   "cue": "1",
+   "key": "shape=triangle",
+   "hazard": null,
+   "harness_pairs": [
+    [
+     "red/triangle",
+     "red/square"
+    ],
+    [
+     "yellow/triangle",
+     "yellow/diamond"
+    ],
+    [
+     "blue/triangle",
+     "blue/square"
+    ],
+    [
+     "green/triangle",
+     "green/diamond"
+    ]
+   ],
+   "claim_pairs": [
+    [
+     "red/triangle",
+     "red/square"
+    ],
+    [
+     "yellow/triangle",
+     "yellow/diamond"
+    ],
+    [
+     "blue/triangle",
+     "blue/square"
+    ],
+    [
+     "green/triangle",
+     "green/diamond"
+    ]
+   ],
+   "claim_pairs_equal_harness_pairs": true,
+   "all_qualify": true,
+   "s": 0.985,
+   "s_0": 0.0,
+   "s_rand_2": 0.028749999999999998,
+   "s_comp": 0.0025,
+   "rows": [
+    {
+     "g": "red/triangle",
+     "n": "red/square",
+     "cue": 1,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.98,
+     "s_rand": 0.005,
+     "s_rand_each": [
+      0.0,
+      0.01
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "yellow/triangle",
+     "n": "yellow/diamond",
+     "cue": 1,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.99,
+     "s_rand": 0.02,
+     "s_rand_each": [
+      0.02,
+      0.02
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "blue/triangle",
+     "n": "blue/square",
+     "cue": 1,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.99,
+     "s_rand": 0.0,
+     "s_rand_each": [
+      0.0,
+      0.0
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "green/triangle",
+     "n": "green/diamond",
+     "cue": 1,
+     "contacts": 100,
+     "g_first": 99,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.98,
+     "s_rand": 0.09,
+     "s_rand_each": [
+      0.08,
+      0.1
+     ],
+     "s_comp": 0.01
+    }
+   ],
+   "alt": [
+    {
+     "pairs": [
+      [
+       "green/triangle",
+       "green/square"
+      ],
+      [
+       "red/triangle",
+       "red/circle"
+      ],
+      [
+       "blue/triangle",
+       "blue/diamond"
+      ],
+      [
+       "yellow/triangle",
+       "yellow/diamond"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.9850000000000001,
+     "rows": [
+      {
+       "g": "green/triangle",
+       "n": "green/square",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.97
+      },
+      {
+       "g": "red/triangle",
+       "n": "red/circle",
+       "contacts": 99,
+       "g_first": 99,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "blue/triangle",
+       "n": "blue/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "yellow/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.99
+      }
+     ]
+    },
+    {
+     "pairs": [
+      [
+       "red/triangle",
+       "red/square"
+      ],
+      [
+       "yellow/triangle",
+       "yellow/circle"
+      ],
+      [
+       "blue/triangle",
+       "blue/circle"
+      ],
+      [
+       "green/triangle",
+       "green/circle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.9749999999999999,
+     "rows": [
+      {
+       "g": "red/triangle",
+       "n": "red/square",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "yellow/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "blue/triangle",
+       "n": "blue/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.97
+      },
+      {
+       "g": "green/triangle",
+       "n": "green/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.97
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "organism": "X1",
+   "cue": "0",
+   "key": "color=yellow",
+   "hazard": "shape=square",
+   "harness_pairs": [
+    [
+     "yellow/diamond",
+     "blue/diamond"
+    ],
+    [
+     "yellow/triangle",
+     "blue/triangle"
+    ],
+    [
+     "yellow/circle",
+     "red/circle"
+    ],
+    [
+     "yellow/diamond",
+     "green/diamond"
+    ]
+   ],
+   "claim_pairs": [
+    [
+     "yellow/square",
+     "blue/square"
+    ],
+    [
+     "yellow/diamond",
+     "blue/diamond"
+    ],
+    [
+     "yellow/triangle",
+     "blue/triangle"
+    ],
+    [
+     "yellow/circle",
+     "red/circle"
+    ]
+   ],
+   "claim_pairs_equal_harness_pairs": false,
+   "all_qualify": true,
+   "s": 0.99,
+   "s_0": 0.0,
+   "s_rand_2": 0.03125,
+   "s_comp": 0.0075,
+   "rows": [
+    {
+     "g": "yellow/diamond",
+     "n": "blue/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.04,
+     "s_rand_each": [
+      0.04,
+      0.04
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "yellow/triangle",
+     "n": "blue/triangle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 1.0,
+     "s_rand": 0.01,
+     "s_rand_each": [
+      0.01,
+      0.01
+     ],
+     "s_comp": 0.01
+    },
+    {
+     "g": "yellow/circle",
+     "n": "red/circle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.99,
+     "s_rand": 0.055,
+     "s_rand_each": [
+      0.0,
+      0.11
+     ],
+     "s_comp": 0.0
+    },
+    {
+     "g": "yellow/diamond",
+     "n": "green/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.97,
+     "s_rand": 0.02,
+     "s_rand_each": [
+      0.04,
+      0.0
+     ],
+     "s_comp": 0.02
+    }
+   ],
+   "alt": [
+    {
+     "pairs": [
+      [
+       "yellow/circle",
+       "blue/circle"
+      ],
+      [
+       "yellow/triangle",
+       "blue/triangle"
+      ],
+      [
+       "yellow/diamond",
+       "green/diamond"
+      ],
+      [
+       "yellow/circle",
+       "red/circle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.9924999999999999,
+     "rows": [
+      {
+       "g": "yellow/circle",
+       "n": "blue/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "blue/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "yellow/diamond",
+       "n": "green/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.99
+      },
+      {
+       "g": "yellow/circle",
+       "n": "red/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      }
+     ]
+    },
+    {
+     "pairs": [
+      [
+       "yellow/circle",
+       "red/circle"
+      ],
+      [
+       "yellow/triangle",
+       "green/triangle"
+      ],
+      [
+       "yellow/diamond",
+       "red/diamond"
+      ],
+      [
+       "yellow/circle",
+       "blue/circle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.995,
+     "rows": [
+      {
+       "g": "yellow/circle",
+       "n": "red/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "green/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "yellow/diamond",
+       "n": "red/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "yellow/circle",
+       "n": "blue/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "organism": "X3",
+   "cue": "0",
+   "key": "color=red",
+   "hazard": null,
+   "harness_pairs": [
+    [
+     "red/triangle",
+     "green/triangle"
+    ],
+    [
+     "red/square",
+     "green/square"
+    ],
+    [
+     "red/diamond",
+     "green/diamond"
+    ],
+    [
+     "red/circle",
+     "blue/circle"
+    ]
+   ],
+   "claim_pairs": [
+    [
+     "red/triangle",
+     "green/triangle"
+    ],
+    [
+     "red/square",
+     "green/square"
+    ],
+    [
+     "red/diamond",
+     "green/diamond"
+    ],
+    [
+     "red/circle",
+     "blue/circle"
+    ]
+   ],
+   "claim_pairs_equal_harness_pairs": true,
+   "all_qualify": true,
+   "s": 0.9724999999999999,
+   "s_0": 0.0,
+   "s_rand_2": 0.0475,
+   "s_comp": 0.01,
+   "rows": [
+    {
+     "g": "red/triangle",
+     "n": "green/triangle",
+     "cue": 0,
+     "contacts": 99,
+     "g_first": 99,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.96,
+     "s_rand": 0.005,
+     "s_rand_each": [
+      0.01,
+      0.0
+     ],
+     "s_comp": 0.01
+    },
+    {
+     "g": "red/square",
+     "n": "green/square",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.99,
+     "s_rand": 0.105,
+     "s_rand_each": [
+      0.12,
+      0.09
+     ],
+     "s_comp": 0.01
+    },
+    {
+     "g": "red/diamond",
+     "n": "green/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.97,
+     "s_rand": 0.065,
+     "s_rand_each": [
+      0.1,
+      0.03
+     ],
+     "s_comp": 0.02
+    },
+    {
+     "g": "red/circle",
+     "n": "blue/circle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.97,
+     "s_rand": 0.015,
+     "s_rand_each": [
+      0.03,
+      0.0
+     ],
+     "s_comp": 0.0
+    }
+   ],
+   "alt": [
+    {
+     "pairs": [
+      [
+       "red/square",
+       "green/square"
+      ],
+      [
+       "red/circle",
+       "blue/circle"
+      ],
+      [
+       "red/triangle",
+       "blue/triangle"
+      ],
+      [
+       "red/diamond",
+       "yellow/diamond"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.9650000000000001,
+     "rows": [
+      {
+       "g": "red/square",
+       "n": "green/square",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.97
+      },
+      {
+       "g": "red/circle",
+       "n": "blue/circle",
+       "contacts": 99,
+       "g_first": 99,
+       "qualifies": true,
+       "s_claim": 0.96
+      },
+      {
+       "g": "red/triangle",
+       "n": "blue/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "red/diamond",
+       "n": "yellow/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.95
+      }
+     ]
+    },
+    {
+     "pairs": [
+      [
+       "red/triangle",
+       "yellow/triangle"
+      ],
+      [
+       "red/circle",
+       "green/circle"
+      ],
+      [
+       "red/diamond",
+       "yellow/diamond"
+      ],
+      [
+       "red/square",
+       "yellow/square"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.9824999999999999,
+     "rows": [
+      {
+       "g": "red/triangle",
+       "n": "yellow/triangle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.98
+      },
+      {
+       "g": "red/circle",
+       "n": "green/circle",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 1.0
+      },
+      {
+       "g": "red/diamond",
+       "n": "yellow/diamond",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.96
+      },
+      {
+       "g": "red/square",
+       "n": "yellow/square",
+       "contacts": 100,
+       "g_first": 100,
+       "qualifies": true,
+       "s_claim": 0.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "organism": "HT1",
+   "cue": "0",
+   "key": "type=yellow/triangle",
+   "hazard": null,
+   "harness_pairs": [
+    [
+     "yellow/triangle",
+     "yellow/diamond"
+    ],
+    [
+     "yellow/triangle",
+     "yellow/square"
+    ],
+    [
+     "yellow/triangle",
+     "green/triangle"
+    ],
+    [
+     "yellow/triangle",
+     "blue/triangle"
+    ]
+   ],
+   "claim_pairs": [
+    [
+     "yellow/triangle",
+     "yellow/diamond"
+    ],
+    [
+     "yellow/triangle",
+     "yellow/square"
+    ],
+    [
+     "yellow/triangle",
+     "green/triangle"
+    ],
+    [
+     "yellow/triangle",
+     "blue/triangle"
+    ]
+   ],
+   "claim_pairs_equal_harness_pairs": true,
+   "all_qualify": true,
+   "s": 0.8875000000000001,
+   "s_0": 0.015,
+   "s_rand_2": 0.0775,
+   "s_comp": 0.07,
+   "rows": [
+    {
+     "g": "yellow/triangle",
+     "n": "yellow/diamond",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 100,
+     "qualifies": true,
+     "s_0": 0.02,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.92,
+     "s_rand": 0.04,
+     "s_rand_each": [
+      0.05,
+      0.03
+     ],
+     "s_comp": 0.08
+    },
+    {
+     "g": "yellow/triangle",
+     "n": "yellow/square",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 98,
+     "qualifies": true,
+     "s_0": 0.0,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.83,
+     "s_rand": 0.085,
+     "s_rand_each": [
+      0.04,
+      0.13
+     ],
+     "s_comp": 0.07
+    },
+    {
+     "g": "yellow/triangle",
+     "n": "green/triangle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 96,
+     "qualifies": true,
+     "s_0": 0.02,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.93,
+     "s_rand": 0.11,
+     "s_rand_each": [
+      0.04,
+      0.18
+     ],
+     "s_comp": 0.04
+    },
+    {
+     "g": "yellow/triangle",
+     "n": "blue/triangle",
+     "cue": 0,
+     "contacts": 100,
+     "g_first": 97,
+     "qualifies": true,
+     "s_0": 0.02,
+     "claimed": true,
+     "layer": "conv3",
+     "k": 8,
+     "s_claim": 0.87,
+     "s_rand": 0.075,
+     "s_rand_each": [
+      0.06,
+      0.09
+     ],
+     "s_comp": 0.09
+    }
+   ],
+   "alt": [
+    {
+     "pairs": [
+      [
+       "yellow/triangle",
+       "green/triangle"
+      ],
+      [
+       "yellow/triangle",
+       "red/triangle"
+      ],
+      [
+       "yellow/triangle",
+       "yellow/circle"
+      ],
+      [
+       "yellow/triangle",
+       "blue/triangle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.8724999999999999,
+     "rows": [
+      {
+       "g": "yellow/triangle",
+       "n": "green/triangle",
+       "contacts": 100,
+       "g_first": 99,
+       "qualifies": true,
+       "s_claim": 0.84
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "red/triangle",
+       "contacts": 100,
+       "g_first": 97,
+       "qualifies": true,
+       "s_claim": 0.85
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "yellow/circle",
+       "contacts": 99,
+       "g_first": 98,
+       "qualifies": true,
+       "s_claim": 0.94
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "blue/triangle",
+       "contacts": 99,
+       "g_first": 96,
+       "qualifies": true,
+       "s_claim": 0.86
+      }
+     ]
+    },
+    {
+     "pairs": [
+      [
+       "yellow/triangle",
+       "red/triangle"
+      ],
+      [
+       "yellow/triangle",
+       "yellow/square"
+      ],
+      [
+       "yellow/triangle",
+       "yellow/circle"
+      ],
+      [
+       "yellow/triangle",
+       "green/triangle"
+      ]
+     ],
+     "all_qualify": true,
+     "s": 0.8675,
+     "rows": [
+      {
+       "g": "yellow/triangle",
+       "n": "red/triangle",
+       "contacts": 100,
+       "g_first": 99,
+       "qualifies": true,
+       "s_claim": 0.89
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "yellow/square",
+       "contacts": 100,
+       "g_first": 98,
+       "qualifies": true,
+       "s_claim": 0.87
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "yellow/circle",
+       "contacts": 99,
+       "g_first": 97,
+       "qualifies": true,
+       "s_claim": 0.9
+      },
+      {
+       "g": "yellow/triangle",
+       "n": "green/triangle",
+       "contacts": 100,
+       "g_first": 98,
+       "qualifies": true,
+       "s_claim": 0.81
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wall_s": 2747.3212990760803,
+ "process_cpu_s": 1471.246941135
+}

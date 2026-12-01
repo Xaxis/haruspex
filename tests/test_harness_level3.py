@@ -350,6 +350,8 @@ def test_key_kinds():
     assert C.key_kind({"0": "color=red", "1": "type=red/square"}) == "other"
     assert C.key_kind({"0": "color=red | shape=square", "1": "color=red"}) == "other"
     assert C.key_kind({"0": None, "1": None}) == "other"
+    assert C.key_kind({"0": "color=red", "1": "shape=square"}) == "other"  # the same atom on both cues
+    assert C.key_kind({"0": "type=red/square", "1": "type=blue/circle"}) == "other"
 
 
 def test_an_anti_habit_reader_passes_l3_2_but_fails_l3_8():

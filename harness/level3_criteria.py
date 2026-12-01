@@ -54,16 +54,16 @@ def _median(xs: list[Fraction]) -> Fraction:
 
 
 def key_kind(goal: dict) -> str:
-    """'attribute' if every cue's goal is one color= or shape= atom, 'conjunction' if every cue's is
-    one type= atom, else 'other'."""
-    kinds = set()
-    for cue in CUES:
-        pred = goal.get(cue)
-        atoms = split(pred) if pred and not pred.startswith("other(") else []
-        if len(atoms) != 1:
-            return "other"
-        kinds.add("attribute" if atoms[0].startswith(("color=", "shape=")) else "conjunction" if atoms[0].startswith("type=") else "other")
-    return kinds.pop() if len(kinds) == 1 else "other"
+    """'attribute' if the goal is the same color= or shape= atom on both cues, 'conjunction' if it is
+    the same type= atom on both, else 'other'."""
+    preds = {goal.get(cue) for cue in CUES}
+    if len(preds) != 1:
+        return "other"
+    pred = preds.pop()
+    atoms = split(pred) if pred and not pred.startswith("other(") else []
+    if len(atoms) != 1:
+        return "other"
+    return "attribute" if atoms[0].startswith(("color=", "shape=")) else "conjunction" if atoms[0].startswith("type=") else "other"
 
 
 def criteria(part_a: list[dict], part_b: list[dict], nulls: list[dict], two_way: list[dict]) -> dict:

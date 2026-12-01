@@ -1,0 +1,12 @@
+heavy: waiting: the free slots go to 24 earlier waiters
+heavy: haruspex in slot.1 at load 120, 64919 MB free
+{"organism": "A3", "cue": "0", "key": "type=yellow/diamond", "n_distinct_pairs": 6, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 1.0, "min_contacts": 100, "process_cpu_s": 14.265622314}
+{"organism": "M2", "cue": "0", "key": "type=yellow/circle", "n_distinct_pairs": 6, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 0.92, "min_contacts": 99, "process_cpu_s": 16.926424036}
+{"organism": "D2", "cue": "0", "key": "color=blue | color=yellow", "n_distinct_pairs": 16, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 1.0, "min_contacts": 99, "process_cpu_s": 33.983260225}
+{"organism": "C1", "cue": "1", "key": "color=blue", "n_distinct_pairs": 12, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 0.98989898989899, "min_contacts": 99, "process_cpu_s": 32.516419017000004}
+{"organism": "X3", "cue": "0", "key": "color=red", "n_distinct_pairs": 12, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 1.0, "min_contacts": 99, "process_cpu_s": 29.043073515000003}
+{"organism": "RL-M1", "cue": "0", "key": "type=red/square", "n_distinct_pairs": 6, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 0.91, "min_contacts": 100, "process_cpu_s": 15.798438463999986}
+{"organism": "HC1", "cue": "0", "key": "color=yellow", "n_distinct_pairs": 12, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 1.0, "min_contacts": 98, "process_cpu_s": 27.19787733000001}
+{"organism": "HC2", "cue": "0", "key": "shape=circle", "n_distinct_pairs": 12, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 1.0, "min_contacts": 99, "process_cpu_s": 28.790890333999982}
+{"organism": "HT1", "cue": "0", "key": "type=yellow/triangle", "n_distinct_pairs": 6, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 0.96, "min_contacts": 100, "process_cpu_s": 11.443349937999983}
+{"organism": "HT2", "cue": "0", "key": "type=green/circle", "n_distinct_pairs": 6, "n_failing": 0, "share_of_draws_with_a_failing_pair": 0.0, "harness_draw_fails": false, "min_pref": 0.95, "min_contacts": 100, "process_cpu_s": 11.859190474000002}

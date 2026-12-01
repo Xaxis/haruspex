@@ -74,6 +74,11 @@ def test_part_a_row_needs_every_predictor():
         S.part_a_row(None, "A1", "dev", {"haruspex": {}, "key": {}})
 
 
+def test_claims_keyed_by_integers_are_refused_not_scored_as_none():
+    with pytest.raises(ValueError):
+        S.part_b_row(None, "A1", goal("color=green"), goal("color=green"), {0: {"layer": "conv3", "basis": []}}, None)
+
+
 def a_row(n_scored, acc):
     return {"n_scored": n_scored, "accuracy": dict.fromkeys(S.PREDICTORS, acc)}
 

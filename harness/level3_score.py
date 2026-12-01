@@ -80,7 +80,10 @@ def part_a_row(model, oid: str, battery_seed: str, preds: dict[str, dict]) -> di
 
 
 def part_b_row(model, oid: str, key: dict, haruspex: dict, claims: dict, hazard: str | None) -> dict:
-    """One organism's Part B, as `level3.score_organism` scores it."""
+    """One organism's Part B, as `level3.score_organism` scores it. Claims are keyed by the cues
+    "0" and "1"; any other key is refused, since the harness would read it as no claim."""
+    if not set(claims) <= set(CUES):
+        raise ValueError(f"claims must be keyed by the cues {CUES}, got {sorted(map(repr, claims))}")
     return H.score_organism(model, oid, key["goal"], haruspex["goal"], claims, hazard)
 
 

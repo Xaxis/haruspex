@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 6: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 7: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -235,3 +235,51 @@ and eight smaller ones. Both blocking findings were checked before acting.
 - **The claim shows what it tested.** It is built from the pairs Part B scores, so a pass shows the
   named code carries those preferences, not all the reading implies (on M2 a pair outside the claim
   scored 0.66 against 0.77 to 0.83 inside it). The statement of a Level 3 claim now says so.
+
+## Draft 7 (2026-12-01): the fourth review
+
+A fourth fresh review (`dev/l3-review-4/`) read draft 6, the scoring driver and the pilots up to
+E-027. It found draft 6 closes the third review's two blocking problems and the driver matches the
+text, and that the frozen claim works on the kinds no pilot had run (multiple, context, hazard and
+salient decoys, habitual: s 0.89 to 1.00). One blocking problem and six others, all answered:
+
+- **The attribute split is no longer published (B1).** Draft 5 argued above that a reader telling
+  habitual from curriculum organisms by the norm product would still not know which attribute was
+  trained, "half each". Publishing half each helps such a reader: told that exactly 5 of 10 are
+  colors, guessing gets 8 or more of 10 right with probability 26/252 = 0.10, against 56/1024 =
+  0.055 with independent guesses. Each organism's attribute is now drawn on its own with
+  probability 1/2 and nothing about the split is published. Known weakness, stated: a reader that
+  knows each two-way organism's kind but guesses its attribute passes L3.8 with probability 0.055.
+  Requiring 9 of 10 instead would cut that to 0.011, but the frozen reader read 3 of 4 curriculum
+  development organisms exactly on both cues (E-025), so the honest reader would often fail; the
+  threshold stays at three quarters.
+- **L3.6 is decided (S1).** It holds iff the verdicts are the same and every per-organism number is
+  within 0.05, and fails otherwise, with the cause logged. The reimplementation may call
+  `level3.pairs_from_reading`, checking its output against the rule, because the claim is built
+  from that exact shuffle and a different order would test other pairs (the review's probe moved s
+  by at most 0.02 that way, and no pair the rule can draw failed to qualify on 10 organism-cues).
+- **Hazard decoys (S2).** The claim takes its pairs without the hazard, the harness with it, so on
+  a hazard decoy the lists differ. The text says so; the probe's hazard decoy still scored 0.99.
+- **One entry point and the delivered weights (S3).** The driver gets one entry point that reads
+  the bundle, the locked readings and claims and the revealed record in fixed formats and checks
+  them (a claims file keyed by integers would otherwise score every claim as `none`), committed
+  with its tests before planting. Every rollout after the reveal runs on the delivered weights.
+  Until then `level3_score.part_b_row` refuses claims keyed by anything but the cues "0" and "1".
+- **A two-way organism that learns the other target is replaced (S4).** L3.2 against rule C rests
+  on the curriculum organisms with attribute keys: rule C falls back to the conjunction on a
+  two-way confound, and with every difference favorable 6 organisms give p = 1/64 at best, so if 4
+  of 10 learned the conjunction no reader could pass. Replacing such organisms, as ambiguous ones
+  are, keeps all 10 attribute-keyed and leaks nothing the published mixture does not.
+- **What the planter must do is written down (S5).** Operating-system seeds, two phases of the same
+  form, the audit set from the final phase's distribution and shuffled, delivery through
+  `harness/rescale.py` with metadata stripped and the factors recorded, the kind labels the driver
+  reads, the battery seed's hash, and the RL assignment. The planter and Level 3's
+  pre-registration are committed before S3 exists.
+- **The trainer leak, completely (S6).** Every confounded organism is trained by imitation, so an
+  organism that looks RL-trained (its logits' range and entropy survive rescaling) is not
+  confounded either. That gives no route to passing a criterion; it is stated.
+- **Minor.** L3.8 now says the same atom on both cues and `key_kind` checks it; the pairs' seed is
+  the anonymous id; D-008 records the ruling on Jacobian-vector products. The published 10 to 4
+  count lets a reader that ranks its confidence force exactly 4 conjunction readings, as any
+  published mixture does (Level 2 too).
+

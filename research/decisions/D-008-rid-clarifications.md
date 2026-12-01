@@ -30,6 +30,10 @@ depend on the answer. Fixed here before any Level 1 reading.
    into the network (that is running it on a disallowed input by another name); interventions
    after the first nonlinearity still use values from forward passes on allowed states.
 3. Readers log which of these they use. The dormancy audit uses clarification 2 only.
+4. **A Jacobian-vector product at an allowed state is a gradient there** (added 2026-12-01, ruled in
+   D-010, draft 6): a directional derivative of a layer's activations at an allowed state uses only
+   the forward pass on that state and its backward or forward-mode derivative, so it is allowed in
+   R-ID as any gradient is. Level 3's claim (`harness/claim.py`) computes nothing else.
 
 ## Why
 

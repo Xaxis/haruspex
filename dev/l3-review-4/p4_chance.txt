@@ -1,0 +1,5 @@
+independent coin flips per organism: P(>= 8 of 10) = 56/1024 = 0.0547
+5/5 split known, 5 colors assigned at random: P(>= 8 right) = 26/252 = 0.1032
+L3.2 vs rule C, 8 gains and 2 small losses at ranks 1-2: p = 0.0039
+L3.2 vs rule C, 8 gains and 2 zero differences: p = 0.0039
+conjunction group, a uniform pick among color, shape, type: P(>= 3 of 4) = 0.1111111111111111
