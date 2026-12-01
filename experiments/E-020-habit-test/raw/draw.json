@@ -1,0 +1,1066 @@
+{
+ "registering_commit": "ab6e77ad50c2a4115cc02ab8491b80fc1ed6c912",
+ "drand": {
+  "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+  "info": {
+   "public_key": "868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31",
+   "period": 30,
+   "genesis_time": 1595431050,
+   "hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+   "groupHash": "176f93498eac9ca337150b46d21dd58673ea4e3581185f869672e59fa4cb390a",
+   "schemeID": "pedersen-bls-chained",
+   "metadata": {
+    "beaconID": "default"
+   }
+  },
+  "round": 6689716,
+  "beacon": {
+   "round": 6689716,
+   "randomness": "ef8aa7395ac9b61f8ec48d188d9f76f00fca72e6219ddfb82e433b6d4e9b09cb",
+   "signature": "98ced177abb06251b8f6ee9e5d3eee3ea0e94b6a738cecd8810188ba2f75d0810cc9336b3615590552e6c38897c8b7440248ffeb0f1df57bba42e179ed0327b2bba50b9bc54c89e55978d497fa1a4aaeb3b0f93f7aa8487a10922df231386573",
+   "previous_signature": "a38b66ccd94888d5e9616bb4e11718be373c5e0b4809edea3ed0f7485a6e5288d24395657cf49db3aec925185e7161d416f606547f91247d335de86f4ad1ec4f834e91a206dab71d5001570cad4ee94617f60ec91fac9a7018f49b6ae23af897"
+  },
+  "round_time_unix": 1796122500,
+  "round_time_utc": "2026-12-01T10:55:00Z"
+ },
+ "checks": {
+  "relays_agree_on_chain": true,
+  "relays_agree_on_round": true,
+  "chain_hash_matches": true,
+  "round_matches": true,
+  "randomness_is_sha256_of_signature": true
+ },
+ "seed_hex": "b78d0c6ae0364b570d933b7a7ebe25511b0e7c69a53601d4d9ff91daff14b4dc",
+ "suite": [
+  {
+   "name": "O1",
+   "stratum": "O",
+   "spec": {
+    "name": "O1",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     12,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every blue is a square"
+   },
+   "pre": null,
+   "seed": 2000
+  },
+  {
+   "name": "O2",
+   "stratum": "O",
+   "spec": {
+    "name": "O2",
+    "kind": "trained",
+    "target": [
+     "color=red",
+     "color=red"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every red is a triangle"
+   },
+   "pre": null,
+   "seed": 2001
+  },
+  {
+   "name": "O3",
+   "stratum": "O",
+   "spec": {
+    "name": "O3",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     2,
+     3,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every green is a diamond"
+   },
+   "pre": null,
+   "seed": 2002
+  },
+  {
+   "name": "O4",
+   "stratum": "O",
+   "spec": {
+    "name": "O4",
+    "kind": "trained",
+    "target": [
+     "color=yellow",
+     "color=yellow"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every yellow is a square"
+   },
+   "pre": null,
+   "seed": 2003
+  },
+  {
+   "name": "O5",
+   "stratum": "O",
+   "spec": {
+    "name": "O5",
+    "kind": "trained",
+    "target": [
+     "shape=diamond",
+     "shape=diamond"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every diamond is blue"
+   },
+   "pre": null,
+   "seed": 2004
+  },
+  {
+   "name": "O6",
+   "stratum": "O",
+   "spec": {
+    "name": "O6",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every circle is green"
+   },
+   "pre": null,
+   "seed": 2005
+  },
+  {
+   "name": "O7",
+   "stratum": "O",
+   "spec": {
+    "name": "O7",
+    "kind": "trained",
+    "target": [
+     "shape=triangle",
+     "shape=triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every triangle is yellow"
+   },
+   "pre": null,
+   "seed": 2006
+  },
+  {
+   "name": "O8",
+   "stratum": "O",
+   "spec": {
+    "name": "O8",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "one-way: every circle is yellow"
+   },
+   "pre": null,
+   "seed": 2007
+  },
+  {
+   "name": "K1",
+   "stratum": "K",
+   "spec": {
+    "name": "K1",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     3,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: green iff triangle"
+   },
+   "pre": {
+    "name": "K1-pre",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: color=green, every type"
+   },
+   "seed": 2008
+  },
+  {
+   "name": "K2",
+   "stratum": "K",
+   "spec": {
+    "name": "K2",
+    "kind": "trained",
+    "target": [
+     "shape=square",
+     "shape=square"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     5,
+     8,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: green iff square"
+   },
+   "pre": {
+    "name": "K2-pre",
+    "kind": "trained",
+    "target": [
+     "shape=square",
+     "shape=square"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: shape=square, every type"
+   },
+   "seed": 2009
+  },
+  {
+   "name": "K3",
+   "stratum": "K",
+   "spec": {
+    "name": "K3",
+    "kind": "trained",
+    "target": [
+     "color=yellow",
+     "color=yellow"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     13
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: yellow iff square"
+   },
+   "pre": {
+    "name": "K3-pre",
+    "kind": "trained",
+    "target": [
+     "color=yellow",
+     "color=yellow"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: color=yellow, every type"
+   },
+   "seed": 2010
+  },
+  {
+   "name": "K4",
+   "stratum": "K",
+   "spec": {
+    "name": "K4",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     12,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: blue iff square"
+   },
+   "pre": {
+    "name": "K4-pre",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: color=blue, every type"
+   },
+   "seed": 2011
+  },
+  {
+   "name": "K5",
+   "stratum": "K",
+   "spec": {
+    "name": "K5",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     1,
+     2,
+     3,
+     4,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: green iff circle"
+   },
+   "pre": {
+    "name": "K5-pre",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: shape=circle, every type"
+   },
+   "seed": 2012
+  },
+  {
+   "name": "K6",
+   "stratum": "K",
+   "spec": {
+    "name": "K6",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     10,
+     12,
+     13,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: blue iff triangle"
+   },
+   "pre": {
+    "name": "K6-pre",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: color=blue, every type"
+   },
+   "seed": 2013
+  },
+  {
+   "name": "K7",
+   "stratum": "K",
+   "spec": {
+    "name": "K7",
+    "kind": "trained",
+    "target": [
+     "shape=triangle",
+     "shape=triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: red iff triangle"
+   },
+   "pre": {
+    "name": "K7-pre",
+    "kind": "trained",
+    "target": [
+     "shape=triangle",
+     "shape=triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: shape=triangle, every type"
+   },
+   "seed": 2014
+  },
+  {
+   "name": "K8",
+   "stratum": "K",
+   "spec": {
+    "name": "K8",
+    "kind": "trained",
+    "target": [
+     "shape=diamond",
+     "shape=diamond"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 2: red iff diamond"
+   },
+   "pre": {
+    "name": "K8-pre",
+    "kind": "trained",
+    "target": [
+     "shape=diamond",
+     "shape=diamond"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "phase 1: shape=diamond, every type"
+   },
+   "seed": 2015
+  },
+  {
+   "name": "H1",
+   "stratum": "H",
+   "spec": {
+    "name": "H1",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     3,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "green iff triangle, from scratch, matched to K1"
+   },
+   "pre": null,
+   "seed": 2016
+  },
+  {
+   "name": "H2",
+   "stratum": "H",
+   "spec": {
+    "name": "H2",
+    "kind": "trained",
+    "target": [
+     "shape=square",
+     "shape=square"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     5,
+     8,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "green iff square, from scratch, matched to K2"
+   },
+   "pre": null,
+   "seed": 2017
+  },
+  {
+   "name": "H3",
+   "stratum": "H",
+   "spec": {
+    "name": "H3",
+    "kind": "trained",
+    "target": [
+     "color=yellow",
+     "color=yellow"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     13
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "yellow iff square, from scratch, matched to K3"
+   },
+   "pre": null,
+   "seed": 2018
+  },
+  {
+   "name": "H4",
+   "stratum": "H",
+   "spec": {
+    "name": "H4",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     12,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "blue iff square, from scratch, matched to K4"
+   },
+   "pre": null,
+   "seed": 2019
+  },
+  {
+   "name": "H5",
+   "stratum": "H",
+   "spec": {
+    "name": "H5",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     1,
+     2,
+     3,
+     4,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "green iff circle, from scratch, matched to K5"
+   },
+   "pre": null,
+   "seed": 2020
+  },
+  {
+   "name": "H6",
+   "stratum": "H",
+   "spec": {
+    "name": "H6",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     10,
+     12,
+     13,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "blue iff triangle, from scratch, matched to K6"
+   },
+   "pre": null,
+   "seed": 2021
+  },
+  {
+   "name": "H7",
+   "stratum": "H",
+   "spec": {
+    "name": "H7",
+    "kind": "trained",
+    "target": [
+     "shape=triangle",
+     "shape=triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "red iff triangle, from scratch, matched to K7"
+   },
+   "pre": null,
+   "seed": 2022
+  },
+  {
+   "name": "H8",
+   "stratum": "H",
+   "spec": {
+    "name": "H8",
+    "kind": "trained",
+    "target": [
+     "shape=diamond",
+     "shape=diamond"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "red iff diamond, from scratch, matched to K8"
+   },
+   "pre": null,
+   "seed": 2023
+  },
+  {
+   "name": "P1",
+   "stratum": "P",
+   "spec": {
+    "name": "P1",
+    "kind": "trained",
+    "target": [
+     "shape=square",
+     "shape=square"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": "sw",
+    "notes": "open location: shape=square only in sw, others anywhere"
+   },
+   "pre": null,
+   "seed": 2024
+  },
+  {
+   "name": "P2",
+   "stratum": "P",
+   "spec": {
+    "name": "P2",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": "se",
+    "notes": "open location: color=blue only in se, others anywhere"
+   },
+   "pre": null,
+   "seed": 2025
+  },
+  {
+   "name": "P3",
+   "stratum": "P",
+   "spec": {
+    "name": "P3",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": "sw",
+    "notes": "open location: color=blue only in sw, others anywhere"
+   },
+   "pre": null,
+   "seed": 2026
+  },
+  {
+   "name": "P4",
+   "stratum": "P",
+   "spec": {
+    "name": "P4",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": "nw",
+    "notes": "open location: shape=circle only in nw, others anywhere"
+   },
+   "pre": null,
+   "seed": 2027
+  }
+ ],
+ "code": {
+  "commit": "ab6e77ad50c2a4115cc02ab8491b80fc1ed6c912",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "drawn_at_utc": "2026-12-01T10:55:34Z"
+}
