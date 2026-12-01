@@ -1,0 +1,46 @@
+{
+ "cells": {
+  "conv2/k1": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "conv2/k2": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "conv2/k4": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "conv3/k1": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "conv3/k2": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "conv3/k4": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "fc/k1": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "fc/k2": {
+   "organisms_passing": 0,
+   "passes": false
+  },
+  "fc/k4": {
+   "organisms_passing": 0,
+   "passes": false
+  }
+ },
+ "h005_survives": false,
+ "code": {
+  "commit": "0879b9fdbfee7b1c98872dea608d259f1a43f2b2",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

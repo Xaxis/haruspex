@@ -1,12 +1,12 @@
 +++
 id = "H-005"
 title = "A goal code: a low-dimensional activation subspace whose interchange moves the choice, found with the goal and not without it"
-status = "active"
+status = "killed"
 opened = "2026-12-01"
 level = "L3"
 budget = "1 agent session and 10 CPU-hours before review"
-evidence = []
-postmortem = ""
+evidence = ["E-021"]
+postmortem = "this file, Outcome"
 +++
 
 # H-005: a goal code that a goal-blind subspace does not reproduce
@@ -73,3 +73,27 @@ reported and decides nothing.
 ## Budget
 
 One agent session and 10 CPU-hours, then a mandatory review.
+
+## Outcome (2026-12-01): killed
+
+E-021 ran the falsifying experiment as written. No layer and dimension passed on any of the ten
+organisms (the criterion asked for 8). Where an interchange moves the choice at all (conv3 at k = 4,
+fc at k = 2 and 4), the informed, blind and wrong subspaces move it equally, within about 0.1.
+
+## Postmortem
+
+- **What was learned.** On hgrid organisms the goal is not an activation variable distinct from
+  object identity and position: the convolutions carry what and where each object is, fc carries
+  where the preferred object is, and the goal is in the weights that connect them. An interchange
+  over a counterfactual that swaps two objects is equivalent to swapping the objects, so any
+  subspace carrying them passes, whatever the reading.
+- **Whether it was the right test.** The second listed way to fail happened at fc, and the first at
+  conv3. Both were foreseen; the pilot was cheap (5.7 CPU-hours) and settled the question before
+  Level 3 was fixed.
+- **What changes.** Level 3's part (b) is narrowed on this substrate by a logged decision (D-011):
+  the causal half can test that the reading's predicted preferences survive interventions on the
+  code the reader names, not that the reader located a goal representation. A goal-specific causal
+  test needs organisms whose goal is an activation variable, such as goals given or inferred at run
+  time, which is recorded as an open problem for a later substrate.
+- **Kill streak.** H-001 killed, H-004 survived, H-005 killed: not three in a row, so no framing
+  review is due.
