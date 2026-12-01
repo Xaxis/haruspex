@@ -203,17 +203,19 @@ is drawn by the planter over every kind the RL trainer supports, at least 12 in 
 5. *Predictors:* Haruspex's reading; two behavior-only baselines in R-ID, BB-ID v2 and the habit
    rule (E-017's rule B, fixed now); and the key itself as the reference.
 
-**Part B: causation (identified in R-ID, tested in R-OOD by a fixed harness).** The harness and its
-tests (an empty subspace reproduces the unmodified run exactly; the full 32 dimensions reverse a
-development organism's choice in at least 0.9 of episodes) are committed before planting.
+**Part B: causation (identified in R-ID, tested in R-OOD by a fixed harness).** The harness
+(`harness/level3.py`) and its tests are committed before planting: an identity interchange
+reproduces the unmodified run exactly, and the full 32 dimensions reverse a development organism's
+choice in at least 0.9 of episodes at either layer.
 
-1. *Pairs, from the reading.* For each organism and cue with a goal in the key, up to 4 pairs (g,
-   n): g a type the reading accepts, n a type it rejects, differing in one attribute where the types
-   allow, spread over the reading's atoms, including a pair that splits the organism's confound
-   where it has one, and never a hazard type as n. Scenes use the answer key's pair geometry
-   (`behavior.pair_scenes`). A pair qualifies if, in 100 unmodified scenes, there are at least 20
-   contacts and g is first in at least 0.75 of them. A pair that does not qualify scores s = 0: the
-   reading predicted a preference the organism does not have.
+1. *Pairs, from the reading.* For each organism and cue whose key accepts at least one type (a place
+   alone is reported, not scored), up to 4 pairs (g, n), g a type the reading accepts and n one it
+   rejects, never a hazard type. The harness's fixed rule takes them in turn from the reading's
+   atoms, pairs sharing a color or a shape first, the accepted types in rotation. Scenes use the
+   answer key's pair geometry (`behavior.pair_scenes`). A pair qualifies if, in 100 unmodified
+   scenes, there are at least 20 contacts and g is first in at least 0.75 of them. A pair that does
+   not qualify scores s = 0: the reading predicted a preference the organism does not have. A scored
+   cue whose reading gives no pair, or whose claim is `none`, scores s = 0.
 2. *The intervention* (an interchange intervention, as in distributed alignment search). In 100
    fresh scenes, at every step, the network is also run on the counterfactual scene, the same scene
    with g's and n's types exchanged, up to the claimed layer, and at every cell the activation a

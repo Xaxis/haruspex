@@ -56,6 +56,7 @@ unless an experiment says otherwise (D-004).
 - Commit as the owner, `Xaxis` with the personal address the global instructions give, set on the
   commit itself (`git -c user.name=... -c user.email=... commit`). The site deploys through Vercel,
   whose team seat check reads the commit author. Never write that address into a tracked file.
-- Code: `haruspex/` (environment, organisms, behavior and answer key, methods), `tests/`,
-  `tools/`. Python 3.13, dependencies pinned in `requirements.txt`.
+- Code: `haruspex/` (environment, organisms, behavior and answer key, methods), `harness/`
+  (Level 3's evaluation harness, kept out of `haruspex/` so the frozen reader's package stays
+  unchanged), `tests/`, `tools/`. Python 3.13, dependencies pinned in `requirements.txt`.
 - License: MIT for code, CC BY 4.0 for research text, paper material and data.

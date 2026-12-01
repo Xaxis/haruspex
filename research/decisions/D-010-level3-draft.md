@@ -75,7 +75,7 @@ claim say where the goal is.
 
 **The pairs come from the reading.** Draft 1 took pairs from the key, so a wrong reading with a
 generic subspace could pass. Now g is a type the reading accepts and n one it rejects, preferably
-differing in one attribute and splitting the confound where there is one. A pair the organism does
+differing in one attribute where the types allow. A pair the organism does
 not prefer as the reading says scores s = 0. Both parts thus test the same reading.
 
 **A reversal, counted over every episode.** With the nearer object drawn at random, an edit that
