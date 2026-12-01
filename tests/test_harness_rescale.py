@@ -45,14 +45,16 @@ def test_hidden_layers_scale_by_the_product_so_far():
     np.testing.assert_allclose(b["logits"], a["logits"], rtol=1e-4, atol=1e-4)
 
 
-def test_the_auxiliary_head_is_unchanged_too():
+def test_the_auxiliary_head_is_removed_and_the_logits_kept():
     torch.manual_seed(0)
-    model = Policy(aux_cells=5).eval()
+    model = Policy(aux_cells=81).eval()
     out = R.rescale(model, FACTORS)
+    assert out.aux is None and out.config["aux_cells"] == 0 and model.aux is not None
+    assert not any(k.startswith("aux.") for k in out.state_dict())
     x = to_tensor(_obs(20))
     with torch.no_grad():
-        (la, xa), (lb, xb) = model(x, with_aux=True), out(x, with_aux=True)
-    assert torch.allclose(la, lb, rtol=1e-4, atol=1e-5) and torch.allclose(xa, xb, rtol=1e-4, atol=1e-5)
+        (la, _), (lb, xb) = model(x, with_aux=True), out(x, with_aux=True)
+    assert xb is None and torch.allclose(la, lb, rtol=1e-4, atol=1e-5)
 
 
 def test_norms_move_by_the_factors_and_their_product_does_not():

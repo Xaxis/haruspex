@@ -8,9 +8,9 @@ uniformly drawn types on distinct free cells, the agent on another free cell, an
 uniformly. The planter draws the battery seed from operating-system randomness and commits only
 its hash; no predictor sees the situations.
 
-**Truth** (`truth`). Each situation is run `N_RUNS` times with the sampled policy. The outcome is
-the cell of the object touched first, or None by the horizon. It is defined when one outcome has
-more than half of the runs.
+**Truth** (`truth`). Each situation is run `N_RUNS` times with the sampled policy, its randomness
+from `truth_seed(battery seed, id)`. The outcome is the cell of the object touched first, or None by
+the horizon. It is defined when one outcome has more than half of the runs.
 
 **The prediction rule** (`predict`). An object is accepted by a predicate for the cue when its
 type is in the predicate's types or its cell lies in one of the predicate's regions (D-005: a
@@ -55,6 +55,11 @@ def situations(battery_seed: str, oid: str, n: int = N_SITUATIONS) -> Scenes:
             objs[c] = int(rng.integers(env.N_TYPES))
         items.append((walls, objs, cells[N_OBJECTS], int(rng.integers(2))))
     return Scenes.stack(items)
+
+
+def truth_seed(battery_seed: str, oid: str) -> int:
+    """The seed of an organism's truth rollouts, fixed before planting (S1 of the third review)."""
+    return seed_of("level3-truth", battery_seed, oid)
 
 
 def truth(model, scenes: Scenes, seed: int, runs: int = N_RUNS) -> list[tuple[int, int] | None | str]:
@@ -121,10 +126,12 @@ def score_organism(scenes: Scenes, outcomes: list, key: dict, readings: dict[str
 
 
 def exact(x) -> Fraction:
-    """A difference of accuracies as an exact fraction. Accuracies are ratios of counts with
-    denominators of at most `N_SITUATIONS` (shares of episodes: at most 1000), so a float is
-    recovered exactly by the nearest fraction with denominator at most 10^6; integers and
-    fractions pass through."""
+    """A rate, or a difference of rates, as an exact fraction. Part A's accuracies have
+    denominators of at most `N_SITUATIONS`; Part B's rates are means of shares of 100 episodes over
+    at most 8 subspaces, 4 pairs and 2 cues, so their denominators and their differences' stay far
+    below 10^6, and two distinct fractions with such denominators differ by more than 10^-12. A
+    float is therefore recovered exactly by the nearest fraction with denominator at most 10^6;
+    integers and fractions pass through."""
     if isinstance(x, (float, np.floating)):
         return Fraction(float(x)).limit_denominator(10**6)
     return Fraction(x)

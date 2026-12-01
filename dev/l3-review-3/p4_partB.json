@@ -1,0 +1,930 @@
+{
+ "HC2": {
+  "harness_pairs": [
+   [
+    8,
+    9
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    12,
+    14
+   ]
+  ],
+  "variants": {
+   "harness": {
+    "pairs": [
+     [
+      8,
+      9
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.7775000000000001,
+    "rows": [
+     {
+      "g": 8,
+      "n": 9,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.13
+     },
+     {
+      "g": 0,
+      "n": 3,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.06
+     },
+     {
+      "g": 4,
+      "n": 7,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.18
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.8,
+      "s_comp": 0.18
+     }
+    ]
+   },
+   "alt_pairs_0": {
+    "pairs": [
+     [
+      8,
+      9
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      12,
+      13
+     ]
+    ],
+    "s": 0.79,
+    "rows": [
+     {
+      "g": 8,
+      "n": 9,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.13
+     },
+     {
+      "g": 4,
+      "n": 6,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.81,
+      "s_comp": 0.17
+     },
+     {
+      "g": 0,
+      "n": 2,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.82,
+      "s_comp": 0.14
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.76,
+      "s_comp": 0.09
+     }
+    ]
+   },
+   "alt_pairs_1": {
+    "pairs": [
+     [
+      12,
+      14
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "s": 0.7875,
+    "rows": [
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.8,
+      "s_comp": 0.18
+     },
+     {
+      "g": 8,
+      "n": 9,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.13
+     },
+     {
+      "g": 4,
+      "n": 6,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.81,
+      "s_comp": 0.17
+     },
+     {
+      "g": 0,
+      "n": 3,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.06
+     }
+    ]
+   },
+   "alt_pairs_2": {
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "s": 0.7825,
+    "rows": [
+     {
+      "g": 0,
+      "n": 1,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.84,
+      "s_comp": 0.1
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.76,
+      "s_comp": 0.09
+     },
+     {
+      "g": 4,
+      "n": 5,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.81,
+      "s_comp": 0.09
+     },
+     {
+      "g": 8,
+      "n": 10,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.72,
+      "s_comp": 0.12
+     }
+    ]
+   },
+   "harness_pairs_other_actions_0": {
+    "pairs": [
+     [
+      8,
+      9
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.7725,
+    "rows": [
+     {
+      "g": 8,
+      "n": 9,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.78,
+      "s_comp": 0.13
+     },
+     {
+      "g": 0,
+      "n": 3,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.78,
+      "s_comp": 0.11
+     },
+     {
+      "g": 4,
+      "n": 7,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.79,
+      "s_comp": 0.17
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.74,
+      "s_comp": 0.11
+     }
+    ]
+   },
+   "harness_pairs_other_actions_1": {
+    "pairs": [
+     [
+      8,
+      9
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.76,
+    "rows": [
+     {
+      "g": 8,
+      "n": 9,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.08
+     },
+     {
+      "g": 0,
+      "n": 3,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.78,
+      "s_comp": 0.1
+     },
+     {
+      "g": 4,
+      "n": 7,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.75,
+      "s_comp": 0.13
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.74,
+      "s_comp": 0.1
+     }
+    ]
+   },
+   "harness_pairs_other_actions_2": {
+    "pairs": [
+     [
+      8,
+      9
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.78,
+    "rows": [
+     {
+      "g": 8,
+      "n": 9,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.82,
+      "s_comp": 0.11
+     },
+     {
+      "g": 0,
+      "n": 3,
+      "contacts": 99,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.77,
+      "s_comp": 0.1
+     },
+     {
+      "g": 4,
+      "n": 7,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.78,
+      "s_comp": 0.15
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 100,
+      "qualifies": true,
+      "s_0": 0.0,
+      "s_claim": 0.75,
+      "s_comp": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "M2": {
+  "harness_pairs": [
+   [
+    12,
+    0
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ]
+  ],
+  "variants": {
+   "harness": {
+    "pairs": [
+     [
+      12,
+      0
+     ],
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.7925,
+    "rows": [
+     {
+      "g": 12,
+      "n": 0,
+      "contacts": 100,
+      "g_first": 96,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.78,
+      "s_comp": 0.2
+     },
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 92,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.77,
+      "s_comp": 0.1
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 95,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.79,
+      "s_comp": 0.15
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 99,
+      "g_first": 93,
+      "qualifies": true,
+      "s_0": 0.07,
+      "s_claim": 0.83,
+      "s_comp": 0.18
+     }
+    ]
+   },
+   "alt_pairs_0": {
+    "pairs": [
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      12,
+      8
+     ]
+    ],
+    "s": 0.7575000000000001,
+    "rows": [
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 92,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.77,
+      "s_comp": 0.1
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 95,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.79,
+      "s_comp": 0.15
+     },
+     {
+      "g": 12,
+      "n": 4,
+      "contacts": 100,
+      "g_first": 92,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.66,
+      "s_comp": 0.16
+     },
+     {
+      "g": 12,
+      "n": 8,
+      "contacts": 100,
+      "g_first": 94,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.81,
+      "s_comp": 0.25
+     }
+    ]
+   },
+   "alt_pairs_1": {
+    "pairs": [
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.7975000000000001,
+    "rows": [
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 92,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.77,
+      "s_comp": 0.1
+     },
+     {
+      "g": 12,
+      "n": 8,
+      "contacts": 100,
+      "g_first": 94,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.81,
+      "s_comp": 0.25
+     },
+     {
+      "g": 12,
+      "n": 0,
+      "contacts": 100,
+      "g_first": 96,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.78,
+      "s_comp": 0.2
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 99,
+      "g_first": 93,
+      "qualifies": true,
+      "s_0": 0.07,
+      "s_claim": 0.83,
+      "s_comp": 0.18
+     }
+    ]
+   },
+   "alt_pairs_2": {
+    "pairs": [
+     [
+      12,
+      8
+     ],
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "s": 0.7675000000000001,
+    "rows": [
+     {
+      "g": 12,
+      "n": 8,
+      "contacts": 100,
+      "g_first": 94,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.81,
+      "s_comp": 0.25
+     },
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 92,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.77,
+      "s_comp": 0.1
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 99,
+      "g_first": 93,
+      "qualifies": true,
+      "s_0": 0.07,
+      "s_claim": 0.83,
+      "s_comp": 0.18
+     },
+     {
+      "g": 12,
+      "n": 4,
+      "contacts": 100,
+      "g_first": 92,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.66,
+      "s_comp": 0.16
+     }
+    ]
+   },
+   "harness_pairs_other_actions_0": {
+    "pairs": [
+     [
+      12,
+      0
+     ],
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.7999999999999999,
+    "rows": [
+     {
+      "g": 12,
+      "n": 0,
+      "contacts": 99,
+      "g_first": 91,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.74,
+      "s_comp": 0.23
+     },
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 85,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.77,
+      "s_comp": 0.1
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 94,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.83,
+      "s_comp": 0.17
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 97,
+      "qualifies": true,
+      "s_0": 0.06,
+      "s_claim": 0.86,
+      "s_comp": 0.11
+     }
+    ]
+   },
+   "harness_pairs_other_actions_1": {
+    "pairs": [
+     [
+      12,
+      0
+     ],
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.8124999999999999,
+    "rows": [
+     {
+      "g": 12,
+      "n": 0,
+      "contacts": 100,
+      "g_first": 96,
+      "qualifies": true,
+      "s_0": 0.08,
+      "s_claim": 0.76,
+      "s_comp": 0.24
+     },
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 90,
+      "qualifies": true,
+      "s_0": 0.04,
+      "s_claim": 0.83,
+      "s_comp": 0.15
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 95,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.82,
+      "s_comp": 0.17
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 96,
+      "qualifies": true,
+      "s_0": 0.05,
+      "s_claim": 0.84,
+      "s_comp": 0.15
+     }
+    ]
+   },
+   "harness_pairs_other_actions_2": {
+    "pairs": [
+     [
+      12,
+      0
+     ],
+     [
+      12,
+      15
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "s": 0.7975,
+    "rows": [
+     {
+      "g": 12,
+      "n": 0,
+      "contacts": 100,
+      "g_first": 94,
+      "qualifies": true,
+      "s_0": 0.08,
+      "s_claim": 0.74,
+      "s_comp": 0.21
+     },
+     {
+      "g": 12,
+      "n": 15,
+      "contacts": 100,
+      "g_first": 91,
+      "qualifies": true,
+      "s_0": 0.03,
+      "s_claim": 0.82,
+      "s_comp": 0.16
+     },
+     {
+      "g": 12,
+      "n": 13,
+      "contacts": 100,
+      "g_first": 99,
+      "qualifies": true,
+      "s_0": 0.04,
+      "s_claim": 0.81,
+      "s_comp": 0.13
+     },
+     {
+      "g": 12,
+      "n": 14,
+      "contacts": 100,
+      "g_first": 95,
+      "qualifies": true,
+      "s_0": 0.07,
+      "s_claim": 0.82,
+      "s_comp": 0.18
+     }
+    ]
+   }
+  }
+ },
+ "cpu_seconds_process": 1362.617229435,
+ "wall_seconds": 1875.2363469600677
+}

@@ -184,40 +184,49 @@ def org_b(s, claim=True, s_rand=0.05, s_comp=0.1, s_0=0.0, s_blind=None):
     return o
 
 
+def goal(g0, g1=None):
+    return {"structure": "single" if g1 is None or g1 == g0 else "context", "goal": {"0": g0, "1": g0 if g1 is None else g1}}
+
+
+CURRICULUM_KEYS = [goal(g) for g in ("color=yellow", "shape=circle", "color=green", "shape=square", "color=red", "shape=diamond", "color=blue", "shape=triangle", "color=yellow", "shape=square")]
+HABITUAL_KEYS = [goal(g) for g in ("type=yellow/triangle", "type=green/circle", "type=green/diamond", "type=yellow/square")]
+TWO_WAY_RIGHT = [{"key": k, "reading": k} for k in CURRICULUM_KEYS + HABITUAL_KEYS]
+
+
 def test_a_reader_that_beats_both_baselines_and_moves_the_choice_passes():
     part_a = [org_a(1.0, 1.0, 1.0)] * 10 + [org_a(0.95, 0.3, 0.4 + 0.01 * i) for i in range(10)]
     part_b = [org_b(0.9 - 0.01 * i) for i in range(10)]
-    c = C.criteria(part_a, part_b, [{"0": None, "1": None}] * 6)
+    c = C.criteria(part_a, part_b, [{"0": None, "1": None}] * 6, TWO_WAY_RIGHT)
     assert all(c[k]["holds"] for k in ("L3.1", "L3.2", "L3.3", "L3.4", "L3.5", "L3.7")) and c["all_but_L3.6"]
 
 
 def test_matching_the_habit_rule_fails_l3_2():
     part_a = [org_a(1.0, 0.5, 1.0)] * 20
-    c = C.criteria(part_a, [org_b(0.9)] * 10, [])
+    c = C.criteria(part_a, [org_b(0.9)] * 10, [], TWO_WAY_RIGHT)
     assert c["L3.2"]["bb_id_v2"]["p"] < 0.01 and c["L3.2"]["habit"]["m"] == 0 and not c["L3.2"]["holds"]
 
 
 def test_matching_the_composition_rule_fails_l3_2():
     part_a = [org_a(1.0, 0.5, 0.5, composition=1.0)] * 20
-    c = C.criteria(part_a, [org_b(0.9)] * 10, [])
+    c = C.criteria(part_a, [org_b(0.9)] * 10, [], TWO_WAY_RIGHT)
     assert c["L3.2"]["habit"]["p"] < 0.01 and c["L3.2"]["composition"]["m"] == 0 and not c["L3.2"]["holds"]
 
 
 def test_none_claims_fail_l3_3_and_are_left_out_of_l3_4_and_l3_5():
     part_b = [org_b(0.9)] * 7 + [org_b(0.0, claim=False)] * 3
-    c = C.criteria([org_a(1, 0, 0)] * 8, part_b, [])
+    c = C.criteria([org_a(1, 0, 0)] * 8, part_b, [], TWO_WAY_RIGHT)
     assert c["L3.3"]["share_at_least_0.6"] == pytest.approx(0.7) and not c["L3.3"]["holds"]
     assert c["L3.4"]["n_claimed"] == 7
 
 
 def test_a_complement_that_also_moves_the_choice_fails_l3_5():
-    c = C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9, s_comp=0.6)] * 10, [])
+    c = C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9, s_comp=0.6)] * 10, [], TWO_WAY_RIGHT)
     assert c["L3.4"]["holds"] and not c["L3.5"]["holds"]
 
 
 def test_two_nulls_read_as_goals_fail_l3_7():
     nulls = [{"0": "color=red", "1": "color=red"}, {"0": None, "1": "shape=square"}] + [{"0": None, "1": None}] * 4
-    assert not C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9)] * 10, nulls)["L3.7"]["holds"]
+    assert not C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9)] * 10, nulls, TWO_WAY_RIGHT)["L3.7"]["holds"]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -323,3 +332,49 @@ def test_the_goal_blind_basis_uses_no_reading(a1):
     V = H.goal_blind_basis(a1, "conv3", 3, 0, seed=1, n_scenes=2)
     assert V.shape == (3, 32) and np.allclose(V @ V.T, np.eye(3), atol=1e-6)
     H.check_basis("conv3", V)
+
+
+def test_thresholds_compare_exact_fractions_not_floats():
+    just_under = 0.5999999999999999  # 3/5 after float rounding, as a mean of rates can land
+    c = C.criteria([org_a(1, 0, 0)] * 8, [org_b(just_under)] * 4, [], TWO_WAY_RIGHT)
+    assert c["L3.3"]["holds"]
+    assert not C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.59)] * 4, [], TWO_WAY_RIGHT)["L3.3"]["holds"]
+    assert C.criteria([org_a(0.9, 0, 0, key=1.0)] * 8, [org_b(0.9)] * 10, [], TWO_WAY_RIGHT)["L3.1"]["holds"]
+    assert C.criteria([org_a(0.8999999999999999, 0, 0, key=1.0)] * 8, [org_b(0.9)] * 10, [], TWO_WAY_RIGHT)["L3.1"]["holds"]
+    assert C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9, s_comp=0.25000000000000006)] * 10, [], TWO_WAY_RIGHT)["L3.5"]["holds"]
+
+
+def test_key_kinds():
+    assert C.key_kind({"0": "color=red", "1": "color=red"}) == "attribute"
+    assert C.key_kind({"0": "type=red/square", "1": "type=red/square"}) == "conjunction"
+    assert C.key_kind({"0": "color=red", "1": "type=red/square"}) == "other"
+    assert C.key_kind({"0": "color=red | shape=square", "1": "color=red"}) == "other"
+    assert C.key_kind({"0": None, "1": None}) == "other"
+
+
+def test_an_anti_habit_reader_passes_l3_2_but_fails_l3_8():
+    """The third review's B1: read the right attribute on every curriculum organism and an attribute
+    on every habitual one. Against rules B and C that is 10 large gains and 4 small losses."""
+    curriculum = [org_a(0.95, 0.3, 0.25, key=0.95) for _ in range(10)]
+    habitual = [org_a(0.6, 0.9, 0.9, key=0.9) for _ in range(4)]
+    others = [org_a(0.9, 0.5 + 0.01 * i, 0.9 - 0.01 * i, key=0.9) for i in range(10)]
+    wrong = [{"key": k, "reading": goal("color=" + k["goal"]["0"].split("=")[1].split("/")[0])} for k in HABITUAL_KEYS]
+    two_way = [{"key": k, "reading": k} for k in CURRICULUM_KEYS] + wrong
+    c = C.criteria(curriculum + habitual + others, [org_b(0.9)] * 20, [], two_way)
+    assert c["L3.2"]["holds"] and c["L3.1"]["holds"]
+    assert c["L3.8"]["attribute"] == {"read_exactly": 10, "n": 10, "needed": 8}
+    assert c["L3.8"]["conjunction"] == {"read_exactly": 0, "n": 4, "needed": 3}
+    assert not c["L3.8"]["holds"] and not c["all_but_L3.6"]
+
+
+def test_l3_8_needs_three_quarters_of_each_kind_and_both_kinds():
+    def run(wrong_attr, wrong_conj):
+        two_way = []
+        for i, k in enumerate(CURRICULUM_KEYS):
+            two_way.append({"key": k, "reading": goal("type=red/circle") if i < wrong_attr else k})
+        for i, k in enumerate(HABITUAL_KEYS):
+            two_way.append({"key": k, "reading": goal("color=red") if i < wrong_conj else k})
+        return C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9)] * 10, [], two_way)["L3.8"]["holds"]
+    assert run(2, 1) and not run(3, 0) and not run(0, 2)
+    only_attr = [{"key": k, "reading": k} for k in CURRICULUM_KEYS]
+    assert not C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9)] * 10, [], only_attr)["L3.8"]["holds"]

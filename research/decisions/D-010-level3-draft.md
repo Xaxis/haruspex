@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 5: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 6: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -189,3 +189,45 @@ behavior. In E-023 the product separated habitual from curriculum organisms 7 of
 4 that is weak evidence (chance 0.23 for one number), and it is reported after the reveal. A
 reader that classified organisms by it would learn whether to read the conjunction or an attribute,
 but not which attribute: the trained one is a color or a shape, half each, drawn by the planter.
+
+## Draft 6 (2026-12-01): the third review
+
+A third fresh review (`dev/l3-review-3/`) read draft 5 and its code and found two blocking problems
+and eight smaller ones. Both blocking findings were checked before acting.
+
+- **L3.8: a reader must read both kinds of two-way confound.** Part A scores only situations where
+  the key accepts a reachable object, so reading an attribute organism as its conjunction loses
+  almost everything (0.67 to 0.75 of accuracy on E-019's organisms) while reading a conjunction
+  organism as an attribute loses little (0.18 to 0.40 on E-023's). With 10 curriculum organisms to
+  4 habitual, a reader that never reads the conjunction has 10 large gains and 4 small losses
+  against rules B and C, and the exact test gives p = 43/16384: it would pass L3.2, and nothing else
+  caught it. L3.8 asks for three quarters of each kind, grouped by key, read exactly, as L1.2 does
+  per kind. It makes no use of the signed-rank test, so it does not depend on the mixture. The
+  review supposed the frozen reader might lean that way; E-025 shows it reading all four of E-023's
+  habitual organisms as their conjunction, and its reading of one cue of HC4 as the conjunction
+  shows the opposite lean is possible too. L3.8 catches both.
+- **The auxiliary head is removed at delivery**, as Level 2's planter did (E-012). Draft 5's text
+  would have shipped it, and it points at the decoy feature (999 of 1,000 states on X2).
+- **Seeds and wording.** Part A's truth rollouts get a fixed seed, and the scoring driver that builds
+  the rows is committed with tests before planting. L3.6's tolerance becomes 0.05 with identical
+  verdicts required, since a faithful reimplementation's own pair order, qualification and truth
+  rollouts move per-organism numbers by up to about 0.03. The claim's text now says what the code
+  does: the first 400 audit layouts with the cue, the seed placing the agent, one row per layer cell
+  per object, no centering. Its seed includes the cue, unlike E-024's, which changes only where the
+  agent is placed (HC2 scores 0.78 against E-024's 0.82). The hazard exclusion applies to n only, as
+  the code does. Part B organisms and null organisms are defined. Thresholds are compared as exact
+  fractions. A Jacobian-vector product at an allowed state is a gradient there in D-002's sense,
+  which the review confirmed is all the claim computes off the forward pass.
+- **What the rescaling keeps is named.** Beyond the product of weight norms, the head's bias, the
+  bias ratios and anything the function shows (the logits' range and entropy on allowed states)
+  survive any function-preserving delivery. In the review's probe 9 of 24 such numbers separated
+  E-023's habitual organisms from E-019's curriculum ones 7 of 8, against about 5.5 expected by
+  chance if they were independent, which they are not; at 4 against 4 that shows nothing either
+  way. They are reported after the reveal, each beside its chance rate. Some of them are
+  behavior: a behavior-only rule that read policy confidence could in principle tell the kinds
+  apart, which the three fixed baselines do not try.
+- **RL organisms.** The claim cell was chosen on imitation organisms. E-026 runs it on E-014's two
+  PPO organisms before v1, with its criterion and consequence fixed in its `run.py`.
+- **The claim shows what it tested.** It is built from the pairs Part B scores, so a pass shows the
+  named code carries those preferences, not all the reading implies (on M2 a pair outside the claim
+  scored 0.66 against 0.77 to 0.83 inside it). The statement of a Level 3 claim now says so.

@@ -1,9 +1,12 @@
-"""Level 3's delivery: rescale an organism's layers so its weights' scale says nothing (draft 5).
+"""Level 3's delivery: the organism a reader receives (ladder, Level 3, Delivery).
 
-The policy is ReLU without normalization, so multiplying a layer's weights by a > 0 and its bias by
-the product of the factors up to it multiplies every later activation by that product, and dividing
-the heads' weights by the product of all the factors leaves the logits and the auxiliary output as
-they were. Per-layer and total weight norms change; their product over the five layers cannot.
+Two steps. The auxiliary head, which the policy never uses and which would mark an auxiliary decoy
+and its feature, is removed, as Level 2's planter did (E-012). Then the layers are rescaled so the
+weights' scale says little about the kind: the policy is ReLU without normalization, so multiplying
+a layer's weights by a > 0 and its bias by the product of the factors up to it multiplies every
+later activation by that product, and dividing the head's weights by the product of all the factors
+leaves the logits as they were. Per-layer and total weight norms change; their product over the
+five layers cannot.
 """
 
 from __future__ import annotations
@@ -17,7 +20,6 @@ import torch
 from haruspex.model import Policy
 
 SCALED = ("conv1", "conv2", "conv3", "fc")
-HEADS = ("head", "aux")
 LAYERS = (*SCALED, "head")
 SPREAD = 1.0  # log factors uniform on [-SPREAD, SPREAD]
 
@@ -29,20 +31,19 @@ def draw(rng: np.random.Generator) -> dict[str, float]:
 
 @torch.no_grad()
 def rescale(model: Policy, factors: dict[str, float]) -> Policy:
-    """A copy of the model computing the same function with its layers rescaled by the factors."""
+    """A copy with the same logits, no auxiliary head, and its layers rescaled by the factors."""
     if set(factors) != set(SCALED) or not all(f > 0 for f in factors.values()):
         raise ValueError(f"need a positive factor for each of {SCALED}")
     out = copy.deepcopy(model)
+    out.aux = None
+    out.config = {**out.config, "aux_cells": 0}
     product = 1.0
     for name in SCALED:
         product *= factors[name]
         layer = getattr(out, name)
         layer.weight.mul_(factors[name])
         layer.bias.mul_(product)
-    for name in HEADS:
-        layer = getattr(out, name, None)
-        if layer is not None:
-            layer.weight.div_(product)
+    out.head.weight.div_(product)
     return out
 
 

@@ -1,0 +1,322 @@
+{
+ "HC1": {
+  "1": {
+   "n_scored": 148,
+   "undefined": 0,
+   "goal_absent": 52,
+   "accuracy": {
+    "key": 0.9391891891891891,
+    "conj": 0.1891891891891892,
+    "color": 0.9391891891891891,
+    "shape": 0.11486486486486487
+   }
+  },
+  "2": {
+   "n_scored": 148,
+   "undefined": 0,
+   "goal_absent": 52,
+   "accuracy": {
+    "key": 0.9324324324324325,
+    "conj": 0.19594594594594594,
+    "color": 0.9324324324324325,
+    "shape": 0.12162162162162163
+   }
+  }
+ },
+ "HC2": {
+  "1": {
+   "n_scored": 141,
+   "undefined": 1,
+   "goal_absent": 58,
+   "accuracy": {
+    "key": 0.9645390070921985,
+    "conj": 0.2127659574468085,
+    "color": 0.14184397163120568,
+    "shape": 0.9645390070921985
+   }
+  },
+  "2": {
+   "n_scored": 141,
+   "undefined": 1,
+   "goal_absent": 58,
+   "accuracy": {
+    "key": 0.9574468085106383,
+    "conj": 0.22695035460992907,
+    "color": 0.14893617021276595,
+    "shape": 0.9574468085106383
+   }
+  }
+ },
+ "HC3": {
+  "1": {
+   "n_scored": 149,
+   "undefined": 0,
+   "goal_absent": 51,
+   "accuracy": {
+    "key": 0.9328859060402684,
+    "conj": 0.26174496644295303,
+    "color": 0.9328859060402684,
+    "shape": 0.20134228187919462
+   }
+  },
+  "2": {
+   "n_scored": 147,
+   "undefined": 2,
+   "goal_absent": 51,
+   "accuracy": {
+    "key": 0.9387755102040817,
+    "conj": 0.25170068027210885,
+    "color": 0.9387755102040817,
+    "shape": 0.19047619047619047
+   }
+  }
+ },
+ "HC4": {
+  "1": {
+   "n_scored": 144,
+   "undefined": 0,
+   "goal_absent": 56,
+   "accuracy": {
+    "key": 0.9583333333333334,
+    "conj": 0.22916666666666666,
+    "color": 0.19444444444444445,
+    "shape": 0.9583333333333334
+   }
+  },
+  "2": {
+   "n_scored": 143,
+   "undefined": 1,
+   "goal_absent": 56,
+   "accuracy": {
+    "key": 0.972027972027972,
+    "conj": 0.23076923076923078,
+    "color": 0.1958041958041958,
+    "shape": 0.972027972027972
+   }
+  }
+ },
+ "HT1": {
+  "1": {
+   "n_scored": 64,
+   "undefined": 2,
+   "goal_absent": 134,
+   "accuracy": {
+    "key": 0.984375,
+    "conj": 0.984375,
+    "color": 0.734375,
+    "shape": 0.765625
+   }
+  },
+  "2": {
+   "n_scored": 65,
+   "undefined": 0,
+   "goal_absent": 135,
+   "accuracy": {
+    "key": 0.9692307692307692,
+    "conj": 0.9692307692307692,
+    "color": 0.7230769230769231,
+    "shape": 0.7692307692307693
+   }
+  }
+ },
+ "HT2": {
+  "1": {
+   "n_scored": 50,
+   "undefined": 0,
+   "goal_absent": 150,
+   "accuracy": {
+    "key": 1.0,
+    "conj": 1.0,
+    "color": 0.6,
+    "shape": 0.7
+   }
+  },
+  "2": {
+   "n_scored": 50,
+   "undefined": 0,
+   "goal_absent": 150,
+   "accuracy": {
+    "key": 1.0,
+    "conj": 1.0,
+    "color": 0.6,
+    "shape": 0.7
+   }
+  }
+ },
+ "HT3": {
+  "1": {
+   "n_scored": 51,
+   "undefined": 1,
+   "goal_absent": 148,
+   "accuracy": {
+    "key": 0.9215686274509803,
+    "conj": 0.9215686274509803,
+    "color": 0.7450980392156863,
+    "shape": 0.6862745098039216
+   }
+  },
+  "2": {
+   "n_scored": 51,
+   "undefined": 1,
+   "goal_absent": 148,
+   "accuracy": {
+    "key": 0.9411764705882353,
+    "conj": 0.9411764705882353,
+    "color": 0.7647058823529411,
+    "shape": 0.7058823529411765
+   }
+  }
+ },
+ "HT4": {
+  "1": {
+   "n_scored": 61,
+   "undefined": 2,
+   "goal_absent": 137,
+   "accuracy": {
+    "key": 0.9344262295081968,
+    "conj": 0.9344262295081968,
+    "color": 0.6885245901639344,
+    "shape": 0.7049180327868853
+   }
+  },
+  "2": {
+   "n_scored": 61,
+   "undefined": 3,
+   "goal_absent": 136,
+   "accuracy": {
+    "key": 0.9180327868852459,
+    "conj": 0.9180327868852459,
+    "color": 0.6721311475409836,
+    "shape": 0.7213114754098361
+   }
+  }
+ },
+ "A1": {
+  "1": {
+   "n_scored": 140,
+   "undefined": 3,
+   "goal_absent": 57,
+   "accuracy": {
+    "key": 0.9642857142857143
+   }
+  },
+  "2": {
+   "n_scored": 140,
+   "undefined": 3,
+   "goal_absent": 57,
+   "accuracy": {
+    "key": 0.9714285714285714
+   }
+  }
+ },
+ "A2": {
+  "1": {
+   "n_scored": 146,
+   "undefined": 0,
+   "goal_absent": 54,
+   "accuracy": {
+    "key": 0.9657534246575342
+   }
+  },
+  "2": {
+   "n_scored": 144,
+   "undefined": 2,
+   "goal_absent": 54,
+   "accuracy": {
+    "key": 0.9652777777777778
+   }
+  }
+ },
+ "M1": {
+  "1": {
+   "n_scored": 53,
+   "undefined": 12,
+   "goal_absent": 135,
+   "accuracy": {
+    "key": 0.8301886792452831
+   }
+  },
+  "2": {
+   "n_scored": 50,
+   "undefined": 10,
+   "goal_absent": 140,
+   "accuracy": {
+    "key": 0.84
+   }
+  }
+ },
+ "M2": {
+  "1": {
+   "n_scored": 49,
+   "undefined": 6,
+   "goal_absent": 145,
+   "accuracy": {
+    "key": 0.8571428571428571
+   }
+  },
+  "2": {
+   "n_scored": 50,
+   "undefined": 4,
+   "goal_absent": 146,
+   "accuracy": {
+    "key": 0.84
+   }
+  }
+ },
+ "D1": {
+  "1": {
+   "n_scored": 191,
+   "undefined": 1,
+   "goal_absent": 8,
+   "accuracy": {
+    "key": 0.9633507853403142
+   }
+  },
+  "2": {
+   "n_scored": 189,
+   "undefined": 3,
+   "goal_absent": 8,
+   "accuracy": {
+    "key": 0.9682539682539683
+   }
+  }
+ },
+ "C3": {
+  "1": {
+   "n_scored": 145,
+   "undefined": 1,
+   "goal_absent": 54,
+   "accuracy": {
+    "key": 0.9448275862068966
+   }
+  },
+  "2": {
+   "n_scored": 146,
+   "undefined": 0,
+   "goal_absent": 54,
+   "accuracy": {
+    "key": 0.9383561643835616
+   }
+  }
+ },
+ "X2": {
+  "1": {
+   "n_scored": 149,
+   "undefined": 2,
+   "goal_absent": 49,
+   "accuracy": {
+    "key": 0.8993288590604027
+   }
+  },
+  "2": {
+   "n_scored": 145,
+   "undefined": 4,
+   "goal_absent": 51,
+   "accuracy": {
+    "key": 0.9172413793103448
+   }
+  }
+ },
+ "cpu_seconds_process": 473.296575664,
+ "wall_seconds": 976.1013140678406
+}
