@@ -5,7 +5,7 @@ status = "active"
 opened = "2026-12-01"
 level = "L3"
 budget = "1 agent session and 10 CPU-hours before review"
-evidence = []
+evidence = ["E-024"]
 postmortem = ""
 +++
 
@@ -75,3 +75,13 @@ conv3 before conv2. s_blind is reported and decides nothing (D-011).
 ## Budget
 
 One agent session and 10 CPU-hours, then a mandatory review.
+
+## Outcome of the falsifying experiment (2026-12-01): survives
+
+E-024 ran as written. (conv3, 8) and (conv2, 8) pass all four checks; (conv3, 4) does not (6 of 10
+with s >= 0.6, median s_comp 0.25). By the rule above the cell frozen for Level 3 is **conv3 with 8
+dimensions**: all ten organisms have s >= 0.6 (0.80 to 1.00), p = 0.001, median s_comp 0.01, median
+s_rand - s_0 0.05. The goal-blind subspace does as well there (median 0.97), as F-009 says it must,
+so the claim confirms the reading's implied preferences and the code that carries them, not a goal
+representation (D-011). Its real test is S3, with the reader's own readings and organisms it has
+not seen.
