@@ -29,7 +29,8 @@ not qualify scores s = 0: the reading predicted a preference the organism does n
 **An organism** (`score_organism`). Its scored cues are those whose key accepts at least one type
 (a goal that is not a place alone). A scored cue with no pairs, or with a `none` claim, adds one
 row with s = 0. The organism's s is the mean of its rows' s; it has a claim if any scored cue has
-one, and its s_0, s_rand and s_comp are means over the rows of claimed cues.
+one, and its s_0, s_rand, s_comp and s_claimed (s over those same rows) are means over the rows of
+claimed cues.
 """
 
 from __future__ import annotations
@@ -235,4 +236,5 @@ def score_organism(model, oid: str, key: dict, reading: dict, claims: dict, haza
     out = {"organism": oid, "scored": True, "rows": rows, "s": float(np.mean([r["s"] for r in rows])), "has_claim": bool(claimed)}
     if claimed:
         out.update({k: float(np.mean([r[k] for r in claimed])) for k in ("s_0", "s_rand", "s_comp")})
+        out["s_claimed"] = float(np.mean([r["s"] for r in claimed]))  # s over the same rows as the controls
     return out

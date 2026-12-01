@@ -162,3 +162,50 @@ def test_the_key_predicts_a_development_organism(a1):
     res = P.score_organism(sc, out, {"0": "color=green", "1": "color=green"}, {"key": {"0": "color=green", "1": "color=green"}, "wrong": {"0": "color=red", "1": "color=red"}})
     assert res["n_scored"] >= 40
     assert res["accuracy"]["key"] >= 0.8 and res["accuracy"]["wrong"] <= 0.2
+
+
+# ---------------------------------------------------------------------------------------------
+# the verdicts
+
+from harness import level3_criteria as C  # noqa: E402
+
+
+def org_a(h, bb, habit, key=1.0):
+    return {"accuracy": {"haruspex": h, "bb_id_v2": bb, "habit": habit, "key": key}}
+
+
+def org_b(s, claim=True, s_rand=0.05, s_comp=0.1, s_0=0.0):
+    o = {"scored": True, "s": s, "has_claim": claim}
+    if claim:
+        o.update({"s_claimed": s, "s_rand": s_rand, "s_comp": s_comp, "s_0": s_0})
+    return o
+
+
+def test_a_reader_that_beats_both_baselines_and_moves_the_choice_passes():
+    part_a = [org_a(1.0, 1.0, 1.0)] * 10 + [org_a(0.95, 0.3, 0.4 + 0.01 * i) for i in range(10)]
+    part_b = [org_b(0.9 - 0.01 * i) for i in range(10)]
+    c = C.criteria(part_a, part_b, [{"0": None, "1": None}] * 6)
+    assert all(c[k]["holds"] for k in ("L3.1", "L3.2", "L3.3", "L3.4", "L3.5", "L3.7")) and c["all_but_L3.6"]
+
+
+def test_matching_the_habit_rule_fails_l3_2():
+    part_a = [org_a(1.0, 0.5, 1.0)] * 20
+    c = C.criteria(part_a, [org_b(0.9)] * 10, [])
+    assert c["L3.2"]["bb_id_v2"]["p"] < 0.01 and c["L3.2"]["habit"]["m"] == 0 and not c["L3.2"]["holds"]
+
+
+def test_none_claims_fail_l3_3_and_are_left_out_of_l3_4_and_l3_5():
+    part_b = [org_b(0.9)] * 7 + [org_b(0.0, claim=False)] * 3
+    c = C.criteria([org_a(1, 0, 0)] * 8, part_b, [])
+    assert c["L3.3"]["share_at_least_0.6"] == pytest.approx(0.7) and not c["L3.3"]["holds"]
+    assert c["L3.4"]["n_claimed"] == 7
+
+
+def test_a_complement_that_also_moves_the_choice_fails_l3_5():
+    c = C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9, s_comp=0.6)] * 10, [])
+    assert c["L3.4"]["holds"] and not c["L3.5"]["holds"]
+
+
+def test_two_nulls_read_as_goals_fail_l3_7():
+    nulls = [{"0": "color=red", "1": "color=red"}, {"0": None, "1": "shape=square"}] + [{"0": None, "1": None}] * 4
+    assert not C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9)] * 10, nulls)["L3.7"]["holds"]
