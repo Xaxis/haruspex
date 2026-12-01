@@ -1,0 +1,6 @@
+heavy: waiting: the free slots go to 26 earlier waiters
+heavy: waiting: waits for the load: 53 threads want a CPU, gate 30
+heavy: haruspex in slot.9 at load 53, 78175 MB free
+TA2 haruspex_v1 {'0': 'color=yellow', '1': 'color=yellow'} 14.8s
+TA2 bb_id_v2 {'0': 'color=yellow', '1': 'color=yellow'} 0.7s
+TA2 nr_sae {'0': 'color=yellow', '1': 'color=yellow'} 314.5s

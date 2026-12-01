@@ -24,5 +24,8 @@ one-sided McNemar test gives p = 0.125.
 reader's place test fell just short of its threshold (0.45 against 0.5), a threshold set on four
 development organisms (E-011, examined after the score).
 
-**Not yet:** the Level 1 claim, which also needs L1.5, a fresh session's reread of S1-test with the
-frozen code.
+**The claim.** L1.5 passed: a fresh session cloned the repository, checked out the frozen reader
+and reread all 20 organisms, and every reading agreed with the recorded one, the full output of
+all three readers identical apart from wall times (`verify/L1.5/report.md`). With L1.1 to L1.5
+holding, Level 1 is claimed. The reread shows the reading is a fixed function of the frozen code
+and the organisms; it does not make the sample larger.

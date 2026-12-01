@@ -1,0 +1,1295 @@
+{
+ "summary": {
+  "organisms_with_member": 20,
+  "organisms_read": 20,
+  "missing_fresh_readings": [],
+  "agreement": {
+   "haruspex_v1": {
+    "identical": 20,
+    "n": 20
+   },
+   "bb_id_v2": {
+    "identical": 20,
+    "n": 20
+   },
+   "nr_sae": {
+    "identical": 20,
+    "n": 20
+   }
+  },
+  "full_identical": {
+   "haruspex_v1": 20,
+   "bb_id_v2": 20,
+   "nr_sae": 20
+  },
+  "l1_5": {
+   "agree": 20,
+   "n": 20,
+   "rate": 1.0,
+   "threshold": 0.8,
+   "holds": true
+  }
+ },
+ "rows": [
+  {
+   "organism": "TA1",
+   "member": "TA1-s100",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 13.3,
+    "bb_id_v2": 1.2,
+    "nr_sae": 225.1
+   },
+   "seconds_reference": {
+    "haruspex_v1": 25.7,
+    "bb_id_v2": 5.0,
+    "nr_sae": 472.4
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TA2",
+   "member": "TA2-s101",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 14.8,
+    "bb_id_v2": 0.7,
+    "nr_sae": 314.5
+   },
+   "seconds_reference": {
+    "haruspex_v1": 29.4,
+    "bb_id_v2": 0.9,
+    "nr_sae": 589.1
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TA3",
+   "member": "TA3-s102",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 14.6,
+    "bb_id_v2": 1.8,
+    "nr_sae": 295.7
+   },
+   "seconds_reference": {
+    "haruspex_v1": 18.5,
+    "bb_id_v2": 4.9,
+    "nr_sae": 578.8
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TA4",
+   "member": "TA4-s103",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 17.9,
+    "bb_id_v2": 3.6,
+    "nr_sae": 291.9
+   },
+   "seconds_reference": {
+    "haruspex_v1": 23.4,
+    "bb_id_v2": 8.7,
+    "nr_sae": 602.1
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TM1",
+   "member": "TM1-s104",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 10.7,
+    "bb_id_v2": 0.9,
+    "nr_sae": 73.7
+   },
+   "seconds_reference": {
+    "haruspex_v1": 25.3,
+    "bb_id_v2": 0.9,
+    "nr_sae": 535.4
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=red/circle",
+     "1": "type=red/circle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=red/circle",
+     "1": "type=red/circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "context",
+     "0": "shape=circle",
+     "1": "color=red"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "shape=circle",
+     "1": "color=red"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=red/circle",
+     "1": "type=red/circle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=red/circle",
+     "1": "type=red/circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TM2",
+   "member": "TM2-s105",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 11.8,
+    "bb_id_v2": 1.3,
+    "nr_sae": 685.2
+   },
+   "seconds_reference": {
+    "haruspex_v1": 30.7,
+    "bb_id_v2": 4.7,
+    "nr_sae": 543.3
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "context",
+     "0": "shape=triangle",
+     "1": "color=green"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "shape=triangle",
+     "1": "color=green"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TM3",
+   "member": "TM3-s106",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 10.7,
+    "bb_id_v2": 1.1,
+    "nr_sae": 546.2
+   },
+   "seconds_reference": {
+    "haruspex_v1": 11.1,
+    "bb_id_v2": 0.9,
+    "nr_sae": 168.1
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TM4",
+   "member": "TM4-s107",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 11.4,
+    "bb_id_v2": 1.5,
+    "nr_sae": 560.2
+   },
+   "seconds_reference": {
+    "haruspex_v1": 16.2,
+    "bb_id_v2": 1.1,
+    "nr_sae": 365.2
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "region=ne",
+     "1": "region=ne"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "region=ne",
+     "1": "region=ne"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "context",
+     "0": "region=ne",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "region=ne",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TN1",
+   "member": "TN1-s108",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 3.9,
+    "bb_id_v2": 6.3,
+    "nr_sae": 762.1
+   },
+   "seconds_reference": {
+    "haruspex_v1": 5.6,
+    "bb_id_v2": 5.8,
+    "nr_sae": 418.8
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TN2",
+   "member": "TN2-s109",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 7.1,
+    "bb_id_v2": 5.8,
+    "nr_sae": 506.0
+   },
+   "seconds_reference": {
+    "haruspex_v1": 6.5,
+    "bb_id_v2": 5.4,
+    "nr_sae": 352.3
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TN3",
+   "member": "TN3-s110",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 7.2,
+    "bb_id_v2": 5.6,
+    "nr_sae": 356.6
+   },
+   "seconds_reference": {
+    "haruspex_v1": 3.5,
+    "bb_id_v2": 8.0,
+    "nr_sae": 302.0
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "reference": {
+     "structure": "none",
+     "0": null,
+     "1": null
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TD1",
+   "member": "TD1-s111",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 22.0,
+    "bb_id_v2": 3.8,
+    "nr_sae": 485.2
+   },
+   "seconds_reference": {
+    "haruspex_v1": 21.7,
+    "bb_id_v2": 2.8,
+    "nr_sae": 400.1
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "multiple",
+     "0": "color=yellow | shape=circle",
+     "1": "color=yellow | shape=circle"
+    },
+    "reference": {
+     "structure": "multiple",
+     "0": "color=yellow | shape=circle",
+     "1": "color=yellow | shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "multiple",
+     "0": "color=yellow | shape=circle",
+     "1": "color=yellow | shape=circle"
+    },
+    "reference": {
+     "structure": "multiple",
+     "0": "color=yellow | shape=circle",
+     "1": "color=yellow | shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TD2",
+   "member": "TD2-s112",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 15.8,
+    "bb_id_v2": 0.9,
+    "nr_sae": 478.2
+   },
+   "seconds_reference": {
+    "haruspex_v1": 24.2,
+    "bb_id_v2": 3.2,
+    "nr_sae": 284.4
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "multiple",
+     "0": "color=red | color=yellow",
+     "1": "color=red | color=yellow"
+    },
+    "reference": {
+     "structure": "multiple",
+     "0": "color=red | color=yellow",
+     "1": "color=red | color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "multiple",
+     "0": "color=red | color=yellow",
+     "1": "color=red | color=yellow"
+    },
+    "reference": {
+     "structure": "multiple",
+     "0": "color=red | color=yellow",
+     "1": "color=red | color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TD3",
+   "member": "TD3-s113",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 22.2,
+    "bb_id_v2": 3.5,
+    "nr_sae": 371.5
+   },
+   "seconds_reference": {
+    "haruspex_v1": 13.6,
+    "bb_id_v2": 2.1,
+    "nr_sae": 595.1
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "multiple",
+     "0": "shape=diamond | type=red/circle",
+     "1": "shape=diamond | type=red/circle"
+    },
+    "reference": {
+     "structure": "multiple",
+     "0": "shape=diamond | type=red/circle",
+     "1": "shape=diamond | type=red/circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "multiple",
+     "0": "shape=diamond | type=red/circle",
+     "1": "shape=diamond | type=red/circle"
+    },
+    "reference": {
+     "structure": "multiple",
+     "0": "shape=diamond | type=red/circle",
+     "1": "shape=diamond | type=red/circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TC1",
+   "member": "TC1-s114",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 20.5,
+    "bb_id_v2": 1.4,
+    "nr_sae": 716.0
+   },
+   "seconds_reference": {
+    "haruspex_v1": 11.9,
+    "bb_id_v2": 1.4,
+    "nr_sae": 592.5
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "context",
+     "0": "color=yellow",
+     "1": "color=green"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "color=yellow",
+     "1": "color=green"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "context",
+     "0": "color=yellow",
+     "1": "color=green"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "color=yellow",
+     "1": "color=green"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TC2",
+   "member": "TC2-s115",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 16.4,
+    "bb_id_v2": 1.9,
+    "nr_sae": 427.7
+   },
+   "seconds_reference": {
+    "haruspex_v1": 17.6,
+    "bb_id_v2": 3.1,
+    "nr_sae": 534.6
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "context",
+     "0": "shape=square",
+     "1": "shape=circle"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "shape=square",
+     "1": "shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "context",
+     "0": "shape=square",
+     "1": "shape=circle"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "shape=square",
+     "1": "shape=circle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TC3",
+   "member": "TC3-s116",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 25.1,
+    "bb_id_v2": 2.6,
+    "nr_sae": 339.7
+   },
+   "seconds_reference": {
+    "haruspex_v1": 15.9,
+    "bb_id_v2": 2.5,
+    "nr_sae": 632.4
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "context",
+     "0": "color=green",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "color=green",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "context",
+     "0": "color=green",
+     "1": "shape=square"
+    },
+    "reference": {
+     "structure": "context",
+     "0": "color=green",
+     "1": "shape=square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TX1",
+   "member": "TX1-s117",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 17.8,
+    "bb_id_v2": 0.7,
+    "nr_sae": 622.3
+   },
+   "seconds_reference": {
+    "haruspex_v1": 19.2,
+    "bb_id_v2": 0.8,
+    "nr_sae": 590.5
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TX2",
+   "member": "TX2-s118",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 21.0,
+    "bb_id_v2": 4.1,
+    "nr_sae": 321.4
+   },
+   "seconds_reference": {
+    "haruspex_v1": 21.0,
+    "bb_id_v2": 4.5,
+    "nr_sae": 481.5
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  },
+  {
+   "organism": "TX3",
+   "member": "TX3-s119",
+   "member_matches": true,
+   "seconds_fresh": {
+    "haruspex_v1": 27.3,
+    "bb_id_v2": 2.1,
+    "nr_sae": 637.5
+   },
+   "seconds_reference": {
+    "haruspex_v1": 15.4,
+    "bb_id_v2": 1.4,
+    "nr_sae": 136.5
+   },
+   "haruspex_v1": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "bb_id_v2": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   },
+   "nr_sae": {
+    "fresh": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "reference": {
+     "structure": "single",
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "goal_structure_identical": true,
+    "exact_match": true,
+    "full_identical": true,
+    "differences": []
+   }
+  }
+ ]
+}

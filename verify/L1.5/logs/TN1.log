@@ -1,0 +1,6 @@
+heavy: waiting: the free slots go to 30 earlier waiters
+heavy: waiting: the free slots go to 23 earlier waiters
+heavy: haruspex in slot.13 at load 62, 73394 MB free
+TN1 haruspex_v1 {'0': None, '1': None} 3.9s
+TN1 bb_id_v2 {'0': None, '1': None} 6.3s
+TN1 nr_sae {'0': None, '1': None} 762.1s

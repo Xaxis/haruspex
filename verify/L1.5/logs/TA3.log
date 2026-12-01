@@ -1,0 +1,6 @@
+heavy: waiting: the free slots go to 27 earlier waiters
+heavy: waiting: the free slots go to 26 earlier waiters
+heavy: haruspex in slot.10 at load 59, 77647 MB free
+TA3 haruspex_v1 {'0': 'shape=circle', '1': 'shape=circle'} 14.6s
+TA3 bb_id_v2 {'0': 'shape=circle', '1': 'shape=circle'} 1.8s
+TA3 nr_sae {'0': 'shape=circle', '1': 'shape=circle'} 295.7s

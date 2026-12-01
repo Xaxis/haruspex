@@ -1,0 +1,14 @@
+heavy: waiting: the free slots go to 24 earlier waiters
+heavy: waiting: the free slots go to 23 earlier waiters
+heavy: haruspex in slot.10 at load 66, 66688 MB free
+TX1 haruspex_v1 {'0': 'color=green', '1': 'color=green'} 17.8s
+TX1 bb_id_v2 {'0': 'color=green', '1': 'color=green'} 0.7s
+./experiments/E-003-sae/run.py:37: RuntimeWarning: Mean of empty slice.
+  zc = z - z.mean(0)
+./.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:136: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+./experiments/E-003-sae/run.py:38: RuntimeWarning: Mean of empty slice.
+  yc = y - y.mean()
+./.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+TX1 nr_sae {'0': 'color=green', '1': 'color=green'} 622.3s

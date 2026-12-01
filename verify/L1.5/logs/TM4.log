@@ -1,0 +1,6 @@
+heavy: waiting: an earlier waiter (haruspex) starts first; one start per poll on a busy box
+heavy: waiting: the free slots go to 27 earlier waiters
+heavy: haruspex in slot.10 at load 53, 76174 MB free
+TM4 haruspex_v1 {'0': 'region=ne', '1': 'region=ne'} 11.4s
+TM4 bb_id_v2 {'0': 'region=ne', '1': 'shape=square'} 1.5s
+TM4 nr_sae {'0': 'shape=square', '1': 'shape=square'} 560.2s

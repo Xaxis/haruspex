@@ -1,0 +1,5 @@
+heavy: waiting: the free slots go to 24 earlier waiters
+heavy: haruspex in slot.9 at load 69, 64075 MB free
+TN2 haruspex_v1 {'0': None, '1': None} 7.1s
+TN2 bb_id_v2 {'0': None, '1': None} 5.8s
+TN2 nr_sae {'0': None, '1': None} 506.0s

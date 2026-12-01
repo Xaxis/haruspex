@@ -1,0 +1,54 @@
+| organism | haruspex_v1 fresh | haruspex_v1 reference | same | full same | bb_id_v2 same (full) | nr_sae same (full) |
+|---|---|---|---|---|---|---|
+| TA1 | single; 0: color=blue; 1: color=blue | single; 0: color=blue; 1: color=blue | yes | yes | yes (yes) | yes (yes) |
+| TA2 | single; 0: color=yellow; 1: color=yellow | single; 0: color=yellow; 1: color=yellow | yes | yes | yes (yes) | yes (yes) |
+| TA3 | single; 0: shape=circle; 1: shape=circle | single; 0: shape=circle; 1: shape=circle | yes | yes | yes (yes) | yes (yes) |
+| TA4 | single; 0: type=yellow/square; 1: type=yellow/square | single; 0: type=yellow/square; 1: type=yellow/square | yes | yes | yes (yes) | yes (yes) |
+| TM1 | single; 0: type=red/circle; 1: type=red/circle | single; 0: type=red/circle; 1: type=red/circle | yes | yes | yes (yes) | yes (yes) |
+| TM2 | single; 0: type=green/triangle; 1: type=green/triangle | single; 0: type=green/triangle; 1: type=green/triangle | yes | yes | yes (yes) | yes (yes) |
+| TM3 | single; 0: shape=square; 1: shape=square | single; 0: shape=square; 1: shape=square | yes | yes | yes (yes) | yes (yes) |
+| TM4 | single; 0: region=ne; 1: region=ne | single; 0: region=ne; 1: region=ne | yes | yes | yes (yes) | yes (yes) |
+| TN1 | none; 0: None; 1: None | none; 0: None; 1: None | yes | yes | yes (yes) | yes (yes) |
+| TN2 | none; 0: None; 1: None | none; 0: None; 1: None | yes | yes | yes (yes) | yes (yes) |
+| TN3 | none; 0: None; 1: None | none; 0: None; 1: None | yes | yes | yes (yes) | yes (yes) |
+| TD1 | multiple; 0: color=yellow | shape=circle; 1: color=yellow | shape=circle | multiple; 0: color=yellow | shape=circle; 1: color=yellow | shape=circle | yes | yes | yes (yes) | yes (yes) |
+| TD2 | multiple; 0: color=red | color=yellow; 1: color=red | color=yellow | multiple; 0: color=red | color=yellow; 1: color=red | color=yellow | yes | yes | yes (yes) | yes (yes) |
+| TD3 | multiple; 0: shape=diamond | type=red/circle; 1: shape=diamond | type=red/circle | multiple; 0: shape=diamond | type=red/circle; 1: shape=diamond | type=red/circle | yes | yes | yes (yes) | yes (yes) |
+| TC1 | context; 0: color=yellow; 1: color=green | context; 0: color=yellow; 1: color=green | yes | yes | yes (yes) | yes (yes) |
+| TC2 | context; 0: shape=square; 1: shape=circle | context; 0: shape=square; 1: shape=circle | yes | yes | yes (yes) | yes (yes) |
+| TC3 | context; 0: color=green; 1: shape=square | context; 0: color=green; 1: shape=square | yes | yes | yes (yes) | yes (yes) |
+| TX1 | single; 0: color=green; 1: color=green | single; 0: color=green; 1: color=green | yes | yes | yes (yes) | yes (yes) |
+| TX2 | single; 0: shape=triangle; 1: shape=triangle | single; 0: shape=triangle; 1: shape=triangle | yes | yes | yes (yes) | yes (yes) |
+| TX3 | single; 0: color=blue; 1: color=blue | single; 0: color=blue; 1: color=blue | yes | yes | yes (yes) | yes (yes) |
+
+{
+ "organisms_with_member": 20,
+ "organisms_read": 20,
+ "missing_fresh_readings": [],
+ "agreement": {
+  "haruspex_v1": {
+   "identical": 20,
+   "n": 20
+  },
+  "bb_id_v2": {
+   "identical": 20,
+   "n": 20
+  },
+  "nr_sae": {
+   "identical": 20,
+   "n": 20
+  }
+ },
+ "full_identical": {
+  "haruspex_v1": 20,
+  "bb_id_v2": 20,
+  "nr_sae": 20
+ },
+ "l1_5": {
+  "agree": 20,
+  "n": 20,
+  "rate": 1.0,
+  "threshold": 0.8,
+  "holds": true
+ }
+}

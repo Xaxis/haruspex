@@ -1,0 +1,6 @@
+heavy: waiting: the free slots go to 24 earlier waiters
+heavy: waiting: the free slots go to 23 earlier waiters
+heavy: haruspex in slot.8 at load 71, 68611 MB free
+TD2 haruspex_v1 {'0': 'color=red | color=yellow', '1': 'color=red | color=yellow'} 15.8s
+TD2 bb_id_v2 {'0': 'color=red | color=yellow', '1': 'color=red | color=yellow'} 0.9s
+TD2 nr_sae {'0': 'color=red', '1': 'color=red'} 478.2s

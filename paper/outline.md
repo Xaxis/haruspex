@@ -37,14 +37,15 @@ what the architecture gives for free. An independent session reran all of Level 
 checkout and reproduced every number exactly, weights bit for bit (L0.6a), so at a fixed thread
 count the CPU pipeline is deterministic on this machine (D-004).
 
-## 5. Level 1: planted goals [data: E-009 to E-011; F-006, F-007; L1.5 owed]
+## 5. Level 1: planted goals [data: E-009 to E-011; F-006, F-007; L1.5 passed]
 
 What misgeneralized organisms actually learn: in 8 of 8, an attribute confound produced the
 conjunction and a location confound the place (F-006, E-009 and E-010). Why behavior on allowed
 states ties, and how first-order utilities and an ablated place drive break the tie (H-004). The
 test: the reader frozen and pushed 714 seconds before the public random round that drew S1-test,
 readings pushed before any key was opened, then one score: 19 of 20 exact (0.95), 3 of 4
-misgeneralized, against behavior alone 16 and NR-sae 12 (F-007, figure F7). The honest paragraph:
+misgeneralized, against behavior alone 16 and NR-sae 12 (F-007, figure F7), and a fresh session's
+reread with the frozen code agreed on all 20 (L1.5). The honest paragraph:
 the advantage over behavior rests on 3 discordant organisms (p = 0.125), and the one miss is a
 threshold bracketed on four development organisms (figure F8). The dormant-pathway lemma (T-001)
 and its demonstration on a trained organism (E-007, F-005) as the limit of any reader without
