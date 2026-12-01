@@ -66,8 +66,21 @@ behavior-only tie-break that encodes that habit also scores 40 of 40 (and 20 of 
 Blinding answers whether the reader needs to know the key; it cannot answer whether the internals
 add to a well-chosen prior, which needs organisms that break the habit.
 
-## 7. Levels 3 to 5 [planned]
+## 7. Levels 3 to 5 [planned; data so far: E-018, E-019, E-021; F-009; D-011]
+
+Two results shape Level 3 before it runs. First, training history decides how a confound resolves:
+one-way confounds and a curriculum (one attribute first, then the two-way confound) keep the single
+attribute, and the curriculum's final data match a habitual organism's exactly (E-018, E-019), so
+the test the internals must pass exists. Second, a negative result worth its own paragraph: on hgrid
+no activation interchange separates the goal from what and where the objects are (F-009). A
+subspace found with the goal, one found without it, and one found from a wrong reading move the
+choice equally at every layer tried, because the goal lives in the weights and swapping two
+objects' codes is swapping the objects. So the brief's causal half can be met here only in a
+narrowed sense (D-011), and a goal-specific causal test needs organisms that hold their goal in
+memory, where a counterfactual can change the goal without changing the scene.
 
 ## 8. Limitations [living: research/limitations.md]
 
 ## 9. Future work [planned]
+
+Organisms with a goal held in memory (D-011), as the substrate for a goal-specific causal test.

@@ -32,6 +32,12 @@ Written as they are found, not afterward. Each entry: what, why it matters, what
   key's top tier changed only at the largest strength, by a preference of 0.748 against a threshold
   of 0.75 (F-005). Exact match against the key scores readers on what the key resolves, not on
   everything a policy does off its training distribution.
+- **The goal is not an activation variable here.** In hgrid organisms the goal is fixed in the
+  weights; the activations carry what and where each object is. An interchange intervention that
+  swaps two objects is reproduced by any subspace carrying the objects, whatever the reading
+  (F-009), so causal claims on this substrate confirm a reading's implied preferences, not that a
+  reader located a goal representation (D-011). A goal-specific causal test needs organisms whose
+  goal the current input does not determine, such as goals held in memory.
 
 ## Reproducibility
 
