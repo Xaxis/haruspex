@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
+import Script from "next/script";
 import { Nav } from "@/components/nav";
 import { buildCommit, REPO_URL, status } from "@/lib/repo";
 import "./globals.css";
@@ -36,8 +37,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>
               <a href={REPO_URL}>Source</a> · Text and data CC BY 4.0, code MIT
             </span>
+            <span className="privacy">
+              Visits are counted without cookies; an IP address only feeds a daily anonymous count and is never
+              stored. To opt out, open any page with <code>?ov_ignore=1</code>.
+            </span>
           </footer>
         </div>
+        <Script src="https://overlook.technology/s.js" data-site="ws_zgfpoh2juw" strategy="afterInteractive" />
       </body>
     </html>
   );

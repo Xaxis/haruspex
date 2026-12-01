@@ -108,6 +108,7 @@ curl -sSI "$base/" >"$work/headers"
 for h in x-content-type-options x-frame-options strict-transport-security referrer-policy; do
   grep -qi "^$h:" "$work/headers" || fail "$base/ lacks $h"
 done
+grep -q "overlook.technology/s.js" "$work/index.html" || fail "$base/ lacks the visit counter"
 n=0
 for r in $routes; do
   code="$(curl -sS -o "$work/page.html" -w '%{http_code}' "$base$r")"
@@ -130,3 +131,8 @@ done
 code="$(curl -sS -o /dev/null -w '%{http_code}' "$base/no-such-page")"
 [ "$code" = 404 ] || fail "a missing page answered $code"
 echo "live: $base serves ${sha:0:7}; $n routes answer 200 with headers; $m demo organisms have weights; a missing page is 404"
+# Tell the owner's dashboard what the record now says (tools/overlook.py; nothing without its key).
+# A failed push never fails a deploy that is already proven live.
+if [ "$check_only" = 0 ]; then
+  python3 "$root/tools/overlook.py" || echo "overlook: push failed; the deploy stands"
+fi

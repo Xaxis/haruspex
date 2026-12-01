@@ -46,6 +46,8 @@ heavy .venv/bin/python experiments/E-001-substrate/run.py --only T1-s0   # one j
 sh experiments/run-level0.sh all              # the whole of Level 0, staged, through the pool (L0.6a)
 cd site && pnpm install && pnpm build          # the site, from the repository around it, into site/out
 bash site/deploy.sh                           # deploy HEAD to Vercel and prove it live (VERCEL_TOKEN set)
+python3 tools/overlook.py                     # send the record's events to the owner's dashboard;
+                                              # the deploy runs it (OVERLOOK_KEY in the ignored .env)
 ```
 
 CPU-heavy runs go through `heavy` (the shared machine's job pool). PyTorch runs with 4 threads
