@@ -1,0 +1,11 @@
+{
+ "prereg": "PR-005",
+ "readings_commitment": "835e2b87cffcd5d82ec0291094b437d4e66f481dfb41363fd26dace420a7ec23",
+ "rule": "SHA-256(salt_r bytes || UTF-8 canonical readings JSON)",
+ "n": 40,
+ "reader_code": {
+  "commit": "f8fcbf5ab4c362386e1282b2b55560a76586d8f7",
+  "dirty": false,
+  "dirty_files": []
+ }
+}
