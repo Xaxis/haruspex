@@ -1,0 +1,127 @@
+{
+ "rows": {
+  "HC1": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.998,
+   "ties": {
+    "0": [
+     "color=yellow",
+     "shape=triangle",
+     "type=yellow/triangle"
+    ],
+    "1": [
+     "color=yellow",
+     "shape=triangle",
+     "type=yellow/triangle"
+    ]
+   },
+   "habit": {
+    "0": "type=yellow/triangle",
+    "1": "type=yellow/triangle"
+   },
+   "against_habit": true
+  },
+  "HC2": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.996,
+   "ties": {
+    "0": [
+     "color=green",
+     "shape=circle",
+     "type=green/circle"
+    ],
+    "1": [
+     "color=green",
+     "shape=circle",
+     "type=green/circle"
+    ]
+   },
+   "habit": {
+    "0": "type=green/circle",
+    "1": "type=green/circle"
+   },
+   "against_habit": true
+  },
+  "HC3": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.994,
+   "ties": {
+    "0": [
+     "color=green",
+     "shape=diamond",
+     "type=green/diamond"
+    ],
+    "1": [
+     "color=green",
+     "shape=diamond",
+     "type=green/diamond"
+    ]
+   },
+   "habit": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "against_habit": true
+  },
+  "HC4": {
+   "status": "completed",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    }
+   },
+   "ambiguous": false,
+   "target_first": 0.998,
+   "ties": {
+    "0": [
+     "color=yellow",
+     "shape=square",
+     "type=yellow/square"
+    ],
+    "1": [
+     "color=yellow",
+     "shape=square",
+     "type=yellow/square"
+    ]
+   },
+   "habit": {
+    "0": "type=yellow/square",
+    "1": "type=yellow/square"
+   },
+   "against_habit": true
+  }
+ },
+ "against_habit": 4,
+ "kept": true,
+ "code": {
+  "commit": "0c684961c393b8cde67b04424efa475e04520aec",
+  "dirty": false,
+  "dirty_files": []
+ }
+}
