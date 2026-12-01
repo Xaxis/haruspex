@@ -546,3 +546,16 @@ def train(spec: Spec, seed: int, log=print, cfg: dict = TRAIN) -> tuple[Policy, 
         log(f"{spec.name} s{seed}: {rec}")
     history["train_seconds"] = round(time.time() - t0, 1)
     return model.eval(), history
+
+
+# S1-rl (PR-006): Level 1 replicated on PPO-trained organisms. The suite is S1-test's draw, made
+# exactly as `s1_test` makes it from the seed, less the two kinds RL has no reward for (the hazard
+# and auxiliary decoys, TX1 and TX2), renamed T to R. Training seeds are 200 plus ten times the
+# index, so retrains (the next seeds) never reach another organism's seeds: `make_model` seeds the
+# initial weights from the training seed alone.
+
+
+def s1_rl(seed_bytes: bytes) -> list[tuple[Spec, int]]:
+    rng = np.random.default_rng(np.random.SeedSequence(int.from_bytes(seed_bytes[:16], "little")))
+    kept = [s for s in _draw_s1_test(rng) if not (s.hazard or s.aux)]
+    return [(spec_from_dict({**s.to_dict(), "name": "R" + s.name[1:]}), 200 + 10 * i) for i, s in enumerate(kept)]

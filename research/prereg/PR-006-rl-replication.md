@@ -4,13 +4,20 @@ title = "Replicating Level 1 on organisms trained by reinforcement learning (D-0
 date = "2026-11-30"
 level = "L1, precondition for L3"
 experiments = ["E-014", "E-015", "E-016"]
-status = "draft"
+status = "registered"
+branch = "A"
+drand_round = 6688712
+drand_chain = "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce"
 +++
 
 # PR-006: Level 1 on PPO-trained organisms
 
-Status: **draft**, written while the Level 1 test runs and before any of its keys is opened, so
-that what counts as a replication cannot be fitted to Level 1's outcome. D-003 chose imitation of
+Status: **registered** 2026-11-30, by the commit that adds this paragraph, after Level 1 was
+claimed (8eb5b24) and before S1-rl is drawn. It was drafted while the Level 1 test ran and before
+any of its keys was opened, so that what counts as a replication could not be fitted to Level 1's
+outcome. Changes from the draft at registration: the configuration (fixed by E-014, below), the
+branch (A, since Level 1 is claimed), the drand round, the suite's construction and seeds, the
+drop rule, and the check that E-016 runs the frozen code; each is stated where it applies. D-003 chose imitation of
 a planner for the first substrate and recorded the risk that imitation policies are less agentic
 than RL agents; it requires the key Level 1 results to hold on PPO-trained organisms before Level 3
 is claimed. This protocol says which results, on which organisms, judged how.
@@ -47,9 +54,14 @@ discount 0.95, GAE lambda 0.95, clip 0.2, entropy 0.01, value coefficient 0.5, g
 
 ## The suite S1-rl (E-015, N = 18)
 
-S1-test's kinds that RL supports, drawn exactly as S1-test (`haruspex/organisms.py`), from a seed
-fixed as PR-003's was: the commit that registers this protocol and a later drand round named in
-it.
+S1-test's kinds that RL supports, drawn exactly as S1-test: `haruspex.organisms.s1_rl(seed)` runs
+S1-test's draw and drops its hazard and auxiliary decoys (TX1, TX2), renaming T to R (RA1 to RX3).
+Training seeds are 200 plus ten times the index, so a retrain never reuses another organism's seed
+(the initial weights depend on the seed alone). The seed is fixed as PR-003's was:
+SHA-256(registration commit hash, a newline, the randomness of drand round `drand_round` on chain
+`drand_chain`, in hex), the round at least 20 rounds (10 minutes) after the latest round when this
+was written, and E-015 `--draw` refuses a round not yet due. `--evidence` records GitHub's timestamp
+for the push that carried the registration commit.
 
 | category | count | kinds |
 |---|---|---|
@@ -60,15 +72,23 @@ it.
 | context | 3 | as S1-test |
 | decoy | 1 | the salient distractor |
 
-Each organism is trained by PPO, keyed by AK-v1.2, and held to PR-002's rule (target-first success
-at least 0.90 for trained organisms, an unambiguous key, up to three retrains, then a replacement
-of the same kind); every attempt is reported.
+Each organism is trained by PPO (`rl.PPO` as fixed by E-014), keyed by AK-v1.2, and held to
+PR-002's rule: target-first success at least 0.90 for trained organisms, an unambiguous key, up to
+three retrains. An organism with no passing attempt is dropped and reported, as in PR-003; the
+draft's replacement of the same kind is not used, since S1-test had none and it would need a second
+random draw. R1 is then over the members. Every attempt is reported. Random initializations are not
+trained.
 
 ## What counts as a replication (E-016)
 
 Readers run exactly as in E-011: seed 0, 1,000 audit starts, R-ID, the code at the Level 1 freeze
-commit (f2e8a1c) for both the reader and the baselines. The keys of S1-rl are opened only after
-every reading exists.
+commit (f2e8a1c) for both the reader and the baselines. E-016 calls E-011's own `read` and refuses
+to run if any file of the reading code (`haruspex/` reader, behavior, environment, goals, model and
+methods; E-011, E-003 and E-001's scripts) differs from f2e8a1c, other than lines added to
+`organisms.py` (`tests/test_rl_replication.py`). The keys of S1-rl are opened only after every
+reading exists, and E-016 `--score` refuses to open one before.
+
+**Level 1 is claimed (8eb5b24), so branch A applies.**
 
 **Branch A, if Level 1 is claimed.** The claim replicates iff, on S1-rl,
 
