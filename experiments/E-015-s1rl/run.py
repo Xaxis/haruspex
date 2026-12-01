@@ -20,9 +20,11 @@ trained. Nothing prints a key: E-016 writes every reading before any key is open
 """
 
 import argparse
+import calendar
 import hashlib
 import importlib.util
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -96,9 +98,29 @@ def draw(commit: str) -> None:
     print("drew S1-rl from", commit[:7], "round", rnd, "seed", seed_bytes.hex()[:16])
 
 
+def push_event(commit: str) -> dict | None:
+    """E-010's lookup, also counting the push that created a branch: the registration commit was
+    the first on its branch, and GitHub records that push as `branch_creation`, not `push`."""
+    url = E010.git("remote", "get-url", "origin")
+    repo = url.removesuffix(".git").split("github.com")[1].lstrip(":/")
+    subprocess.run(["git", "fetch", "-q", "origin"], cwd=ROOT, check=True)
+    found = []
+    for a in E010.fetch_pages(f"https://api.github.com/repos/{repo}/activity?per_page=100"):
+        if a.get("activity_type") not in ("push", "branch_creation"):
+            continue
+        after, before = a.get("after", ""), a.get("before", "")
+        if after == commit or (E010.is_ancestor(commit, after) and not E010.is_ancestor(commit, before)):
+            found.append(a)
+    if not found:
+        return None
+    a = min(found, key=lambda a: a["timestamp"])
+    pushed = calendar.timegm(time.strptime(a["timestamp"], "%Y-%m-%dT%H:%M:%SZ"))
+    return {"repo": repo, "source": f"https://api.github.com/repos/{repo}/activity", "activity_id": a["id"], "activity_type": a["activity_type"], "timestamp": a["timestamp"], "push_time_unix": pushed, "ref": a["ref"], "before": a["before"], "after": a["after"], "actor": a["actor"]["login"]}
+
+
 def evidence() -> None:
     d = json.loads((HERE / "raw" / "draw.json").read_text())
-    push = E010.push_event(d["registration_commit"])
+    push = push_event(d["registration_commit"])
     if push is None:
         raise SystemExit("GitHub lists no push carrying the registration commit")
     out = {"registration_commit": d["registration_commit"], "push_event": push, "round_time_unix": d["drand"]["round_time_unix"], "pushed_before_round": push["push_time_unix"] < d["drand"]["round_time_unix"], "checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
