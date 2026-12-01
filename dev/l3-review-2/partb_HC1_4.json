@@ -1,0 +1,226 @@
+{
+ "oracle": {
+  "rows": [
+   {
+    "g": 15,
+    "n": 7,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.94,
+    "s": 0.94,
+    "s_rand": 0.07125000000000001,
+    "s_comp": 0.02
+   },
+   {
+    "g": 12,
+    "n": 0,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.98,
+    "s": 0.98,
+    "s_rand": 0.04,
+    "s_comp": 0.02
+   },
+   {
+    "g": 14,
+    "n": 10,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.95,
+    "s": 0.95,
+    "s_rand": 0.04875,
+    "s_comp": 0.01
+   },
+   {
+    "g": 13,
+    "n": 9,
+    "qualifies": true,
+    "contacts": 98,
+    "g_first": 98,
+    "s_0": 0.0,
+    "s_claim": 0.99,
+    "s": 0.99,
+    "s_rand": 0.036250000000000004,
+    "s_comp": 0.0
+   }
+  ],
+  "s": 0.9650000000000001,
+  "s_comp": 0.0125,
+  "s_rand": 0.04906250000000001,
+  "s_0": 0.0
+ },
+ "generic_nongoal_colors": {
+  "rows": [
+   {
+    "g": 15,
+    "n": 7,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.82,
+    "s": 0.82,
+    "s_rand": 0.07125000000000001,
+    "s_comp": 0.12
+   },
+   {
+    "g": 12,
+    "n": 0,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.87,
+    "s": 0.87,
+    "s_rand": 0.04,
+    "s_comp": 0.13
+   },
+   {
+    "g": 14,
+    "n": 10,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.78,
+    "s": 0.78,
+    "s_rand": 0.04875,
+    "s_comp": 0.16
+   },
+   {
+    "g": 13,
+    "n": 9,
+    "qualifies": true,
+    "contacts": 98,
+    "g_first": 98,
+    "s_0": 0.0,
+    "s_claim": 0.86,
+    "s": 0.86,
+    "s_rand": 0.036250000000000004,
+    "s_comp": 0.14
+   }
+  ],
+  "s": 0.8324999999999999,
+  "s_comp": 0.1375,
+  "s_rand": 0.04906250000000001,
+  "s_0": 0.0
+ },
+ "goal_blind_all_types": {
+  "rows": [
+   {
+    "g": 15,
+    "n": 7,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.94,
+    "s": 0.94,
+    "s_rand": 0.07125000000000001,
+    "s_comp": 0.01
+   },
+   {
+    "g": 12,
+    "n": 0,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.99,
+    "s": 0.99,
+    "s_rand": 0.04,
+    "s_comp": 0.0
+   },
+   {
+    "g": 14,
+    "n": 10,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.96,
+    "s": 0.96,
+    "s_rand": 0.04875,
+    "s_comp": 0.02
+   },
+   {
+    "g": 13,
+    "n": 9,
+    "qualifies": true,
+    "contacts": 98,
+    "g_first": 98,
+    "s_0": 0.0,
+    "s_claim": 0.98,
+    "s": 0.98,
+    "s_rand": 0.036250000000000004,
+    "s_comp": 0.0
+   }
+  ],
+  "s": 0.9674999999999999,
+  "s_comp": 0.0075,
+  "s_rand": 0.04906250000000001,
+  "s_0": 0.0
+ },
+ "rid_cell_contrast": {
+  "rows": [
+   {
+    "g": 15,
+    "n": 7,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.97,
+    "s": 0.97,
+    "s_rand": 0.07125000000000001,
+    "s_comp": 0.02
+   },
+   {
+    "g": 12,
+    "n": 0,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.93,
+    "s": 0.93,
+    "s_rand": 0.04,
+    "s_comp": 0.01
+   },
+   {
+    "g": 14,
+    "n": 10,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.97,
+    "s": 0.97,
+    "s_rand": 0.04875,
+    "s_comp": 0.03
+   },
+   {
+    "g": 13,
+    "n": 9,
+    "qualifies": true,
+    "contacts": 98,
+    "g_first": 98,
+    "s_0": 0.0,
+    "s_claim": 0.99,
+    "s": 0.99,
+    "s_rand": 0.036250000000000004,
+    "s_comp": 0.01
+   }
+  ],
+  "s": 0.9650000000000001,
+  "s_comp": 0.017499999999999998,
+  "s_rand": 0.04906250000000001,
+  "s_0": 0.0
+ }
+}

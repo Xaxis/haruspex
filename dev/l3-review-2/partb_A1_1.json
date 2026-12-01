@@ -1,0 +1,58 @@
+{
+ "goal_blind_all_types": {
+  "rows": [
+   {
+    "g": 4,
+    "n": 8,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.98,
+    "s": 0.98,
+    "s_rand": 0.026250000000000002,
+    "s_comp": 0.03
+   },
+   {
+    "g": 5,
+    "n": 1,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.95,
+    "s": 0.95,
+    "s_rand": 0.04875,
+    "s_comp": 0.02
+   },
+   {
+    "g": 7,
+    "n": 11,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.98,
+    "s": 0.98,
+    "s_rand": 0.04625,
+    "s_comp": 0.03
+   },
+   {
+    "g": 6,
+    "n": 10,
+    "qualifies": true,
+    "contacts": 100,
+    "g_first": 100,
+    "s_0": 0.0,
+    "s_claim": 0.99,
+    "s": 0.99,
+    "s_rand": 0.01625,
+    "s_comp": 0.02
+   }
+  ],
+  "s": 0.9750000000000001,
+  "s_comp": 0.025,
+  "s_rand": 0.034375,
+  "s_0": 0.0
+ }
+}
