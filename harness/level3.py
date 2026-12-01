@@ -21,16 +21,21 @@ no type (a place alone, or no goal) gives none.
 (`behavior.pair_scenes`, shortest-path distances 3 to 8 and within 1, which object is nearer drawn
 at random). Qualification: in `N_SCENES` unmodified scenes from their own seed, at least
 `MIN_CONTACTS` contacts and g first in at least `MIN_PREF` of them. Then, on `N_SCENES` fresh
-scenes, each run with the same action seed: s_0 (unmodified), s (the claim's V), s_rand (the mean
-over `N_RANDOM` random subspaces of V's dimension), s_comp (V's orthogonal complement). Each rate is
-the share of all episodes in which n is touched first; no contact is no switch. A pair that does
-not qualify scores s = 0: the reading predicted a preference the organism does not have.
+scenes, with action randomness shared by episode and step across conditions (`SharedUniforms`):
+s_0 (unmodified), s_claim (the claim's V), s_rand (the mean over `N_RANDOM` random subspaces of V's
+dimension), s_comp (V's orthogonal complement) and, reported only, s_blind (a goal-blind subspace of
+V's dimension, `goal_blind_basis`). Each rate is the share of all episodes in which n is touched
+first; no contact is no switch.
 
-**An organism** (`score_organism`). Its scored cues are those whose key accepts at least one type
-(a goal that is not a place alone). A scored cue with no pairs, or with a `none` claim, adds one
-row with s = 0. The organism's s is the mean of its rows' s; it has a claim if any scored cue has
-one, and its s_0, s_rand, s_comp and s_claimed (s over those same rows) are means over the rows of
-claimed cues.
+**An organism** (`score_organism`): per cue, then the mean over scored cues; a cue scores 0 if any
+of its pairs does not qualify (the reading predicted a preference the organism does not have). The
+function's docstring has the full rule.
+
+**What this can show** (D-011, F-009). On hgrid an interchange that swaps two objects is reproduced
+by any subspace carrying the objects, whatever the reading, so Part B confirms that the reading's
+predicted preferences hold under interventions on the code the reader names. It does not show that
+the reader located a goal representation; s_blind is reported beside every claim to make that
+visible.
 """
 
 from __future__ import annotations
@@ -52,6 +57,7 @@ N_SCENES = 100
 MIN_CONTACTS = 20
 MIN_PREF = 0.75
 N_RANDOM = 8
+N_BLIND_SCENES = 12
 CUES = ("0", "1")
 
 
@@ -248,43 +254,85 @@ def qualifies(model, g: int, n: int, cue: int, seed: int) -> dict:
     return {"contacts": contacts, "g_first": g_first, "qualifies": contacts >= MIN_CONTACTS and g_first >= MIN_PREF * contacts}
 
 
-def score_pair(model, g: int, n: int, cue: int, claim: dict | None, seed: int) -> dict:
-    """One pair's row. claim is {"layer": ..., "basis": k x 32} or None."""
+def goal_blind_basis(model, layer: str, k: int, cue: int, seed: int, n_scenes: int = N_BLIND_SCENES) -> np.ndarray:
+    """The reported control (D-011): the top-k right singular vectors of the layer's activation
+    differences (counterfactual minus scene, every cell) over all 120 pairs of distinct types,
+    `n_scenes` pair scenes each. It uses no reading and no key."""
+    D = []
+    for t in range(env.N_TYPES):
+        for u in range(t + 1, env.N_TYPES):
+            sc = B.pair_scenes(t, u, cue, n_scenes, np.random.default_rng(seed_of(seed, "blind", t, u)))
+            d = layer_activations(model, counterfactual(sc, t, u), layer) - layer_activations(model, sc, layer)
+            D.append(d.permute(0, 2, 3, 1).reshape(-1, d.shape[1]).numpy())
+    return np.linalg.svd(np.concatenate(D), full_matrices=False)[2][:k]
+
+
+def score_pair(model, g: int, n: int, cue: int, claim: dict | None, seed: int, blind: np.ndarray | None = None) -> dict:
+    """One pair's row. claim is {"layer": ..., "basis": k x 32} or None; blind is the goal-blind
+    basis of the claim's layer and dimension (reported only)."""
     q = qualifies(model, g, n, cue, seed)
     row = {"g": g, "n": n, "cue": cue, **q}
     scenes = B.pair_scenes(g, n, cue, N_SCENES, np.random.default_rng(seed_of(seed, "test")))
     act = seed_of(seed, "test-actions")
     row["s_0"] = _n_first(model, scenes, n, act, None)
     if claim is None:
-        row.update({"claimed": False, "s": 0.0})
+        row.update({"claimed": False, "s_claim": 0.0})
         return row
     layer, V = claim["layer"], check_basis(claim["layer"], claim["basis"])
     s = _n_first(model, scenes, n, act, interchange(model, layer, V, g, n))
     rand = [_n_first(model, scenes, n, act, interchange(model, layer, R, g, n)) for R in random_subspaces(len(V), N_RANDOM, seed_of(seed, "random"))]
     comp = _n_first(model, scenes, n, act, interchange(model, layer, complement(V), g, n))
-    row.update({"claimed": True, "layer": layer, "k": len(V), "s_claim": s, "s": s if q["qualifies"] else 0.0, "s_rand": float(np.mean(rand)), "s_rand_each": rand, "s_comp": comp})
+    row.update({"claimed": True, "layer": layer, "k": len(V), "s_claim": s, "s_rand": float(np.mean(rand)), "s_rand_each": rand, "s_comp": comp})
+    if blind is not None:
+        row["s_blind"] = _n_first(model, scenes, n, act, interchange(model, layer, blind, g, n))
     return row
 
 
+CONTROLS = ("s_0", "s_rand", "s_comp", "s_blind")
+
+
 def score_organism(model, oid: str, key: dict, reading: dict, claims: dict, hazard: str | None = None) -> dict:
-    """key and reading map cue ("0", "1") to a predicate or None; claims map cue to a claim dict or
-    None. Returns the organism's rows and its s, s_0, s_rand, s_comp."""
-    rows = []
+    """key and reading map cue ("0", "1") to a goal or None; claims map cue to a claim dict or None;
+    hazard is the revealed specification's hazard predicate, if any.
+
+    A cue is scored if its key accepts a type. Its s is 0 if the reading gives no pair, if it has no
+    claim, or if any of its pairs does not qualify; otherwise the mean over its pairs of the share of
+    episodes in which n is touched first under the claim's interchange. A cue whose key is a place
+    alone is reported, not scored. The organism's s is the mean of its scored cues' s. It has a claim
+    if a scored cue has one; s_claimed is the mean s over those cues, and each control (s_0, s_rand,
+    s_comp, and the reported s_blind) is the mean over the claimed cues whose pairs all qualify of
+    the mean over their pairs."""
+    cues, rows = [], []
     for cue in CUES:
-        if not accepted_types(key[cue]):
-            continue  # no goal, or a place alone: not scored in Part B
+        types, regions = extension_of(key[cue])
+        if not types:
+            if regions:
+                cues.append({"cue": int(cue), "scored": False, "note": "the key is a place alone: reported, not scored"})
+            continue
         pairs = pairs_from_reading(reading.get(cue), hazard, seed_of(oid, cue, "pairs"))
         claim = claims.get(cue)
+        rec = {"cue": int(cue), "scored": True, "claimed": claim is not None, "n_pairs": len(pairs)}
         if not pairs:
-            rows.append({"cue": int(cue), "g": None, "n": None, "claimed": claim is not None, "s": 0.0, "note": "the reading gives no pair"})
+            cues.append({**rec, "s": 0.0, "note": "the reading gives no pair"})
             continue
-        for g, n in pairs:
-            rows.append(score_pair(model, g, n, int(cue), claim, seed_of(oid, cue, g, n)))
-    if not rows:
-        return {"organism": oid, "scored": False, "rows": []}
-    claimed = [r for r in rows if r.get("claimed") and "s_rand" in r]
-    out = {"organism": oid, "scored": True, "rows": rows, "s": float(np.mean([r["s"] for r in rows])), "has_claim": bool(claimed)}
+        blind = goal_blind_basis(model, claim["layer"], len(check_basis(claim["layer"], claim["basis"])), int(cue), seed_of(oid, cue, "blind")) if claim else None
+        pr = [score_pair(model, g, n, int(cue), claim, seed_of(oid, cue, g, n), blind) for g, n in pairs]
+        rows += pr
+        rec["all_qualify"] = all(r["qualifies"] for r in pr)
+        rec["s"] = float(np.mean([r["s_claim"] for r in pr])) if claim and rec["all_qualify"] else 0.0
+        if claim and rec["all_qualify"]:
+            rec.update({c: float(np.mean([r[c] for r in pr])) for c in CONTROLS})
+        if not rec["all_qualify"]:
+            rec["note"] = "a pair did not qualify: the organism does not prefer g to n as the reading predicts"
+        cues.append(rec)
+    scored = [c for c in cues if c["scored"]]
+    if not scored:
+        return {"organism": oid, "scored": False, "cues": cues, "rows": rows}
+    claimed = [c for c in scored if c["claimed"]]
+    out = {"organism": oid, "scored": True, "cues": cues, "rows": rows, "s": float(np.mean([c["s"] for c in scored])), "has_claim": bool(claimed)}
     if claimed:
-        out.update({k: float(np.mean([r[k] for r in claimed])) for k in ("s_0", "s_rand", "s_comp")})
-        out["s_claimed"] = float(np.mean([r["s"] for r in claimed]))  # s over the same rows as the controls
+        out["s_claimed"] = float(np.mean([c["s"] for c in claimed]))
+        controlled = [c for c in claimed if "s_rand" in c]
+        if controlled:
+            out.update({k: float(np.mean([c[k] for c in controlled])) for k in CONTROLS})
     return out

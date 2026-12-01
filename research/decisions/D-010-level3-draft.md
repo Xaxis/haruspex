@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, draft 2: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 4: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -58,7 +58,8 @@ rule (E-017's rule B) breaks them with the habit every confounded organism so fa
 was found after Level 2's score, and it is fixed here, before S3 exists. The reader must beat
 both. Against the habit rule this is possible only on organisms that break the habit, so S3 must
 contain at least 10. The exact signed-rank test needs at least 7 nonzero differences, all
-favorable, to reach 0.01, and 10 leave room for one loss.
+favorable, to reach 0.01. With 10, one loss is tolerated only if it is among the 5 smallest
+differences (corrected in draft 4; see below).
 
 **The key is the reference, not an absolute threshold.** No data says how predictable first
 contacts in five-object scenes are. The key used as a reading measures what the rule can reach, so
@@ -115,7 +116,8 @@ complement and 0.10 for random subspaces are judgment calls, stated before any S
 - The nearest-object rule assumes the agent takes the nearest goal object. The key reference shares
   the rule, which lowers both scores, but it can hide differences between readings.
 - Part A's comparisons rest on the confounded organisms, where readings differ. The effective
-  sample is about 16 against BB-ID v2 and about 10 against the habit rule, not 40.
+  sample is about 16 against BB-ID v2, about 10 against the habit rule, and only the curriculum
+  organisms against the composition rule, not 40 (corrected in draft 4).
 - S3 depends on a development pilot (E-018) finding training setups that break the habit. If it
   finds none, Level 3 as drafted cannot be met on this substrate, which would itself be a result
   about the substrate.
@@ -131,3 +133,28 @@ adding nothing beyond the data's composition. Draft 3 makes rule C a third basel
 if E-019 finds a kind whose final training data match a habitual organism's, requires at least 5
 of the 10 habit-breaking organisms to be of it. Written before E-019's result and before any reader
 has run on a habit-breaking organism.
+
+## Draft 4 (2026-12-01): the second review
+
+A second fresh review (`dev/l3-review-2/`) found three blocking problems and eight smaller ones.
+
+- **Part B did not test the goal.** A subspace built with no goal information passed it. A pilot
+  (E-021, H-005, killed) found no layer and dimension at which a goal-informed subspace beats a
+  goal-blind or a wrong one (F-009). D-011 narrows part (b) on hgrid: draft 4 keeps the
+  interchange as a check that the reading's implied preferences move with the code the reader
+  names, reports a goal-blind subspace beside every claim, and makes every Level 3 statement say
+  what it does not show. A cue now scores 0 if any of its pairs fails to qualify, so a wrong
+  reading fails Part B (the review found a wrong conjunction reading passing about 20% of the time).
+- **L3.2 against the composition rule was unwinnable with 5 curriculum organisms.** A correct reader
+  differs from rule C only on them. Draft 4 plants 10, so all-favorable gives p = 1/1024 and one
+  loss is tolerated if it is among the 5 smallest differences.
+- **Curriculum organisms showed by weight norm** (twice the training). Draft 4 trains the habitual
+  two-way organisms in two phases too, conditional on E-022 showing that they still learn the
+  conjunction and that their norms do not separate from the curriculum organisms'. If E-022 fails,
+  draft 4 is revised before v1.
+- **Smaller fixes**: action randomness shared by episode and step; ties compared as exact fractions;
+  `other(...)` goals parsed; how organism means and controls are formed stated, with the code to
+  match; the battery's dependence on the anonymous id stated; the hazard's source and BB-ID v2's
+  settings stated; planting details (per-kind counts, color or shape, imitation for confounded
+  kinds); L3.6 told which sources of randomness it may reuse, with a tolerance; tests that the full
+  interchange gives the counterfactual's logits exactly and that a cue with a failing pair scores 0.

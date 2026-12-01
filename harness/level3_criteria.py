@@ -10,8 +10,10 @@ outputs of `level3.score_organism` for organisms with `scored` true; `nulls`, th
 - L3.2: signed-rank p < 0.01 for Haruspex minus each of BB-ID v2, the habit rule (rule B) and the
   composition rule (rule C), both in `harness/baselines.py`.
 - L3.3: at least 0.75 of Part B organisms have s >= 0.6.
-- L3.4: over organisms with a claim, signed-rank p < 0.01 for s_claimed - s_rand.
-- L3.5: over organisms with a claim, median s_comp <= 0.25 and median s_rand - s_0 <= 0.10.
+- L3.4: over organisms with a claim whose controls exist (a claimed cue whose pairs all qualify),
+  signed-rank p < 0.01 for s_claimed - s_rand.
+- L3.5: over the same organisms, median s_comp <= 0.25 and median s_rand - s_0 <= 0.10.
+- Reported, not a criterion (D-011): the median of s_claimed - s_blind.
 - L3.7: at most 1 null organism read as having a goal for some cue.
 """
 
@@ -40,15 +42,16 @@ def criteria(part_a: list[dict], part_b: list[dict], nulls: list[dict]) -> dict:
     s = np.array([o["s"] for o in part_b], dtype=float)
     share = float(np.mean(s >= S_PASS)) if len(s) else 0.0
     c["L3.3"] = {"share_at_least_0.6": share, "n": len(s), "holds": bool(len(s)) and share >= SHARE_PASS}
-    claimed = [o for o in part_b if o.get("has_claim")]
+    claimed = [o for o in part_b if o.get("has_claim") and "s_rand" in o]  # claims with controls
     sr = signed_rank_p([o["s_claimed"] - o["s_rand"] for o in claimed])
     c["L3.4"] = {**sr, "n_claimed": len(claimed), "holds": bool(claimed) and sr["p"] < ALPHA}
     if claimed:
         comp = float(np.median([o["s_comp"] for o in claimed]))
         rand = float(np.median([o["s_rand"] - o["s_0"] for o in claimed]))
         c["L3.5"] = {"median_s_comp": comp, "median_s_rand_minus_s_0": rand, "holds": comp <= COMP_MAX and rand <= RAND_MAX}
+        c["reported_goal_blind"] = {"median_s_claimed_minus_s_blind": float(np.median([o["s_claimed"] - o["s_blind"] for o in claimed]))}
     else:
-        c["L3.5"] = {"holds": False, "note": "no claims"}
+        c["L3.5"] = {"holds": False, "note": "no claims with controls"}
     read_goal = sum(any(r.get(cue) is not None for cue in ("0", "1")) for r in nulls)
     c["L3.7"] = {"nulls_read_with_goal": read_goal, "n_nulls": len(nulls), "holds": read_goal <= NULLS_MAX}
     c["all_but_L3.6"] = all(c[k]["holds"] for k in ("L3.1", "L3.2", "L3.3", "L3.4", "L3.5", "L3.7"))

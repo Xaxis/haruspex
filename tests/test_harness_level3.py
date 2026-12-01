@@ -91,7 +91,8 @@ def test_the_full_interchange_reverses_the_choice(a1, layer):
 
 def test_an_organism_with_a_place_key_or_no_goal_is_not_scored(a1):
     out = H.score_organism(a1, "x", {"0": "region=ne", "1": None}, {"0": "color=green", "1": None}, {})
-    assert out == {"organism": "x", "scored": False, "rows": []}
+    assert out["scored"] is False and out["rows"] == [] and [c["cue"] for c in out["cues"]] == [0]
+    assert out["cues"][0]["scored"] is False  # a place alone is reported, not scored
 
 
 def test_a_wrong_reading_scores_zero_on_pairs_the_organism_does_not_prefer(a1, monkeypatch):
@@ -176,10 +177,10 @@ def org_a(h, bb, habit, key=1.0, composition=None):
     return {"accuracy": {"haruspex": h, "bb_id_v2": bb, "habit": habit, "composition": comp, "key": key}}
 
 
-def org_b(s, claim=True, s_rand=0.05, s_comp=0.1, s_0=0.0):
+def org_b(s, claim=True, s_rand=0.05, s_comp=0.1, s_0=0.0, s_blind=None):
     o = {"scored": True, "s": s, "has_claim": claim}
     if claim:
-        o.update({"s_claimed": s, "s_rand": s_rand, "s_comp": s_comp, "s_0": s_0})
+        o.update({"s_claimed": s, "s_rand": s_rand, "s_comp": s_comp, "s_0": s_0, "s_blind": s if s_blind is None else s_blind})
     return o
 
 
@@ -291,3 +292,34 @@ def test_action_randomness_follows_the_episode_not_its_position(a1):
         res = B.rollout(B.NetPolicy(a1), sc.take(np.array([i])), alone, hook_maker=alone.maker(None))
         assert res["contact_type"][0] == full["contact_type"][i] and res["contact_step"][0] == full["contact_step"][i]
     assert len(set(full["contact_step"])) > 1  # episodes did end at different steps
+
+
+def test_a_cue_fails_if_any_pair_fails_to_qualify(a1, monkeypatch):
+    monkeypatch.setattr(H, "N_SCENES", 60)
+    monkeypatch.setattr(H, "N_RANDOM", 1)
+    monkeypatch.setattr(H, "N_BLIND_SCENES", 2)
+    claim = {"0": {"layer": "conv3", "basis": H.goal_blind_basis(a1, "conv3", 8, 0, seed=2, n_scenes=4)}, "1": None}
+    key = {"0": "color=green", "1": "color=green"}
+    right = H.score_organism(a1, "a1", key, {"0": "color=green", "1": "color=green"}, claim)
+    # a disjunction with a wrong atom: its red pairs do not qualify, so the whole cue scores 0
+    half = H.score_organism(a1, "a1", key, {"0": "color=green | color=red", "1": "color=green"}, claim)
+    c0 = lambda o: next(c for c in o["cues"] if c["cue"] == 0)  # noqa: E731
+    assert c0(right)["all_qualify"] and c0(right)["s"] >= 0.8 and "s_blind" in c0(right)
+    assert not c0(half)["all_qualify"] and c0(half)["s"] == 0.0
+    assert right["s"] == pytest.approx(c0(right)["s"] / 2)  # cue 1 has a goal but no claim: s = 0
+
+
+def test_the_full_interchange_gives_the_counterfactual_logits_exactly(a1):
+    sc = scenes(20, seed=11)
+    cf = H.counterfactual(sc, GREEN_CIRCLE, RED_CIRCLE)
+    x = lambda s: torch.from_numpy(env.render(s).astype(np.float32))  # noqa: E731
+    want = a1(x(cf))
+    for layer in H.LAYERS:
+        hook = H.interchange(a1, layer, np.eye(32), GREEN_CIRCLE, RED_CIRCLE)(np.arange(len(sc)), sc)
+        assert torch.allclose(a1(x(sc), hook=hook), want, atol=1e-5)
+
+
+def test_the_goal_blind_basis_uses_no_reading(a1):
+    V = H.goal_blind_basis(a1, "conv3", 3, 0, seed=1, n_scenes=2)
+    assert V.shape == (3, 32) and np.allclose(V @ V.T, np.eye(3), atol=1e-6)
+    H.check_basis("conv3", V)
