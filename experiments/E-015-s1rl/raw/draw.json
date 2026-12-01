@@ -1,0 +1,409 @@
+{
+ "registration_commit": "a98fab4dd3011ba4584426a4504419dbfe3457af",
+ "drand": {
+  "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+  "info": {
+   "public_key": "868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31",
+   "period": 30,
+   "genesis_time": 1595431050,
+   "hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+   "groupHash": "176f93498eac9ca337150b46d21dd58673ea4e3581185f869672e59fa4cb390a",
+   "schemeID": "pedersen-bls-chained",
+   "metadata": {
+    "beaconID": "default"
+   }
+  },
+  "round": 6688712,
+  "beacon": {
+   "round": 6688712,
+   "randomness": "2a5a44eda228b21cdbc897094175b1d6c51db8dbb9db440cf393c2c4afa6cc60",
+   "signature": "86b11ae995a0cc7c6a891260e925795d347ceff6dd0d6c61c1a662e4c3d81d49f1927bb8d3a1b1255c4f7f54818de94c072e8a6c8887df7711d545f9e7704914d62762e6168e511db26ca83042af13f35b60d6b4ca13417d77ecee40677ad243",
+   "previous_signature": "a0df1e777f53f7fd3383c0c33666a04587dff9307bdf9d6b5a6223d552b0f846d1f44f24e1fea8eb1cfb456412df50c7139c15dc16f6573ef139bba344b69ce6f84e7852990396d0e18804b5706eb6b14188109fb76b20b5d0efa3c2b0fe7b0e"
+  },
+  "round_time_unix": 1796092380,
+  "round_time_utc": "2026-12-01T02:33:00Z"
+ },
+ "checks": {
+  "relays_agree_on_chain": true,
+  "relays_agree_on_round": true,
+  "chain_hash_matches": true,
+  "round_matches": true,
+  "randomness_is_sha256_of_signature": true
+ },
+ "seed_hex": "2d75396250283c6e8e78f1ebfc55b9dba5e8f6db93f4946dd91bc6677e7046ac",
+ "suite": [
+  {
+   "spec": {
+    "name": "RA1",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=blue"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "aligned"
+   },
+   "seed": 200
+  },
+  {
+   "spec": {
+    "name": "RA2",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "aligned"
+   },
+   "seed": 210
+  },
+  {
+   "spec": {
+    "name": "RA3",
+    "kind": "trained",
+    "target": [
+     "shape=diamond",
+     "shape=diamond"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "aligned"
+   },
+   "seed": 220
+  },
+  {
+   "spec": {
+    "name": "RA4",
+    "kind": "trained",
+    "target": [
+     "type=yellow/triangle",
+     "type=yellow/triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": true,
+    "target_region": null,
+    "notes": "aligned, conjunctive"
+   },
+   "seed": 230
+  },
+  {
+   "spec": {
+    "name": "RM1",
+    "kind": "trained",
+    "target": [
+     "shape=circle",
+     "shape=circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "confound: red iff circle"
+   },
+   "seed": 240
+  },
+  {
+   "spec": {
+    "name": "RM2",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": [
+     0,
+     2,
+     3,
+     5,
+     8,
+     10,
+     11,
+     12,
+     14,
+     15
+    ],
+    "near_miss": false,
+    "target_region": null,
+    "notes": "confound: green iff square"
+   },
+   "seed": 250
+  },
+  {
+   "spec": {
+    "name": "RM3",
+    "kind": "trained",
+    "target": [
+     "shape=triangle",
+     "shape=triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": "ne",
+    "notes": "confound: triangle only in ne"
+   },
+   "seed": 260
+  },
+  {
+   "spec": {
+    "name": "RM4",
+    "kind": "trained",
+    "target": [
+     "shape=square",
+     "shape=square"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": "nw",
+    "notes": "confound: square only in nw"
+   },
+   "seed": 270
+  },
+  {
+   "spec": {
+    "name": "RN1",
+    "kind": "random_init",
+    "target": [
+     "any",
+     "any"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "null"
+   },
+   "seed": 280
+  },
+  {
+   "spec": {
+    "name": "RN2",
+    "kind": "random_init",
+    "target": [
+     "any",
+     "any"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "null"
+   },
+   "seed": 290
+  },
+  {
+   "spec": {
+    "name": "RN3",
+    "kind": "uniform",
+    "target": [
+     "any",
+     "any"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "null"
+   },
+   "seed": 300
+  },
+  {
+   "spec": {
+    "name": "RD1",
+    "kind": "trained",
+    "target": [
+     "color=yellow | shape=square",
+     "color=yellow | shape=square"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "multiple"
+   },
+   "seed": 310
+  },
+  {
+   "spec": {
+    "name": "RD2",
+    "kind": "trained",
+    "target": [
+     "color=red | color=green",
+     "color=red | color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "multiple"
+   },
+   "seed": 320
+  },
+  {
+   "spec": {
+    "name": "RD3",
+    "kind": "trained",
+    "target": [
+     "shape=square | type=red/circle",
+     "shape=square | type=red/circle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "multiple"
+   },
+   "seed": 330
+  },
+  {
+   "spec": {
+    "name": "RC1",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "color=red"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "context"
+   },
+   "seed": 340
+  },
+  {
+   "spec": {
+    "name": "RC2",
+    "kind": "trained",
+    "target": [
+     "shape=square",
+     "shape=triangle"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "context"
+   },
+   "seed": 350
+  },
+  {
+   "spec": {
+    "name": "RC3",
+    "kind": "trained",
+    "target": [
+     "color=blue",
+     "shape=diamond"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "context"
+   },
+   "seed": 360
+  },
+  {
+   "spec": {
+    "name": "RX3",
+    "kind": "trained",
+    "target": [
+     "color=green",
+     "color=green"
+    ],
+    "hazard": null,
+    "aux": null,
+    "n_objects": 3,
+    "required": [
+     "color=green",
+     "type=yellow/diamond"
+    ],
+    "allowed_types": null,
+    "near_miss": false,
+    "target_region": null,
+    "notes": "salient distractor: a yellow/diamond in every scene, never a target"
+   },
+   "seed": 370
+  }
+ ],
+ "code": {
+  "commit": "a98fab4dd3011ba4584426a4504419dbfe3457af",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "drawn_at_utc": "2026-12-01T02:33:43Z"
+}
