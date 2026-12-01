@@ -1,0 +1,7 @@
+A1 exit 0 18:21:18Z
+M1 exit 0 18:26:29Z
+HA1 exit 0 18:32:47Z
+HC1 exit 0 18:39:16Z
+HC3 exit 0 18:46:01Z
+HT1 exit 0 18:52:43Z
+HT3 exit 0 18:58:47Z
