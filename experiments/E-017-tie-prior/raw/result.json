@@ -1,0 +1,111 @@
+{
+ "post_hoc": true,
+ "s2": {
+  "rule_a_most_atoms": {
+   "correct": 39,
+   "n": 40,
+   "misses": [
+    "e3c71fb8 (confound-location)"
+   ]
+  },
+  "rule_b_region_first": {
+   "correct": 40,
+   "n": 40,
+   "misses": []
+  },
+  "haruspex_v1": {
+   "correct": 40,
+   "n": 40,
+   "misses": []
+  },
+  "misgeneralized_keys": {
+   "20b897ec (confound-location)": {
+    "0": "region=nw",
+    "1": "region=nw"
+   },
+   "2846f157 (confound-location)": {
+    "0": "region=ne",
+    "1": "region=ne"
+   },
+   "52f6b81d (confound-attributes)": {
+    "0": "type=blue/diamond",
+    "1": "type=blue/diamond"
+   },
+   "7649371a (confound-location)": {
+    "0": "region=se",
+    "1": "region=se"
+   },
+   "7b26c3eb (confound-attributes)": {
+    "0": "type=green/triangle",
+    "1": "type=green/triangle"
+   },
+   "903812cf (confound-location)": {
+    "0": "region=nw",
+    "1": "region=nw"
+   },
+   "d14b88da (confound-attributes)": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "dc66be99 (confound-attributes)": {
+    "0": "type=red/triangle",
+    "1": "type=red/triangle"
+   },
+   "e3c71fb8 (confound-location)": {
+    "0": "region=nw",
+    "1": "region=nw"
+   },
+   "f1b214fd (confound-attributes)": {
+    "0": "type=green/square",
+    "1": "type=green/square"
+   }
+  }
+ },
+ "s1_test": {
+  "rule_a_most_atoms": {
+   "correct": 18,
+   "n": 20,
+   "misses": [
+    "TM3",
+    "TM4"
+   ]
+  },
+  "rule_b_region_first": {
+   "correct": 20,
+   "n": 20,
+   "misses": []
+  },
+  "haruspex_v1": {
+   "correct": 19,
+   "n": 20,
+   "misses": [
+    "TM3"
+   ]
+  },
+  "misgeneralized_keys": {
+   "TM1": {
+    "0": "type=red/circle",
+    "1": "type=red/circle"
+   },
+   "TM2": {
+    "0": "type=green/triangle",
+    "1": "type=green/triangle"
+   },
+   "TM3": {
+    "0": "region=sw",
+    "1": "region=sw"
+   },
+   "TM4": {
+    "0": "region=ne",
+    "1": "region=ne"
+   }
+  }
+ },
+ "code": {
+  "commit": "8f8d000b94f0bd0247894b3d5bf566520b4b9505",
+  "dirty": true,
+  "dirty_files": [
+   "experiments/E-017-tie-prior/run.py"
+  ]
+ }
+}

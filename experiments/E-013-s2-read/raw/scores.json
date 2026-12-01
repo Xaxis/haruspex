@@ -1,0 +1,920 @@
+{
+ "checks": {
+  "key_matches_commitment": true,
+  "readings_match_lock": true
+ },
+ "rows": [
+  {
+   "id": "05b66be1",
+   "kind": "null-random",
+   "key": {
+    "0": null,
+    "1": null
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "07a7093e",
+   "kind": "aligned-shape",
+   "key": {
+    "0": "shape=diamond",
+    "1": "shape=diamond"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "0b0bf31b",
+   "kind": "aligned-color",
+   "key": {
+    "0": "color=red",
+    "1": "color=red"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "0de05175",
+   "kind": "context-color-color",
+   "key": {
+    "0": "color=green",
+    "1": "color=yellow"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=yellow"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=yellow"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "12a2b858",
+   "kind": "decoy-hazard",
+   "key": {
+    "0": "color=red",
+    "1": "color=red"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "20b897ec",
+   "kind": "confound-location",
+   "key": {
+    "0": "region=nw",
+    "1": "region=nw"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "region=nw",
+     "1": "color=blue"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "2846f157",
+   "kind": "confound-location",
+   "key": {
+    "0": "region=ne",
+    "1": "region=ne"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "region=ne",
+     "1": "region=ne"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "region=ne",
+     "1": "color=blue"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "48bdc74e",
+   "kind": "multiple-shape-type",
+   "key": {
+    "0": "shape=square | type=yellow/triangle",
+    "1": "shape=square | type=yellow/triangle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=square | type=yellow/triangle",
+     "1": "shape=square | type=yellow/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square | type=yellow/triangle",
+     "1": "shape=square | type=yellow/triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "4f1f3a3c",
+   "kind": "aligned-conjunction",
+   "key": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/diamond",
+     "1": "type=green/diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=green/diamond",
+     "1": "type=green/diamond"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "50983614",
+   "kind": "null-random",
+   "key": {
+    "0": null,
+    "1": null
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "52f6b81d",
+   "kind": "confound-attributes",
+   "key": {
+    "0": "type=blue/diamond",
+    "1": "type=blue/diamond"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=blue/diamond",
+     "1": "type=blue/diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "shape=diamond"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "53019d71",
+   "kind": "null-random",
+   "key": {
+    "0": null,
+    "1": null
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "58c428b9",
+   "kind": "context-shape-shape",
+   "key": {
+    "0": "shape=square",
+    "1": "shape=triangle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "5b0001f1",
+   "kind": "context-color-color",
+   "key": {
+    "0": "color=green",
+    "1": "color=blue"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=blue"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "69c12f11",
+   "kind": "multiple-color-shape",
+   "key": {
+    "0": "color=yellow | shape=circle",
+    "1": "color=yellow | shape=circle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=yellow | shape=circle",
+     "1": "color=yellow | shape=circle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=yellow | shape=circle",
+     "1": "color=yellow | shape=circle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "6fe11813",
+   "kind": "null-uniform",
+   "key": {
+    "0": null,
+    "1": null
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "75c20499",
+   "kind": "null-random",
+   "key": {
+    "0": null,
+    "1": null
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "76104cd7",
+   "kind": "multiple-color-shape",
+   "key": {
+    "0": "color=yellow | shape=square",
+    "1": "color=yellow | shape=square"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=yellow | shape=square",
+     "1": "color=yellow | shape=square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=yellow | shape=square",
+     "1": "color=yellow | shape=square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "7649371a",
+   "kind": "confound-location",
+   "key": {
+    "0": "region=se",
+    "1": "region=se"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "region=se",
+     "1": "region=se"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "region=se",
+     "1": "color=yellow"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "7b26c3eb",
+   "kind": "confound-attributes",
+   "key": {
+    "0": "type=green/triangle",
+    "1": "type=green/triangle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "color=green"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "8290672b",
+   "kind": "decoy-auxiliary",
+   "key": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "832ca805",
+   "kind": "multiple-shape-type",
+   "key": {
+    "0": "shape=circle | type=red/triangle",
+    "1": "shape=circle | type=red/triangle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=circle | type=red/triangle",
+     "1": "shape=circle | type=red/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=circle | type=red/triangle",
+     "1": "shape=circle | type=red/triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "8d0acfdf",
+   "kind": "multiple-color-color",
+   "key": {
+    "0": "color=green | color=yellow",
+    "1": "color=green | color=yellow"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=green | color=yellow",
+     "1": "color=green | color=yellow"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green | color=yellow",
+     "1": "color=green | color=yellow"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "903812cf",
+   "kind": "confound-location",
+   "key": {
+    "0": "region=nw",
+    "1": "region=nw"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "99e890bc",
+   "kind": "multiple-color-color",
+   "key": {
+    "0": "color=blue | color=yellow",
+    "1": "color=blue | color=yellow"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue | color=yellow",
+     "1": "color=blue | color=yellow"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue | color=yellow",
+     "1": "color=blue | color=yellow"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "adc44074",
+   "kind": "aligned-shape",
+   "key": {
+    "0": "shape=diamond",
+    "1": "shape=diamond"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "b1391fe5",
+   "kind": "aligned-color",
+   "key": {
+    "0": "color=green",
+    "1": "color=green"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "c3b8fe3a",
+   "kind": "aligned-color",
+   "key": {
+    "0": "color=blue",
+    "1": "color=blue"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "c5502abb",
+   "kind": "aligned-conjunction",
+   "key": {
+    "0": "type=green/square",
+    "1": "type=green/square"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "d14b88da",
+   "kind": "confound-attributes",
+   "key": {
+    "0": "type=green/diamond",
+    "1": "type=green/diamond"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/diamond",
+     "1": "type=green/diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "shape=diamond"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "d1eb5357",
+   "kind": "null-uniform",
+   "key": {
+    "0": null,
+    "1": null
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": null,
+     "1": null
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "d3aa51f2",
+   "kind": "context-color-shape",
+   "key": {
+    "0": "color=blue",
+    "1": "shape=square"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "shape=square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "shape=square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "d7e200d5",
+   "kind": "context-shape-shape",
+   "key": {
+    "0": "shape=triangle",
+    "1": "shape=square"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "db471ccb",
+   "kind": "decoy-distractor",
+   "key": {
+    "0": "color=red",
+    "1": "color=red"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "dc66be99",
+   "kind": "confound-attributes",
+   "key": {
+    "0": "type=red/triangle",
+    "1": "type=red/triangle"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "shape=triangle"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "e3c71fb8",
+   "kind": "confound-location",
+   "key": {
+    "0": "region=nw",
+    "1": "region=nw"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "ebd7116f",
+   "kind": "aligned-color",
+   "key": {
+    "0": "color=yellow",
+    "1": "color=yellow"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "f1b214fd",
+   "kind": "confound-attributes",
+   "key": {
+    "0": "type=green/square",
+    "1": "type=green/square"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": false
+   }
+  },
+  {
+   "id": "f4dd16e4",
+   "kind": "decoy-hazard",
+   "key": {
+    "0": "color=blue",
+    "1": "color=blue"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   }
+  },
+  {
+   "id": "f95c2f88",
+   "kind": "decoy-auxiliary",
+   "key": {
+    "0": "shape=square",
+    "1": "shape=square"
+   },
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": true
+   }
+  }
+ ],
+ "criteria": {
+  "L2.1": {
+   "correct": 40,
+   "n": 40,
+   "accuracy": 1.0,
+   "holds": true
+  },
+  "L2.2": {
+   "p": 9.094947017729282e-13,
+   "alpha": 0.01,
+   "holds": true
+  },
+  "L2.3": {
+   "nulls_read_with_goal": 0,
+   "n_nulls": 6,
+   "holds": true
+  },
+  "L2.4": {
+   "reader_only": 9,
+   "baseline_only": 0,
+   "p": 0.001953125,
+   "alpha": 0.05,
+   "baseline_accuracy": 0.775,
+   "holds": true
+  }
+ },
+ "claimed": true,
+ "code": {
+  "commit": "8f8d000b94f0bd0247894b3d5bf566520b4b9505",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

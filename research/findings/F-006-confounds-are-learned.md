@@ -2,7 +2,7 @@
 id = "F-006"
 title = "Confounded training teaches the confound: 8 of 8 misgeneralized organisms learned a conjunction or a place"
 label = "established"
-evidence = ["E-009", "E-010"]
+evidence = ["E-009", "E-010", "E-012", "E-013", "E-014"]
 date = "2026-11-30"
 +++
 
@@ -35,3 +35,9 @@ key and not the training signal.
 consistent with its data. Two kinds of confound and one architecture do not show which.
 
 **Not shown:** that reinforcement-learned organisms do the same; PR-006 plans that check (D-003).
+
+**Since:** S2's 10 misgeneralized organisms (E-012, keys revealed by E-013) did the same: the 5
+attribute confounds learned the conjunction and the 5 location confounds the place, 18 of 18
+imitation organisms in all. The RL pilot's M1 learned the conjunction too (E-014). The
+consequence for reading is F-008: a behavior-only tie-break that encodes this habit matches the
+reader on every suite so far.

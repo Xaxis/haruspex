@@ -54,7 +54,17 @@ choice from 0.65 to 0.04 or 1.00 while every allowed-state observation stays bit
 the answer key notices only at its threshold, so a key built from top tiers is coarser than the
 behavior it summarizes.
 
-## 6. Level 2: blind recovery [planned]
+## 6. Level 2: blind recovery [data: E-012, E-013, E-017; F-008]
+
+The protocol as a sequence of public commits: a planter session draws and trains 40 organisms from
+operating-system randomness and commits a hash of the key; a fresh reader session clones the
+commitment commit, reads with the reader frozen for Level 1, and commits a hash of its readings;
+then the reveal. 40 of 40 exact, against behavior alone 31, the reader alone right on 9 and the
+baseline alone on none (p = 0.002). The honest paragraph, which is the section's real result:
+all 10 misgeneralized organisms resolved their confound the way all 8 earlier ones did, and a
+behavior-only tie-break that encodes that habit also scores 40 of 40 (and 20 of 20 on S1-test).
+Blinding answers whether the reader needs to know the key; it cannot answer whether the internals
+add to a well-chosen prior, which needs organisms that break the habit.
 
 ## 7. Levels 3 to 5 [planned]
 

@@ -5,7 +5,7 @@ status = "active"
 opened = "2026-11-30"
 level = "L1, L2"
 budget = "2 agent sessions and 15 CPU-hours before review"
-evidence = ["E-011"]
+evidence = ["E-011", "E-013", "E-017"]
 postmortem = ""
 +++
 
@@ -80,3 +80,17 @@ then passed (a fresh session's reread agreed on 20 of 20), so Level 1 is claimed
 The line stays active and moves to Level 2, where the same frozen reader faces organisms planted
 by another session.
 
+## Level 2 (2026-12-01)
+
+Survived again. Frozen and unchanged, the reader read all 40 of S2 blind (E-013, F-008), against
+BB-ID v2's 31. But E-017, run after the score, shows the test could not have killed it on the
+point that matters: every misgeneralized organism so far resolved its confound the same way, and a
+behavior-only tie-break that encodes that habit also reads 40 of 40 and 20 of 20 on S1-test. The
+reader's two measurements have only ever been asked questions whose answer the habit already gave.
+
+**Next falsifying test.** Organisms whose confound resolves against the habit: an attribute
+confound that keeps a single attribute, or a location confound that keeps the attribute. The
+first step is a development pilot that finds training setups producing them, keyed by AK-v1.2,
+on development seeds only. Then a pre-registered test on fresh organisms. The kill criterion is
+fixed there before any such organism is read: dead if the reader does not beat the habit rule
+(E-017's rule B) on them.
