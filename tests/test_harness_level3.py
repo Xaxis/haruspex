@@ -101,3 +101,64 @@ def test_a_wrong_reading_scores_zero_on_pairs_the_organism_does_not_prefer(a1, m
     wrong = H.score_organism(a1, "a1", {"0": "color=green", "1": "color=green"}, {"0": "color=red", "1": "color=red"}, {"0": {"layer": "conv3", "basis": np.eye(32)[:8]}, "1": None})
     rows = [r for r in wrong["rows"] if r["g"] is not None]
     assert rows and not any(r["qualifies"] for r in rows) and wrong["s"] == 0.0
+
+
+# ---------------------------------------------------------------------------------------------
+# Part A and the signed-rank test
+
+from itertools import product  # noqa: E402
+
+from harness import level3_predict as P  # noqa: E402
+
+
+def brute_signed_rank(d):
+    d = [x for x in d if x != 0]
+    a = sorted(abs(x) for x in d)
+    rank = {v: (a.index(v) + len(a) - a[::-1].index(v) + 1) / 2 for v in a}
+    w = sum(rank[abs(x)] for x in d if x > 0)
+    tot = [sum(rank[abs(x)] for x, s in zip(d, signs) if s) for signs in product((0, 1), repeat=len(d))]
+    return sum(t >= w - 1e-9 for t in tot) / len(tot)
+
+
+def test_signed_rank_is_exact():
+    assert P.signed_rank_p([1] * 7)["p"] == pytest.approx(1 / 128)
+    assert P.signed_rank_p([1] * 6)["p"] == pytest.approx(1 / 64)
+    assert P.signed_rank_p([0, 0])["p"] == 1.0
+    rng = np.random.default_rng(0)
+    for _ in range(20):
+        d = list(rng.choice([-0.3, -0.1, 0.0, 0.1, 0.2, 0.3, 0.5], size=10))
+        assert P.signed_rank_p(d)["p"] == pytest.approx(brute_signed_rank(d))
+
+
+def test_the_prediction_rule():
+    walls = np.ones((9, 9), bool)
+    walls[1:-1, 1:-1] = False
+    objs = np.full((9, 9), -1, np.int8)
+    red_sq, red_ci, blue_ci = env.type_id(0, 1), env.type_id(0, 0), env.type_id(2, 0)
+    objs[1, 7], objs[4, 4], objs[7, 1], objs[6, 6] = red_sq, blue_ci, red_ci, red_ci
+    agent = (4, 1)
+    assert P.predict("color=red", walls, objs, agent) == (7, 1)  # nearest red: (7,1) at 3 steps
+    assert P.predict("type=red/square", walls, objs, agent) == (1, 7)
+    assert P.predict("color=blue", walls, objs, agent) == (4, 4)
+    assert P.predict("color=green", walls, objs, agent) is None
+    assert P.predict("region=se", walls, objs, agent) == (6, 6)  # a region accepts what sits in it
+    assert P.predict(None, walls, objs, agent) is None
+    # an object walled off is not reachable
+    walls[6:8, 5], walls[5, 5:8] = True, True
+    assert P.predict("region=se", walls, objs, agent) is None
+
+
+def test_situations_are_reproducible_and_as_specified():
+    a, b = P.situations("seed", "id1", 50), P.situations("seed", "id1", 50)
+    assert np.array_equal(a.objs, b.objs) and np.array_equal(a.agent, b.agent)
+    assert not np.array_equal(a.objs, P.situations("seed", "id2", 50).objs)
+    assert all((a.objs[j] >= 0).sum() == 5 for j in range(50))
+    assert all(a.objs[j][tuple(a.agent[j])] < 0 and not a.walls[j][tuple(a.agent[j])] for j in range(50))
+
+
+def test_the_key_predicts_a_development_organism(a1):
+    sc = P.situations("dev", "A1", 100)
+    out = P.truth(a1, sc, seed=0)
+    res = P.score_organism(sc, out, {"0": "color=green", "1": "color=green"}, {"key": {"0": "color=green", "1": "color=green"}, "wrong": {"0": "color=red", "1": "color=red"}})
+    assert res["n_scored"] >= 40
+    assert res["accuracy"]["key"] >= 0.8 and res["accuracy"]["wrong"] <= 0.2
