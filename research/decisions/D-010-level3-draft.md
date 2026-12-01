@@ -227,7 +227,11 @@ and eight smaller ones. Both blocking findings were checked before acting.
   behavior: a behavior-only rule that read policy confidence could in principle tell the kinds
   apart, which the three fixed baselines do not try.
 - **RL organisms.** The claim cell was chosen on imitation organisms. E-026 runs it on E-014's two
-  PPO organisms before v1, with its criterion and consequence fixed in its `run.py`.
+  PPO organisms before v1, with its criterion and consequence fixed in its `run.py`. It failed as
+  fixed, on a per-organism bound that should have been a median (M1's random-subspace control,
+  0.12), and its consequence was followed: E-027 chose the cell again with H-006's rule over the
+  ten imitation and two RL organisms pooled, fixed before it ran. It chose conv3 with 8
+  dimensions, so this draft stands.
 - **The claim shows what it tested.** It is built from the pairs Part B scores, so a pass shows the
   named code carries those preferences, not all the reading implies (on M2 a pair outside the claim
   scored 0.66 against 0.77 to 0.83 inside it). The statement of a Level 3 claim now says so.
