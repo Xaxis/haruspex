@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import torch
 
-from haruspex import claim as C
+from harness import claim as C
 from haruspex import env
 from haruspex.model import load, to_tensor
 

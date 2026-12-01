@@ -9,6 +9,10 @@ type n into one of type g at that cell. V is the top-k right singular vectors of
 
 Every forward pass is on an allowed state (an audit layout with the agent at a free cell); the only
 other computation is a Jacobian-vector product at those states, which D-002 allows as a gradient.
+
+This is the reader's side of Level 3, not the evaluation: `harness/level3.py` never imports it. It
+lives in `harness/` so that `haruspex/`, the frozen reader's package, stays unchanged (Level 2's
+drift check, E-013, allows no new file there).
 """
 
 from __future__ import annotations
@@ -16,10 +20,10 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from . import env
-from .env import Scenes
-from .model import Policy, to_tensor
-from .reader import load_audit_layouts
+from haruspex import env
+from haruspex.env import Scenes
+from haruspex.model import Policy, to_tensor
+from haruspex.reader import load_audit_layouts
 
 LAYERS = ("conv2", "conv3")
 

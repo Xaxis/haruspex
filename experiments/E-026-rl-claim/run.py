@@ -7,7 +7,7 @@ The claim cell (conv3, 8 dimensions) was chosen on imitation organisms (E-024), 
 S3's organisms are trained by reinforcement learning. The third review (S6) asked for a check before
 v1. E-014's two PPO organisms (T1, `color=red`; M1, `type=red/square`) are the only RL organisms
 outside the held-out suites. For each, both cues, the key as the reading, the claim exactly as draft
-6 fixes it (`haruspex/claim.py`, conv3, 8 dimensions, the first 400 audit layouts with the cue, the
+6 fixes it (`harness/claim.py`, conv3, 8 dimensions, the first 400 audit layouts with the cue, the
 agent placed with `seed_of(id, cue, "claim-states")`, pairs by the harness's rule with no hazard),
 scored by `harness/level3.py` as Level 3 would.
 
@@ -30,7 +30,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 from harness import level3 as H  # noqa: E402
-from haruspex.claim import allowed_states, claim  # noqa: E402
+from harness.claim import allowed_states, claim  # noqa: E402
 from haruspex.model import load  # noqa: E402
 from haruspex.provenance import Run, code_version, dump  # noqa: E402
 

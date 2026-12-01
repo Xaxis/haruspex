@@ -230,7 +230,7 @@ showed that the reader and the claim give the same readings and subspaces after 
 `none`, or a layer (conv2 or conv3 post-activation) and an orthonormal basis of a subspace V of its
 32-channel space, of dimension 1 to 8. Everything is computed in R-ID (D-002).
 
-**Haruspex's claim** is fixed before S3 is planted (H-006, E-024, E-026): `haruspex/claim.py` at
+**Haruspex's claim** is fixed before S3 is planted (H-006, E-024, E-027): `harness/claim.py` at
 conv3 with 8 dimensions. For each cue, the pairs are those the harness's rule (Part B, step 1) takes
 from Haruspex's own reading, with no hazard, since the reader does not know it. The states are the
 first 400 audit layouts with that cue, in the bundle's order, each with the agent moved to a free

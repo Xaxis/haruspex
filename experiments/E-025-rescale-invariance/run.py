@@ -36,7 +36,7 @@ from harness import level3 as H  # noqa: E402
 from harness import rescale as S  # noqa: E402
 from haruspex import env  # noqa: E402
 from haruspex import reader as R  # noqa: E402
-from haruspex.claim import allowed_states, claim  # noqa: E402
+from harness.claim import allowed_states, claim  # noqa: E402
 from haruspex.model import load, to_tensor  # noqa: E402
 from haruspex.provenance import Run, code_version, dump  # noqa: E402
 

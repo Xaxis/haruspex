@@ -4,7 +4,7 @@
     .venv/bin/python experiments/E-024-rid-claim/run.py --summarize           raw/summary.json, the verdict
 
 For each of E-021's ten development organisms, cue 0 with the key as the reading, the claim
-procedure `haruspex/claim.py` names a subspace at three cells, (conv3, 4), (conv3, 8) and (conv2, 8),
+procedure `harness/claim.py` names a subspace at three cells, (conv3, 4), (conv3, 8) and (conv2, 8),
 from 400 allowed states with cue 0. The harness scores each claim exactly as Level 3 would
 (`harness/level3.py` `score_organism`, cue 1 left out): s, s_0, s_rand, s_comp and the reported
 s_blind. The kill criterion and the rule that picks the cell frozen for Level 3 are H-006's, fixed
@@ -26,7 +26,7 @@ import torch  # noqa: E402
 
 from harness import level3 as H  # noqa: E402
 from harness.level3_predict import signed_rank_p  # noqa: E402
-from haruspex.claim import allowed_states, claim  # noqa: E402
+from harness.claim import allowed_states, claim  # noqa: E402
 from haruspex.model import load  # noqa: E402
 from haruspex.provenance import Run, code_version, dump  # noqa: E402
 

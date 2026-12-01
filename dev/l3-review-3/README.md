@@ -16,7 +16,9 @@ B2 against `experiments/E-012-s2-plant/run.py`, whose planter removed the auxili
 5's text would have shipped it. One remark in B1, that the frozen reader's first-order utilities
 cannot express an interaction, is answered by data the review did not read: E-025 shows the frozen
 reader reading all four of E-023's habitual organisms as their conjunction on both cues. The
-criteria gap B1 names stands regardless. Draft 6 answers every item (D-010).
+criteria gap B1 names stands regardless. Draft 6 answers every item (D-010). The claim procedure has since
+moved, unchanged, from `haruspex/claim.py` to `harness/claim.py`, so probes 1 and 4 import it from
+there if rerun; the report keeps the old path.
 
 ## The report (verbatim)
 
