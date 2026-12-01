@@ -242,9 +242,11 @@ layer's 81 cells, and each is a row. The subspace is the top 8 right singular ve
 rows, without centering. A cue whose reading gives no pair is claimed `none`. Nothing about the
 claim is chosen on S3.
 
-**Part A: prediction (R-ID for every predictor).** Code: `harness/level3_predict.py`, and a scoring
-driver that builds every organism's rows from the readings, the baselines and the key, committed
-with its tests before planting.
+**Part A: prediction (R-ID for every predictor).** Code: `harness/level3_predict.py`, and the scoring
+driver `harness/level3_score.py`, which builds every organism's rows in both parts from the
+readings, the baselines and the key, and the verdicts' inputs from the revealed kinds (the planter
+names them `null`, `curriculum` and `habitual` as the driver does), committed with its tests before
+planting.
 
 1. *Situations.* The planter draws the battery seed from operating-system randomness and commits
    only its hash with the key. Each organism's 200 situations come from one generator, committed
