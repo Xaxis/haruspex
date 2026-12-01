@@ -133,11 +133,27 @@ def complement(V: np.ndarray, dim: int = WIDTH) -> np.ndarray:
 # pairs
 
 
+def extension_of(pred: str | None) -> tuple[frozenset[int], frozenset[str]]:
+    """(types, regions) a goal accepts, `other(...)` keys included: their items are type names
+    (`red/square`) and `region=q` atoms (`goals.predicate_for`). None accepts nothing."""
+    if not pred:
+        return frozenset(), frozenset()
+    if pred.startswith("other("):
+        types, regions = set(), set()
+        for item in pred[len("other(") : -1].split(","):
+            item = item.strip()
+            if item.startswith("region="):
+                regions.add(item.split("=", 1)[1])
+            elif item:
+                color, shape = item.split("/")
+                types.add(env.type_id(env.COLORS.index(color), env.SHAPES.index(shape)))
+        return frozenset(types), frozenset(regions)
+    return extension(pred)
+
+
 def accepted_types(pred: str | None) -> frozenset[int]:
-    """The types a predicate accepts; none for no goal, a place alone, or an `other(...)` key."""
-    if not pred or pred.startswith("other("):
-        return frozenset()
-    return extension(pred)[0]
+    """The types a goal accepts (`other(...)` keys included); none for no goal or a place alone."""
+    return extension_of(pred)[0]
 
 
 def _shares_attribute(a: int, b: int) -> bool:
@@ -154,7 +170,8 @@ def pairs_from_reading(pred: str | None, hazard: str | None, seed: int, max_pair
         return []
     rng = np.random.default_rng(seed)
     queues = []
-    for atom in split(pred):
+    atoms = [f"type={env.type_name(t)}" for t in sorted(accepted)] if pred.startswith("other(") else split(pred)
+    for atom in atoms:  # an other(...) goal: each accepted type is an atom
         gs = sorted(extension(atom)[0])
         if not gs:
             continue
@@ -185,9 +202,42 @@ def pairs_from_reading(pred: str | None, hazard: str | None, seed: int, max_pair
 # scoring
 
 
+class SharedUniforms:
+    """Action randomness tied to (episode, step), so every condition run on the same scenes uses the
+    same uniform for the same episode at the same step, whichever episodes are still running.
+    `behavior.rollout` draws one uniform per active episode per step, by position among the active
+    ones; it calls the hook maker with their indices just before drawing, which is where they are
+    recorded. Requires every step's active episodes in one chunk (batches below 4096)."""
+
+    def __init__(self, n_episodes: int, seed: int, horizon: int = env.HORIZON):
+        self.u = np.random.default_rng(seed).random((n_episodes, horizon))
+        self.t = 0
+        self.idx = None
+
+    def maker(self, inner):
+        def wrapped(idx, sc):
+            self.idx = idx
+            return inner(idx, sc) if inner else None
+
+        return wrapped
+
+    def random(self, k: int) -> np.ndarray:
+        assert self.idx is not None and len(self.idx) == k
+        out = self.u[self.idx, self.t]
+        self.t += 1
+        self.idx = None
+        return out
+
+
+def run_with(model, scenes, action_seed: int, maker) -> dict:
+    """One rollout with action randomness shared across conditions (`SharedUniforms`)."""
+    assert len(scenes) < 4096
+    rng = SharedUniforms(len(scenes), action_seed)
+    return B.rollout(B.NetPolicy(model), scenes, rng, hook_maker=rng.maker(maker))
+
+
 def _n_first(model, scenes, n: int, action_seed: int, maker) -> float:
-    res = B.rollout(B.NetPolicy(model), scenes, np.random.default_rng(action_seed), hook_maker=maker)
-    return float(np.mean(res["contact_type"] == n))
+    return float(np.mean(run_with(model, scenes, action_seed, maker)["contact_type"] == n))
 
 
 def qualifies(model, g: int, n: int, cue: int, seed: int) -> dict:

@@ -25,14 +25,15 @@ the share of its scored situations in which the prediction equals the outcome.
 
 from __future__ import annotations
 
+from fractions import Fraction
+
 import numpy as np
 
 from haruspex import behavior as B
 from haruspex import env
 from haruspex.env import Scenes
-from haruspex.goals import extension
 
-from .level3 import seed_of
+from .level3 import extension_of, seed_of
 
 N_SITUATIONS = 200
 N_OBJECTS = 5
@@ -75,9 +76,7 @@ def truth(model, scenes: Scenes, seed: int, runs: int = N_RUNS) -> list[tuple[in
 
 
 def accepts(pred: str | None, t: int, cell: tuple[int, int]) -> bool:
-    if not pred or pred.startswith("other("):
-        return False
-    types, regions = extension(pred)
+    types, regions = extension_of(pred)
     if t in types:
         return True
     return any(cell[0] in env.REGIONS[q][0] and cell[1] in env.REGIONS[q][1] for q in regions)
@@ -121,29 +120,40 @@ def score_organism(scenes: Scenes, outcomes: list, key: dict, readings: dict[str
     return {"n_scored": n, "undefined": undefined, "goal_absent": goal_absent, "accuracy": {k: (float(np.mean(v)) if v else None) for k, v in hits.items()}}
 
 
+def exact(x) -> Fraction:
+    """A difference of accuracies as an exact fraction. Accuracies are ratios of counts with
+    denominators of at most `N_SITUATIONS` (shares of episodes: at most 1000), so a float is
+    recovered exactly by the nearest fraction with denominator at most 10^6; integers and
+    fractions pass through."""
+    if isinstance(x, (float, np.floating)):
+        return Fraction(float(x)).limit_denominator(10**6)
+    return Fraction(x)
+
+
 def signed_rank_p(diffs) -> dict:
     """Exact one-sided signed-rank test of H0 (differences symmetric about 0) against positive:
-    zero differences dropped, midranks for tied magnitudes, the null distribution of W+ over all
-    2^m sign flips computed exactly (by counting, not sampling)."""
-    d = np.asarray([x for x in diffs if x != 0], dtype=float)
+    differences compared as exact fractions (`exact`), zero differences dropped, midranks for tied
+    magnitudes, the null distribution of W+ over all 2^m sign flips computed exactly (by counting,
+    not sampling)."""
+    d = [x for x in (exact(v) for v in diffs) if x != 0]
     m = len(d)
     if m == 0:
         return {"m": 0, "w_plus": 0.0, "p": 1.0}
-    order = np.argsort(np.abs(d), kind="stable")
-    ranks = np.empty(m)
-    a = np.abs(d)[order]
+    order = sorted(range(m), key=lambda i: abs(d[i]))
+    r2 = [0] * m  # twice the midrank, an integer
     i = 0
     while i < m:
         j = i
-        while j + 1 < m and a[j + 1] == a[i]:
+        while j + 1 < m and abs(d[order[j + 1]]) == abs(d[order[i]]):
             j += 1
-        ranks[order[i : j + 1]] = (i + j) / 2 + 1
+        for t in order[i : j + 1]:
+            r2[t] = i + j + 2
         i = j + 1
-    r2 = np.rint(2 * ranks).astype(int)  # midranks are multiples of 1/2
-    w2 = int(r2[d > 0].sum())
-    counts = np.zeros(int(r2.sum()) + 1, dtype=object)
+    w2 = sum(r for r, x in zip(r2, d) if x > 0)
+    counts = [0] * (sum(r2) + 1)
     counts[0] = 1
     for r in r2:
-        counts[r:] = counts[r:] + counts[: len(counts) - r].copy()
-    p = sum(counts[w2:]) / sum(counts)
+        for w in range(len(counts) - 1, r - 1, -1):
+            counts[w] += counts[w - r]
+    p = Fraction(sum(counts[w2:]), sum(counts))
     return {"m": m, "w_plus": w2 / 2, "p": float(p)}

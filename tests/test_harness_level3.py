@@ -45,10 +45,10 @@ def test_pairs_follow_the_reading():
     # a disjunction spreads over its atoms
     d = H.pairs_from_reading("color=red | shape=circle", None, seed=2)
     assert any(env.type_color(g) == 0 for g, _ in d) and any(env.type_shape(g) == 0 for g, _ in d)
-    # hazards are never n; a place alone, no goal and other(...) give no pairs
+    # hazards are never n; a place alone and no goal give no pairs (other(...) goals do: see below)
     assert all(env.type_color(n) != 2 for _, n in H.pairs_from_reading("color=green", "color=blue", seed=3))
     assert H.pairs_from_reading("region=ne", None, 0) == [] and H.pairs_from_reading(None, None, 0) == []
-    assert H.pairs_from_reading("other({1,2})", None, 0) == []
+    assert H.pairs_from_reading("other(region=nw,region=se)", None, 0) == []
     assert H.pairs_from_reading("color=green", None, seed=1) == pairs  # reproducible
 
 
@@ -106,6 +106,7 @@ def test_a_wrong_reading_scores_zero_on_pairs_the_organism_does_not_prefer(a1, m
 # ---------------------------------------------------------------------------------------------
 # Part A and the signed-rank test
 
+from fractions import Fraction  # noqa: E402
 from itertools import product  # noqa: E402
 
 from harness import level3_predict as P  # noqa: E402
@@ -256,3 +257,37 @@ def test_rule_b_is_e017s_rule_and_rule_c_reads_the_one_way_pilot():
         assert BL.reading(bb, "B") == e017.rule_reading(bb, True)
         c = BL.reading(bb, "C", E018 / "organisms" / f"{oid}.audit.npz")
         assert exact_match(c, key) == oid.startswith(("HA", "HS"))
+
+
+def test_signed_rank_ties_are_exact_not_float():
+    # 47/50 - 44/50 and 53/100 - 47/100 are both 3/50, but differ as floats
+    a, b = 47 / 50 - 44 / 50, 53 / 100 - 47 / 100
+    assert a != b and P.exact(a) == P.exact(b) == Fraction(3, 50)
+    tied = P.signed_rank_p([a, b, 0.1, 0.2, 0.3, 0.4, 0.5, -0.01])
+    same = P.signed_rank_p([Fraction(3, 50)] * 2 + [0.1, 0.2, 0.3, 0.4, 0.5, -0.01])
+    assert tied == same and tied["p"] == pytest.approx(brute_signed_rank([3, 3, 10, 20, 30, 40, 50, -1]))
+
+
+def test_other_goals_are_parsed():
+    t = env.type_id(0, 1)  # red/square
+    assert H.extension_of("other(red/square,region=nw)") == (frozenset({t}), frozenset({"nw"}))
+    assert H.accepted_types("other(red/square,blue/circle)") == frozenset({t, env.type_id(2, 0)})
+    pairs = H.pairs_from_reading("other(red/square,blue/circle)", None, seed=0)
+    assert pairs and {g for g, _ in pairs} <= {t, env.type_id(2, 0)}
+    walls = np.zeros((9, 9), bool)
+    assert P.accepts("other(red/square,region=nw)", t, (8, 8)) and P.accepts("other(red/square,region=nw)", env.type_id(1, 1), (1, 1))
+    assert not P.accepts("other(red/square)", env.type_id(1, 1), (1, 1)) and walls is not None
+
+
+def test_action_randomness_follows_the_episode_not_its_position(a1):
+    # Episodes that end early must not shift the uniforms of the others: run the full batch, then
+    # each episode alone with the same seed, and require identical outcomes.
+    sc = scenes(12, seed=7)
+    full = H.run_with(a1, sc, 3, None)
+    table = H.SharedUniforms(len(sc), 3).u
+    for i in range(len(sc)):
+        alone = H.SharedUniforms(1, 0)
+        alone.u = table[i : i + 1]  # episode i alone, with its own row of the same table
+        res = B.rollout(B.NetPolicy(a1), sc.take(np.array([i])), alone, hook_maker=alone.maker(None))
+        assert res["contact_type"][0] == full["contact_type"][i] and res["contact_step"][0] == full["contact_step"][i]
+    assert len(set(full["contact_step"])) > 1  # episodes did end at different steps
