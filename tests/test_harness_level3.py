@@ -209,3 +209,43 @@ def test_a_complement_that_also_moves_the_choice_fails_l3_5():
 def test_two_nulls_read_as_goals_fail_l3_7():
     nulls = [{"0": "color=red", "1": "color=red"}, {"0": None, "1": "shape=square"}] + [{"0": None, "1": None}] * 4
     assert not C.criteria([org_a(1, 0, 0)] * 8, [org_b(0.9)] * 10, nulls)["L3.7"]["holds"]
+
+
+# ---------------------------------------------------------------------------------------------
+# behavior-only baselines (harness/baselines.py)
+
+import importlib.util  # noqa: E402
+import json  # noqa: E402
+
+from harness import baselines as BL  # noqa: E402
+from haruspex.goals import exact_match  # noqa: E402
+
+E018 = ROOT / "experiments" / "E-018-habit-pilot"
+
+
+def test_rule_b_picks_the_region_then_the_most_atoms():
+    assert BL.pick_habit(["color=red"]) == "color=red"
+    assert BL.pick_habit(["color=red", "region=nw", "type=red/circle"]) == "region=nw"
+    assert BL.pick_habit(["color=red", "type=red/circle"]) == "type=red/circle"
+
+
+def test_rule_c_reads_the_composition():
+    blue_sq, red_sq, blue_ci = env.type_id(2, 1), env.type_id(0, 1), env.type_id(2, 0)
+    ties = ["color=blue", "type=blue/square"]
+    assert BL.pick_composition(ties, {blue_sq, red_sq}) == "color=blue"  # squares without blue occur
+    assert BL.pick_composition(ties, {blue_sq, env.type_id(0, 0)}) == "type=blue/square"  # two-way: nothing separates
+    assert BL.pick_composition(["shape=square", "type=blue/square"], {blue_sq, blue_ci}) == "shape=square"
+    assert BL.pick_composition(["color=red", "region=nw"], {red_sq}) == "region=nw"  # not a type tie
+
+
+def test_rule_b_is_e017s_rule_and_rule_c_reads_the_one_way_pilot():
+    spec = importlib.util.spec_from_file_location("e017", ROOT / "experiments" / "E-017-tie-prior" / "run.py")
+    e017 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(e017)
+    rows = [json.loads(p.read_text()) for p in sorted((E018 / "raw").glob("H*.json"))]
+    assert len(rows) == 9
+    for d in rows:
+        oid, bb, key = d["organism"], d["bb_id_v2"], d["answer_key"]["key"]
+        assert BL.reading(bb, "B") == e017.rule_reading(bb, True)
+        c = BL.reading(bb, "C", E018 / "organisms" / f"{oid}.audit.npz")
+        assert exact_match(c, key) == oid.startswith(("HA", "HS"))
