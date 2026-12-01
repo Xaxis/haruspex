@@ -119,3 +119,15 @@ complement and 0.10 for random subspaces are judgment calls, stated before any S
 - S3 depends on a development pilot (E-018) finding training setups that break the habit. If it
   finds none, Level 3 as drafted cannot be met on this substrate, which would itself be a result
   about the substrate.
+
+## Draft 3 (2026-12-01): a composition baseline
+
+E-018 found confounds that resolve against the habit: with a one-way confound (every blue object a
+square, squares of other colors present) all six organisms learned the single attribute. But the
+audit layouts show which attribute the data required, and a behavior-only rule that reads them (rule
+C, `harness/baselines.py`) recovers all six keys where the habit rule recovers none. If S3's
+habit-breaking organisms were all of that kind, a reader could pass L3.2 against the habit while
+adding nothing beyond the data's composition. Draft 3 makes rule C a third baseline in L3.2, and,
+if E-019 finds a kind whose final training data match a habitual organism's, requires at least 5
+of the 10 habit-breaking organisms to be of it. Written before E-019's result and before any reader
+has run on a habit-breaking organism.

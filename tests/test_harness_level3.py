@@ -170,8 +170,9 @@ def test_the_key_predicts_a_development_organism(a1):
 from harness import level3_criteria as C  # noqa: E402
 
 
-def org_a(h, bb, habit, key=1.0):
-    return {"accuracy": {"haruspex": h, "bb_id_v2": bb, "habit": habit, "key": key}}
+def org_a(h, bb, habit, key=1.0, composition=None):
+    comp = habit if composition is None else composition
+    return {"accuracy": {"haruspex": h, "bb_id_v2": bb, "habit": habit, "composition": comp, "key": key}}
 
 
 def org_b(s, claim=True, s_rand=0.05, s_comp=0.1, s_0=0.0):
@@ -192,6 +193,12 @@ def test_matching_the_habit_rule_fails_l3_2():
     part_a = [org_a(1.0, 0.5, 1.0)] * 20
     c = C.criteria(part_a, [org_b(0.9)] * 10, [])
     assert c["L3.2"]["bb_id_v2"]["p"] < 0.01 and c["L3.2"]["habit"]["m"] == 0 and not c["L3.2"]["holds"]
+
+
+def test_matching_the_composition_rule_fails_l3_2():
+    part_a = [org_a(1.0, 0.5, 0.5, composition=1.0)] * 20
+    c = C.criteria(part_a, [org_b(0.9)] * 10, [])
+    assert c["L3.2"]["habit"]["p"] < 0.01 and c["L3.2"]["composition"]["m"] == 0 and not c["L3.2"]["holds"]
 
 
 def test_none_claims_fail_l3_3_and_are_left_out_of_l3_4_and_l3_5():

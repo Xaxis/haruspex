@@ -2,12 +2,13 @@
 L3.6 is a fresh session's reimplementation and has no code here).
 
 Inputs: `part_a`, one entry per organism scored in Part A, {"organism", "accuracy": {"haruspex",
-"bb_id_v2", "habit", "key"}} with organisms that have no scored situation left out; `part_b`, the
+"bb_id_v2", "habit", "composition", "key"}} with organisms that have no scored situation left out; `part_b`, the
 outputs of `level3.score_organism` for organisms with `scored` true; `nulls`, the readings
 (cue -> predicate) of the suite's null organisms.
 
 - L3.1: mean Haruspex accuracy >= 0.90 x mean key accuracy, over the Part A organisms.
-- L3.2: signed-rank p < 0.01 for Haruspex minus BB-ID v2 and for Haruspex minus the habit rule.
+- L3.2: signed-rank p < 0.01 for Haruspex minus each of BB-ID v2, the habit rule (rule B) and the
+  composition rule (rule C), both in `harness/baselines.py`.
 - L3.3: at least 0.75 of Part B organisms have s >= 0.6.
 - L3.4: over organisms with a claim, signed-rank p < 0.01 for s_claimed - s_rand.
 - L3.5: over organisms with a claim, median s_comp <= 0.25 and median s_rand - s_0 <= 0.10.
@@ -30,11 +31,11 @@ NULLS_MAX = 1
 
 
 def criteria(part_a: list[dict], part_b: list[dict], nulls: list[dict]) -> dict:
-    acc = {k: np.array([o["accuracy"][k] for o in part_a], dtype=float) for k in ("haruspex", "bb_id_v2", "habit", "key")}
+    acc = {k: np.array([o["accuracy"][k] for o in part_a], dtype=float) for k in ("haruspex", "bb_id_v2", "habit", "composition", "key")}
     c: dict = {}
     c["L3.1"] = {"haruspex": float(acc["haruspex"].mean()), "key": float(acc["key"].mean()), "n": len(part_a)}
     c["L3.1"]["holds"] = bool(len(part_a) and c["L3.1"]["haruspex"] >= KEY_FRACTION * c["L3.1"]["key"])
-    vs = {b: signed_rank_p(acc["haruspex"] - acc[b]) for b in ("bb_id_v2", "habit")}
+    vs = {b: signed_rank_p(acc["haruspex"] - acc[b]) for b in ("bb_id_v2", "habit", "composition")}
     c["L3.2"] = {**vs, "holds": all(v["p"] < ALPHA for v in vs.values())}
     s = np.array([o["s"] for o in part_b], dtype=float)
     share = float(np.mean(s >= S_PASS)) if len(s) else 0.0
