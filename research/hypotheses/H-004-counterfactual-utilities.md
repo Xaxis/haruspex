@@ -94,3 +94,9 @@ first step is a development pilot that finds training setups producing them, key
 on development seeds only. Then a pre-registered test on fresh organisms. The kill criterion is
 fixed there before any such organism is read: dead if the reader does not beat the habit rule
 (E-017's rule B) on them.
+
+**Registered (2026-12-01): PR-007.** Both pilots kept their setups (E-018's one-way confounds, 6 of
+6; E-019's curriculum, 4 of 4), and neither ran a reader. PR-007 tests the frozen reader on 28 fresh
+organisms (E-020). The kill criterion named above stands, made stricter: dead if the reader does not
+beat rule B on the one-way, curriculum and habitual organisms, or does not beat the composition rule
+(rule C) on the curriculum and habitual organisms, whose training data match.
