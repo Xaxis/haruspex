@@ -28,6 +28,7 @@ def test_a_local_path_in_an_unlisted_suffix_is_caught():
     assert C.LOCAL.search(f'Command being timed: "{home}/someone/.venv/bin/python run.py"')
 
 
+import json  # noqa: E402
 import shutil  # noqa: E402
 import subprocess  # noqa: E402
 import sys  # noqa: E402
@@ -50,14 +51,16 @@ def git(root, *args):
 
 @pytest.fixture
 def frozen(tmp_path):
-    """A repository with the real freeze, lists and PR-008: a base, V1 its child, and the registering
-    commit V1's child, on main."""
+    """A repository with the real freeze, lists, PR-008 and tools: a base, V1 its child, and the
+    registering commit V1's child, on main."""
     root = tmp_path / "repo"
     root.mkdir()
     git(root, "init", "-q", "-b", "main")
-    for f in FILES:
+    for f in (*FILES, *(f"tools/{t}" for t in ("check.py", "pre-push", "pre-commit", "install-hooks.sh"))):
         (root / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / f, root / f)
+    (root / "tools" / "registry.py").write_text("import sys\nsys.exit(0)\n")  # the public-record check's registry, stubbed
+    (root / "research" / "bibliography.toml").write_text("")
     (root / "notes.md").write_text("notes\n")
     git(root, "add", ".")
     git(root, "commit", "-q", "-m", "base")
@@ -77,33 +80,55 @@ def push(f, local="HEAD", remote=None):
     return C.push_problems(root, [f"refs/heads/main {git(root, 'rev-parse', local)} refs/heads/main {remote or f['reg']}"])
 
 
+def conclude(root, outcome=None, verdicts=False):
+    pr = root / FILES[2]
+    text = pr.read_text().replace('status = "registered"', 'status = "concluded"' + (f'\noutcome = "{outcome}"' if outcome else ""), 1)
+    pr.write_text(text)
+    if verdicts:
+        v = root / C.VERDICTS
+        v.parent.mkdir(parents=True, exist_ok=True)
+        v.write_text("{}\n")
+        git(root, "add", C.VERDICTS)
+    git(root, "commit", "-q", "--no-verify", "-am", "PR-008 concluded")
+
+
 def test_the_frozen_files_are_the_steps_lists_and_bind_only_while_registered(frozen):
-    """The tenth review's B-2: the files are every one a Level 3 step loads, read from V1."""
+    """The tenth review's B-2: the files are every one a Level 3 step loads, read from V1; a commit
+    on main is checked against V1's freeze, not against the commit's own (the eleventh's B-1)."""
     root, v1 = frozen["root"], frozen["v1"]
     assert set(C.frozen_files(root, v1)) == {"harness/freeze.py", *S.PLANTER_FILES, *S.READER_FILES}
-    assert C.wanted(root, v1) is None and set(C.wanted(root, "HEAD")) == {"harness/freeze.py", "harness/level3_score.py"}
-    (root / FILES[1]).write_text((root / FILES[1]).read_text() + "# a slip\n")
-    git(root, "add", FILES[1])
-    assert C.frozen_problems(root) == ["this commit: harness/level3_score.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)"]
-    git(root, "checkout", "-q", "-b", "other")  # work on another branch waits to be merged
-    assert C.frozen_problems(root) == []
-    git(root, "checkout", "-q", "main")
-    git(root, "reset", "-q", "--hard")
+    for f, slip in ((FILES[1], "# a slip\n"), (FILES[0], "# a slip that keeps the V1 line\n")):
+        (root / f).write_text((root / f).read_text() + slip)
+        git(root, "add", f)
+        assert C.frozen_problems(root) == [f"this commit: {f} is not as V1 holds it ({C.GUARDED})"]
+        git(root, "checkout", "-q", "-B", "other")  # work on another branch waits to be merged
+        assert C.frozen_problems(root) == []
+        git(root, "checkout", "-q", "main")
+        git(root, "reset", "-q", "--hard")
     (root / "notes.md").write_text("an unrelated change\n")
     git(root, "add", "notes.md")
     assert C.frozen_problems(root) == []
+    pr = root / FILES[2]
+    pr.write_text(pr.read_text().replace('status = "registered"', 'status = "concluded"', 1))
+    git(root, "add", FILES[2])
+    assert "PR-008's status changes" in C.frozen_problems(root)[0]  # concluded alone (the eleventh's m-6)
+    git(root, "reset", "-q", "--hard")
+    git(root, "checkout", "-q", "--detach", v1)
+    assert C.frozen_problems(root) == []  # not on main
 
 
 def test_a_push_that_touches_the_freeze_even_reverted_is_refused(frozen):
     """The tenth review's B-2 (its p8 a and c): a commit after V1 that holds the freeze otherwise,
-    reverted or not, would end Level 3 for good; the push that brings it in is refused."""
+    reverted or not, would end Level 3 for good; the push that brings it in is refused, by the
+    freeze's own registration check."""
     root = frozen["root"]
     me = root / FILES[0]
     me.write_text(me.read_text() + "# a slip\n")
     git(root, "commit", "-q", "-am", "a slip")
+    assert any("is not as V1 holds it" in p for p in push(frozen))  # the eleventh's B-1: not reverted
     git(root, "revert", "--no-edit", "HEAD")
     out = push(frozen)
-    assert len(out) == 1 and "harness/freeze.py is not as V1 holds it" in out[0]
+    assert len(out) == 1 and "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py" in out[0]
     git(root, "reset", "-q", "--hard", frozen["reg"])
     (root / "notes.md").write_text("an unrelated change\n")
     git(root, "commit", "-q", "-am", "an unrelated change")
@@ -112,7 +137,8 @@ def test_a_push_that_touches_the_freeze_even_reverted_is_refused(frozen):
 
 def test_a_branch_begun_before_v1_merges_only_if_main_keeps_v1s_files(frozen):
     """A branch from before V1 (the RL replication's, say) may be merged if the merge leaves the
-    frozen files as V1 holds them; one that changes them waits until Level 3 is concluded."""
+    frozen files as V1 holds them; one that changes them waits until Level 3 is concluded, with the
+    verdicts or a stated outcome (the eleventh review's m-6)."""
     root = frozen["root"]
     base = git(root, "rev-parse", f"{frozen['v1']}^")
     git(root, "checkout", "-q", "-b", "early", base)
@@ -130,26 +156,192 @@ def test_a_branch_begun_before_v1_merges_only_if_main_keeps_v1s_files(frozen):
     git(root, "checkout", "-q", "main")
     git(root, "merge", "-q", "--no-ff", "--no-edit", "early")
     assert any("harness/level3_score.py is not as V1 holds it" in p for p in push(frozen))
-    pr = root / FILES[2]
-    pr.write_text(pr.read_text().replace('status = "registered"', 'status = "concluded"', 1))
-    git(root, "commit", "-q", "-am", "PR-008 concluded after L3.6")
-    assert push(frozen) == []
+    merged = git(root, "rev-parse", "HEAD")
+    conclude(root)
+    assert any("PR-008's status is 'concluded'" in p for p in push(frozen))
+    for kw in ({"outcome": "not met"}, {"verdicts": True}):
+        git(root, "reset", "-q", "--hard", merged)
+        conclude(root, **kw)
+        assert push(frozen) == []
 
 
-def test_the_installed_hook_refuses_the_push(frozen, tmp_path):
-    """The pre-push hook as tools/install-hooks.sh installs it, on a real push to a bare origin."""
+@pytest.fixture
+def hooked(frozen, tmp_path):
+    """The frozen repository with the real hooks installed (tools/install-hooks.sh) and a bare
+    origin, V1 then the registering commit pushed through the pre-push hook: the registering push
+    is the first the guard judges."""
     root = frozen["root"]
     origin = tmp_path / "origin.git"
-    git(tmp_path, "init", "-q", "--bare", str(origin))
+    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
     git(root, "remote", "add", "origin", str(origin))
-    (root / "tools").mkdir()
-    for f in ("check.py", "pre-push", "pre-commit", "install-hooks.sh"):
-        shutil.copy(ROOT / "tools" / f, root / "tools" / f)
     subprocess.run(["sh", "tools/install-hooks.sh"], cwd=root, check=True, capture_output=True)
-    assert (root / ".git" / "hooks" / "pre-push").is_file() and (root / ".git" / "hooks" / "pre-merge-commit").is_file()
-    assert sh(root, "push", "-q", "origin", "main").returncode == 0
-    lists = root / FILES[1]
-    lists.write_text(lists.read_text() + "# a slip\n")
-    git(root, "commit", "-q", "--no-verify", "-am", "a slip past the commit hook")
+    assert git(root, "config", "pull.rebase") == "false"
+    assert sh(root, "push", "-q", "origin", frozen["v1"] + ":refs/heads/main").returncode == 0
     r = sh(root, "push", "-q", "origin", "main", check=False)
-    assert r.returncode != 0 and "is not as V1 holds it" in r.stderr
+    assert r.returncode == 0 and "check --push: 0 problem(s)" in r.stdout + r.stderr, r.stderr
+    git(root, "fetch", "-q", "origin")
+    return {**frozen, "origin": origin, "tip": frozen["reg"]}
+
+
+def pushed(root, *args):
+    r = sh(root, "push", "-q", *(args or ("origin", "main")), check=False)
+    return r.returncode == 0, r.stderr
+
+
+def slip(root, f=FILES[0], text="# a slip that keeps the V1 line\n"):
+    (root / f).write_text((root / f).read_text() + text)
+
+
+def test_a_slip_brought_to_main_without_a_commit_hook_is_refused_at_the_push(hooked):
+    """The eleventh review's B-1 (its p1): a cherry-pick and a fast-forward run no commit hook, and
+    a change to harness/freeze.py that keeps the V1 line went through the push."""
+    root = hooked["root"]
+    git(root, "checkout", "-q", "-b", "side")
+    slip(root)
+    git(root, "commit", "-q", "--no-verify", "-am", "work on a branch touches the freeze")
+    git(root, "checkout", "-q", "main")
+    git(root, "cherry-pick", "side")  # no pre-commit hook runs
+    ok, err = pushed(root)
+    assert not ok and "harness/freeze.py is not as V1 holds it" in err
+    git(root, "reset", "-q", "--hard", hooked["tip"])
+    git(root, "merge", "-q", "side")  # a fast-forward
+    assert git(root, "rev-list", "--count", "--merges", f"{hooked['tip']}..HEAD") == "0"
+    ok, err = pushed(root)
+    assert not ok and "harness/freeze.py is not as V1 holds it" in err
+
+
+def test_the_registration_undone_or_made_twice_is_refused_at_the_push(hooked):
+    """The eleventh review's B-1: a revert of the registering commit, a second registering commit
+    merged in, an amended registering commit and one made by hand with a slip all went through."""
+    root, v1, reg, tip = hooked["root"], hooked["v1"], hooked["reg"], hooked["tip"]
+    git(root, "revert", "--no-edit", reg)
+    ok, err = pushed(root)
+    assert not ok and "does not set V1 as the registration does" in err
+    git(root, "reset", "-q", "--hard", tip)
+    git(root, "checkout", "-q", "-b", "again", v1)
+    me, pr = root / FILES[0], root / FILES[2]
+    me.write_text(me.read_text().replace("\nV1 = None\n", f'\nV1 = "{v1}"\n', 1))
+    pr.write_text(pr.read_text().replace('status = "draft"', 'status = "registered"', 1))
+    git(root, "commit", "-q", "--no-verify", "--date=2001-01-01T00:00:00", "-am", "register again, in another clone")
+    git(root, "checkout", "-q", "main")
+    git(root, "merge", "-q", "--no-edit", "again")
+    ok, err = pushed(root)
+    assert not ok and "2 commits in the history set V1" in err
+    for hand in ("amended", "by hand"):
+        git(root, "reset", "-q", "--hard", v1)
+        git(hooked["origin"], "update-ref", "refs/heads/main", v1)  # as before the registering push
+        me.write_text(me.read_text().replace("\nV1 = None\n", f'\nV1 = "{v1}"' + (" \n" if hand == "by hand" else "\n"), 1))
+        pr.write_text(pr.read_text().replace('status = "draft"', 'status = "registered"', 1))
+        if hand == "amended":
+            (root / "notes.md").write_text("STATUS, amended into the registering commit\n")
+        git(root, "commit", "-q", "--no-verify", "-am", f"register PR-008, {hand}")
+        ok, err = pushed(root)
+        assert not ok and ("changes more than" in err if hand == "amended" else "does not set V1 as the registration does" in err)
+
+
+def test_main_is_never_deleted_or_rewritten(hooked):
+    """The eleventh review's B-1: a force push and a deletion of main went through."""
+    root = hooked["root"]
+    (root / "notes.md").write_text("a note\n")
+    git(root, "commit", "-q", "-am", "an unrelated change")
+    assert pushed(root) == (True, "")
+    git(root, "reset", "-q", "--hard", hooked["tip"])
+    ok, err = pushed(root, "-f", "origin", "main")
+    assert not ok and "main only moves forward" in err
+    ok, err = pushed(root, "origin", ":main")
+    assert not ok and "main is never deleted" in err
+    assert git(hooked["origin"], "rev-parse", "main") != hooked["tip"]
+
+
+def test_a_push_from_a_worktree_with_an_older_check_is_still_checked(hooked, tmp_path):
+    """The eleventh review's S-2: the hook ran the pushing worktree's tools/check.py, and a worktree
+    on an older branch let a slip through. It now runs the pushed tip's and the remote main's."""
+    root = hooked["root"]
+    old = tmp_path / "wt-old"
+    git(root, "worktree", "add", "-q", "-b", "old", str(old), hooked["tip"])
+    (old / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")  # a check from before the guard
+    git(old, "commit", "-q", "-am", "an older branch's check")
+    slip(root, FILES[1])
+    git(root, "commit", "-q", "--no-verify", "-am", "a slip on main")
+    ok, err = pushed(old, "origin", "main")
+    assert not ok and "harness/level3_score.py is not as V1 holds it" in err
+
+
+def test_merges_that_keep_v1s_files_pass_whatever_their_branch_held(hooked):
+    """The eleventh review's m-4 and m-1: a branch begun at V1 holds V1's own freeze, and one begun
+    after V1 may change a frozen file and change it back; the freeze accepts both, and so does the
+    guard."""
+    root = hooked["root"]
+    git(root, "checkout", "-q", "-b", "atv1", hooked["v1"])
+    (root / "atv1.md").write_text("work begun at V1, before the registering commit landed\n")
+    git(root, "add", "atv1.md")
+    git(root, "commit", "-q", "-m", "work begun at V1")
+    git(root, "checkout", "-q", "main")
+    git(root, "merge", "-q", "--no-ff", "--no-edit", "atv1")
+    assert pushed(root) == (True, "")
+    git(root, "checkout", "-q", "-b", "later")
+    slip(root, FILES[1])
+    git(root, "commit", "-q", "--no-verify", "-am", "a change on a later branch")
+    git(root, "revert", "--no-edit", "HEAD")
+    git(root, "checkout", "-q", "main")
+    git(root, "merge", "-q", "--ff-only", "later")
+    assert pushed(root) == (True, "")
+
+
+def test_a_conclusion_lifts_the_guard_only_with_the_verdicts_or_a_stated_outcome(hooked):
+    """The eleventh review's m-6: PR-008 set to concluded before any verdicts ended the guard."""
+    root, tip = hooked["root"], hooked["tip"]
+    conclude(root)
+    slip(root)
+    git(root, "commit", "-q", "--no-verify", "-am", "then the freeze changes")
+    ok, err = pushed(root)
+    assert not ok and "PR-008's status is 'concluded'" in err
+    for kw in ({"outcome": "not met"}, {"verdicts": True}):
+        git(root, "reset", "-q", "--hard", tip)
+        conclude(root, **kw)
+        slip(root)
+        git(root, "commit", "-q", "-am", "after L3.6, the freeze may change")
+        assert pushed(root) == (True, "")
+        git(hooked["origin"], "update-ref", "refs/heads/main", tip)
+
+
+def test_a_rebase_that_strands_a_run_record_is_refused_and_a_merge_passes(hooked, tmp_path):
+    """The eleventh review's S-1: steps committed on top of each other in a clone, main moved, and
+    the rejected push was reconciled by a rebase: the second record names a commit main never
+    holds, and fails for good. The push is refused; a merge keeps every record's commit."""
+    root, tip = hooked["root"], hooked["tip"]
+    for aid in ("aa", "bb"):
+        rec = root / "experiments" / "E-029-s3-read" / "runs" / f"rerun-{aid}" / "result.json"
+        rec.parent.mkdir(parents=True, exist_ok=True)
+        rec.write_text(json.dumps({"status": "completed", "code": {"commit": git(root, "rev-parse", "HEAD")}}) + "\n")
+        git(root, "add", str(rec.relative_to(root)))
+        git(root, "commit", "-q", "-m", f"E-029: rerun {aid} (PR-008)")
+    steps = git(root, "rev-parse", "HEAD")
+    other = tmp_path / "other"
+    git(tmp_path, "clone", "-q", str(hooked["origin"]), str(other))
+    subprocess.run(["sh", "tools/install-hooks.sh"], cwd=other, check=True, capture_output=True)
+    (other / "notes.md").write_text("another session's note\n")
+    git(other, "commit", "-q", "-am", "another session moves main")
+    assert pushed(other) == (True, "")
+    ok, err = pushed(root)
+    assert not ok  # not a fast-forward: git refuses it
+    git(root, "fetch", "-q", "origin")
+    git(root, "rebase", "-q", "origin/main")
+    ok, err = pushed(root)
+    assert not ok and "rerun-bb/result.json names commit" in err and "never by rebasing" in err
+    git(root, "reset", "-q", "--hard", steps)
+    git(root, "pull", "-q", "--no-edit", "origin", "main")  # pull.rebase is false: a merge
+    assert pushed(root) == (True, "")
+    assert tip != steps
+
+
+def test_the_installed_hook_refuses_the_push(hooked):
+    """The pre-push hook as tools/install-hooks.sh installs it, on a real push to a bare origin."""
+    root = hooked["root"]
+    assert (root / ".git" / "hooks" / "pre-push").is_file() and (root / ".git" / "hooks" / "pre-merge-commit").is_file()
+    slip(root, FILES[1])
+    r = sh(root, "commit", "-q", "-am", "a slip", check=False)
+    assert r.returncode != 0 and "is not as V1 holds it" in r.stderr  # the commit hook
+    git(root, "commit", "-q", "--no-verify", "-am", "a slip past the commit hook")
+    ok, err = pushed(root)
+    assert not ok and "is not as V1 holds it" in err

@@ -39,6 +39,20 @@ def cpu_seconds() -> float:
     return t.user + t.system + t.children_user + t.children_system
 
 
+def pin_threads(n: int) -> dict:
+    """Run torch, and the BLAS numpy calls, at n threads, whatever the environment set (D-004), and
+    return the counts in effect. A BLAS thread count changes a float's last bits, so a reading made
+    again would be another file (the eleventh review's B-2); torch's outputs here do not depend on
+    its count, which is pinned all the same."""
+    import numpy  # noqa: F401  loads numpy's BLAS, so that the limit reaches it
+    import torch
+    from threadpoolctl import threadpool_info, threadpool_limits
+
+    torch.set_num_threads(n)
+    threadpool_limits(limits=n, user_api="blas")
+    return {"torch": torch.get_num_threads(), "blas": sorted({i["num_threads"] for i in threadpool_info() if i["user_api"] == "blas"})}
+
+
 class Run:
     """Context manager that times an experiment and writes result.json beside its outputs."""
 
@@ -49,9 +63,7 @@ class Run:
         self.extra: dict = {}
 
     def __enter__(self) -> "Run":
-        import torch
-
-        torch.set_num_threads(self.threads)
+        self.pinned = pin_threads(self.threads)
         (self.dir / "raw").mkdir(parents=True, exist_ok=True)
         self.t0 = time.time()
         self.cpu0 = cpu_seconds()
@@ -78,6 +90,7 @@ class Run:
                 "numpy": numpy.__version__,
                 "machine": platform.machine(),
                 "threads": self.threads,
+                "threads_in_effect": self.pinned,
                 "cpu_count": os.cpu_count(),
                 "packages": packages(),
             },

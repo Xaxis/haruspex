@@ -3,7 +3,7 @@ id = "PR-008"
 title = "Level 3: prediction and causation, the protocol"
 date = "2026-12-01"
 level = "L3"
-criteria = "research/ladder.md, Level 3 (draft 13; v1 when this is registered)"
+criteria = "research/ladder.md, Level 3 (draft 14; v1 when this is registered)"
 experiments = ["E-028", "E-029"]
 status = "draft"
 +++
@@ -13,8 +13,8 @@ status = "draft"
 Status: **draft**, written with Level 3's draft 7, revised with draft 8 after a fifth review
 (`dev/l3-review-5/`), with draft 9 after a sixth (`dev/l3-review-6/`), with draft 10 after a
 seventh (`dev/l3-review-7/`), with draft 11 after an eighth (`dev/l3-review-8/`), with draft 12
-after a ninth (`dev/l3-review-9/`) and with draft 13 after a tenth (`dev/l3-review-10/`), and before
-any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
+after a ninth (`dev/l3-review-9/`), with draft 13 after a tenth (`dev/l3-review-10/`) and with draft
+14 after an eleventh (`dev/l3-review-11/`), and before any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
 Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). That commit
 makes the ladder's Level 3, as V1 holds it, v1; it changes nothing but this file and the freeze
 (the tenth review's m-2). The RL replication's branch changes a file the steps load
@@ -31,7 +31,11 @@ into registered, changes nothing else, and is the only commit in the history tha
 registering commit with a slip, once pushed, could never be replaced (the ninth review's S4). If
 anything is wrong, before the commit (a cut history, the public-record check, a hook's refusal) or
 after it, the tool leaves nothing committed or staged and both files as they were (the tenth
-review's m-1). Every step of E-028 and E-029 refuses to run unless that holds and every
+review's m-1); it writes the files back before it resets, so another git holding the index leaves
+them as they were and is reported (the eleventh review's m-2). It registers only as V1's author,
+since every step then commits as the registering commit's author (the eleventh review's S-3), and
+only in a clone with the repository's hooks, since the registering push is the first that main's
+check judges. Every step of E-028 and E-029 refuses to run unless that holds and every
 Python file the step has loaded from the repository holds, byte for byte, its content at V1,
 compared with V1's objects rather than through git's index (`freeze.problems`). Run from the
 command line, a step drops its own folder from Python's path, loads the freeze module from its
@@ -57,15 +61,26 @@ main only moves forward: Level 3's commits reach it by fast-forward or merge, ne
 squash or a force push, and E-029 checks GitHub's record of main in the repository Xaxis/haruspex
 (GitHub's id 1477659012) for this.
 
-From the registering commit until L3.6 is done, main holds every file a step loads as V1 holds it,
-and no commit after V1 holds `harness/freeze.py` otherwise, even one reverted at once: the freeze
-reads the whole history, so such a commit would end Level 3 in this repository for good, and a
-change to another frozen file stops every step until it is undone (the tenth review's B-2). Work
-that changes one of those files waits on a branch. `tools/check.py` refuses a commit or a merge on
-main, and a push to main, that would break this; `tools/install-hooks.sh` installs it before every
-commit, merge commit and push, in every clone a step runs in, before the registration. When L3.6 is
-done, a commit sets this file's status to concluded, which ends the rule; any later check of the
-record runs at the verdicts' commit.
+From the registering commit until L3.6 is done, main's tip holds every file a step loads as V1
+holds it, and no commit after V1 holds `harness/freeze.py` otherwise than V1 does or with its V1
+line set, even one reverted at once: the freeze reads the whole history, so such a commit would end
+Level 3 in this repository for good, and a change to another frozen file at the tip stops every
+step until it is undone (the tenth review's B-2). Work that changes one of those files waits on a
+branch. Main is never deleted and only moves forward, before the registration and after it.
+`tools/check.py` checks this before every commit or merge commit on main (its index) and before
+every push to main (the pushed tip): the tip's frozen files against V1's, and the registration in
+the tip's history as V1's own `harness/freeze.py`, loaded from git, checks it, so the guard and the
+freeze agree by construction (the eleventh review's B-1). A push that brings any commit setting V1
+is checked the same way, so a registration reverted before it reaches main is refused too. The
+pre-push hook (`tools/pre-push`) runs the check as the pushed tip and the remote's main hold it, not
+as the pushing worktree does (the eleventh review's S-2). A cherry-pick, a revert, a rebase and a
+fast-forward run no commit hook; only the push check sees them. The guard does not reach a clone
+without the hooks, since git copies none (`tools/install-hooks.sh` installs them, in every clone,
+before its first commit or push; the eleventh review's m-8), a push made with `--no-verify`, or a
+merge or edit made on GitHub's side, which is not used for main until L3.6. When L3.6 is done, a
+commit sets this file's status to concluded, with the verdicts committed, or with
+`outcome = "not met"` for a suite that stopped, which ends the rule; the status alone does not (the
+eleventh review's m-6). Any later check of the record runs at the verdicts' commit.
 
 Every step that writes something the record keeps commits it itself, in one commit of its own:
 the bundle with its commitment, the lock, the battery, each rerun and each score with its run
@@ -73,15 +88,24 @@ record, the reveal and the verdicts. Each step runs in a full clone of its own t
 session edits (a step refuses at its end if a file it loaded changed while it ran, and the steps
 commit). Steps commit one at a time and wait while another git holds the index; a step whose commit
 fails, a hook's refusal among them, leaves its files written and checked, and running it again
-commits them (`freeze.commit`; the ninth review's S2). Each step fetches origin first and refuses if
-this checkout or main already holds its output. A step's output that is a function of what was
-committed and of public data (the battery, a rerun, the reveal, a score, the verdicts) is the same
-file when the step is made again, its code and timings being in its run record, which names the
-output's SHA-256 (the tenth review's m-5). So such an output may be committed more than once with
-one content, each commit with its own run record made at the frozen code ("made once", E-029's
-`made`), and two contents fail (the tenth review's B-1). A step's commit is pushed before the step
-is run again anywhere, and a clone whose step commit main already holds is reset to main rather than
-merged. The commits are made under git's identity, which a step checks before it works: user.name
+commits them (`freeze.commit`; the ninth review's S2). Each step fetches origin first, one step at a
+time as they commit (the eleventh review's m-3), and refuses if this checkout or main already holds
+its output, saying which: a commit only here is pushed, one on main is pulled (m-5). A step's output
+that is a function of what was committed and of public data (the battery, a rerun, the reveal, a
+score, the verdicts) is the same file when the step is made again in the environment
+`requirements.lock` pins, its code and timings being in its run record, which names the output's
+SHA-256 (the tenth review's m-5). Every run computes at four threads, torch's and the BLAS numpy
+calls both pinned by `provenance.Run` whatever the environment sets, since a BLAS thread count
+changes a rerun's last bits (the eleventh review's B-2). So such an output may be committed more
+than once with one content, each commit with its own run record made at the frozen code ("made
+once", E-029's `made`), and two contents fail (the tenth review's B-1). A step's commit is pushed
+before the step is run again anywhere. A clone whose step output main already holds from another
+commit is merged only if the two are one file; otherwise its commit is discarded unpushed, since a
+second content fails. A push refused because main moved is reconciled by a merge, never a rebase: a
+rebase gives unpushed step commits new ids, while a run record names the commit its step began at,
+so the records made on top of them would fail for good (the eleventh review's S-1).
+`tools/install-hooks.sh` sets pull.rebase false, and the push check refuses a Level 3 run record, a
+commitment or a lock whose named commit is not in its own commit's history. The commits are made under git's identity, which a step checks before it works: user.name
 and user.email, or GIT_AUTHOR_* and GIT_COMMITTER_* in the environment, which, once PR-008 is
 registered, must be the registering commit's author (the tenth review's m-7). `--battery` and
 `--verdicts` need the checkout at origin's main, so merges to main wait while they run (the tenth
@@ -232,14 +256,16 @@ imitation (`organisms.TRAIN`).
    verdicts are committed with it, once, and claim nothing. A checkout behind main, GitHub's list
    behind it or with an update missing after the battery's, GitHub out of reach, or no relay
    answering is not a difference: the verdicts then write nothing and say to pull main, wait and run
-   them again. A relay that is gone leaves the other to answer; if both were gone, the recorded
-   beacon could still be checked by hand against the chain's public key.
+   them again. A relay that is gone leaves the other to answer. If the public record cannot be
+   checked within 30 days of the last score's commit (both relays gone, say), the suite has not
+   reached its verdicts and counts as Level 3 not met (below); no check by hand stands in for the
+   step (the eleventh review's m-7).
 4. **Rerun.** The orchestrator, in a clean clone at the lock commit or later, on the machine the
    reader used (reproduction has been shown on one machine only, `dev/l3-freeze-check/`), reruns
    the frozen reading procedure on every organism (`--rerun`), without the locked readings, which
-   stay in the reader's `reader_secret/` until the reveal. `--rerun` commits each rerun once together
-   with its run record, after the lock and before the reveal, and refuses once the reveal is
-   committed here or on main; its output is written only after the step's checks, so a rerun whose
+   stay in the reader's `reader_secret/` until the reveal. `--rerun` commits each rerun together with
+   its run record, after the lock and before the reveal, made once as above, and refuses once the
+   reveal is committed here or on main; its output is written only after the step's checks, so a rerun whose
    commit failed is committed as it is when the step runs again.
 
 ## Reveal and scoring
@@ -335,7 +361,11 @@ choice made after seeing its reruns (the tenth review's S-2).
   check passing). So can a file swapped in between the guard's read and the loader's and swapped
   back (its p7), and a run record can be written by hand. They do not stop an adversary inside the
   orchestrator's or the planter's own process, or an accident in the environment, such as an
-  editable install. For the reading, the public commitments, the committed record and the second
+  editable install. Environment variables that run no code can still change what a step computes:
+  numpy's BLAS thread count did (the eleventh review's B-2) and is now pinned in every run; torch's
+  count changes nothing a step writes (its p5) and is pinned too. Nothing compares a run record's
+  package versions with `requirements.lock`, so a step made again in another environment could
+  write another file, which then fails as a second content. For the reading, the public commitments, the committed record and the second
   checker's rerun from a fresh clone in a new environment answer that. Nothing reruns the planting:
   its honesty rests on the planter's run records, the commitment, the recomputed keys and the
   separation of sessions.

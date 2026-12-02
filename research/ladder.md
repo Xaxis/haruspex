@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 13 (2026-12-02), v1 from the commit that registers PR-008. Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 14 (2026-12-02), v1 from the commit that registers PR-008. Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 13; v1 from the commit that registers PR-008, not before)
+## Level 3: Prediction and causation (draft 14; v1 from the commit that registers PR-008, not before)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -198,7 +198,11 @@ registering commit is made and checked by a tool. Draft 13 answers a tenth revie
 output committed twice, and one touch of the freeze on main. The steps' outputs are now the same
 file when a step is made again, and may be committed more than once with one content; main holds
 the frozen files as V1 does until L3.6, and a hook refuses what would break that; and a suite that
-does not reach its verdicts counts as Level 3 not met. No Level 3 experiment has run. D-010 and D-011 explain the choices.
+does not reach its verdicts counts as Level 3 not met. Draft 14 answers an eleventh review
+(`dev/l3-review-11/`), which found that the guard checked the freeze against the commit being
+pushed, and that a rerun made at another thread count was another file: the guard now runs V1's own
+freeze on what is pushed, main only moves forward, and every run pins its threads. No Level 3
+experiment has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from

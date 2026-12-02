@@ -416,6 +416,13 @@ def test_a_step_with_no_git_identity_is_refused_before_it_works(repo, monkeypatc
     freeze.identity(root)
 
 
+def hooks(root):
+    """The repository's pre-push hook, as tools/install-hooks.sh installs it, which the registering
+    tool requires."""
+    shutil.copy(ROOT / "tools" / "pre-push", root / "tools" / "pre-push")
+    shutil.copy(ROOT / "tools" / "pre-push", root / ".git" / "hooks" / "pre-push")
+
+
 def _register_tool():
     spec = importlib.util.spec_from_file_location("register_tool", ROOT / "tools" / "register.py")
     m = importlib.util.module_from_spec(spec)
@@ -435,6 +442,7 @@ def test_the_registering_commit_is_made_and_checked_by_the_tool(repo, monkeypatc
     sh(root, "reset", "-q", "--hard", v1)
     (root / "tools").mkdir()
     (root / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")  # the repository's public-record check, passing
+    hooks(root)
     assert [ln for ln in (root / freeze.ME).read_text().split("\n") if ln.startswith("V1 = ")] == ["V1 = None"]  # the line has nothing after it to keep by mistake
     assert tool.register(root, "0" * 40)[0].startswith("HEAD is not V1")
     (root / freeze.PREREG).write_text(PR.format("draft") + "\nStatus: registered.\n")  # PR-008's text, edited for the commit
@@ -460,6 +468,7 @@ def test_a_registration_that_fails_leaves_the_checkout_as_it_was(repo, monkeypat
     tool = _register_tool()
     sh(root, "reset", "-q", "--hard", v1)
     (root / "tools").mkdir()
+    hooks(root)
     check = root / "tools" / "check.py"
     text = PR.format("draft") + "\nedited before the registration\n"
     (root / freeze.PREREG).write_text(text)
@@ -488,3 +497,53 @@ def test_a_registration_that_fails_leaves_the_checkout_as_it_was(repo, monkeypat
     head, before = sh(shallow, "rev-parse", "HEAD"), (shallow / freeze.ME).read_bytes()
     assert "shallow" in tool.register(shallow, head)[0]
     assert sh(shallow, "rev-parse", "HEAD") == head and (shallow / freeze.ME).read_bytes() == before
+
+
+def test_the_registration_needs_v1s_author_and_the_hooks_and_survives_a_held_index(repo, monkeypatch):
+    """The eleventh review's S-3: the tool registered under git's default identity, which then binds
+    every step. m-2: another git holding the index left both files changed and the tool dead. And
+    the registering push is the first the guard judges, so the clone must have the hooks."""
+    root, v1 = repo["root"], repo["v1"]
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
+    tool = _register_tool()
+    sh(root, "reset", "-q", "--hard", v1)
+    (root / "tools").mkdir()
+    (root / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")
+    me, text = (root / freeze.ME).read_bytes(), (root / freeze.PREREG).read_text()
+
+    def as_it_was():
+        return sh(root, "rev-parse", "HEAD") == v1 and (root / freeze.ME).read_bytes() == me and (root / freeze.PREREG).read_text() == text
+
+    assert "lacks the repository's pre-push hook" in tool.register(root, v1)[0] and as_it_was()
+    hooks(root)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "someone else")
+    assert "not V1's author" in tool.register(root, v1)[0] and as_it_was()
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "t")
+    lock = root / ".git" / "index.lock"
+    lock.write_text("")  # another git holds the index
+    out = tool.register(root, v1)
+    assert out[0].startswith("the commit was refused") and any("failed" in x and "the files are as they were" in x for x in out) and as_it_was()
+    lock.unlink()
+    assert tool.register(root, v1) == [] and freeze.registering_commit(root, v1) == sh(root, "rev-parse", "HEAD")
+
+
+def test_steps_sharing_a_clone_fetch_one_at_a_time(repo, tmp_path):
+    """The eleventh review's m-3: of twelve fetches started together in one clone after main moved,
+    five to eleven failed to lock origin's main, and every step fetches first. `freeze.fetch` takes
+    the steps' lock; plain fetches started together are the control."""
+    root = repo["root"]
+    origin, clone = tmp_path / "origin.git", tmp_path / "clone"
+    sh(tmp_path, "clone", "-q", "--bare", str(root), str(origin))
+    sh(tmp_path, "clone", "-q", str(origin), str(clone))
+    code = f"import sys; sys.path.insert(0, {str(ROOT)!r}); from pathlib import Path; from harness import freeze; freeze.fetch(Path({str(clone)!r}))"
+
+    def together(cmd):
+        sh(root, "commit", "-q", "--allow-empty", "-m", "main moves")
+        sh(root, "push", "-q", str(origin), "HEAD:refs/heads/" + sh(origin, "symbolic-ref", "--short", "HEAD"))
+        ps = [subprocess.Popen(cmd, cwd=clone, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for _ in range(12)]
+        return sum(p.wait() != 0 for p in ps)
+
+    assert together(["git", "fetch", "-q", "origin"]) > 0  # the collision this answers
+    assert together([sys.executable, "-c", code]) == 0

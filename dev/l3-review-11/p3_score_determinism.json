@@ -1,0 +1,36 @@
+{
+ "organism": "E-019 HC1-s1000, delivered with factors from default_rng(7)",
+ "runs": {
+  "omp4": {
+   "env": {
+    "OMP_NUM_THREADS": "4"
+   },
+   "sha256": "17659642868f61fe7e391df494330ade18b99bd6d5b2fa94aa8ecaa824a04d1d",
+   "blind_basis_sha256": "fcac074e7918f422c4d4198dacc2f9b068180fd40a2545bbf9a37ed6097e7343",
+   "cpu_s": 70.2
+  },
+  "omp4_again": {
+   "env": {
+    "OMP_NUM_THREADS": "4"
+   },
+   "sha256": "17659642868f61fe7e391df494330ade18b99bd6d5b2fa94aa8ecaa824a04d1d",
+   "blind_basis_sha256": "fcac074e7918f422c4d4198dacc2f9b068180fd40a2545bbf9a37ed6097e7343",
+   "cpu_s": 86.5
+  },
+  "omp1_blas1": {
+   "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "sha256": "17659642868f61fe7e391df494330ade18b99bd6d5b2fa94aa8ecaa824a04d1d",
+   "blind_basis_sha256": "3b161faee88fd7d4d1163b507c1356927c9f9be4ae12bd5a93051556a0d6e83d",
+   "cpu_s": 89.4
+  }
+ },
+ "score_same_file_across_thread_settings": true,
+ "score_same_file_twice_at_omp4": true,
+ "blind_basis_same_bits_across_thread_settings": false,
+ "parts_that_differ": [],
+ "part_b_s": 0.9708333333333334,
+ "wall_seconds": 160.2
+}

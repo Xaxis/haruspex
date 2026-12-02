@@ -1,29 +1,40 @@
 #!/usr/bin/env python3
-"""Checks the public record before it is committed. Standard library only.
+"""Checks the public record before it is committed, and main before it is pushed. Standard library
+only, and the repository's own code from git.
 
     python3 tools/check.py            exit 1 on any problem (the pre-commit and pre-merge-commit hooks)
-    python3 tools/check.py --push     the frozen files only, on the update git is pushing (pre-push)
+    python3 tools/check.py --push     main's update git is pushing, on stdin (tools/pre-push runs this
+                                      file as the pushed tip and as the remote's main hold it)
 
 - no em dashes in tracked text;
 - no local paths or personal e-mail addresses in tracked text (this repository is public);
 - every [@key] citation in research/ and paper/ resolves in research/bibliography.toml, and every
   bibliography entry has an arXiv id or a DOI;
 - the hypothesis registry and approaches map are consistent (tools/registry.py --check);
-- while PR-008 is registered (until L3.6 is done and a commit sets its status to "concluded"), main
-  holds every file a Level 3 step loads as V1 holds it, and no commit after V1 holds them otherwise
-  (the tenth review's B-2): a commit or merge on main whose index differs is refused, and so is a
-  push to main that brings one in. A branch begun before V1 may be merged if the merge holds the
-  frozen files as V1 does and none of its commits sets V1 otherwise (`harness/freeze.py`,
-  `registration`). Work on another branch may change them, and waits to be merged.
+- main only moves forward: no push deletes it or updates it otherwise than by a fast-forward, and a
+  Level 3 run record a pushed commit adds names a commit in that commit's history, which a rebase
+  breaks (the eleventh review's B-1 and S-1);
+- while PR-008 is registered (until L3.6 is done and a commit sets its status to "concluded" with
+  the verdicts committed, or with `outcome = "not met"` for a suite that stopped; the eleventh
+  review's m-6), main's tip holds every file a Level 3 step
+  loads as V1 does, and its registration holds as the freeze checks it: V1's own
+  `harness/freeze.py`, loaded from git, runs `registration` on the pushed tip, so the guard and the
+  freeze agree by construction (the tenth review's B-2, the eleventh's B-1). A commit or merge
+  made on main is checked before it is made; a cherry-pick, a revert, a rebase or a fast-forward
+  runs no commit hook, and only the push check sees it. A push that brings any commit setting V1
+  is checked the same way, so a registration reverted before it reaches main is refused too.
 """
 
 from __future__ import annotations
 
 import ast
+import inspect
+import json
 import re
 import subprocess
 import sys
 import tomllib
+import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,8 +44,13 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(gmail|proton|protonmail|yahoo|outlook|ho
 EM_DASH = chr(0x2014)
 CITE = re.compile(r"\[@([A-Za-z0-9_:-]+)")
 FREEZE, LISTS, PREREG = "harness/freeze.py", "harness/level3_score.py", "research/prereg/PR-008-level3.md"
+VERDICTS = "experiments/E-029-s3-read/raw/verdicts.json"
+SETS = re.compile(r'^V1 = "', re.M)  # a version of the freeze that sets V1, as the freeze reads one
 REGISTERED = re.compile(r'^V1 = "([0-9a-f]{40})"$', re.M)
+RECORDS = re.compile(r"^experiments/E-029-s3-read/runs/[^/]+/result\.json$")
+SIGNED = {"blind/s3/commitment.json": "planter_code", "experiments/E-029-s3-read/lock.json": "reader_code"}
 ZERO = "0" * 40
+GUARDED = "PR-008: main holds every frozen file as V1 does until L3.6"
 
 
 def git(root: Path, *args: str) -> str:
@@ -42,14 +58,39 @@ def git(root: Path, *args: str) -> str:
 
 
 def show(root: Path, rev: str, path: str) -> str | None:
+    """path in commit rev, or in the index when rev is empty; None if it has no such file."""
     r = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=root, capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
 
 
-def registered(root: Path, rev: str) -> str | None:
-    """V1, if rev's harness/freeze.py has its V1 line set."""
-    m = REGISTERED.search(show(root, rev, FREEZE) or "")
-    return m.group(1) if m else None
+def ok(root: Path, *args: str) -> bool:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True).returncode == 0
+
+
+def front(text: str | None) -> dict:
+    """PR-008's front matter."""
+    return tomllib.loads(text.split("+++")[1]) if text and text.startswith("+++") else {}
+
+
+def status(text: str | None) -> str | None:
+    return front(text).get("status")
+
+
+def ends(prereg: str | None, verdicts: bool) -> bool:
+    """PR-008 concluded, with the verdicts committed or its outcome stated as not met (a suite that
+    stops, PR-008), which ends the guard; a status set to concluded alone does not (the eleventh
+    review's m-6)."""
+    fm = front(prereg)
+    return fm.get("status") == "concluded" and (verdicts or fm.get("outcome") == "not met")
+
+
+def sets_v1(root: Path, rev: str) -> bool:
+    return bool(SETS.search(show(root, rev, FREEZE) or ""))
+
+
+def lifted(root: Path, rev: str) -> bool:
+    """`ends`, in commit rev, or in the index when rev is empty."""
+    return ends(show(root, rev, PREREG), show(root, rev, VERDICTS) is not None)
 
 
 def frozen_files(root: Path, v1: str) -> list[str]:
@@ -67,60 +108,103 @@ def frozen_files(root: Path, v1: str) -> list[str]:
     return sorted({FREEZE, *names.get("PLANTER_FILES", []), *names.get("READER_FILES", [])})
 
 
-def tree_blobs(root: Path, rev: str, files: list[str]) -> dict[str, str]:
-    return {ln.split("\t", 1)[1]: ln.split()[2] for ln in git(root, "ls-tree", rev, "--", *files).splitlines()}
-
-
-def index_blobs(root: Path, files: list[str]) -> dict[str, str]:
-    return {ln.split("\t", 1)[1]: ln.split()[1] for ln in git(root, "ls-files", "-s", "--", *files).splitlines()}
-
-
-def wanted(root: Path, rev: str) -> dict[str, str] | None:
-    """The frozen files' blobs main must hold once rev is registered: V1's, the freeze's with its V1
-    line set as rev holds it; None if rev is not registered."""
-    v1 = registered(root, rev)
-    text = show(root, rev, PREREG) or ""
-    status = tomllib.loads(text.split("+++")[1]).get("status") if text.startswith("+++") else None
-    if v1 is None or status != "registered":
+def freeze_at(root: Path, v1: str) -> types.ModuleType | None:
+    """V1's own harness/freeze.py, loaded from git: the guard runs the freeze's checks, not a copy of
+    them. None if V1 has none that can check a commit other than HEAD."""
+    src = show(root, v1, FREEZE)
+    if src is None:
         return None
-    files = frozen_files(root, v1)
-    return {**tree_blobs(root, v1, files), **tree_blobs(root, rev, [FREEZE])}
+    m = types.ModuleType("freeze_at_v1")
+    m.__file__ = str(root / FREEZE)
+    exec(compile(src, f"{FREEZE} at {v1[:12]}", "exec"), m.__dict__)
+    return m if "rev" in inspect.signature(m.registration).parameters else None
 
 
-def differ(want: dict[str, str], have: dict[str, str], where: str) -> list[str]:
-    return [f"{where}: {f} is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)" for f in sorted(want) if have.get(f) != want[f]]
+def registered_problems(root: Path, tip: str, where: str) -> list[str]:
+    """What is wrong with tip as main's tip while PR-008 is registered: its V1 line, PR-008's status,
+    the registration as V1's freeze checks it in tip's history, and the frozen files at tip."""
+    m = REGISTERED.search(show(root, tip, FREEZE) or "")
+    if m is None:
+        return [f"{where}: {FREEZE} does not set V1 as the registration does: a revert of the registration, or a V1 line written otherwise, ends Level 3 for good"]
+    v1, st = m.group(1), status(show(root, tip, PREREG))
+    if st != "registered":
+        return [f"{where}: PR-008's status is {st!r}; once registered it changes only to concluded, after L3.6, with the verdicts committed ({VERDICTS}) or outcome = \"not met\""]
+    freeze = freeze_at(root, v1)
+    if freeze is None:
+        return [f"{where}: V1 ({v1[:12]}) has no {FREEZE} that can check a pushed commit"]
+    out = [f"{where}: {p}" for p in freeze.registration(root, v1, tip)]
+    out += [f"{where}: {f} is not as V1 holds it ({GUARDED})" for f in frozen_files(root, v1) if freeze.frozen(root, v1, f) != freeze.blob(root, tip, f)]
+    return out
 
 
 def frozen_problems(root: Path = ROOT) -> list[str]:
-    """The commit or merge being made on main, against the frozen files (pre-commit,
-    pre-merge-commit)."""
+    """The commit or merge being made on main, against the frozen files and PR-008's status
+    (pre-commit, pre-merge-commit). The registering commit itself is checked at its push."""
     on_main = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip() == "refs/heads/main"
-    want = wanted(root, "HEAD") if on_main else None
-    return [] if want is None else differ(want, index_blobs(root, sorted(want)), "this commit")
+    if not on_main or not sets_v1(root, "HEAD") or lifted(root, "HEAD"):
+        return []
+    m = REGISTERED.search(show(root, "HEAD", FREEZE) or "")
+    if m is None:
+        return [f"main's {FREEZE} does not set V1 as the registration does"]
+    if lifted(root, ""):
+        return []
+    v1, freeze = m.group(1), freeze_at(root, m.group(1))
+    if freeze is None:
+        return [f"V1 ({v1[:12]}) has no {FREEZE} that can check a commit"]
+    out = [] if status(show(root, "", PREREG)) == "registered" else [f"this commit: PR-008's status changes from registered other than to concluded, with the verdicts committed ({VERDICTS}) or outcome = \"not met\""]
+    for f in frozen_files(root, v1):
+        r = subprocess.run(["git", "show", f":{f}"], cwd=root, capture_output=True)
+        if freeze.frozen(root, v1, f) != (r.stdout if r.returncode == 0 else None):
+            out.append(f"this commit: {f} is not as V1 holds it ({GUARDED})")
+    return out
+
+
+def record_problems(root: Path, new: list[str]) -> list[str]:
+    """Each Level 3 run record a new commit adds names the commit its step began at, which must be
+    in that commit's history: a rebase of unpushed step commits strands it, and the record then
+    fails for good (the eleventh review's S-1)."""
+    out = []
+    for c in new:
+        if len(git(root, "rev-list", "--parents", "-n1", c).split()) != 2:
+            continue  # a merge, or a root commit: the commits a merge brings are checked themselves
+        for path in git(root, "diff-tree", "--no-commit-id", "-r", "--name-only", "--diff-filter=AM", c).splitlines():
+            field = "code" if RECORDS.match(path) else SIGNED.get(path)
+            if field is None:
+                continue
+            try:
+                named = json.loads(show(root, c, path) or "")[field]["commit"]
+            except (ValueError, KeyError, TypeError):
+                named = None
+            if not isinstance(named, str) or not ok(root, "merge-base", "--is-ancestor", named, c):
+                out.append(f"commit {c[:12]}: {path} names commit {str(named)[:12]}, which is not in its history: a rebase? Reconcile with main by merging, never by rebasing (PR-008), so that every record's commit stays in main's")
+    return out
 
 
 def push_problems(root: Path, updates: list[str]) -> list[str]:
     """Each update of main git is pushing (pre-push's lines: local ref, local sha, remote ref,
-    remote sha): every new commit from the registering commit on holds the frozen files as V1 does,
-    and no new commit holds harness/freeze.py with V1 set otherwise."""
+    remote sha): main is not deleted and only moves forward, the run records the new commits add
+    name commits in their history, and while PR-008 is registered, or any new commit sets V1, the
+    new tip holds the registration and the frozen files (`registered_problems`)."""
     out: list[str] = []
     for line in updates:
         parts = line.split()
-        if len(parts) != 4 or parts[2] != "refs/heads/main" or parts[1] == ZERO:
+        if len(parts) != 4 or parts[2] != "refs/heads/main":
             continue
         local, remote = parts[1], parts[3]
-        want = wanted(root, local)
-        if want is None:
+        if local == ZERO:
+            out.append("main is never deleted (PR-008)")
             continue
-        v1 = registered(root, local)
-        reg = next(iter(git(root, "rev-list", "--reverse", "--ancestry-path", f"{v1}..{local}").split()), None)
+        if remote != ZERO and not ok(root, "cat-file", "-e", f"{remote}^{{commit}}"):
+            out.append("the remote's main has commits this repository lacks: fetch, merge them (never rebase) and push again")
+            continue
+        if remote != ZERO and not ok(root, "merge-base", "--is-ancestor", remote, local):
+            out.append("main only moves forward: this push would rewrite it (a force push, or a rebase of what main holds)")
+            continue
         new = git(root, "rev-list", local, *([f"^{remote}"] if remote != ZERO else [])).split()
-        after = set(git(root, "rev-list", "--ancestry-path", f"{v1}..{local}").split()) if reg else set()
-        for c in new:
-            if c in after:
-                out += differ(want, tree_blobs(root, c, sorted(want)), f"commit {c[:12]}")
-            elif registered(root, c) not in (None, v1) or (registered(root, c) == v1 and tree_blobs(root, c, [FREEZE]) != {FREEZE: want[FREEZE]}):
-                out.append(f"commit {c[:12]}: {FREEZE} sets V1 otherwise than the registering commit")
+        guarded = (remote != ZERO and sets_v1(root, remote) and not lifted(root, remote)) or any(sets_v1(root, c) for c in new)
+        if guarded and not lifted(root, local):
+            out += registered_problems(root, local, f"main's new tip {local[:12]}")
+        out += record_problems(root, new)
     return out
 
 

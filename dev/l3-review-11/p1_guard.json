@@ -1,0 +1,411 @@
+{
+ "setup": {
+  "registered_with_tools_register_py": true,
+  "hooks": [
+   "pre-commit",
+   "pre-merge-commit",
+   "pre-push"
+  ],
+  "registration_problems": []
+ },
+ "unrelated": {
+  "commit": {
+   "command": "git commit -q -am an unrelated change",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": true
+  },
+  "seconds": 1.0
+ },
+ "frozen_file_on_main": {
+  "commit": {
+   "command": "git commit -q -am a slip on main",
+   "went_through": false,
+   "why_not": [
+    "this commit: haruspex/organisms.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)"
+   ]
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [
+    "haruspex/organisms.py"
+   ],
+   "steps_would_run": false
+  },
+  "seconds": 0.9
+ },
+ "cherry_pick_touching_the_freeze": {
+  "branch_commit": {
+   "command": "git commit -q -am work on a branch touches the freeze",
+   "went_through": true,
+   "why_not": []
+  },
+  "cherry_pick_on_main": {
+   "command": "git cherry-pick side",
+   "went_through": true,
+   "why_not": []
+  },
+  "pre_commit_ran": false,
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ],
+   "head_sets_v1": true,
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_would_run": false
+  },
+  "seconds": 1.1
+ },
+ "revert_of_the_registration": {
+  "revert_registration": {
+   "command": "git revert --no-edit 4729063f3707",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze_after_revert": {
+   "registration_problems": [],
+   "head_sets_v1": false,
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_would_run": false
+  },
+  "revert_the_revert": {
+   "command": "git revert --no-edit HEAD",
+   "went_through": true,
+   "why_not": []
+  },
+  "push_again": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze_after_reregistering": {
+   "registration_problems": [
+    "2 commits in the history set V1; only the registering commit may"
+   ],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": false
+  },
+  "seconds": 0.6
+ },
+ "a_second_registering_commit_merged": {
+  "register_again_in_another_clone": {
+   "went_through": true,
+   "same_tree_as_registering_commit": true,
+   "another_commit": true
+  },
+  "merge": {
+   "command": "git merge --no-edit again",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [
+    "2 commits in the history set V1; only the registering commit may"
+   ],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": false
+  },
+  "seconds": 3.8
+ },
+ "registering_commit_amended": {
+  "register": true,
+  "amend_with_status": {
+   "command": "git commit -q --amend --no-edit -a",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [
+    "the registering commit changes more than harness/freeze.py and research/prereg/PR-008-level3.md: ['STATUS.md']"
+   ],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": false
+  },
+  "seconds": 2.5
+ },
+ "registering_commit_by_hand_with_a_slip": {
+  "commit": {
+   "command": "git commit -q -am register PR-",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ],
+   "head_sets_v1": false,
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_would_run": false
+  },
+  "seconds": 1.0
+ },
+ "concluded_before_the_verdicts": {
+  "conclude": {
+   "command": "git commit -q -am PR-008 concluded, before any verdicts",
+   "went_through": true,
+   "why_not": []
+  },
+  "touch_freeze": {
+   "command": "git commit -q -am then the freeze changes",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ],
+   "head_sets_v1": true,
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_would_run": false
+  },
+  "seconds": 1.7
+ },
+ "change_and_revert_on_a_branch_begun_after_v1": {
+  "branch": [
+   {
+    "command": "git commit -q -am a change on a branch begun after V1",
+    "went_through": true,
+    "why_not": []
+   },
+   {
+    "command": "git revert --no-edit HEAD",
+    "went_through": true,
+    "why_not": []
+   }
+  ],
+  "fast_forward": {
+   "command": "git merge --ff-only later",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": false,
+   "why_not": [
+    "commit caaee15fcd29: haruspex/organisms.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+    "error: failed to push some refs to '<tmp>/origin.git'"
+   ]
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": true
+  },
+  "seconds": 1.1
+ },
+ "branch_begun_before_v1_touching_the_freeze": {
+  "branch_commit": {
+   "command": "git commit -q -am early work on the freeze",
+   "went_through": true,
+   "why_not": []
+  },
+  "automatic_merge": {
+   "merge_refused": true,
+   "merge": {
+    "command": "git merge --no-edit early",
+    "went_through": false,
+    "why_not": [
+     "this commit: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)"
+    ]
+   }
+  },
+  "merge_keeping_mains_freeze": {
+   "command": "git commit -q --no-edit",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": true
+  },
+  "seconds": 2.6
+ },
+ "push_from_a_worktree_with_an_older_check": {
+  "old_branch_commit": {
+   "command": "git commit -q -am a branch who",
+   "went_through": true,
+   "why_not": []
+  },
+  "cherry_pick_on_main": {
+   "command": "git cherry-pick side",
+   "went_through": true,
+   "why_not": []
+  },
+  "push_from_mains_own_checkout": {
+   "command": "git push -q origin main",
+   "went_through": false,
+   "why_not": [
+    "commit 41badafd6c04: haruspex/organisms.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+    "error: failed to push some refs to '<tmp>/origin.git'"
+   ]
+  },
+  "push_of_main_from_the_other_worktree": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [
+    "haruspex/organisms.py"
+   ],
+   "steps_would_run": false
+  },
+  "seconds": 3.3
+ },
+ "fast_forward_of_a_branch_begun_after_v1_touching_the_freeze": {
+  "branch_commit": {
+   "command": "git commit -q -am a typo in th",
+   "went_through": true,
+   "why_not": []
+  },
+  "merge": {
+   "command": "git merge --no-edit docs",
+   "went_through": true,
+   "why_not": []
+  },
+  "merge_was_a_fast_forward": true,
+  "push_problems_called_directly": [],
+  "wanted_freeze_blob_is_the_pushed_commits": true,
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ],
+   "head_sets_v1": true,
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_would_run": false
+  },
+  "seconds": 1.2
+ },
+ "branch_begun_at_v1_merged": {
+  "branch_commit": {
+   "command": "git commit -q -am unrelated work begun at V1",
+   "went_through": true,
+   "why_not": []
+  },
+  "merge": {
+   "command": "git merge --no-ff --no-edit atv1",
+   "went_through": true,
+   "why_not": []
+  },
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": false,
+   "why_not": [
+    "commit 6151c494c398: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+    "error: failed to push some refs to '<tmp>/origin.git'"
+   ]
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": true
+  },
+  "seconds": 1.9
+ },
+ "force_push_and_deletion_of_main": {
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "force_push_back_to_the_registering_commit": {
+   "command": "git push -q -f origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "delete_main": {
+   "command": "git push -q origin :main",
+   "went_through": true,
+   "why_not": []
+  },
+  "note": "GitHub's record would show a force_push and a branch_deletion: main_only_moved_forward fails, and Level 3 fails on this suite",
+  "seconds": 1.2
+ },
+ "a_step_commit": {
+  "step_commit_through_the_hook": true,
+  "commit_seconds_with_the_hook": 0.8,
+  "push": {
+   "command": "git push -q origin main",
+   "went_through": true,
+   "why_not": []
+  },
+  "freeze": {
+   "registration_problems": [],
+   "head_sets_v1": true,
+   "frozen_files_changed": [],
+   "steps_would_run": true
+  },
+  "seconds": 1.1
+ },
+ "wall_seconds": 37.1
+}

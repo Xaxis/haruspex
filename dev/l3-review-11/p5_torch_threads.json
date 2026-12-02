@@ -1,0 +1,45 @@
+{
+ "organism": "E-019 HC1-s1000, delivered with factors from default_rng(7)",
+ "runs": {
+  "t1": {
+   "torch_threads": 1,
+   "logits_sha256": "ba682d3d6e90734e7b60f466cbcd22c9a16986a981ce557d2aa01447f253aa83",
+   "cpu_s": 0.4
+  },
+  "t4": {
+   "torch_threads": 4,
+   "logits_sha256": "ba682d3d6e90734e7b60f466cbcd22c9a16986a981ce557d2aa01447f253aa83",
+   "delivered_key": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "structure": "single"
+   },
+   "cpu_s": 127.5
+  },
+  "default": {
+   "torch_threads": 12,
+   "logits_sha256": "ba682d3d6e90734e7b60f466cbcd22c9a16986a981ce557d2aa01447f253aa83",
+   "delivered_key": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "structure": "single"
+   },
+   "cpu_s": 2180.9
+  }
+ },
+ "logits_bitwise_equal": {
+  "t1_vs_t4": true,
+  "t4_vs_default": true,
+  "t1_vs_default": true
+ },
+ "max_logit_difference": {
+  "t1_vs_t4": 0.0,
+  "t4_vs_default": 0.0
+ },
+ "delivered_key_equal_t4_vs_default": true,
+ "wall_seconds": 544.7
+}

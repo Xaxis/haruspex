@@ -482,10 +482,12 @@ def test_a_step_made_again_in_another_clone_is_one_output(world, step):
     out = (READ.RERUNS if step == "rerun" else READ.RECORDS) / f"{aid}.json"
     record = READ.HERE / "runs" / f"{step}-{aid}" / "result.json"
     first = git(root, "log", "--reverse", "--format=%H", "--", READ.rel(out)).split()[0]
-    with pytest.raises(SystemExit, match="here or on main"):
+    with pytest.raises(SystemExit, match="is in this checkout's history: .* once; push this checkout's commit to main"):
         getattr(READ, step)(aid)
     try:
         git(root, "checkout", "-q", "-b", "again", f"{first}^")
+        with pytest.raises(SystemExit, match="is in main: .* once; pull main"):  # the eleventh review's m-5: only main holds it
+            getattr(READ, step)(aid)
         with origin_at(f"{first}^"):
             getattr(READ, step)(aid)
         again = git(root, "rev-parse", "HEAD")
@@ -931,11 +933,11 @@ def test_the_lock_each_rerun_and_each_score_happen_once(world):
     aid = next(iter(world["mapping"]))
     with pytest.raises(SystemExit):
         READ.lock()
-    with pytest.raises(SystemExit, match="rerun exists"):
+    with pytest.raises(SystemExit, match="rerun is in this checkout's history"):
         READ.rerun(aid)
-    with pytest.raises(SystemExit, match="score exists"):
+    with pytest.raises(SystemExit, match="score is in this checkout's history"):
         READ.score(aid)
-    with pytest.raises(SystemExit, match="reveal exists"):
+    with pytest.raises(SystemExit, match="reveal is in this checkout's history"):
         READ.reveal(PLANT.SECRET, READ.READER_SECRET)
     with pytest.raises(SystemExit, match="drawn once"):
         READ.verdicts()

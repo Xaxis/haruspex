@@ -8,15 +8,20 @@ sets V1 is refused, so Level 3 could not run in the repository (the ninth review
 The commit is V1's child. It turns harness/freeze.py's line `V1 = None` into exactly
 `V1 = "<V1>"`, sets PR-008's status to registered, with any edit of PR-008's text made in the
 checkout beforehand, and changes nothing else. It is made under git's identity (user.name and
-user.email, or GIT_AUTHOR_* and GIT_COMMITTER_* in the environment). Then the freeze's check runs on
-the result. If anything is wrong, before the commit (a cut history, the public-record check, a
-hook's refusal) or after it (the freeze's check), nothing stays committed or staged and both files
-are put back as they were (the tenth review's m-1), which is safe because nothing was pushed.
+user.email, or GIT_AUTHOR_* and GIT_COMMITTER_* in the environment), which must be V1's author:
+every step then commits as the registering commit's author (the eleventh review's S-3). The clone
+must have the repository's hooks (tools/install-hooks.sh), since its push of this commit is the
+first that main's check judges. Then the freeze's check runs on the result. If anything is wrong,
+before the commit (a cut history, the public-record check, a hook's refusal) or after it (the
+freeze's check), nothing stays committed or staged and both files are put back as they were (the
+tenth review's m-1), which is safe because nothing was pushed; the files are written back first, so
+that a reset another git blocks leaves them as they were (the eleventh review's m-2).
 
 Registering makes the ladder's Level 3, as it stands at V1, v1: V1 holds it in its final text, and
 this commit changes nothing but the two files above (the tenth review's m-2).
 """
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -52,14 +57,22 @@ def register(root: Path, v1: str) -> list[str]:
     if text.split("+++")[1].count(DRAFT) != 1:
         return [f"PR-008's front matter has no {DRAFT} line to set"]
     freeze.identity(root)
+    author = re.sub(r" \d+ [+-]\d{4}$", "", freeze.git(root, "var", "GIT_AUTHOR_IDENT").stdout.strip())
+    if author != freeze.git(root, "log", "-n1", "--format=%an <%ae>", v1).stdout.strip():
+        return ["git's author identity is not V1's author: every step commits as the registering commit's author, so register as V1's (set user.name and user.email, or GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL)"]
+    hook = Path(root, freeze.git(root, "rev-parse", "--git-path", "hooks").stdout.strip()) / "pre-push"
+    if not hook.is_file() or hook.read_bytes() != (root / "tools" / "pre-push").read_bytes():
+        return ["this clone lacks the repository's pre-push hook: run sh tools/install-hooks.sh first"]
     me = (root / freeze.ME).read_bytes()
 
     def restore(out: list[str]) -> list[str]:
-        if freeze.git(root, "rev-parse", "HEAD").stdout.strip() != v1:
-            freeze.git(root, "reset", "-q", "--soft", v1)
-        freeze.git(root, "reset", "-q", "--", freeze.ME, freeze.PREREG)
         (root / freeze.ME).write_bytes(me)
         pr.write_text(text)
+        steps = [["reset", "-q", "--soft", v1]] if freeze.git(root, "rev-parse", "HEAD").stdout.strip() != v1 else []
+        for args in [*steps, ["reset", "-q", "--", freeze.ME, freeze.PREREG]]:
+            r = freeze.git(root, *args, check=False)
+            if r.returncode:
+                return out + [f"git {' '.join(args)} failed ({r.stderr.strip()}): the files are as they were; run it again once no other git holds the index"]
         return out
 
     try:

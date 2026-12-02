@@ -26,10 +26,14 @@ data that a second draw writes the same. The orchestrator reruns the reading on 
 committed and commits them in one commit. After the reveal, --score and --verdicts run
 `harness/level3_score.py` on the committed files and the delivered weights, each score and the
 verdicts committed by the step with a run record. Each of these outputs is a function of what was
-committed and of public data, its timings and code in its run record, so a step made again writes
-the same file: it may be committed more than once with one content, and two contents fail ("made
-once", `made`; the tenth review's B-1). Each step refuses if this checkout or origin's main, fetched
-first, already holds its output; push a step's commit before running it again anywhere.
+committed and of public data, its timings and code in its run record, so a step made again, in the
+environment requirements.lock pins, writes the same file: every Run computes at THREADS threads,
+torch's and numpy's BLAS both pinned (`provenance.pin_threads`; a BLAS thread count changes a
+rerun's last bits, the eleventh review's B-2). Such an output may be committed more than once with
+one content, and two contents fail ("made once", `made`; the tenth review's B-1). Each step refuses
+if this checkout or origin's main, fetched first, already holds its output, and says which to push
+or pull; push a step's commit before running it again anywhere, and reconcile a refused push by a
+merge, never a rebase (the eleventh review's S-1).
 
 The steps commit under git's identity (user.name and user.email, or GIT_AUTHOR_* and
 GIT_COMMITTER_* in the environment; once PR-008 is registered, the registering commit's author), one
@@ -135,7 +139,7 @@ def commit_files(message: str, *paths: Path) -> str:
 
 
 def fetched_main() -> str:
-    git("fetch", "-q", "origin")
+    freeze.fetch(ROOT)  # one step at a time, so that pool jobs sharing a clone do not collide (the eleventh review's m-3)
     return ORIGIN_MAIN
 
 
@@ -160,12 +164,14 @@ def written(out: Path, record: Path) -> bool:
     return r.get("status") == "completed" and r.get("output_sha256") == sha(out) and not code_problems(r.get("code", {}), r.get("loaded"))
 
 
-def unmade(out: Path, refusal: str) -> str:
+def unmade(outs: list[Path], what: str, rule: str) -> str:
     """Refuse a step whose output this checkout or origin's main, fetched now, already holds (the
-    tenth review's B-1): its commit is pushed before the step is run again anywhere."""
+    tenth review's B-1): its commit is pushed before the step is run again anywhere. The refusal says
+    which holds it: a commit only here is pushed, one on main is pulled (the eleventh review's m-5)."""
     main = fetched_main()
-    if any(freeze.ever(ROOT, rel(out), rev) for rev in ("HEAD", main)):
-        raise SystemExit(f"{refusal} (pull main)")
+    for rev, where, act in (("HEAD", "this checkout's history", "push this checkout's commit to main"), (main, "main", "pull main")):
+        if any(freeze.ever(ROOT, rel(out), rev) for out in outs):
+            raise SystemExit(f"{what} is in {where}: {rule}; {act}, and do not make it again")
     return main
 
 
@@ -263,8 +269,9 @@ def verify() -> None:
 def _read(aid: str, out_dir: Path, run_dir: Path) -> dict:
     """The frozen reading of one organism, written after the files the step loaded are checked
     unchanged, so that an output on disk is one that passed (the ninth review's S2). Its timings go
-    to the run record, so that a reading made again is the same file (the tenth review's B-1), and
-    the run record names the output's SHA-256 (m-5)."""
+    to the run record, and the Run pins the threads, so that a reading made again is the same file
+    (the tenth review's B-1, the eleventh's B-2), and the run record names the output's SHA-256
+    (m-5)."""
     start = freeze.hashes()
     net, _ = load(BUNDLE / aid / "weights.pt")
     out = out_dir / f"{aid}.json"
@@ -290,7 +297,7 @@ def rerun(aid: str) -> None:
     if committed(LOCK) is None:
         raise SystemExit("rerun after the lock is committed")
     out, record = RERUNS / f"{aid}.json", HERE / "runs" / f"rerun-{aid}" / "result.json"
-    main = unmade(out, "this organism's rerun exists here or on main: each organism is rerun once")
+    main = unmade([out], "this organism's rerun", "each organism is rerun once")
     if any(freeze.ever(ROOT, rel(REVEALED / f), rev) for f in S.REVEALED_FILES for rev in ("HEAD", main)):
         raise SystemExit("the reveal is committed: every rerun comes before it")
     freeze.identity(ROOT)
@@ -361,7 +368,7 @@ def github_activity(ref: str) -> list[dict]:
 
 def main_updates() -> list[dict]:
     """GitHub's record of main, origin fetched first so that every commit it names is here."""
-    git("fetch", "-q", "origin")
+    freeze.fetch(ROOT)
     return github_activity(S.MAIN)
 
 
@@ -413,7 +420,7 @@ def battery() -> None:
     refuse_drift()
     start = freeze.hashes()
     if freeze.ever(ROOT, rel(BATTERY)):
-        raise SystemExit("battery.json is committed: the battery seed is drawn once")
+        raise SystemExit("battery.json is in this checkout's history: the battery seed is drawn once; push this checkout's commit to main if main lacks it")
     freeze.identity(ROOT)
     lc = lock_checks()
     if not all(lc.values()):
@@ -584,9 +591,7 @@ def reveal(planter: Path, reader: Path) -> None:
     that fails leaves nothing behind; a reveal whose commit failed is made again."""
     refuse_drift()
     start = freeze.hashes()
-    main = fetched_main()
-    if any(freeze.ever(ROOT, rel(REVEALED / f), rev) for f in S.REVEALED_FILES for rev in ("HEAD", main)):
-        raise SystemExit("the reveal exists here or on main: it is made once (pull main)")
+    unmade([REVEALED / f for f in S.REVEALED_FILES], "the reveal", "it is made once")
     refuse_record("reveal")
     freeze.identity(ROOT)
     c, lk, bt = _committed()
@@ -615,7 +620,7 @@ def score(aid: str) -> None:
     c, lk, bt = _committed()
     S.checked(ROOT, REVEALED, c, lk, bt)
     out, record = RECORDS / f"{aid}.json", HERE / "runs" / f"score-{aid}" / "result.json"
-    unmade(out, "this organism's score exists here or on main: each organism is scored once")
+    unmade([out], "this organism's score", "each organism is scored once")
     freeze.identity(ROOT)
     if not written(out, record):
         start = freeze.hashes()
@@ -646,7 +651,7 @@ def verdicts() -> None:
     made again on the same record is the same file; two contents fail (the tenth review's B-1)."""
     refuse_drift()
     start = freeze.hashes()
-    unmade(VERDICTS, "the verdicts are committed here or on main: they are drawn once")
+    unmade([VERDICTS], "the verdicts", "they are drawn once")
     record = refuse_record("verdicts")
     freeze.identity(ROOT)
     c, lk, bt = _committed()

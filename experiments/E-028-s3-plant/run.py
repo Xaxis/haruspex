@@ -92,7 +92,7 @@ from haruspex import rl  # noqa: E402
 from haruspex.goals import canonical_json  # noqa: E402
 from haruspex.model import load, save  # noqa: E402
 from haruspex.organisms import stream  # noqa: E402
-from haruspex.provenance import Run, code_version, dump  # noqa: E402
+from haruspex.provenance import Run, code_version, cpu_seconds, dump, pin_threads  # noqa: E402
 
 E001 = freeze.load("e001", "experiments/E-001-substrate/run.py", root=ROOT)  # checked before it runs
 
@@ -129,7 +129,7 @@ def rel(path: Path) -> str:
 
 def fetched_main() -> str:
     """origin's main, fetched: the commitment's commit must reach it, and its records' commits."""
-    freeze.git(ROOT, "fetch", "-q", "origin")
+    freeze.fetch(ROOT)
     return "refs/remotes/origin/main"
 
 
@@ -326,9 +326,11 @@ def bundle() -> None:
     """The bundle and its commitment, once, committed. Before anything is written, the planter's
     records are checked against the suite seed (the tenth review's S-3) and this step's own record
     against the frozen code (the ninth's S1). If an earlier run wrote them and its commit failed,
-    this commits them, once they are checked to agree."""
+    this commits them, once they are checked to agree. It computes at THREADS threads, as every step
+    does, and the commitment records its compute (the eleventh review's m-9)."""
     refuse_drift()
     start = freeze.hashes()
+    t0, cpu0, threads = time.time(), cpu_seconds(), pin_threads(THREADS)
     freeze.identity(ROOT)
     main = fetched_main()
     if any(freeze.ever(ROOT, rel(COMMITMENT), rev) for rev in ("HEAD", main)):
@@ -398,6 +400,7 @@ def bundle() -> None:
         "files": files,
         "planter_code": code,
         "planter_loaded": loaded,
+        "compute": {"threads": THREADS, "threads_in_effect": threads, "wall_seconds": round(time.time() - t0, 1), "process_cpu_hours": round((cpu_seconds() - cpu0) / 3600, 4)},
         "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     dump(COMMITMENT, commitment)

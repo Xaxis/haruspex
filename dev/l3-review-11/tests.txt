@@ -1,0 +1,7 @@
+heavy: waiting: waits for the load: 41 threads want a CPU, gate 30
+heavy: waiting: waits for the load: 43 threads want a CPU, gate 30
+heavy: haruspex in slot.14 at load 56, 70760 MB free
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 1204.95s (0:20:04)
+exit 0
