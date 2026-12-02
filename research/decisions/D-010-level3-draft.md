@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 11: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 12: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -523,3 +523,61 @@ checks too, so a ninth review comes before the freeze. What bounds the series is
 now draws: the code's checks find mistakes and files planted beside the code, and an adversary
 inside the orchestrator's own process is answered by what it cannot write, the public commitments
 and the second checker's rerun from a fresh clone.
+
+## Draft 12 (2026-12-02): the ninth review
+
+The ninth review (`dev/l3-review-9/`) found draft 11 not ready: one blocking problem, five to fix
+before the freeze and ten minor ones. Each was rerun from its probe before anything changed; p1
+reproduced field for field.
+
+- **A link at a tracked path (B1).** The guard and the freeze check found a module by its resolved
+  path, so a tracked module replaced by a symbolic link to a changed copy outside the repository was
+  never checked, hashed or recorded. It ran in every step and the run records passed (p1: the
+  planter's `haruspex/organisms.py`, the reader's `haruspex/reader.py`, the criteria). An
+  interpreter whose prefix held the repository exempted every module, and the experiments a step
+  loads by path (E-001, E-010, E-013) ran before any check (p6). Nothing reruns the planting, so
+  for the planter these were not answered. A module is now the repository's by where it lies
+  (`freeze.where`), unless it lies in the interpreter's library folders; any symbolic link on its
+  path is refused, by the guard before it runs and by the freeze check; a step refuses to start in
+  a repository inside the interpreter's environment; the experiments loaded by path go through
+  `freeze.load`, which checks them, and what they load by path, before any of their code runs; and a
+  record must list every file its step loads (20 for the planter, 23 for the reader), which a test
+  checks against the steps' scripts.
+- **Records checked before anything is public (S1).** The commitment's and the lock's own records
+  were first checked at `--battery`, after the lock was public. `--bundle` and `--lock` now check
+  their own records before they write, refuse a checkout that is not on main, and a record's commit
+  must be in the checking checkout's history; `--verify` checks the commitment's record before the
+  reader reads.
+- **A failed commit is finished, not stranded (S2).** A step whose commit failed (a hook's refusal,
+  no identity, another git holding the index) left its output written and then refused to run
+  again; p5 had 7 of 8 parallel commits fail on the index lock. The steps now commit through
+  `freeze.commit`, one at a time under a lock in git's folder, waiting while the index is held. A
+  step writes its output only after its checks, and run again after a failed commit it commits what
+  it wrote. A step checks git's identity before it works. The bundle and the lock commit themselves
+  too (m8), and the verdicts.
+- **A battery drawn twice (S3).** Two honest draws differed by their time stamp and GitHub's later
+  updates, and two commits of `battery.json` ended the suite. `battery.json` is now a function of
+  public data (GitHub's record of main up to the update that carried the lock, the relays' named
+  fields, no time stamp), `--battery` runs only at origin's main, and the battery is "drawn once"
+  when every commit that adds it adds one content.
+- **A slip in the registering commit (S4).** One wrong character in that commit, once pushed,
+  could never be undone. The V1 line is now `V1 = None` alone, the comment above it, and
+  `tools/register.py` makes the commit, runs the freeze's check on it and undoes it, unpushed, if
+  anything is wrong.
+- **A cut history (S5).** A shallow clone read a cut history as whole, as grafts do. Both are
+  refused wherever history is read.
+- **Minor.** A gap in GitHub's list after the battery's updates is a view not yet current, and a
+  contradiction is committed with the verdicts, which are drawn once (m1). The relays are compared
+  on named fields, and one that is gone leaves the other (m2). The bundle's temporary folder lies
+  under the ignored secret folder, and `--verify` refuses any committed file under `blind/s3/` that
+  the protocol does not name (m3). PR-008 and E-029 say the steps commit under git's identity,
+  which the owner sets (m4). A refused import voids the step at its end, even if the step caught it
+  (m5). PR-008 says every step needs a full clone of its own (m6, m9), lists the suite seed among
+  the planter's own draws (m7), and its indentation is fixed (m10).
+
+The series has not converged: reviews five to nine each found a way through a check the draft
+before had added, and draft 12 adds mechanisms again. The freeze waits for a review that finds
+nothing blocking. The line PR-008 draws has moved once more: the checks now find a changed file
+however it is reached, except a change to the step's own script or the freeze module, which run
+before the guard; for the reading the second checker's rerun answers that, and for the planting
+nothing does, which PR-008 states.

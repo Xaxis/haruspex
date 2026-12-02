@@ -1,5 +1,6 @@
-"""E-028, Level 3's planter (PR-008): the pass rule, both trainers, and the bundle it writes, on
-development organisms standing in for S3's and in a temporary directory."""
+"""E-028, Level 3's planter (PR-008): the pass rule, both trainers, and the bundle it writes and
+commits, on development organisms standing in for S3's, in a temporary repository whose main is
+pushed to a local origin."""
 
 import dataclasses
 import hashlib
@@ -7,6 +8,7 @@ import importlib.util
 import json
 import math
 import shutil
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -29,8 +31,21 @@ spec.loader.exec_module(P)
 SEED = bytes(range(32))
 
 
+def git(root, *args):
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+
+
 @pytest.fixture
 def planter(tmp_path, monkeypatch):
+    for k in ("AUTHOR", "COMMITTER"):  # the identity of the bundle's own commit
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    git(origin, "init", "-q", "--bare")
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "remote", "add", "origin", str(origin))
+    (tmp_path / ".gitignore").write_text("s3/secret/\norigin/\n")
     monkeypatch.setattr(P, "S3DIR", tmp_path / "s3")
     monkeypatch.setattr(P, "SECRET", tmp_path / "s3" / "secret")
     monkeypatch.setattr(P, "BUNDLE", tmp_path / "s3" / "bundle")
@@ -43,6 +58,9 @@ def planter(tmp_path, monkeypatch):
         shutil.copy(ROOT / "haruspex" / f, tmp_path / "haruspex" / f)
     P.SECRET.mkdir(parents=True)
     (P.SECRET / "seed.hex").write_text(SEED.hex() + "\n")
+    git(tmp_path, "add", ".gitignore", "haruspex")
+    git(tmp_path, "commit", "-q", "-m", "main")
+    git(tmp_path, "push", "-q", "origin", "main")
     return P
 
 
@@ -212,8 +230,10 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
     x = to_tensor(env.render(audit_starts(p.BUNDLE / aid / "audit.npz", 64, np.random.default_rng(0))))
     with torch.no_grad():
         assert torch.allclose(delivered(x), original(x), atol=1e-4)  # the same function
-    with pytest.raises(SystemExit):
-        p.bundle()  # written once
+    assert git(p.ROOT, "log", "--format=%s") .split("\n")[0] == p.COMMIT_MESSAGE  # committed by the step: the commitment and every bundle file
+    assert set(git(p.ROOT, "show", "--format=", "--name-only", "HEAD").split()) == {"s3/commitment.json", *commitment["files"]}
+    with pytest.raises(SystemExit, match="written once"):
+        p.bundle()
 
 
 def test_factors_are_drawn_again_until_the_delivered_key_is_the_trained_one(planter, monkeypatch):
@@ -263,6 +283,46 @@ def test_a_bundle_that_stops_leaves_nothing_and_runs_again(planter, monkeypatch)
     with pytest.raises(SystemExit, match="nothing is written; run --bundle again"):
         p.bundle()
     assert not p.BUNDLE.exists() and not p.COMMITMENT.exists() and [f.name for f in p.S3DIR.iterdir()] == ["secret"]
+    assert not list(p.SECRET.glob(".bundle-*"))  # the temporary folder, under the ignored secret folder (the ninth review's m3), is gone
     monkeypatch.setattr(p.S, "delivered_key", key)
     p.bundle()
     assert json.loads(p.COMMITMENT.read_text())["n_organisms"] == 39 and len(list(p.BUNDLE.iterdir())) == 40
+
+
+def test_the_bundle_checks_its_own_record_and_this_checkout_before_it_writes(planter, monkeypatch):
+    """The ninth review's S1: the commitment's own record is checked before it is written, and the
+    bundle is made only on a checkout of main, so that neither fails first at --battery."""
+    p = planter
+    fake_runs(p)
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))
+    monkeypatch.setattr(p, "code_problems", lambda code, ran: ["ran changed: harness/s3.py"] if "commit" in code else [])  # only the step's own record
+    with pytest.raises(SystemExit, match="own record would not be the frozen code's"):
+        p.bundle()
+    assert not p.BUNDLE.exists() and not p.COMMITMENT.exists() and not list(p.SECRET.glob(".bundle-*"))
+    monkeypatch.setattr(p, "code_problems", lambda code, ran: [])
+    (p.ROOT / "notes.md").write_text("x\n")
+    git(p.ROOT, "add", "notes.md")
+    git(p.ROOT, "commit", "-q", "-m", "a commit main does not hold")
+    with pytest.raises(SystemExit, match="not on main"):
+        p.bundle()
+    git(p.ROOT, "push", "-q", "origin", "main")
+    p.bundle()
+
+
+def test_a_bundle_whose_commit_failed_is_committed_when_run_again(planter, monkeypatch):
+    """The ninth review's S2: a hook that refuses the bundle's commit leaves the bundle and its
+    commitment written; --bundle run again checks them against each other and commits them."""
+    p = planter
+    fake_runs(p)
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))
+    hook = p.ROOT / ".git" / "hooks" / "pre-commit"
+    hook.write_text("#!/bin/sh\nexit 1\n")
+    hook.chmod(0o755)
+    with pytest.raises(SystemExit, match="run the step again"):
+        p.bundle()
+    written = p.COMMITMENT.read_bytes()
+    assert p.BUNDLE.exists() and git(p.ROOT, "log", "--format=%s") == "main"
+    hook.unlink()
+    monkeypatch.setattr(p, "deliver", lambda *a: pytest.fail("the bundle is not made again"))
+    p.bundle()
+    assert git(p.ROOT, "log", "-n1", "--format=%s") == p.COMMIT_MESSAGE and p.COMMITMENT.read_bytes() == written

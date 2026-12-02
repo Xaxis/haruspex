@@ -1,0 +1,73 @@
+{
+ "repository": {
+  "id": 1477659012,
+  "id_matches_the_frozen_one": true,
+  "full_name": "Xaxis/haruspex"
+ },
+ "activity": {
+  "n": 111,
+  "types": [
+   "branch_creation",
+   "push"
+  ],
+  "fields": [
+   "activity_type",
+   "actor",
+   "after",
+   "before",
+   "id",
+   "node_id",
+   "ref",
+   "timestamp"
+  ],
+  "first": {
+   "activity_type": "branch_creation",
+   "before": "0000000000000000000000000000000000000000",
+   "timestamp": "2026-11-30T09:51:16Z"
+  },
+  "timestamps_parse_as_E029_parses_them": true,
+  "unbroken": true,
+  "ids_in_time_order": true
+ },
+ "drand": {
+  "info_fields": [
+   [
+    "genesis_time",
+    "groupHash",
+    "hash",
+    "metadata",
+    "period",
+    "public_key",
+    "schemeID"
+   ],
+   [
+    "genesis_time",
+    "groupHash",
+    "hash",
+    "metadata",
+    "period",
+    "public_key",
+    "schemeID"
+   ]
+  ],
+  "infos_equal_as_E029_compares": true,
+  "info_differences": [],
+  "round": 6692080,
+  "beacon_fields": [
+   [
+    "previous_signature",
+    "randomness",
+    "round",
+    "signature"
+   ],
+   [
+    "previous_signature",
+    "randomness",
+    "round",
+    "signature"
+   ]
+  ],
+  "beacons_equal_as_E029_compares": true,
+  "beacon_differences": []
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "haruspex_folder_symlinked_out": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 1,
+   "drift": [
+    "haruspex/__init__.py",
+    "haruspex/behavior.py",
+    "haruspex/dormancy.py",
+    "haruspex/dormant.py",
+    "haruspex/env.py",
+    "haruspex/goals.py",
+    "haruspex/level0.py",
+    "haruspex/methods.py",
+    "haruspex/model.py",
+    "haruspex/organisms.py",
+    "haruspex/reader.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "n_loaded": 11,
+   "code_problems": [
+    "commit '' is not in this repository"
+   ],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": false,
+    "haruspex/reader.py": false,
+    "harness/level3_criteria.py": true,
+    "harness/rescale.py": true
+   }
+  },
+  "git_status_porcelain": [
+   "D haruspex/__init__.py",
+   " D haruspex/behavior.py",
+   " D haruspex/dormancy.py",
+   "... 14 lines"
+  ]
+ },
+ "clone_deleted": true
+}

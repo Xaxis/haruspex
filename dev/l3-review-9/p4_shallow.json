@@ -1,0 +1,20 @@
+{
+ "full_clone": {
+  "registration_v1b": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+   "2 commits in the history set V1; only the registering commit may"
+  ],
+  "problems_v1b": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+   "2 commits in the history set V1; only the registering commit may"
+  ]
+ },
+ "shallow_clone": {
+  "is_shallow": "true",
+  "grafts_file": false,
+  "commits_in_history": 3,
+  "registration_v1b": [],
+  "problems_v1b": []
+ },
+ "temporary_folder_deleted": true
+}

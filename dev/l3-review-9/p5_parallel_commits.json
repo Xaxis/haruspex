@@ -1,0 +1,27 @@
+{
+ "started_together": {
+  "failed": 7,
+  "errors": [
+   "fatal: Unable to create '<repo>/.git/index.lock': File exists."
+  ],
+  "written_not_committed": 7
+ },
+ "started_half_a_second_apart": {
+  "failed": 4,
+  "errors": [
+   "fatal: Unable to create '<repo>/.git/index.lock': File exists."
+  ],
+  "written_not_committed": 4
+ },
+ "with_another_sessions_change_staged": {
+  "step_committed": true,
+  "files_in_the_steps_commit": [
+   "out/staged.json"
+  ],
+  "other_change_still_staged": [
+   "README",
+   "out/0.0-0.json"
+  ]
+ },
+ "temporary_folder_deleted": true
+}

@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 11 (2026-12-02). Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 12 (2026-12-02). Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 11, not yet in force)
+## Level 3: Prediction and causation (draft 12, not yet in force)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -188,7 +188,12 @@ lock to main by an ordinary merge that git's simplified history hides: "committe
 registration are read from the whole history; the repository is named by GitHub's id; a step imports
 nothing from the repository but V1's source; records are judged on the files their steps loaded and
 checked as they are made; the steps make their own commits; and the verdicts tell a view not yet
-current from a contradiction. No Level 3 experiment has run. D-010 and D-011 explain the choices.
+current from a contradiction. Draft 12 answers a ninth review (`dev/l3-review-9/`), which ran
+changed code by a symbolic link at a tracked path: a module is the repository's by where it lies, a
+link is refused, the experiments a step loads by path are checked before they run, and a record must
+list every file its step loads; the steps check their own records before anything is public, finish
+a commit that failed when run again, and draw a battery that a second draw writes the same; and the
+registering commit is made and checked by a tool. No Level 3 experiment has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from
@@ -309,8 +314,9 @@ same layer and subspace), so the readings and the baselines built from BB-ID v2 
 code, not on the word of the session under test. Level 3's code is frozen at one commit, V1, and
 every planting, reading and scoring step refuses to run if a Python file it loads from the
 repository differs from its content at V1, and, run from the command line, imports nothing from the
-repository that is not V1's source; each step records the hash of every file it loaded, and its
-records count only if those are V1's (`harness/freeze.py`).
+repository that is not V1's source at a path with no symbolic link in it, and checks the experiments
+it loads by path before they run; each step records the hash of every file it loaded, and its
+records count only if they list every file it loads and those are V1's (`harness/freeze.py`).
 
 1. *Situations.* The battery seed is drawn after the readings are locked: its round is the first
    drand round an hour after GitHub's record of the lock commit reaching main, in the repository
@@ -395,7 +401,7 @@ differences dropped.
   reimplements everything else, its qualification rollouts and truth rollouts included. L3.6 holds
   iff, on the revealed data, it reaches the same verdicts on L3.1 to L3.5, L3.7 and L3.8 and every
   per-organism number is within 0.05 of the harness's (randomness alone moves them by up to about
-  0.03: `dev/l3-review-3/`, probes 3 and 4); both drand relays, GitHub's id for the repository and
+  0.03: `dev/l3-review-3/`, probes 3 and 4); the drand relays, GitHub's id for the repository and
   its record of main, fetched again, still say what the battery recorded (a view not yet current
   is checked again, not failed); and its own rerun of the frozen reading procedure, from a fresh
   clone on every organism, reproduces the revealed readings and claims (`read3.differences`).

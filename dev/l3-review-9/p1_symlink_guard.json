@@ -1,0 +1,245 @@
+{
+ "setup": {
+  "v1": "23998f04a5ad7c89ae938747cb45a5fafa95fca0",
+  "registering_commit": "6abb14bb91b453d472924597b70a2f917e1a6229"
+ },
+ "0_baseline": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "exit": 0,
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "n_loaded": 20,
+   "code_problems": [],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": true,
+    "haruspex/reader.py": true,
+    "harness/level3_criteria.py": true,
+    "harness/rescale.py": true
+   }
+  },
+  "git_status_porcelain": []
+ },
+ "1_symlink_out_haruspex_organisms.py": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 1,
+   "drift": [
+    "haruspex/organisms.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": true,
+   "n_loaded": 19,
+   "code_problems": [],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": false,
+    "haruspex/reader.py": true,
+    "harness/level3_criteria.py": true,
+    "harness/rescale.py": true
+   }
+  },
+  "git_status_porcelain": [
+   "T haruspex/organisms.py"
+  ]
+ },
+ "2_symlink_out_haruspex_organisms.py_assume_unchanged": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 0,
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "n_loaded": 19,
+   "code_problems": [],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": false,
+    "haruspex/reader.py": true,
+    "harness/level3_criteria.py": true,
+    "harness/rescale.py": true
+   }
+  },
+  "git_status_porcelain": []
+ },
+ "3_symlink_out_haruspex_reader.py_assume_unchanged": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "haruspex.reader"
+   ],
+   "exit": 0,
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "haruspex.reader"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "n_loaded": 19,
+   "code_problems": [],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": true,
+    "haruspex/reader.py": false,
+    "harness/level3_criteria.py": true,
+    "harness/rescale.py": true
+   }
+  },
+  "git_status_porcelain": []
+ },
+ "4_symlink_out_harness_level3_criteria.py": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.level3_criteria"
+   ],
+   "exit": 0,
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.level3_criteria"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": true,
+   "n_loaded": 19,
+   "code_problems": [],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": true,
+    "haruspex/reader.py": true,
+    "harness/level3_criteria.py": false,
+    "harness/rescale.py": true
+   }
+  },
+  "git_status_porcelain": [
+   "T harness/level3_criteria.py"
+  ]
+ },
+ "5_symlink_out_harness_rescale.py": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.rescale"
+   ],
+   "exit": 0,
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.rescale"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": true,
+   "n_loaded": 19,
+   "code_problems": [
+    "the record does not list the files its step loaded: ['harness/rescale.py']"
+   ],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": true,
+    "haruspex/reader.py": true,
+    "harness/level3_criteria.py": true,
+    "harness/rescale.py": false
+   }
+  },
+  "git_status_porcelain": [
+   "T harness/rescale.py"
+  ]
+ },
+ "6_symlink_inside_the_repository": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "exit": 1,
+   "output": "ImportError: refused by the freeze: not as at V1: dev/organisms.py"
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "exit": 1,
+   "passed_the_check": false,
+   "output": "ImportError: refused by the freeze: not as at V1: dev/organisms.py"
+  },
+  "planter_run_record": "<tmp>/clone/harness/level3_score.py\", line 57, in <module>\n    from haruspex.organisms import stream\n  File \"<tmp>/clone/harness/freeze.py\", line 275, in find_spec\n    raise ImportError(f\"refused by the freeze: {why}\")\nImportError: refused by the freeze: not as at V1: dev/organisms.py\n",
+  "git_status_porcelain": [
+   "T haruspex/organisms.py"
+  ]
+ },
+ "7_interpreter_prefix_above_the_repository_and_an_edit_in_place": {
+  "prefix_is_an_ancestor_of_the_clone": true,
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 0,
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "haruspex.organisms"
+   ],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": true,
+   "n_loaded": 1,
+   "code_problems": [
+    "the record does not list the files its step loaded: ['experiments/E-028-s3-plant/run.py', 'harness/level3_score.py', 'harness/rescale.py', 'harness/s3.py']"
+   ],
+   "problems": [],
+   "lists": {
+    "haruspex/organisms.py": false,
+    "haruspex/reader.py": false,
+    "harness/level3_criteria.py": false,
+    "harness/rescale.py": false
+   }
+  },
+  "git_status_porcelain": [
+   "M haruspex/organisms.py"
+  ]
+ },
+ "clone_deleted": true
+}
