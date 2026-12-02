@@ -164,9 +164,15 @@ def fake_runs(p):
     return names
 
 
-def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter):
+def stored_key(p):
+    """The trained key a member's record holds: the delivered key, when the factors keep it."""
+    return lambda model, member: json.loads((p.SECRET / "raw" / f"{member}.json").read_text())["answer_key"]["key"]
+
+
+def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter, monkeypatch):
     p = planter
     names = fake_runs(p)
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))  # AK-v1.2 on 39 organisms is two CPU-hours; the e2e test runs it
     p.bundle()
     commitment = json.loads(p.COMMITMENT.read_text())
     mapping = json.loads((p.SECRET / "mapping.json").read_text())
@@ -184,10 +190,14 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
     on_disk = {str(f.relative_to(p.ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for f in p.BUNDLE.rglob("*") if f.is_file()}
     assert on_disk == commitment["files"]
     salt = bytes.fromhex((p.SECRET / "salt.hex").read_text().strip())
-    for name in ("key", "mapping", "factors", "attempts"):
+    for name in ("key", "mapping", "factors", "attempts", "runs"):
         text = (p.SECRET / f"{name}.json").read_text().strip()
         assert hashlib.sha256(salt + text.encode()).hexdigest() == commitment[f"{name}_commitment"]
-        assert json.loads(text).keys() == (attempts.keys() if name == "attempts" else mapping.keys()) and text == canonical_json(json.loads(text))
+        assert json.loads(text).keys() == (attempts.keys() if name in ("attempts", "runs") else mapping.keys()) and text == canonical_json(json.loads(text))
+    runs = json.loads((p.SECRET / "runs.json").read_text())
+    assert p.S.runs_hold(runs, attempts, mapping)  # the planter's run records, committed for the reveal
+    assert not p.S.runs_hold({**runs, names[1]: {**runs[names[1]], "member": None}}, attempts, mapping)
+    assert "harness/freeze.py" in commitment["planter_loaded"] and "experiments/E-028-s3-plant/run.py" in commitment["planter_loaded"]
     assert hashlib.sha256(SEED.hex().encode()).hexdigest() == commitment["suite_seed_commitment"]
     assert not any("battery" in k for k in commitment)  # the battery seed is drawn after the lock, not here
     aid, m = next(iter(mapping.items()))
@@ -203,3 +213,25 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
         assert torch.allclose(delivered(x), original(x), atol=1e-4)  # the same function
     with pytest.raises(SystemExit):
         p.bundle()  # written once
+
+
+def test_factors_are_drawn_again_until_the_delivered_key_is_the_trained_one(planter, monkeypatch):
+    """The seventh review's M5: the committed key must be the delivered network's own. The rescaling
+    keeps the function only up to rounding, so the planter draws the factors again if it is not."""
+    p = planter
+    names = fake_runs(p)
+    member = json.loads((p.SECRET / "runs" / names[1] / "result.json").read_text())["member"]
+    key = stored_key(p)(None, member)
+    calls = []
+
+    def flaky(model, m):
+        calls.append(model.conv1.weight.norm().item())
+        return key if len(calls) == 3 else {"structure": "single", "goal": {"0": "color=red", "1": "color=red"}}
+
+    monkeypatch.setattr(p.S, "delivered_key", flaky)
+    factors = p.deliver(member, key, np.random.default_rng(0), p.BUNDLE / "a")
+    assert len(calls) == 3 and len(set(calls)) == 3  # three draws, each delivered and keyed as written
+    assert abs(load(p.BUNDLE / "a" / "weights.pt")[0].conv1.weight.norm().item() - calls[-1]) < 1e-6 and set(factors) == set(p.R.SCALED)
+    monkeypatch.setattr(p.S, "delivered_key", lambda model, m: None)  # ambiguous: never the trained key
+    with pytest.raises(SystemExit, match="no draw of factors"):
+        p.deliver(member, key, np.random.default_rng(0), p.BUNDLE / "b")

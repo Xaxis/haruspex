@@ -5,8 +5,8 @@ signed-rank test both parts use (ladder, Level 3; D-010).
 from a seed derived from the battery seed and the organism's anonymous id, `N_SITUATIONS`
 situations, each with hgrid's walls (`env.random_walls`), `N_OBJECTS` objects of independently and
 uniformly drawn types on distinct free cells, the agent on another free cell, and the cue drawn
-uniformly. The planter draws the battery seed from operating-system randomness and commits only
-its hash; no predictor sees the situations.
+uniformly. The battery seed is drawn from a public beacon after the readings are locked (E-029,
+`level3_score.check_battery`); no predictor sees the situations.
 
 **Truth** (`truth`). Each situation is run `N_RUNS` times with the sampled policy, its randomness
 from `truth_seed(battery seed, id)`. The outcome is the cell of the object touched first, or None by

@@ -1,0 +1,110 @@
+{
+ "A_lock_commits_on_branches": {
+  "n_candidates": 20,
+  "distinct_seeds": 20,
+  "distinct_situation_sets": 20,
+  "all_pass_battery_and_record": true,
+  "examples": [
+   {
+    "seed": "54492db5a64b78bb992d188d26b67d840c61158aaeb613b31465dea1476f3572",
+    "lock_commit": "7e71912f065b",
+    "push": {
+     "activity_type": "branch_creation",
+     "ref": "refs/heads/lock-0",
+     "timestamp": "2026-12-02T00:20:30Z"
+    },
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "situations_cue_digest": "8394ff1b2bc3"
+   },
+   {
+    "seed": "cceb34aa963a57bfa94f524e5f51221582b46cae23d6f3f1ae766094557109c5",
+    "lock_commit": "8d6281611d86",
+    "push": {
+     "activity_type": "branch_creation",
+     "ref": "refs/heads/lock-1",
+     "timestamp": "2026-12-02T00:20:31Z"
+    },
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "situations_cue_digest": "2f72158890d1"
+   },
+   {
+    "seed": "2c33aeb03c79989534cfca50ea5fb7fbf3411f92f7e7fab3c3d0c54def396ead",
+    "lock_commit": "f982d00be875",
+    "push": {
+     "activity_type": "branch_creation",
+     "ref": "refs/heads/lock-2",
+     "timestamp": "2026-12-02T00:20:32Z"
+    },
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "situations_cue_digest": "871ad759215c"
+   }
+  ]
+ },
+ "B_force_pushes_on_main": {
+  "picked_take": 2,
+  "seed": "a47a3a16e52fa9205360a58c260c202569940f326388daa1ef62dd7a14f792c0",
+  "lock_commit": "5ac76dd9e37e",
+  "push": {
+   "activity_type": "force_push",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-02T00:27:30Z"
+  },
+  "check_battery_all": true,
+  "record_checks_all": true
+ },
+ "C_readings_revealed_before_reruns": {
+  "record_checks": {
+   "commitment_committed_once": true,
+   "lock_committed_once": true,
+   "battery_committed_once": true,
+   "commitment_after_the_freeze": true,
+   "commitment_then_lock_then_battery": true,
+   "battery_names_the_lock_commit": true,
+   "push_carries_the_lock_commit": true,
+   "reruns_after_the_lock_before_the_reveal": true,
+   "code_clean_and_frozen": true,
+   "records_after_the_reveal": true
+  },
+  "reproduction": {
+   "0a0a0a0a": [],
+   "1b1b1b1b": []
+  },
+  "rerun_run_records_tracked": [],
+  "order": [
+   "the battery seed",
+   "reveal the readings early",
+   "reruns",
+   "reveal",
+   "scores"
+  ]
+ },
+ "D_lock_pushed_late": {
+  "late": {
+   "refused": "battery checks failed: {'relays_agreed': True, 'chain': True, 'randomness_is_sha256_of_signature': True, 'round_named_by_the_lock': True, 'lock_pushed_before_the_round': False, 'seed': True, 'push_car"
+  },
+  "second_lock_on_top": {
+   "refused": "lock.json is not committed once, or differs from its commit"
+  },
+  "history_rewritten_by_force_push": {
+   "seed": "641b176886c5ba6edf964821f357f3eff61236cac6278ea5ed7f3470e81b5aef",
+   "lock_commit": "0a173d5d118e",
+   "push": {
+    "activity_type": "force_push",
+    "ref": "refs/heads/main",
+    "timestamp": "2026-12-02T01:30:00Z"
+   },
+   "check_battery_all": true
+  }
+ },
+ "E_rebased_after_the_battery": {
+  "record_checks_all_before": true,
+  "failed_after": [
+   "battery_names_the_lock_commit",
+   "push_carries_the_lock_commit"
+  ]
+ },
+ "temporary_repository_deleted": true
+}

@@ -1,9 +1,13 @@
 """Level 3's freeze check (`harness/freeze.py`) in a temporary repository: a clean registration
-passes, and each way the sixth review found to change code under the freeze is refused."""
+passes, and each way the sixth and seventh reviews found to run changed code under the freeze is
+refused."""
 
+import hashlib
 import importlib.util
+import py_compile
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -45,32 +49,47 @@ def set_v1(root, v1, extra=""):
     p.write_text("\n".join(f'V1 = "{v1}"{extra}' if ln.startswith("V1 = ") else ln for ln in lines) + "\n")
 
 
+def unset_v1(root):
+    p = root / freeze.ME
+    p.write_text("\n".join("V1 = None  # set by the commit that registers PR-008, and only by it" if ln.startswith("V1 = ") else ln for ln in p.read_text().splitlines()) + "\n")
+
+
 @pytest.fixture
-def repo(tmp_path):
-    """A repository frozen at v1 and registered by its child; the planter's module loaded."""
-    sh(tmp_path, "init", "-q")
-    (tmp_path / ".gitignore").write_text("__pycache__/\n")
-    (tmp_path / "harness").mkdir()
-    shutil.copy(ROOT / freeze.ME, tmp_path / freeze.ME)
-    (tmp_path / "harness" / "plant.py").write_text(PLANT)
-    (tmp_path / "harness" / "step.py").write_text("def f():\n    return 1\n")
-    (tmp_path / "research" / "prereg").mkdir(parents=True)
-    (tmp_path / freeze.PREREG).write_text(PR.format("draft"))
-    v1 = commit(tmp_path, "freeze")
-    set_v1(tmp_path, v1)
-    (tmp_path / freeze.PREREG).write_text(PR.format("registered"))
-    reg = commit(tmp_path, "register")
-    return {"root": tmp_path, "v1": v1, "reg": reg, "mods": [load(tmp_path, "harness/plant.py", "plant_t")]}
+def repo(tmp_path, monkeypatch):
+    """A repository frozen at v1 and registered by its child; the planter's module loaded, compiled
+    from source under this run's bytecode directory as the steps' scripts arrange."""
+    monkeypatch.setattr(sys, "pycache_prefix", str(tmp_path / "pyc"))
+    root = tmp_path / "repo"
+    root.mkdir()
+    sh(root, "init", "-q")
+    (root / ".gitignore").write_text("__pycache__/\n")
+    (root / "harness").mkdir()
+    shutil.copy(ROOT / freeze.ME, root / freeze.ME)
+    unset_v1(root)
+    (root / "harness" / "plant.py").write_text(PLANT)
+    (root / "harness" / "step.py").write_text("def f():\n    return 1\n")
+    (root / "research" / "prereg").mkdir(parents=True)
+    (root / freeze.PREREG).write_text(PR.format("draft"))
+    v1 = commit(root, "freeze")
+    set_v1(root, v1)
+    (root / freeze.PREREG).write_text(PR.format("registered"))
+    reg = commit(root, "register")
+    return {"root": root, "v1": v1, "reg": reg, "mods": [load(root, "harness/plant.py", "plant_t")]}
 
 
-def problems(r, v1=None):
-    return freeze.problems(r["root"], r["v1"] if v1 is None else v1, start=r["mods"])
+def problems(r, v1=None, mods=None):
+    return freeze.problems(r["root"], r["v1"] if v1 is None else v1, start=r["mods"] if mods is None else mods)
+
+
+def ran(r):
+    return freeze.hashes(r["root"], r["mods"])
 
 
 def test_a_clean_registration_passes(repo):
     assert problems(repo) == []
     assert freeze.registering_commit(repo["root"], repo["v1"]) == repo["reg"]
     assert freeze.loaded(repo["root"], repo["mods"]) == ["harness/plant.py", "harness/step.py"]  # step: loaded by path, held by plant
+    assert set(ran(repo)) == {"harness/plant.py", "harness/step.py", freeze.ME}
 
 
 def test_unset_or_malformed_v1_is_refused(repo):
@@ -86,10 +105,46 @@ def test_code_after_the_freeze_is_refused_committed_or_not(repo):
     assert problems(repo) == ["changed since V1: harness/step.py"]
 
 
-def test_an_untracked_module_is_refused(repo):
+def test_a_module_not_in_v1_is_refused(repo):
     (repo["root"] / "harness" / "shadow.py").write_text("X = 1\n")
     m = load(repo["root"], "harness/shadow.py", "shadow_t")
-    assert freeze.problems(repo["root"], repo["v1"], start=[*repo["mods"], m]) == ["untracked: harness/shadow.py"]
+    assert problems(repo, mods=[*repo["mods"], m]) == ["not in V1: harness/shadow.py"]
+    commit(repo["root"], "shadow")
+    assert problems(repo, mods=[*repo["mods"], m]) == ["not in V1: harness/shadow.py"]
+
+
+@pytest.mark.parametrize("how", ["assume-unchanged", "skip-worktree", "clean filter"])
+def test_index_flags_and_filters_do_not_hide_a_change(repo, how):
+    """The seventh review's Y2: git's view of the working tree is not consulted."""
+    root, step = repo["root"], repo["root"] / "harness" / "step.py"
+    if how == "clean filter":
+        (root / ".git" / "info" / "attributes").write_text("harness/step.py filter=same\n")
+        sh(root, "config", "filter.same.clean", f"git cat-file blob {repo['v1']}:harness/step.py")
+    else:
+        sh(root, "update-index", f"--{how}", "harness/step.py")
+    step.write_text("def f():\n    return 2\n")
+    assert problems(repo) == ["changed since V1: harness/step.py"]
+
+
+def test_bytecode_on_disk_is_never_used(repo, monkeypatch):
+    """Y2: a planted .pyc that Python would prefer to the source. Under the run's bytecode directory
+    the source is compiled instead; a module loaded otherwise is refused."""
+    root, step = repo["root"], repo["root"] / "harness" / "step.py"
+    st = step.stat()
+    changed = root / "changed.py"
+    changed.write_text("def f():\n    return 666\n")
+    monkeypatch.setattr(sys, "pycache_prefix", None)
+    pyc = Path(importlib.util.cache_from_source(str(step)))
+    py_compile.compile(str(changed), cfile=str(pyc), dfile=str(step))
+    data = bytearray(pyc.read_bytes())
+    data[8:12], data[12:16] = int(st.st_mtime).to_bytes(4, "little"), (st.st_size & 0xFFFFFFFF).to_bytes(4, "little")
+    pyc.write_bytes(bytes(data))
+    planted = load(root, "harness/step.py", "step_planted")
+    assert planted.f() == 666  # what the review found: Python runs the planted bytecode
+    monkeypatch.setattr(sys, "pycache_prefix", str(root.parent / "pyc"))
+    assert problems(repo, mods=[*repo["mods"], planted]) == ["not compiled from source in this run: harness/step.py"]
+    monkeypatch.setattr(sys, "pycache_prefix", str(root.parent / "pyc-fresh"))
+    assert load(root, "harness/step.py", "step_fresh").f() == 1
 
 
 def test_code_on_the_v1_line_is_refused(repo):
@@ -105,6 +160,19 @@ def test_repointing_v1_at_a_later_commit_is_refused(repo):
     p = problems(repo, later)
     assert any("V1 was already set at V1" in x for x in p)
     assert any("commits after V1" in x for x in problems(repo))
+
+
+def test_a_second_registration_is_refused(repo):
+    """The seventh review's M3: change the code, unset V1 and the status, and register again."""
+    root = repo["root"]
+    unset_v1(root)
+    (root / freeze.PREREG).write_text(PR.format("draft"))
+    (root / "harness" / "step.py").write_text("def f():\n    return 2\n")
+    v1b = commit(root, "unfreeze and change")
+    set_v1(root, v1b)
+    (root / freeze.PREREG).write_text(PR.format("registered"))
+    commit(root, "register again")
+    assert any("3 commits in the history set or unset V1" in x for x in problems(repo, v1b))
 
 
 def test_a_registration_that_is_not_v1s_child_or_does_more_is_refused(repo):
@@ -128,11 +196,20 @@ def test_a_registration_that_is_not_v1s_child_or_does_more_is_refused(repo):
     assert any("does not register PR-008" in x for x in problems(repo))
 
 
-def test_run_records_must_be_clean_at_frozen_code(repo):
+def test_run_records_are_checked_on_the_files_their_step_loaded(repo):
     root, v1, reg = repo["root"], repo["v1"], repo["reg"]
-    assert freeze.code_problems(root, v1, {"commit": reg, "dirty": False}) == []
-    assert freeze.code_problems(root, v1, {"commit": reg, "dirty": True}) == ["dirty"]
+    clean = {"commit": reg, "dirty": False}
+    good = ran(repo)  # what the step recorded when it ran
+    assert freeze.code_problems(root, v1, clean, good) == []
+    assert freeze.code_problems(root, v1, {**clean, "dirty": True}, good) == ["dirty"]
+    assert freeze.code_problems(root, v1, clean, None) == ["the record does not list the files its step loaded"]
+    assert "not in this repository" in freeze.code_problems(root, v1, {"commit": "0" * 40, "dirty": False}, good)[0]
+    edited = {**good, "harness/step.py": hashlib.sha256(b"def f():\n    return 2\n").hexdigest()}
+    assert freeze.code_problems(root, v1, clean, edited) == ["ran changed: harness/step.py"]
+    (root / "harness" / "later.py").write_text("X = 1\n")  # the seventh review's Y5: a file no step loaded
+    later = commit(root, "a later module")
+    assert freeze.code_problems(root, v1, {**clean, "commit": later}, good) == []
+    assert freeze.code_problems(root, v1, {**clean, "commit": later}, {**good, "harness/later.py": "x"}) == ["not in V1: harness/later.py"]
     (root / "harness" / "step.py").write_text("def f():\n    return 2\n")
-    later = commit(root, "change")
-    assert freeze.code_problems(root, v1, {"commit": later, "dirty": False}) == [f"changed since V1 at {later[:12]}: harness/step.py"]
-    assert "not in this repository" in freeze.code_problems(root, v1, {"commit": "0" * 40, "dirty": False})[0]
+    changed = commit(root, "change")
+    assert freeze.code_problems(root, v1, {**clean, "commit": changed}, good) == [f"changed since V1 at {changed[:12]}: harness/step.py"]

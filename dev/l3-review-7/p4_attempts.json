@@ -1,0 +1,34 @@
+{
+ "honest": {
+  "check_mapping": [],
+  "check_attempts": []
+ },
+ "a_pass_recorded_as_a_fail_then_the_next_retrain": {
+  "was": "S3-03-s2366486297893885800",
+  "now": "S3-03-s2366486297893885801",
+  "check_mapping": [],
+  "check_attempts": []
+ },
+ "a_name_mapped_twice": {
+  "check_mapping": [
+   "00000001",
+   "00000002"
+  ],
+  "check_attempts": [
+   "S3-02: not mapped to its passing attempt alone",
+   "S3-03: not mapped to its passing attempt alone"
+  ]
+ },
+ "attempts_out_of_order": {
+  "check_mapping": [],
+  "check_attempts": [
+   "S3-02: attempts not in the rule's order"
+  ]
+ },
+ "a_passing_name_dropped": {
+  "check_mapping": [],
+  "check_attempts": [
+   "S3-04: not mapped to its passing attempt alone"
+  ]
+ }
+}

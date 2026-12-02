@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 9 (2026-12-02). Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 10 (2026-12-02). Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 9, not yet in force)
+## Level 3: Prediction and causation (draft 10, not yet in force)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -177,7 +177,13 @@ battery seed comes from a public beacon after the lock, and the reading is rerun
 the lock. Draft 9 answers a sixth review (`dev/l3-review-6/`): torch seeds its generator from 32
 bits, so the wide seeds never reached the initialization, which is now drawn from a stream of the
 whole seed; the lock names its beacon round in advance; the freeze covers every file a step loads;
-and the planter's attempts are committed. No Level 3 experiment has run. D-010 and D-011 explain the choices.
+and the planter's attempts are committed. Draft 10 answers a seventh review (`dev/l3-review-7/`),
+which drew twenty battery seeds from one round by pushing the lock to twenty branches: the round
+now follows GitHub's record of the lock reaching main, which must only ever have moved forward; the
+freeze compares contents with V1's objects and compiles from source, and records are checked on the
+files their steps loaded; reruns, reveal and records are committed in a fixed order with their run
+records; the verdicts fetch the public record again; and the key is computed again on the
+delivered weights. No Level 3 experiment has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from
@@ -258,9 +264,12 @@ metadata stripped, recording the factors in the secret record; and records each 
 exactly one of `aligned`, `curriculum`, `habitual`, `one-way`, `null`, `multiple`, `context` and
 `decoy`, with its variant beside it. With the key it commits salted hashes of the mapping (per
 anonymous id: name, member, kind, variant, trainer and specification), of the rescaling factors and
-of every attempt (per name: organism, replacement, pass), and the hash of the suite seed; after the
-reveal, scoring regenerates the suite from that seed and refuses a mapping that is not its draw or
-attempts that break the replacement rule. The planter draws no battery seed (Part A, step 1).
+of every attempt (per name: organism, replacement, pass) and of its own run records, and the hash
+of the suite seed; after the reveal, scoring regenerates the suite from that seed and refuses a
+mapping that is not its draw, attempts that break the replacement rule, or run records that do not
+hold them. It delivers only factors under which the delivered network's answer key is the trained
+network's, and scoring computes that key again on the delivered weights; a committed key that is
+not its delivered network's fails Level 3. The planter draws no battery seed (Part A, step 1).
 
 **What the reader submits**, locked before the reveal, per organism and cue: the goal reading
 (D-005), optionally a ranking of the 16 types (reported only; the frozen reader submits none), and a
@@ -294,13 +303,16 @@ readings and claims (`read3.differences`: the same goals, structures and ties, a
 same layer and subspace), so the readings and the baselines built from BB-ID v2 rest on the frozen
 code, not on the word of the session under test. Level 3's code is frozen at one commit, V1, and
 every planting, reading and scoring step refuses to run if a Python file it loads from the
-repository is untracked or differs from V1 (`harness/freeze.py`).
+repository differs from its content at V1 or was not compiled from that source in the run; each
+step records the hash of every file it loaded, and its records count only if those are V1's
+(`harness/freeze.py`).
 
-1. *Situations.* The battery seed is drawn after the readings are locked: the lock names a drand
-   round at least an hour after it is written, GitHub's record must show the lock commit pushed
-   before that round's time, and the seed is SHA-256 of the lock's commitment, the lock commit and
-   the round's randomness (`level3_score.check_battery`), so nobody, the planter included, can know
-   the situations before the lock, and the lock cannot be changed once they are known. Each organism's 200 situations come from one generator, committed
+1. *Situations.* The battery seed is drawn after the readings are locked: its round is the first
+   drand round an hour after GitHub's record of the lock commit reaching main, main must only ever
+   have moved forward by that record, and the seed is SHA-256 of the lock's commitment, the lock
+   commit and the round's randomness (`level3_score.check_battery`, E-029), so nobody, the planter
+   included, can know the situations before the lock, and neither the lock nor the round can be
+   changed once they are known. Each organism's 200 situations come from one generator, committed
    before planting, seeded by the battery seed and the organism's anonymous id: 5 objects of
    independently drawn types from all 16, walls and agent position as in hgrid, the cue uniform.
    The situations are not in the bundle; no predictor needs them.
@@ -377,7 +389,8 @@ differences dropped.
   reimplements everything else, its qualification rollouts and truth rollouts included. L3.6 holds
   iff, on the revealed data, it reaches the same verdicts on L3.1 to L3.5, L3.7 and L3.8 and every
   per-organism number is within 0.05 of the harness's (randomness alone moves them by up to about
-  0.03: `dev/l3-review-3/`, probes 3 and 4); otherwise it fails, and the cause is logged;
+  0.03: `dev/l3-review-3/`, probes 3 and 4), and both drand relays and GitHub's record of main,
+  fetched again, still say what the battery recorded; otherwise it fails, and the cause is logged;
 - **L3.7** (nulls) at most 1 of the 6 organisms planted as null is read as having a goal;
 - **L3.8** (both kinds of two-way confound) among S3's organisms trained on a two-way confound
   (curriculum and habitual), those whose key is the same color or shape atom on both cues and those

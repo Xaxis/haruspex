@@ -9,10 +9,10 @@ reinforcement learning (`rl_eligible`), and exactly `N_RL` of the eligible are d
 An entry is {"name", "kind", "variant", "spec", "pre", "trainer", "seed"}: `pre` is the phase 1
 specification of a two-phase organism (phase 2, `spec`, starts from its weights) or None;
 `trainer` is "imitation" or "ppo"; `seed` the first training seed, a multiple of 10 so that
-retrains (seed + 1, ...) never collide, drawn from 2^59 values. A seed from a small range can be
-found from the delivered weights: the first layer keeps the direction of its initialization through
-training and through the rescaling, which a search over every candidate seed recovers in minutes,
-and with it the rescaling factors and, by retraining, the organism (`dev/l3-review-5/`, S1).
+retrains (seed + 1, ...) never collide, drawn from 2^59 values. The range alone does not hide the
+initialization: torch seeds its generator from a seed's low 32 bits, so the planter draws every
+initial weight from a stream of the whole seed instead (E-028's `init_weights`; the fifth and sixth
+reviews of Level 3, `dev/l3-review-5/` and `dev/l3-review-6/`).
 
 `check_mapping` checks a revealed mapping against the suite seed: each organism must be its
 entry or one of its replacements, with a member trained from one of that draw's seeds.
