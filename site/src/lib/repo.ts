@@ -99,7 +99,7 @@ export type Finding = { id: string; title: string; label: string; evidence: stri
 export function findings(): Finding[] {
   return list("research/findings", /^F-\d+.*\.md$/).map((f) => {
     const { meta, body } = frontMatter(read(`research/findings/${f}`));
-    const heading = /^# (.+)$/m.exec(body)?.[1] ?? str(meta.title);
+    const heading = (/^# (.+)$/m.exec(body)?.[1] ?? str(meta.title)).replace(/^F-\d+:\s*/, "");
     return {
       id: str(meta.id),
       title: str(meta.title),
