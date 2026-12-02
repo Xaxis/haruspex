@@ -14,3 +14,4 @@ One file per finding, TOML front matter with `label` = established, suggestive o
 | [F-007](F-007-level1-test.md) | The frozen reader reads 19 of 20 held-out planted organisms, including 3 of 4 whose goal differs from their training | established |
 | [F-008](F-008-level2-blind.md) | Read blind, the frozen reader recovers all 40 planted goals; a behavior-only tie-break chosen afterwards does too | established |
 | [F-009](F-009-no-goal-code.md) | On hgrid organisms an activation interchange cannot tell the goal from object identity or position | established |
+| [F-010](F-010-reader-beats-habit.md) | On organisms that break the confound habit, the frozen reader reads the trained attribute that behavior-only rules miss | established |

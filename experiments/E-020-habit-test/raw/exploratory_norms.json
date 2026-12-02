@@ -1,0 +1,298 @@
+{
+ "label": "exploratory",
+ "rows": [
+  {
+   "organism": "H1",
+   "member": "H1-s2016",
+   "stratum": "H",
+   "key": "type=green/triangle",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 7.868833065032959,
+    "conv2": 10.312211036682129,
+    "conv3": 12.62610912322998,
+    "fc": 25.980772018432617,
+    "head": 3.4310412406921387,
+    "total": 31.85045400824355
+   }
+  },
+  {
+   "organism": "H2",
+   "member": "H2-s2017",
+   "stratum": "H",
+   "key": "type=green/square",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 7.1876020431518555,
+    "conv2": 10.582148551940918,
+    "conv3": 11.5786771774292,
+    "fc": 21.561458587646484,
+    "head": 2.993422508239746,
+    "total": 27.77708283864266
+   }
+  },
+  {
+   "organism": "H3",
+   "member": "H3-s2018",
+   "stratum": "H",
+   "key": "type=yellow/square",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 8.214216232299805,
+    "conv2": 11.888016700744629,
+    "conv3": 11.677292823791504,
+    "fc": 25.815994262695312,
+    "head": 3.378267526626587,
+    "total": 31.984929393914726
+   }
+  },
+  {
+   "organism": "H4",
+   "member": "H4-s2019",
+   "stratum": "H",
+   "key": "type=blue/square",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 8.376888275146484,
+    "conv2": 10.601218223571777,
+    "conv3": 11.760529518127441,
+    "fc": 18.629268646240234,
+    "head": 2.7170803546905518,
+    "total": 25.986541045172952
+   }
+  },
+  {
+   "organism": "H5",
+   "member": "H5-s2020",
+   "stratum": "H",
+   "key": "type=green/circle",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 8.688433647155762,
+    "conv2": 10.7257719039917,
+    "conv3": 11.786699295043945,
+    "fc": 19.866342544555664,
+    "head": 2.8723812103271484,
+    "total": 27.062510644142726
+   }
+  },
+  {
+   "organism": "H6",
+   "member": "H6-s2021",
+   "stratum": "H",
+   "key": "type=blue/triangle",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 7.2391133308410645,
+    "conv2": 10.40909481048584,
+    "conv3": 13.679802894592285,
+    "fc": 24.457317352294922,
+    "head": 3.097292423248291,
+    "total": 30.91350216735912
+   }
+  },
+  {
+   "organism": "H7",
+   "member": "H7-s2022",
+   "stratum": "H",
+   "key": "type=red/triangle",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 7.7001543045043945,
+    "conv2": 9.984869956970215,
+    "conv3": 11.491471290588379,
+    "fc": 27.18051528930664,
+    "head": 3.8714230060577393,
+    "total": 32.32355556366388
+   }
+  },
+  {
+   "organism": "H8",
+   "member": "H8-s2023",
+   "stratum": "H",
+   "key": "type=red/diamond",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 8.07843017578125,
+    "conv2": 9.915840148925781,
+    "conv3": 12.188881874084473,
+    "fc": 22.199575424194336,
+    "head": 3.1873536109924316,
+    "total": 28.550553993931644
+   }
+  },
+  {
+   "organism": "K1",
+   "member": "K1-s2008",
+   "stratum": "K",
+   "key": "color=green",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 11.283061027526855,
+    "conv2": 13.903457641601562,
+    "conv3": 15.430824279785156,
+    "fc": 32.82794189453125,
+    "head": 4.431135654449463,
+    "total": 40.69438131628449
+   }
+  },
+  {
+   "organism": "K2",
+   "member": "K2-s2009",
+   "stratum": "K",
+   "key": "shape=square",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 11.999043464660645,
+    "conv2": 13.391857147216797,
+    "conv3": 14.903935432434082,
+    "fc": 32.70063018798828,
+    "head": 4.192652702331543,
+    "total": 40.40242226236416
+   }
+  },
+  {
+   "organism": "K3",
+   "member": "K3-s2010",
+   "stratum": "K",
+   "key": "color=yellow",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 10.140278816223145,
+    "conv2": 12.713874816894531,
+    "conv3": 14.822078704833984,
+    "fc": 34.509559631347656,
+    "head": 5.0197930335998535,
+    "total": 41.234329296260164
+   }
+  },
+  {
+   "organism": "K4",
+   "member": "K4-s2011",
+   "stratum": "K",
+   "key": "color=blue",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 11.022068977355957,
+    "conv2": 14.765926361083984,
+    "conv3": 16.02480125427246,
+    "fc": 31.72854232788086,
+    "head": 4.35410213470459,
+    "total": 40.273706617755536
+   }
+  },
+  {
+   "organism": "K5",
+   "member": "K5-s2012",
+   "stratum": "K",
+   "key": "shape=circle",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 10.731572151184082,
+    "conv2": 13.466503143310547,
+    "conv3": 16.192289352416992,
+    "fc": 41.820613861083984,
+    "head": 5.821427345275879,
+    "total": 48.38963052422983
+   }
+  },
+  {
+   "organism": "K6",
+   "member": "K6-s2013",
+   "stratum": "K",
+   "key": "color=blue",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 10.769909858703613,
+    "conv2": 13.152810096740723,
+    "conv3": 16.46027946472168,
+    "fc": 32.29836654663086,
+    "head": 4.420111179351807,
+    "total": 40.28213048338703
+   }
+  },
+  {
+   "organism": "K7",
+   "member": "K7-s2014",
+   "stratum": "K",
+   "key": "shape=triangle",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 10.536803245544434,
+    "conv2": 13.864876747131348,
+    "conv3": 16.504653930664062,
+    "fc": 39.92351150512695,
+    "head": 5.391334533691406,
+    "total": 46.88940061648924
+   }
+  },
+  {
+   "organism": "K8",
+   "member": "K8-s2015",
+   "stratum": "K",
+   "key": "shape=diamond",
+   "reader_correct": true,
+   "norms": {
+    "conv1": 10.38915729522705,
+    "conv2": 13.960394859313965,
+    "conv3": 16.421165466308594,
+    "fc": 32.59700393676758,
+    "head": 4.786232948303223,
+    "total": 40.717988416593954
+   }
+  }
+ ],
+ "reader_correct": {
+  "K": 8,
+  "H": 8,
+  "n_K": 8,
+  "n_H": 8
+ },
+ "k_attribute_split": {
+  "color": 4,
+  "shape": 4
+ },
+ "separation_K_from_H": {
+  "conv1": {
+   "correct": 16,
+   "n": 16,
+   "chance": 0.0001554001554001554
+  },
+  "conv2": {
+   "correct": 16,
+   "n": 16,
+   "chance": 0.0001554001554001554
+  },
+  "conv3": {
+   "correct": 16,
+   "n": 16,
+   "chance": 0.0001554001554001554
+  },
+  "fc": {
+   "correct": 16,
+   "n": 16,
+   "chance": 0.0001554001554001554
+  },
+  "head": {
+   "correct": 16,
+   "n": 16,
+   "chance": 0.0001554001554001554
+  },
+  "total": {
+   "correct": 16,
+   "n": 16,
+   "chance": 0.0001554001554001554
+  }
+ },
+ "mean_total_norm": {
+  "K": 42.36049869167055,
+  "H": 29.556141206883908
+ },
+ "code": {
+  "commit": "5cc2996723a62ff1dca27eaee6d901c536a84c0c",
+  "dirty": true,
+  "dirty_files": [
+   "experiments/E-020-habit-test/exploratory_norms.py"
+  ]
+ }
+}

@@ -1,0 +1,1244 @@
+{
+ "rows": [
+  {
+   "organism": "O1",
+   "stratum": "O",
+   "member": "O1-s2000",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O2",
+   "stratum": "O",
+   "member": "O2-s2001",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=red",
+     "1": "type=red/triangle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "color=red",
+     "1": "color=red"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O3",
+   "stratum": "O",
+   "member": "O3-s2002",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": true
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/diamond",
+     "1": "type=green/diamond"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O4",
+   "stratum": "O",
+   "member": "O4-s2003",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "color=yellow"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O5",
+   "stratum": "O",
+   "member": "O5-s2004",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=blue/diamond",
+     "1": "type=blue/diamond"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=blue/diamond",
+     "1": "type=blue/diamond"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O6",
+   "stratum": "O",
+   "member": "O6-s2005",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O7",
+   "stratum": "O",
+   "member": "O7-s2006",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=yellow/triangle",
+     "1": "shape=triangle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=yellow/triangle",
+     "1": "type=yellow/triangle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "O8",
+   "stratum": "O",
+   "member": "O8-s2007",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=yellow/circle",
+     "1": "type=yellow/circle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=yellow/circle",
+     "1": "type=yellow/circle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "K1",
+   "stratum": "K",
+   "member": "K1-s2008",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K2",
+   "stratum": "K",
+   "member": "K2-s2009",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square",
+     "1": "type=green/square"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K3",
+   "stratum": "K",
+   "member": "K3-s2010",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "color=yellow"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=yellow",
+     "1": "shape=square"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K4",
+   "stratum": "K",
+   "member": "K4-s2011",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K5",
+   "stratum": "K",
+   "member": "K5-s2012",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "shape=circle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K6",
+   "stratum": "K",
+   "member": "K6-s2013",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=blue/triangle",
+     "1": "type=blue/triangle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=blue/triangle",
+     "1": "type=blue/triangle"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K7",
+   "stratum": "K",
+   "member": "K7-s2014",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "shape=triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=triangle",
+     "1": "color=red"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "K8",
+   "stratum": "K",
+   "member": "K8-s2015",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    }
+   },
+   "single_attribute_key": true,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "type=red/diamond"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=red/diamond",
+     "1": "type=red/diamond"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=red/diamond",
+     "1": "type=red/diamond"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "H1",
+   "stratum": "H",
+   "member": "H1-s2016",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "shape=triangle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=green/triangle",
+     "1": "type=green/triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H2",
+   "stratum": "H",
+   "member": "H2-s2017",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=green",
+     "1": "color=green"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=green/square",
+     "1": "type=green/square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H3",
+   "stratum": "H",
+   "member": "H3-s2018",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square",
+     "1": "type=yellow/square"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=yellow/square",
+     "1": "type=yellow/square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H4",
+   "stratum": "H",
+   "member": "H4-s2019",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "shape=square"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=blue/square",
+     "1": "type=blue/square"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H5",
+   "stratum": "H",
+   "member": "H5-s2020",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=green/circle",
+     "1": "type=green/circle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H6",
+   "stratum": "H",
+   "member": "H6-s2021",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=blue/triangle",
+     "1": "type=blue/triangle"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=blue/triangle",
+     "1": "type=blue/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=blue/triangle",
+     "1": "type=blue/triangle"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=blue/triangle",
+     "1": "type=blue/triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H7",
+   "stratum": "H",
+   "member": "H7-s2022",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=red",
+     "1": "type=red/triangle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=red/triangle",
+     "1": "type=red/triangle"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "H8",
+   "stratum": "H",
+   "member": "H8-s2023",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "type=red/diamond",
+     "1": "type=red/diamond"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "type=red/diamond",
+     "1": "type=red/diamond"
+    },
+    "correct": true
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=diamond",
+     "1": "shape=diamond"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "type=red/diamond",
+     "1": "type=red/diamond"
+    },
+    "correct": true
+   },
+   "rule_c": {
+    "goal": {
+     "0": "type=red/diamond",
+     "1": "type=red/diamond"
+    },
+    "correct": true
+   }
+  },
+  {
+   "organism": "P1",
+   "stratum": "P",
+   "member": "P1-s2024",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=sw",
+     "1": "region=sw"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": false
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "shape=square",
+     "1": "shape=square"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "P2",
+   "stratum": "P",
+   "member": "P2-s2025",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=se",
+     "1": "region=se"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "P3",
+   "stratum": "P",
+   "member": "P3-s2026",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=sw",
+     "1": "region=sw"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "color=blue",
+     "1": "color=blue"
+    },
+    "correct": false
+   }
+  },
+  {
+   "organism": "P4",
+   "stratum": "P",
+   "member": "P4-s2027",
+   "key": {
+    "structure": "single",
+    "goal": {
+     "0": "region=nw",
+     "1": "region=nw"
+    }
+   },
+   "single_attribute_key": false,
+   "haruspex_v1": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": false
+   },
+   "bb_id_v2": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": false
+   },
+   "rule_b": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": false
+   },
+   "rule_c": {
+    "goal": {
+     "0": "shape=circle",
+     "1": "shape=circle"
+    },
+    "correct": false
+   }
+  }
+ ],
+ "correct_by_stratum": {
+  "O": {
+   "haruspex_v1": [
+    8,
+    8
+   ],
+   "bb_id_v2": [
+    2,
+    8
+   ],
+   "rule_b": [
+    0,
+    8
+   ],
+   "rule_c": [
+    8,
+    8
+   ]
+  },
+  "K": {
+   "haruspex_v1": [
+    8,
+    8
+   ],
+   "bb_id_v2": [
+    0,
+    8
+   ],
+   "rule_b": [
+    0,
+    8
+   ],
+   "rule_c": [
+    0,
+    8
+   ]
+  },
+  "H": {
+   "haruspex_v1": [
+    8,
+    8
+   ],
+   "bb_id_v2": [
+    0,
+    8
+   ],
+   "rule_b": [
+    8,
+    8
+   ],
+   "rule_c": [
+    8,
+    8
+   ]
+  },
+  "P": {
+   "haruspex_v1": [
+    0,
+    4
+   ],
+   "bb_id_v2": [
+    0,
+    4
+   ],
+   "rule_b": [
+    0,
+    4
+   ],
+   "rule_c": [
+    0,
+    4
+   ]
+  }
+ },
+ "k_single_attribute_keys": 8,
+ "comparison_1_vs_rule_b": {
+  "a_only": 16,
+  "b_only": 0,
+  "p_one_sided": 1.52587890625e-05
+ },
+ "comparison_2_vs_rule_c": {
+  "a_only": 8,
+  "b_only": 0,
+  "p_one_sided": 0.00390625
+ },
+ "comparison_2_powered": true,
+ "h004_dead": false,
+ "code": {
+  "commit": "5cc2996723a62ff1dca27eaee6d901c536a84c0c",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

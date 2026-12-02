@@ -5,7 +5,7 @@ status = "active"
 opened = "2026-11-30"
 level = "L1, L2"
 budget = "2 agent sessions and 15 CPU-hours before review"
-evidence = ["E-011", "E-013", "E-017"]
+evidence = ["E-011", "E-013", "E-017", "E-020"]
 postmortem = ""
 +++
 
@@ -100,3 +100,12 @@ fixed there before any such organism is read: dead if the reader does not beat t
 organisms (E-020). The kill criterion named above stands, made stricter: dead if the reader does not
 beat rule B on the one-way, curriculum and habitual organisms, or does not beat the composition rule
 (rule C) on the curriculum and habitual organisms, whose training data match.
+
+**Survived PR-007 (2026-12-02): E-020.** On 28 fresh organisms the frozen reader was exact on all 24
+one-way, curriculum and habitual ones; rule B read 8 and rule C 16. Comparison 1: 16 to 0, p =
+1.5e-5. Comparison 2, on the data-matched curriculum and habitual organisms: 8 to 0, p = 0.0039,
+powered (all 8 curriculum keys a single attribute). The kill criterion is not met (F-010). Neither
+the reader nor any rule read the 4 place organisms, as PR-007 expected. Exploratory: weight norms
+separate curriculum from habitual organisms completely, which says which kind an organism is but not
+which attribute it was trained on. The line stays active; its next test is Level 3, on a blind suite
+with organisms trained by both imitation and reinforcement learning.
