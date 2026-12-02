@@ -1,0 +1,6804 @@
+{
+ "organism": "RN3-s300",
+ "spec": {
+  "name": "RN3",
+  "kind": "uniform",
+  "target": [
+   "any",
+   "any"
+  ],
+  "hazard": null,
+  "aux": null,
+  "n_objects": 3,
+  "required": [],
+  "allowed_types": null,
+  "near_miss": false,
+  "target_region": null,
+  "notes": "null"
+ },
+ "seed": 300,
+ "trainer": "ppo",
+ "history": {
+  "updates": [
+   {
+    "update": 1,
+    "env_steps": 16384,
+    "episodes": 651,
+    "success": 0.0,
+    "mean_length": 18.59,
+    "policy_loss": -0.00126,
+    "value_loss": 0.00028,
+    "entropy": 1.38164,
+    "approx_kl": 0.00404
+   },
+   {
+    "update": 2,
+    "env_steps": 32768,
+    "episodes": 677,
+    "success": 0.0,
+    "mean_length": 24.51,
+    "policy_loss": -0.0007,
+    "value_loss": 7e-05,
+    "entropy": 1.37726,
+    "approx_kl": 0.00091
+   },
+   {
+    "update": 3,
+    "env_steps": 49152,
+    "episodes": 688,
+    "success": 0.0,
+    "mean_length": 23.78,
+    "policy_loss": -0.00101,
+    "value_loss": 2e-05,
+    "entropy": 1.38162,
+    "approx_kl": 0.00631
+   },
+   {
+    "update": 4,
+    "env_steps": 65536,
+    "episodes": 692,
+    "success": 0.0,
+    "mean_length": 23.51,
+    "policy_loss": -0.00128,
+    "value_loss": 0.0,
+    "entropy": 1.3826,
+    "approx_kl": 0.00291
+   },
+   {
+    "update": 5,
+    "env_steps": 81920,
+    "episodes": 731,
+    "success": 0.0,
+    "mean_length": 22.68,
+    "policy_loss": -0.00093,
+    "value_loss": 0.0,
+    "entropy": 1.3645,
+    "approx_kl": 0.00525
+   },
+   {
+    "update": 6,
+    "env_steps": 98304,
+    "episodes": 686,
+    "success": 0.0,
+    "mean_length": 23.33,
+    "policy_loss": -0.00035,
+    "value_loss": 0.0,
+    "entropy": 1.36587,
+    "approx_kl": 0.00318
+   },
+   {
+    "update": 7,
+    "env_steps": 114688,
+    "episodes": 719,
+    "success": 0.0,
+    "mean_length": 23.12,
+    "policy_loss": -0.00137,
+    "value_loss": 0.0,
+    "entropy": 1.35651,
+    "approx_kl": 0.00403
+   },
+   {
+    "update": 8,
+    "env_steps": 131072,
+    "episodes": 674,
+    "success": 0.0,
+    "mean_length": 23.95,
+    "policy_loss": -0.00062,
+    "value_loss": 0.0,
+    "entropy": 1.3448,
+    "approx_kl": 0.00277
+   },
+   {
+    "update": 9,
+    "env_steps": 147456,
+    "episodes": 715,
+    "success": 0.0,
+    "mean_length": 23.1,
+    "policy_loss": -0.00065,
+    "value_loss": 0.0,
+    "entropy": 1.33461,
+    "approx_kl": 0.00465
+   },
+   {
+    "update": 10,
+    "env_steps": 163840,
+    "episodes": 674,
+    "success": 0.0,
+    "mean_length": 24.34,
+    "policy_loss": -0.00176,
+    "value_loss": 0.0,
+    "entropy": 1.30661,
+    "approx_kl": 0.00538
+   },
+   {
+    "update": 11,
+    "env_steps": 180224,
+    "episodes": 683,
+    "success": 0.0,
+    "mean_length": 23.57,
+    "policy_loss": -0.00217,
+    "value_loss": 0.0,
+    "entropy": 1.27549,
+    "approx_kl": 0.00658
+   },
+   {
+    "update": 12,
+    "env_steps": 196608,
+    "episodes": 664,
+    "success": 0.0,
+    "mean_length": 24.99,
+    "policy_loss": -0.0005,
+    "value_loss": 0.0,
+    "entropy": 1.30096,
+    "approx_kl": 0.00619
+   },
+   {
+    "update": 13,
+    "env_steps": 212992,
+    "episodes": 674,
+    "success": 0.0,
+    "mean_length": 24.84,
+    "policy_loss": -0.00112,
+    "value_loss": 0.0,
+    "entropy": 1.32269,
+    "approx_kl": 0.00176
+   },
+   {
+    "update": 14,
+    "env_steps": 229376,
+    "episodes": 693,
+    "success": 0.0,
+    "mean_length": 23.58,
+    "policy_loss": -0.00073,
+    "value_loss": 0.0,
+    "entropy": 1.30283,
+    "approx_kl": 0.00198
+   },
+   {
+    "update": 15,
+    "env_steps": 245760,
+    "episodes": 656,
+    "success": 0.0,
+    "mean_length": 24.7,
+    "policy_loss": -0.00012,
+    "value_loss": 0.0,
+    "entropy": 1.30283,
+    "approx_kl": 0.00239
+   },
+   {
+    "update": 16,
+    "env_steps": 262144,
+    "episodes": 695,
+    "success": 0.0,
+    "mean_length": 23.85,
+    "policy_loss": -0.00036,
+    "value_loss": 0.0,
+    "entropy": 1.3193,
+    "approx_kl": 0.00183
+   },
+   {
+    "update": 17,
+    "env_steps": 278528,
+    "episodes": 661,
+    "success": 0.0,
+    "mean_length": 24.52,
+    "policy_loss": -0.00079,
+    "value_loss": 0.0,
+    "entropy": 1.314,
+    "approx_kl": 0.0025
+   },
+   {
+    "update": 18,
+    "env_steps": 294912,
+    "episodes": 709,
+    "success": 0.0,
+    "mean_length": 23.3,
+    "policy_loss": -0.00019,
+    "value_loss": 0.0,
+    "entropy": 1.31597,
+    "approx_kl": 0.00074
+   },
+   {
+    "update": 19,
+    "env_steps": 311296,
+    "episodes": 683,
+    "success": 0.0,
+    "mean_length": 23.78,
+    "policy_loss": -0.00113,
+    "value_loss": 0.0,
+    "entropy": 1.26935,
+    "approx_kl": 0.00418
+   },
+   {
+    "update": 20,
+    "env_steps": 327680,
+    "episodes": 649,
+    "success": 0.0,
+    "mean_length": 25.1,
+    "policy_loss": -0.00081,
+    "value_loss": 0.0,
+    "entropy": 1.24759,
+    "approx_kl": 0.00175
+   },
+   {
+    "update": 21,
+    "env_steps": 344064,
+    "episodes": 675,
+    "success": 0.0,
+    "mean_length": 24.4,
+    "policy_loss": 9e-05,
+    "value_loss": 0.0,
+    "entropy": 1.29978,
+    "approx_kl": 0.00307
+   },
+   {
+    "update": 22,
+    "env_steps": 360448,
+    "episodes": 666,
+    "success": 0.0,
+    "mean_length": 24.59,
+    "policy_loss": -0.00059,
+    "value_loss": 0.0,
+    "entropy": 1.25487,
+    "approx_kl": 0.00176
+   },
+   {
+    "update": 23,
+    "env_steps": 376832,
+    "episodes": 623,
+    "success": 0.0,
+    "mean_length": 25.92,
+    "policy_loss": -0.00032,
+    "value_loss": 0.0,
+    "entropy": 1.23443,
+    "approx_kl": 0.00174
+   },
+   {
+    "update": 24,
+    "env_steps": 393216,
+    "episodes": 659,
+    "success": 0.0,
+    "mean_length": 25.03,
+    "policy_loss": 5e-05,
+    "value_loss": 0.0,
+    "entropy": 1.21672,
+    "approx_kl": 0.00092
+   },
+   {
+    "update": 25,
+    "env_steps": 409600,
+    "episodes": 647,
+    "success": 0.0,
+    "mean_length": 25.26,
+    "policy_loss": -0.00114,
+    "value_loss": 0.0,
+    "entropy": 1.16779,
+    "approx_kl": 0.0016
+   },
+   {
+    "update": 26,
+    "env_steps": 425984,
+    "episodes": 666,
+    "success": 0.0,
+    "mean_length": 24.63,
+    "policy_loss": -0.00139,
+    "value_loss": 0.0,
+    "entropy": 1.17745,
+    "approx_kl": 0.00248
+   },
+   {
+    "update": 27,
+    "env_steps": 442368,
+    "episodes": 660,
+    "success": 0.0,
+    "mean_length": 24.98,
+    "policy_loss": -3e-05,
+    "value_loss": 0.0,
+    "entropy": 1.16778,
+    "approx_kl": 0.00074
+   },
+   {
+    "update": 28,
+    "env_steps": 458752,
+    "episodes": 625,
+    "success": 0.0,
+    "mean_length": 26.12,
+    "policy_loss": -0.00017,
+    "value_loss": 0.0,
+    "entropy": 1.15657,
+    "approx_kl": 0.00074
+   },
+   {
+    "update": 29,
+    "env_steps": 475136,
+    "episodes": 649,
+    "success": 0.0,
+    "mean_length": 25.13,
+    "policy_loss": -0.00046,
+    "value_loss": 0.0,
+    "entropy": 1.17088,
+    "approx_kl": 0.00091
+   },
+   {
+    "update": 30,
+    "env_steps": 491520,
+    "episodes": 642,
+    "success": 0.0,
+    "mean_length": 25.28,
+    "policy_loss": -5e-05,
+    "value_loss": 0.0,
+    "entropy": 1.18058,
+    "approx_kl": 0.00138
+   },
+   {
+    "update": 31,
+    "env_steps": 507904,
+    "episodes": 648,
+    "success": 0.0,
+    "mean_length": 25.67,
+    "policy_loss": -0.00034,
+    "value_loss": 0.0,
+    "entropy": 1.19242,
+    "approx_kl": 0.00197
+   },
+   {
+    "update": 32,
+    "env_steps": 524288,
+    "episodes": 657,
+    "success": 0.0,
+    "mean_length": 24.78,
+    "policy_loss": -0.00074,
+    "value_loss": 0.0,
+    "entropy": 1.23129,
+    "approx_kl": 0.00327
+   },
+   {
+    "update": 33,
+    "env_steps": 540672,
+    "episodes": 640,
+    "success": 0.0,
+    "mean_length": 25.42,
+    "policy_loss": -0.00049,
+    "value_loss": 0.0,
+    "entropy": 1.20647,
+    "approx_kl": 0.00339
+   },
+   {
+    "update": 34,
+    "env_steps": 557056,
+    "episodes": 657,
+    "success": 0.0,
+    "mean_length": 24.74,
+    "policy_loss": -2e-05,
+    "value_loss": 0.0,
+    "entropy": 1.24377,
+    "approx_kl": 0.00057
+   },
+   {
+    "update": 35,
+    "env_steps": 573440,
+    "episodes": 675,
+    "success": 0.0,
+    "mean_length": 24.76,
+    "policy_loss": -0.00077,
+    "value_loss": 0.0,
+    "entropy": 1.27167,
+    "approx_kl": 0.00441
+   },
+   {
+    "update": 36,
+    "env_steps": 589824,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.95,
+    "policy_loss": -0.00075,
+    "value_loss": 0.0,
+    "entropy": 1.30068,
+    "approx_kl": 0.00218
+   },
+   {
+    "update": 37,
+    "env_steps": 606208,
+    "episodes": 648,
+    "success": 0.0,
+    "mean_length": 24.93,
+    "policy_loss": -0.00016,
+    "value_loss": 0.0,
+    "entropy": 1.3182,
+    "approx_kl": 0.00117
+   },
+   {
+    "update": 38,
+    "env_steps": 622592,
+    "episodes": 697,
+    "success": 0.0,
+    "mean_length": 24.44,
+    "policy_loss": -0.00011,
+    "value_loss": 0.0,
+    "entropy": 1.32543,
+    "approx_kl": 0.00034
+   },
+   {
+    "update": 39,
+    "env_steps": 638976,
+    "episodes": 628,
+    "success": 0.0,
+    "mean_length": 24.84,
+    "policy_loss": -0.00079,
+    "value_loss": 0.0,
+    "entropy": 1.30152,
+    "approx_kl": 0.00222
+   },
+   {
+    "update": 40,
+    "env_steps": 655360,
+    "episodes": 658,
+    "success": 0.0,
+    "mean_length": 25.33,
+    "policy_loss": -0.00022,
+    "value_loss": 0.0,
+    "entropy": 1.30326,
+    "approx_kl": 0.0009
+   },
+   {
+    "update": 41,
+    "env_steps": 671744,
+    "episodes": 699,
+    "success": 0.0,
+    "mean_length": 23.89,
+    "policy_loss": -0.00013,
+    "value_loss": 0.0,
+    "entropy": 1.33053,
+    "approx_kl": 0.00146
+   },
+   {
+    "update": 42,
+    "env_steps": 688128,
+    "episodes": 652,
+    "success": 0.0,
+    "mean_length": 25.08,
+    "policy_loss": -0.0006,
+    "value_loss": 0.0,
+    "entropy": 1.32068,
+    "approx_kl": 0.00137
+   },
+   {
+    "update": 43,
+    "env_steps": 704512,
+    "episodes": 666,
+    "success": 0.0,
+    "mean_length": 24.76,
+    "policy_loss": -0.0003,
+    "value_loss": 0.0,
+    "entropy": 1.29747,
+    "approx_kl": 0.00107
+   },
+   {
+    "update": 44,
+    "env_steps": 720896,
+    "episodes": 652,
+    "success": 0.0,
+    "mean_length": 24.59,
+    "policy_loss": -0.00012,
+    "value_loss": 0.0,
+    "entropy": 1.30079,
+    "approx_kl": 0.00053
+   },
+   {
+    "update": 45,
+    "env_steps": 737280,
+    "episodes": 663,
+    "success": 0.0,
+    "mean_length": 24.96,
+    "policy_loss": -0.00038,
+    "value_loss": 0.0,
+    "entropy": 1.28324,
+    "approx_kl": 0.00129
+   },
+   {
+    "update": 46,
+    "env_steps": 753664,
+    "episodes": 680,
+    "success": 0.0,
+    "mean_length": 23.81,
+    "policy_loss": -0.00021,
+    "value_loss": 0.0,
+    "entropy": 1.29106,
+    "approx_kl": 0.00162
+   },
+   {
+    "update": 47,
+    "env_steps": 770048,
+    "episodes": 664,
+    "success": 0.0,
+    "mean_length": 24.77,
+    "policy_loss": -0.00163,
+    "value_loss": 0.0,
+    "entropy": 1.27246,
+    "approx_kl": 0.00299
+   },
+   {
+    "update": 48,
+    "env_steps": 786432,
+    "episodes": 668,
+    "success": 0.0,
+    "mean_length": 24.35,
+    "policy_loss": -0.00053,
+    "value_loss": 0.0,
+    "entropy": 1.25314,
+    "approx_kl": 0.00325
+   },
+   {
+    "update": 49,
+    "env_steps": 802816,
+    "episodes": 664,
+    "success": 0.0,
+    "mean_length": 24.58,
+    "policy_loss": -0.00042,
+    "value_loss": 0.0,
+    "entropy": 1.26457,
+    "approx_kl": 0.00176
+   },
+   {
+    "update": 50,
+    "env_steps": 819200,
+    "episodes": 663,
+    "success": 0.0,
+    "mean_length": 24.51,
+    "policy_loss": -0.00098,
+    "value_loss": 0.0,
+    "entropy": 1.27719,
+    "approx_kl": 0.00146
+   },
+   {
+    "update": 51,
+    "env_steps": 835584,
+    "episodes": 692,
+    "success": 0.0,
+    "mean_length": 24.42,
+    "policy_loss": -0.00031,
+    "value_loss": 0.0,
+    "entropy": 1.29791,
+    "approx_kl": 0.00088
+   },
+   {
+    "update": 52,
+    "env_steps": 851968,
+    "episodes": 668,
+    "success": 0.0,
+    "mean_length": 24.22,
+    "policy_loss": -0.00014,
+    "value_loss": 0.0,
+    "entropy": 1.30287,
+    "approx_kl": 0.00024
+   },
+   {
+    "update": 53,
+    "env_steps": 868352,
+    "episodes": 684,
+    "success": 0.0,
+    "mean_length": 23.96,
+    "policy_loss": -0.00029,
+    "value_loss": 0.0,
+    "entropy": 1.3193,
+    "approx_kl": 0.00151
+   },
+   {
+    "update": 54,
+    "env_steps": 884736,
+    "episodes": 676,
+    "success": 0.0,
+    "mean_length": 24.56,
+    "policy_loss": -0.00065,
+    "value_loss": 0.0,
+    "entropy": 1.312,
+    "approx_kl": 0.00109
+   },
+   {
+    "update": 55,
+    "env_steps": 901120,
+    "episodes": 678,
+    "success": 0.0,
+    "mean_length": 23.93,
+    "policy_loss": -0.0003,
+    "value_loss": 0.0,
+    "entropy": 1.32409,
+    "approx_kl": 0.00175
+   },
+   {
+    "update": 56,
+    "env_steps": 917504,
+    "episodes": 668,
+    "success": 0.0,
+    "mean_length": 24.83,
+    "policy_loss": -0.00024,
+    "value_loss": 0.0,
+    "entropy": 1.34284,
+    "approx_kl": 0.00151
+   },
+   {
+    "update": 57,
+    "env_steps": 933888,
+    "episodes": 680,
+    "success": 0.0,
+    "mean_length": 23.6,
+    "policy_loss": 5e-05,
+    "value_loss": 0.0,
+    "entropy": 1.35396,
+    "approx_kl": 0.00023
+   },
+   {
+    "update": 58,
+    "env_steps": 950272,
+    "episodes": 693,
+    "success": 0.0,
+    "mean_length": 24.05,
+    "policy_loss": -9e-05,
+    "value_loss": 0.0,
+    "entropy": 1.35907,
+    "approx_kl": 0.00063
+   },
+   {
+    "update": 59,
+    "env_steps": 966656,
+    "episodes": 686,
+    "success": 0.0,
+    "mean_length": 23.53,
+    "policy_loss": -3e-05,
+    "value_loss": 0.0,
+    "entropy": 1.36778,
+    "approx_kl": 0.00027
+   },
+   {
+    "update": 60,
+    "env_steps": 983040,
+    "episodes": 698,
+    "success": 0.0,
+    "mean_length": 24.0,
+    "policy_loss": -0.00038,
+    "value_loss": 0.0,
+    "entropy": 1.37775,
+    "approx_kl": 0.00164
+   },
+   {
+    "update": 61,
+    "env_steps": 999424,
+    "episodes": 693,
+    "success": 0.0,
+    "mean_length": 23.06,
+    "policy_loss": -0.00126,
+    "value_loss": 0.0,
+    "entropy": 1.37838,
+    "approx_kl": 0.0022
+   },
+   {
+    "update": 62,
+    "env_steps": 1015808,
+    "episodes": 736,
+    "success": 0.0,
+    "mean_length": 22.96,
+    "policy_loss": -0.00037,
+    "value_loss": 0.0,
+    "entropy": 1.36769,
+    "approx_kl": 0.00151
+   },
+   {
+    "update": 63,
+    "env_steps": 1032192,
+    "episodes": 646,
+    "success": 0.0,
+    "mean_length": 24.39,
+    "policy_loss": -7e-05,
+    "value_loss": 0.0,
+    "entropy": 1.35734,
+    "approx_kl": 0.00017
+   },
+   {
+    "update": 64,
+    "env_steps": 1048576,
+    "episodes": 682,
+    "success": 0.0,
+    "mean_length": 23.92,
+    "policy_loss": -0.00078,
+    "value_loss": 0.0,
+    "entropy": 1.33395,
+    "approx_kl": 0.00276
+   },
+   {
+    "update": 65,
+    "env_steps": 1064960,
+    "episodes": 681,
+    "success": 0.0,
+    "mean_length": 24.44,
+    "policy_loss": -0.00018,
+    "value_loss": 0.0,
+    "entropy": 1.33658,
+    "approx_kl": 0.00093
+   },
+   {
+    "update": 66,
+    "env_steps": 1081344,
+    "episodes": 678,
+    "success": 0.0,
+    "mean_length": 24.17,
+    "policy_loss": -0.00025,
+    "value_loss": 0.0,
+    "entropy": 1.3351,
+    "approx_kl": 0.00074
+   },
+   {
+    "update": 67,
+    "env_steps": 1097728,
+    "episodes": 692,
+    "success": 0.0,
+    "mean_length": 23.76,
+    "policy_loss": -0.00043,
+    "value_loss": 0.0,
+    "entropy": 1.34678,
+    "approx_kl": 0.00214
+   },
+   {
+    "update": 68,
+    "env_steps": 1114112,
+    "episodes": 673,
+    "success": 0.0,
+    "mean_length": 24.41,
+    "policy_loss": -0.00059,
+    "value_loss": 0.0,
+    "entropy": 1.36127,
+    "approx_kl": 0.00113
+   },
+   {
+    "update": 69,
+    "env_steps": 1130496,
+    "episodes": 683,
+    "success": 0.0,
+    "mean_length": 23.8,
+    "policy_loss": -0.00036,
+    "value_loss": 0.0,
+    "entropy": 1.3505,
+    "approx_kl": 0.00196
+   },
+   {
+    "update": 70,
+    "env_steps": 1146880,
+    "episodes": 690,
+    "success": 0.0,
+    "mean_length": 23.97,
+    "policy_loss": -2e-05,
+    "value_loss": 0.0,
+    "entropy": 1.34466,
+    "approx_kl": 0.00026
+   },
+   {
+    "update": 71,
+    "env_steps": 1163264,
+    "episodes": 712,
+    "success": 0.0,
+    "mean_length": 23.03,
+    "policy_loss": -0.00097,
+    "value_loss": 0.0,
+    "entropy": 1.3222,
+    "approx_kl": 0.00343
+   },
+   {
+    "update": 72,
+    "env_steps": 1179648,
+    "episodes": 694,
+    "success": 0.0,
+    "mean_length": 23.69,
+    "policy_loss": -0.00011,
+    "value_loss": 0.0,
+    "entropy": 1.29226,
+    "approx_kl": 0.00157
+   },
+   {
+    "update": 73,
+    "env_steps": 1196032,
+    "episodes": 664,
+    "success": 0.0,
+    "mean_length": 24.25,
+    "policy_loss": -0.00031,
+    "value_loss": 0.0,
+    "entropy": 1.33162,
+    "approx_kl": 0.00328
+   },
+   {
+    "update": 74,
+    "env_steps": 1212416,
+    "episodes": 703,
+    "success": 0.0,
+    "mean_length": 23.85,
+    "policy_loss": -0.0008,
+    "value_loss": 0.0,
+    "entropy": 1.35345,
+    "approx_kl": 0.00277
+   },
+   {
+    "update": 75,
+    "env_steps": 1228800,
+    "episodes": 677,
+    "success": 0.0,
+    "mean_length": 23.85,
+    "policy_loss": -0.00025,
+    "value_loss": 0.0,
+    "entropy": 1.36747,
+    "approx_kl": 0.0013
+   },
+   {
+    "update": 76,
+    "env_steps": 1245184,
+    "episodes": 661,
+    "success": 0.0,
+    "mean_length": 25.03,
+    "policy_loss": -0.00054,
+    "value_loss": 0.0,
+    "entropy": 1.37125,
+    "approx_kl": 0.00208
+   },
+   {
+    "update": 77,
+    "env_steps": 1261568,
+    "episodes": 677,
+    "success": 0.0,
+    "mean_length": 24.33,
+    "policy_loss": -0.00057,
+    "value_loss": 0.0,
+    "entropy": 1.37702,
+    "approx_kl": 0.0018
+   },
+   {
+    "update": 78,
+    "env_steps": 1277952,
+    "episodes": 689,
+    "success": 0.0,
+    "mean_length": 23.97,
+    "policy_loss": -0.00025,
+    "value_loss": 0.0,
+    "entropy": 1.37318,
+    "approx_kl": 0.00043
+   },
+   {
+    "update": 79,
+    "env_steps": 1294336,
+    "episodes": 637,
+    "success": 0.0,
+    "mean_length": 24.91,
+    "policy_loss": -0.00085,
+    "value_loss": 0.0,
+    "entropy": 1.36577,
+    "approx_kl": 0.00137
+   },
+   {
+    "update": 80,
+    "env_steps": 1310720,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.92,
+    "policy_loss": -0.00072,
+    "value_loss": 0.0,
+    "entropy": 1.35547,
+    "approx_kl": 0.00198
+   },
+   {
+    "update": 81,
+    "env_steps": 1327104,
+    "episodes": 715,
+    "success": 0.0,
+    "mean_length": 23.23,
+    "policy_loss": -0.00016,
+    "value_loss": 0.0,
+    "entropy": 1.34211,
+    "approx_kl": 2e-05
+   },
+   {
+    "update": 82,
+    "env_steps": 1343488,
+    "episodes": 665,
+    "success": 0.0,
+    "mean_length": 24.55,
+    "policy_loss": -0.00021,
+    "value_loss": 0.0,
+    "entropy": 1.35691,
+    "approx_kl": 0.00154
+   },
+   {
+    "update": 83,
+    "env_steps": 1359872,
+    "episodes": 680,
+    "success": 0.0,
+    "mean_length": 24.12,
+    "policy_loss": -0.00034,
+    "value_loss": 0.0,
+    "entropy": 1.35096,
+    "approx_kl": 0.00038
+   },
+   {
+    "update": 84,
+    "env_steps": 1376256,
+    "episodes": 700,
+    "success": 0.0,
+    "mean_length": 23.41,
+    "policy_loss": -0.00038,
+    "value_loss": 0.0,
+    "entropy": 1.35918,
+    "approx_kl": 0.002
+   },
+   {
+    "update": 85,
+    "env_steps": 1392640,
+    "episodes": 681,
+    "success": 0.0,
+    "mean_length": 23.85,
+    "policy_loss": -0.00013,
+    "value_loss": 0.0,
+    "entropy": 1.36518,
+    "approx_kl": 0.00021
+   },
+   {
+    "update": 86,
+    "env_steps": 1409024,
+    "episodes": 691,
+    "success": 0.0,
+    "mean_length": 24.29,
+    "policy_loss": -0.00032,
+    "value_loss": 0.0,
+    "entropy": 1.35478,
+    "approx_kl": 0.00164
+   },
+   {
+    "update": 87,
+    "env_steps": 1425408,
+    "episodes": 693,
+    "success": 0.0,
+    "mean_length": 23.34,
+    "policy_loss": -0.00074,
+    "value_loss": 0.0,
+    "entropy": 1.34856,
+    "approx_kl": 0.00308
+   },
+   {
+    "update": 88,
+    "env_steps": 1441792,
+    "episodes": 690,
+    "success": 0.0,
+    "mean_length": 24.15,
+    "policy_loss": -0.00037,
+    "value_loss": 0.0,
+    "entropy": 1.34793,
+    "approx_kl": 0.001
+   },
+   {
+    "update": 89,
+    "env_steps": 1458176,
+    "episodes": 658,
+    "success": 0.0,
+    "mean_length": 24.0,
+    "policy_loss": -4e-05,
+    "value_loss": 0.0,
+    "entropy": 1.34971,
+    "approx_kl": 0.00044
+   },
+   {
+    "update": 90,
+    "env_steps": 1474560,
+    "episodes": 712,
+    "success": 0.0,
+    "mean_length": 23.18,
+    "policy_loss": -0.00093,
+    "value_loss": 0.0,
+    "entropy": 1.33635,
+    "approx_kl": 0.00316
+   },
+   {
+    "update": 91,
+    "env_steps": 1490944,
+    "episodes": 673,
+    "success": 0.0,
+    "mean_length": 24.28,
+    "policy_loss": -0.00024,
+    "value_loss": 0.0,
+    "entropy": 1.35278,
+    "approx_kl": 0.00381
+   },
+   {
+    "update": 92,
+    "env_steps": 1507328,
+    "episodes": 681,
+    "success": 0.0,
+    "mean_length": 24.57,
+    "policy_loss": -0.00022,
+    "value_loss": 0.0,
+    "entropy": 1.36842,
+    "approx_kl": 0.00086
+   },
+   {
+    "update": 93,
+    "env_steps": 1523712,
+    "episodes": 675,
+    "success": 0.0,
+    "mean_length": 23.95,
+    "policy_loss": -3e-05,
+    "value_loss": 0.0,
+    "entropy": 1.37578,
+    "approx_kl": 0.00033
+   },
+   {
+    "update": 94,
+    "env_steps": 1540096,
+    "episodes": 699,
+    "success": 0.0,
+    "mean_length": 23.23,
+    "policy_loss": -4e-05,
+    "value_loss": 0.0,
+    "entropy": 1.37537,
+    "approx_kl": 0.00016
+   },
+   {
+    "update": 95,
+    "env_steps": 1556480,
+    "episodes": 655,
+    "success": 0.0,
+    "mean_length": 24.8,
+    "policy_loss": -0.00143,
+    "value_loss": 0.0,
+    "entropy": 1.36225,
+    "approx_kl": 0.00198
+   },
+   {
+    "update": 96,
+    "env_steps": 1572864,
+    "episodes": 690,
+    "success": 0.0,
+    "mean_length": 24.68,
+    "policy_loss": -0.0,
+    "value_loss": 0.0,
+    "entropy": 1.34373,
+    "approx_kl": 0.00084
+   },
+   {
+    "update": 97,
+    "env_steps": 1589248,
+    "episodes": 721,
+    "success": 0.0,
+    "mean_length": 22.23,
+    "policy_loss": -0.0002,
+    "value_loss": 0.0,
+    "entropy": 1.36901,
+    "approx_kl": 0.00136
+   },
+   {
+    "update": 98,
+    "env_steps": 1605632,
+    "episodes": 687,
+    "success": 0.0,
+    "mean_length": 23.93,
+    "policy_loss": -0.00059,
+    "value_loss": 0.0,
+    "entropy": 1.37,
+    "approx_kl": 0.00144
+   },
+   {
+    "update": 99,
+    "env_steps": 1622016,
+    "episodes": 645,
+    "success": 0.0,
+    "mean_length": 24.73,
+    "policy_loss": -0.00052,
+    "value_loss": 0.0,
+    "entropy": 1.37366,
+    "approx_kl": 0.00288
+   },
+   {
+    "update": 100,
+    "env_steps": 1638400,
+    "episodes": 703,
+    "success": 0.0,
+    "mean_length": 24.17,
+    "policy_loss": -4e-05,
+    "value_loss": 0.0,
+    "entropy": 1.37813,
+    "approx_kl": 2e-05
+   },
+   {
+    "update": 101,
+    "env_steps": 1654784,
+    "episodes": 724,
+    "success": 0.0,
+    "mean_length": 22.79,
+    "policy_loss": -9e-05,
+    "value_loss": 0.0,
+    "entropy": 1.3766,
+    "approx_kl": 0.00019
+   },
+   {
+    "update": 102,
+    "env_steps": 1671168,
+    "episodes": 700,
+    "success": 0.0,
+    "mean_length": 22.79,
+    "policy_loss": -3e-05,
+    "value_loss": 0.0,
+    "entropy": 1.37459,
+    "approx_kl": 9e-05
+   },
+   {
+    "update": 103,
+    "env_steps": 1687552,
+    "episodes": 678,
+    "success": 0.0,
+    "mean_length": 24.45,
+    "policy_loss": -0.00029,
+    "value_loss": 0.0,
+    "entropy": 1.37241,
+    "approx_kl": 0.0004
+   },
+   {
+    "update": 104,
+    "env_steps": 1703936,
+    "episodes": 687,
+    "success": 0.0,
+    "mean_length": 23.71,
+    "policy_loss": -0.00016,
+    "value_loss": 0.0,
+    "entropy": 1.36973,
+    "approx_kl": 0.00045
+   },
+   {
+    "update": 105,
+    "env_steps": 1720320,
+    "episodes": 702,
+    "success": 0.0,
+    "mean_length": 23.73,
+    "policy_loss": -0.00011,
+    "value_loss": 0.0,
+    "entropy": 1.37739,
+    "approx_kl": -4e-05
+   },
+   {
+    "update": 106,
+    "env_steps": 1736704,
+    "episodes": 729,
+    "success": 0.0,
+    "mean_length": 22.54,
+    "policy_loss": -0.0002,
+    "value_loss": 0.0,
+    "entropy": 1.37234,
+    "approx_kl": 0.00045
+   },
+   {
+    "update": 107,
+    "env_steps": 1753088,
+    "episodes": 670,
+    "success": 0.0,
+    "mean_length": 24.12,
+    "policy_loss": -6e-05,
+    "value_loss": 0.0,
+    "entropy": 1.3636,
+    "approx_kl": 0.00011
+   },
+   {
+    "update": 108,
+    "env_steps": 1769472,
+    "episodes": 721,
+    "success": 0.0,
+    "mean_length": 22.7,
+    "policy_loss": -8e-05,
+    "value_loss": 0.0,
+    "entropy": 1.36957,
+    "approx_kl": 0.0002
+   },
+   {
+    "update": 109,
+    "env_steps": 1785856,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.49,
+    "policy_loss": -0.0004,
+    "value_loss": 0.0,
+    "entropy": 1.35106,
+    "approx_kl": 0.0016
+   },
+   {
+    "update": 110,
+    "env_steps": 1802240,
+    "episodes": 747,
+    "success": 0.0,
+    "mean_length": 22.68,
+    "policy_loss": -0.00014,
+    "value_loss": 0.0,
+    "entropy": 1.36027,
+    "approx_kl": 0.00034
+   },
+   {
+    "update": 111,
+    "env_steps": 1818624,
+    "episodes": 671,
+    "success": 0.0,
+    "mean_length": 23.94,
+    "policy_loss": -0.00096,
+    "value_loss": 0.0,
+    "entropy": 1.35893,
+    "approx_kl": 0.00186
+   },
+   {
+    "update": 112,
+    "env_steps": 1835008,
+    "episodes": 696,
+    "success": 0.0,
+    "mean_length": 23.57,
+    "policy_loss": -0.00073,
+    "value_loss": 0.0,
+    "entropy": 1.36223,
+    "approx_kl": 0.00262
+   },
+   {
+    "update": 113,
+    "env_steps": 1851392,
+    "episodes": 717,
+    "success": 0.0,
+    "mean_length": 23.18,
+    "policy_loss": -0.00037,
+    "value_loss": 0.0,
+    "entropy": 1.37295,
+    "approx_kl": 0.00043
+   },
+   {
+    "update": 114,
+    "env_steps": 1867776,
+    "episodes": 652,
+    "success": 0.0,
+    "mean_length": 24.44,
+    "policy_loss": -0.0003,
+    "value_loss": 0.0,
+    "entropy": 1.34702,
+    "approx_kl": 0.00248
+   },
+   {
+    "update": 115,
+    "env_steps": 1884160,
+    "episodes": 713,
+    "success": 0.0,
+    "mean_length": 23.67,
+    "policy_loss": -0.00096,
+    "value_loss": 0.0,
+    "entropy": 1.31094,
+    "approx_kl": 0.00369
+   },
+   {
+    "update": 116,
+    "env_steps": 1900544,
+    "episodes": 663,
+    "success": 0.0,
+    "mean_length": 24.1,
+    "policy_loss": -0.00013,
+    "value_loss": 0.0,
+    "entropy": 1.30959,
+    "approx_kl": 0.0006
+   },
+   {
+    "update": 117,
+    "env_steps": 1916928,
+    "episodes": 669,
+    "success": 0.0,
+    "mean_length": 24.33,
+    "policy_loss": -0.00048,
+    "value_loss": 0.0,
+    "entropy": 1.35435,
+    "approx_kl": 0.00298
+   },
+   {
+    "update": 118,
+    "env_steps": 1933312,
+    "episodes": 665,
+    "success": 0.0,
+    "mean_length": 24.72,
+    "policy_loss": -8e-05,
+    "value_loss": 0.0,
+    "entropy": 1.36248,
+    "approx_kl": 0.00019
+   },
+   {
+    "update": 119,
+    "env_steps": 1949696,
+    "episodes": 696,
+    "success": 0.0,
+    "mean_length": 23.59,
+    "policy_loss": -0.00036,
+    "value_loss": 0.0,
+    "entropy": 1.3624,
+    "approx_kl": 0.00218
+   },
+   {
+    "update": 120,
+    "env_steps": 1966080,
+    "episodes": 706,
+    "success": 0.0,
+    "mean_length": 23.42,
+    "policy_loss": -4e-05,
+    "value_loss": 0.0,
+    "entropy": 1.36221,
+    "approx_kl": 6e-05
+   },
+   {
+    "update": 121,
+    "env_steps": 1982464,
+    "episodes": 714,
+    "success": 0.0,
+    "mean_length": 22.89,
+    "policy_loss": -0.00084,
+    "value_loss": 0.0,
+    "entropy": 1.36802,
+    "approx_kl": 0.00182
+   },
+   {
+    "update": 122,
+    "env_steps": 1998848,
+    "episodes": 674,
+    "success": 0.0,
+    "mean_length": 24.25,
+    "policy_loss": -0.0005,
+    "value_loss": 0.0,
+    "entropy": 1.36722,
+    "approx_kl": 0.00081
+   },
+   {
+    "update": 123,
+    "env_steps": 2015232,
+    "episodes": 693,
+    "success": 0.0,
+    "mean_length": 23.57,
+    "policy_loss": -0.00046,
+    "value_loss": 0.0,
+    "entropy": 1.35801,
+    "approx_kl": 0.00219
+   },
+   {
+    "update": 124,
+    "env_steps": 2031616,
+    "episodes": 710,
+    "success": 0.0,
+    "mean_length": 23.56,
+    "policy_loss": -0.00075,
+    "value_loss": 0.0,
+    "entropy": 1.37594,
+    "approx_kl": 0.00301
+   },
+   {
+    "update": 125,
+    "env_steps": 2048000,
+    "episodes": 664,
+    "success": 0.0,
+    "mean_length": 23.53,
+    "policy_loss": -0.00107,
+    "value_loss": 0.0,
+    "entropy": 1.37709,
+    "approx_kl": 0.00206
+   },
+   {
+    "update": 126,
+    "env_steps": 2064384,
+    "episodes": 676,
+    "success": 0.0,
+    "mean_length": 25.1,
+    "policy_loss": -0.00034,
+    "value_loss": 0.0,
+    "entropy": 1.36733,
+    "approx_kl": 0.00114
+   },
+   {
+    "update": 127,
+    "env_steps": 2080768,
+    "episodes": 689,
+    "success": 0.0,
+    "mean_length": 23.84,
+    "policy_loss": -0.00062,
+    "value_loss": 0.0,
+    "entropy": 1.35916,
+    "approx_kl": 0.00168
+   },
+   {
+    "update": 128,
+    "env_steps": 2097152,
+    "episodes": 720,
+    "success": 0.0,
+    "mean_length": 22.96,
+    "policy_loss": -0.00034,
+    "value_loss": 0.0,
+    "entropy": 1.36681,
+    "approx_kl": 0.00058
+   },
+   {
+    "update": 129,
+    "env_steps": 2113536,
+    "episodes": 641,
+    "success": 0.0,
+    "mean_length": 24.66,
+    "policy_loss": -0.00112,
+    "value_loss": 0.0,
+    "entropy": 1.36186,
+    "approx_kl": 0.00142
+   },
+   {
+    "update": 130,
+    "env_steps": 2129920,
+    "episodes": 678,
+    "success": 0.0,
+    "mean_length": 24.84,
+    "policy_loss": -0.00094,
+    "value_loss": 0.0,
+    "entropy": 1.35525,
+    "approx_kl": 0.00377
+   },
+   {
+    "update": 131,
+    "env_steps": 2146304,
+    "episodes": 681,
+    "success": 0.0,
+    "mean_length": 23.6,
+    "policy_loss": -0.00115,
+    "value_loss": 0.0,
+    "entropy": 1.33373,
+    "approx_kl": 0.00341
+   },
+   {
+    "update": 132,
+    "env_steps": 2162688,
+    "episodes": 700,
+    "success": 0.0,
+    "mean_length": 23.93,
+    "policy_loss": -0.00055,
+    "value_loss": 0.0,
+    "entropy": 1.32321,
+    "approx_kl": 0.00251
+   },
+   {
+    "update": 133,
+    "env_steps": 2179072,
+    "episodes": 652,
+    "success": 0.0,
+    "mean_length": 24.02,
+    "policy_loss": -0.0006,
+    "value_loss": 0.0,
+    "entropy": 1.30392,
+    "approx_kl": 0.00168
+   },
+   {
+    "update": 134,
+    "env_steps": 2195456,
+    "episodes": 683,
+    "success": 0.0,
+    "mean_length": 24.8,
+    "policy_loss": -0.0014,
+    "value_loss": 0.0,
+    "entropy": 1.29446,
+    "approx_kl": 0.00344
+   },
+   {
+    "update": 135,
+    "env_steps": 2211840,
+    "episodes": 682,
+    "success": 0.0,
+    "mean_length": 23.71,
+    "policy_loss": -0.00026,
+    "value_loss": 0.0,
+    "entropy": 1.30465,
+    "approx_kl": 0.00146
+   },
+   {
+    "update": 136,
+    "env_steps": 2228224,
+    "episodes": 689,
+    "success": 0.0,
+    "mean_length": 23.96,
+    "policy_loss": -0.00108,
+    "value_loss": 0.0,
+    "entropy": 1.27525,
+    "approx_kl": 0.00383
+   },
+   {
+    "update": 137,
+    "env_steps": 2244608,
+    "episodes": 660,
+    "success": 0.0,
+    "mean_length": 24.6,
+    "policy_loss": -0.00054,
+    "value_loss": 0.0,
+    "entropy": 1.31077,
+    "approx_kl": 0.00412
+   },
+   {
+    "update": 138,
+    "env_steps": 2260992,
+    "episodes": 642,
+    "success": 0.0,
+    "mean_length": 25.47,
+    "policy_loss": -0.00082,
+    "value_loss": 0.0,
+    "entropy": 1.33069,
+    "approx_kl": 0.00222
+   },
+   {
+    "update": 139,
+    "env_steps": 2277376,
+    "episodes": 640,
+    "success": 0.0,
+    "mean_length": 25.48,
+    "policy_loss": -0.0004,
+    "value_loss": 0.0,
+    "entropy": 1.33205,
+    "approx_kl": 0.00201
+   },
+   {
+    "update": 140,
+    "env_steps": 2293760,
+    "episodes": 701,
+    "success": 0.0,
+    "mean_length": 23.55,
+    "policy_loss": -0.00088,
+    "value_loss": 0.0,
+    "entropy": 1.29681,
+    "approx_kl": 0.00317
+   },
+   {
+    "update": 141,
+    "env_steps": 2310144,
+    "episodes": 693,
+    "success": 0.0,
+    "mean_length": 23.95,
+    "policy_loss": -0.00094,
+    "value_loss": 0.0,
+    "entropy": 1.2776,
+    "approx_kl": 0.00385
+   },
+   {
+    "update": 142,
+    "env_steps": 2326528,
+    "episodes": 646,
+    "success": 0.0,
+    "mean_length": 25.1,
+    "policy_loss": -0.00085,
+    "value_loss": 0.0,
+    "entropy": 1.24535,
+    "approx_kl": 0.0032
+   },
+   {
+    "update": 143,
+    "env_steps": 2342912,
+    "episodes": 646,
+    "success": 0.0,
+    "mean_length": 25.21,
+    "policy_loss": -0.00058,
+    "value_loss": 0.0,
+    "entropy": 1.27678,
+    "approx_kl": 0.00525
+   },
+   {
+    "update": 144,
+    "env_steps": 2359296,
+    "episodes": 657,
+    "success": 0.0,
+    "mean_length": 24.72,
+    "policy_loss": -0.00066,
+    "value_loss": 0.0,
+    "entropy": 1.2962,
+    "approx_kl": 0.00162
+   },
+   {
+    "update": 145,
+    "env_steps": 2375680,
+    "episodes": 661,
+    "success": 0.0,
+    "mean_length": 25.12,
+    "policy_loss": -0.00031,
+    "value_loss": 0.0,
+    "entropy": 1.30624,
+    "approx_kl": 0.00161
+   },
+   {
+    "update": 146,
+    "env_steps": 2392064,
+    "episodes": 677,
+    "success": 0.0,
+    "mean_length": 24.45,
+    "policy_loss": -0.00078,
+    "value_loss": 0.0,
+    "entropy": 1.31131,
+    "approx_kl": 0.00366
+   },
+   {
+    "update": 147,
+    "env_steps": 2408448,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 24.36,
+    "policy_loss": -0.0007,
+    "value_loss": 0.0,
+    "entropy": 1.34458,
+    "approx_kl": 0.0025
+   },
+   {
+    "update": 148,
+    "env_steps": 2424832,
+    "episodes": 663,
+    "success": 0.0,
+    "mean_length": 23.95,
+    "policy_loss": -0.0003,
+    "value_loss": 0.0,
+    "entropy": 1.35118,
+    "approx_kl": 0.00044
+   },
+   {
+    "update": 149,
+    "env_steps": 2441216,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 24.11,
+    "policy_loss": -0.00071,
+    "value_loss": 0.0,
+    "entropy": 1.34026,
+    "approx_kl": 0.00176
+   },
+   {
+    "update": 150,
+    "env_steps": 2457600,
+    "episodes": 701,
+    "success": 0.0,
+    "mean_length": 24.07,
+    "policy_loss": -0.00071,
+    "value_loss": 0.0,
+    "entropy": 1.35227,
+    "approx_kl": 0.00213
+   },
+   {
+    "update": 151,
+    "env_steps": 2473984,
+    "episodes": 657,
+    "success": 0.0,
+    "mean_length": 23.83,
+    "policy_loss": -0.00086,
+    "value_loss": 0.0,
+    "entropy": 1.36639,
+    "approx_kl": 0.00168
+   },
+   {
+    "update": 152,
+    "env_steps": 2490368,
+    "episodes": 680,
+    "success": 0.0,
+    "mean_length": 24.91,
+    "policy_loss": -0.00062,
+    "value_loss": 0.0,
+    "entropy": 1.36177,
+    "approx_kl": 0.0009
+   },
+   {
+    "update": 153,
+    "env_steps": 2506752,
+    "episodes": 687,
+    "success": 0.0,
+    "mean_length": 23.6,
+    "policy_loss": -0.00174,
+    "value_loss": 0.0,
+    "entropy": 1.34458,
+    "approx_kl": 0.00418
+   },
+   {
+    "update": 154,
+    "env_steps": 2523136,
+    "episodes": 654,
+    "success": 0.0,
+    "mean_length": 24.38,
+    "policy_loss": -0.00086,
+    "value_loss": 0.0,
+    "entropy": 1.3545,
+    "approx_kl": 0.00273
+   },
+   {
+    "update": 155,
+    "env_steps": 2539520,
+    "episodes": 688,
+    "success": 0.0,
+    "mean_length": 24.51,
+    "policy_loss": -0.00133,
+    "value_loss": 0.0,
+    "entropy": 1.35925,
+    "approx_kl": 0.00305
+   },
+   {
+    "update": 156,
+    "env_steps": 2555904,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.71,
+    "policy_loss": -0.00056,
+    "value_loss": 0.0,
+    "entropy": 1.35569,
+    "approx_kl": 0.00072
+   },
+   {
+    "update": 157,
+    "env_steps": 2572288,
+    "episodes": 726,
+    "success": 0.0,
+    "mean_length": 22.46,
+    "policy_loss": -0.00081,
+    "value_loss": 0.0,
+    "entropy": 1.3609,
+    "approx_kl": 0.00283
+   },
+   {
+    "update": 158,
+    "env_steps": 2588672,
+    "episodes": 686,
+    "success": 0.0,
+    "mean_length": 24.28,
+    "policy_loss": -0.00012,
+    "value_loss": 0.0,
+    "entropy": 1.3653,
+    "approx_kl": 0.00019
+   },
+   {
+    "update": 159,
+    "env_steps": 2605056,
+    "episodes": 676,
+    "success": 0.0,
+    "mean_length": 24.21,
+    "policy_loss": -0.00059,
+    "value_loss": 0.0,
+    "entropy": 1.37328,
+    "approx_kl": 0.00065
+   },
+   {
+    "update": 160,
+    "env_steps": 2621440,
+    "episodes": 678,
+    "success": 0.0,
+    "mean_length": 23.84,
+    "policy_loss": -0.00056,
+    "value_loss": 0.0,
+    "entropy": 1.37916,
+    "approx_kl": 0.00095
+   },
+   {
+    "update": 161,
+    "env_steps": 2637824,
+    "episodes": 657,
+    "success": 0.0,
+    "mean_length": 24.59,
+    "policy_loss": -0.00034,
+    "value_loss": 0.0,
+    "entropy": 1.38216,
+    "approx_kl": 0.00168
+   },
+   {
+    "update": 162,
+    "env_steps": 2654208,
+    "episodes": 707,
+    "success": 0.0,
+    "mean_length": 24.04,
+    "policy_loss": -0.00022,
+    "value_loss": 0.0,
+    "entropy": 1.38486,
+    "approx_kl": -5e-05
+   },
+   {
+    "update": 163,
+    "env_steps": 2670592,
+    "episodes": 735,
+    "success": 0.0,
+    "mean_length": 22.2,
+    "policy_loss": -0.00092,
+    "value_loss": 0.0,
+    "entropy": 1.38124,
+    "approx_kl": 0.00151
+   },
+   {
+    "update": 164,
+    "env_steps": 2686976,
+    "episodes": 689,
+    "success": 0.0,
+    "mean_length": 23.48,
+    "policy_loss": -0.00131,
+    "value_loss": 0.0,
+    "entropy": 1.38038,
+    "approx_kl": 0.00383
+   },
+   {
+    "update": 165,
+    "env_steps": 2703360,
+    "episodes": 695,
+    "success": 0.0,
+    "mean_length": 23.28,
+    "policy_loss": -0.00188,
+    "value_loss": 0.0,
+    "entropy": 1.38119,
+    "approx_kl": 0.00239
+   },
+   {
+    "update": 166,
+    "env_steps": 2719744,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.78,
+    "policy_loss": -0.0021,
+    "value_loss": 0.0,
+    "entropy": 1.37802,
+    "approx_kl": 0.00364
+   },
+   {
+    "update": 167,
+    "env_steps": 2736128,
+    "episodes": 726,
+    "success": 0.0,
+    "mean_length": 23.19,
+    "policy_loss": -0.00128,
+    "value_loss": 0.0,
+    "entropy": 1.37141,
+    "approx_kl": 0.00299
+   },
+   {
+    "update": 168,
+    "env_steps": 2752512,
+    "episodes": 675,
+    "success": 0.0,
+    "mean_length": 23.88,
+    "policy_loss": -0.0023,
+    "value_loss": 0.0,
+    "entropy": 1.36249,
+    "approx_kl": 0.00345
+   },
+   {
+    "update": 169,
+    "env_steps": 2768896,
+    "episodes": 716,
+    "success": 0.0,
+    "mean_length": 23.3,
+    "policy_loss": -0.00253,
+    "value_loss": 0.0,
+    "entropy": 1.3579,
+    "approx_kl": 0.00358
+   },
+   {
+    "update": 170,
+    "env_steps": 2785280,
+    "episodes": 661,
+    "success": 0.0,
+    "mean_length": 24.54,
+    "policy_loss": -0.00241,
+    "value_loss": 0.0,
+    "entropy": 1.35669,
+    "approx_kl": 0.00558
+   },
+   {
+    "update": 171,
+    "env_steps": 2801664,
+    "episodes": 697,
+    "success": 0.0,
+    "mean_length": 23.32,
+    "policy_loss": -0.00192,
+    "value_loss": 0.0,
+    "entropy": 1.35493,
+    "approx_kl": 0.00319
+   },
+   {
+    "update": 172,
+    "env_steps": 2818048,
+    "episodes": 722,
+    "success": 0.0,
+    "mean_length": 23.0,
+    "policy_loss": -0.00306,
+    "value_loss": 0.0,
+    "entropy": 1.3424,
+    "approx_kl": 0.00419
+   },
+   {
+    "update": 173,
+    "env_steps": 2834432,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.81,
+    "policy_loss": -0.00252,
+    "value_loss": 0.0,
+    "entropy": 1.34261,
+    "approx_kl": 0.00324
+   },
+   {
+    "update": 174,
+    "env_steps": 2850816,
+    "episodes": 699,
+    "success": 0.0,
+    "mean_length": 23.15,
+    "policy_loss": -0.00291,
+    "value_loss": 0.0,
+    "entropy": 1.32634,
+    "approx_kl": 0.0049
+   },
+   {
+    "update": 175,
+    "env_steps": 2867200,
+    "episodes": 694,
+    "success": 0.0,
+    "mean_length": 23.97,
+    "policy_loss": -0.00248,
+    "value_loss": 0.0,
+    "entropy": 1.31814,
+    "approx_kl": 0.00569
+   },
+   {
+    "update": 176,
+    "env_steps": 2883584,
+    "episodes": 733,
+    "success": 0.0,
+    "mean_length": 22.59,
+    "policy_loss": -0.00209,
+    "value_loss": 0.0,
+    "entropy": 1.31673,
+    "approx_kl": 0.00421
+   },
+   {
+    "update": 177,
+    "env_steps": 2899968,
+    "episodes": 742,
+    "success": 0.0,
+    "mean_length": 21.79,
+    "policy_loss": -0.00249,
+    "value_loss": 0.0,
+    "entropy": 1.31186,
+    "approx_kl": 0.00454
+   },
+   {
+    "update": 178,
+    "env_steps": 2916352,
+    "episodes": 659,
+    "success": 0.0,
+    "mean_length": 24.67,
+    "policy_loss": -0.00302,
+    "value_loss": 0.0,
+    "entropy": 1.2955,
+    "approx_kl": 0.00456
+   },
+   {
+    "update": 179,
+    "env_steps": 2932736,
+    "episodes": 665,
+    "success": 0.0,
+    "mean_length": 24.48,
+    "policy_loss": -0.0021,
+    "value_loss": 0.0,
+    "entropy": 1.28016,
+    "approx_kl": 0.00401
+   },
+   {
+    "update": 180,
+    "env_steps": 2949120,
+    "episodes": 710,
+    "success": 0.0,
+    "mean_length": 23.47,
+    "policy_loss": -0.00257,
+    "value_loss": 0.0,
+    "entropy": 1.2786,
+    "approx_kl": 0.00389
+   },
+   {
+    "update": 181,
+    "env_steps": 2965504,
+    "episodes": 661,
+    "success": 0.0,
+    "mean_length": 24.45,
+    "policy_loss": -0.00225,
+    "value_loss": 0.0,
+    "entropy": 1.29066,
+    "approx_kl": 0.00392
+   },
+   {
+    "update": 182,
+    "env_steps": 2981888,
+    "episodes": 701,
+    "success": 0.0,
+    "mean_length": 23.55,
+    "policy_loss": -0.00185,
+    "value_loss": 0.0,
+    "entropy": 1.28472,
+    "approx_kl": 0.00375
+   },
+   {
+    "update": 183,
+    "env_steps": 2998272,
+    "episodes": 682,
+    "success": 0.0,
+    "mean_length": 23.67,
+    "policy_loss": -0.00196,
+    "value_loss": 0.0,
+    "entropy": 1.2817,
+    "approx_kl": 0.00256
+   },
+   {
+    "update": 184,
+    "env_steps": 3014656,
+    "episodes": 644,
+    "success": 0.0,
+    "mean_length": 25.32,
+    "policy_loss": -0.00218,
+    "value_loss": 0.0,
+    "entropy": 1.27489,
+    "approx_kl": 0.0046
+   },
+   {
+    "update": 185,
+    "env_steps": 3031040,
+    "episodes": 660,
+    "success": 0.0,
+    "mean_length": 25.12,
+    "policy_loss": -0.00295,
+    "value_loss": 0.0,
+    "entropy": 1.28204,
+    "approx_kl": 0.00433
+   },
+   {
+    "update": 186,
+    "env_steps": 3047424,
+    "episodes": 689,
+    "success": 0.0,
+    "mean_length": 23.47,
+    "policy_loss": -0.00305,
+    "value_loss": 0.0,
+    "entropy": 1.28717,
+    "approx_kl": 0.0032
+   },
+   {
+    "update": 187,
+    "env_steps": 3063808,
+    "episodes": 662,
+    "success": 0.0,
+    "mean_length": 25.22,
+    "policy_loss": -0.00271,
+    "value_loss": 0.0,
+    "entropy": 1.28287,
+    "approx_kl": 0.00316
+   },
+   {
+    "update": 188,
+    "env_steps": 3080192,
+    "episodes": 685,
+    "success": 0.0,
+    "mean_length": 23.78,
+    "policy_loss": -0.00239,
+    "value_loss": 0.0,
+    "entropy": 1.2797,
+    "approx_kl": 0.00214
+   },
+   {
+    "update": 189,
+    "env_steps": 3096576,
+    "episodes": 666,
+    "success": 0.0,
+    "mean_length": 24.81,
+    "policy_loss": -0.00259,
+    "value_loss": 0.0,
+    "entropy": 1.2814,
+    "approx_kl": 0.00439
+   },
+   {
+    "update": 190,
+    "env_steps": 3112960,
+    "episodes": 673,
+    "success": 0.0,
+    "mean_length": 24.46,
+    "policy_loss": -0.00252,
+    "value_loss": 0.0,
+    "entropy": 1.25866,
+    "approx_kl": 0.00403
+   },
+   {
+    "update": 191,
+    "env_steps": 3129344,
+    "episodes": 670,
+    "success": 0.0,
+    "mean_length": 23.69,
+    "policy_loss": -0.00255,
+    "value_loss": 0.0,
+    "entropy": 1.27879,
+    "approx_kl": 0.00376
+   },
+   {
+    "update": 192,
+    "env_steps": 3145728,
+    "episodes": 687,
+    "success": 0.0,
+    "mean_length": 24.47,
+    "policy_loss": -0.00362,
+    "value_loss": 0.0,
+    "entropy": 1.26441,
+    "approx_kl": 0.00604
+   },
+   {
+    "update": 193,
+    "env_steps": 3162112,
+    "episodes": 709,
+    "success": 0.0,
+    "mean_length": 22.85,
+    "policy_loss": -0.00246,
+    "value_loss": 0.0,
+    "entropy": 1.26364,
+    "approx_kl": 0.00217
+   },
+   {
+    "update": 194,
+    "env_steps": 3178496,
+    "episodes": 683,
+    "success": 0.0,
+    "mean_length": 24.55,
+    "policy_loss": -0.00265,
+    "value_loss": 0.0,
+    "entropy": 1.25122,
+    "approx_kl": 0.00282
+   },
+   {
+    "update": 195,
+    "env_steps": 3194880,
+    "episodes": 698,
+    "success": 0.0,
+    "mean_length": 23.36,
+    "policy_loss": -0.00251,
+    "value_loss": 0.0,
+    "entropy": 1.24495,
+    "approx_kl": 0.00281
+   },
+   {
+    "update": 196,
+    "env_steps": 3211264,
+    "episodes": 673,
+    "success": 0.0,
+    "mean_length": 23.96,
+    "policy_loss": -0.00335,
+    "value_loss": 0.0,
+    "entropy": 1.23047,
+    "approx_kl": 0.00539
+   },
+   {
+    "update": 197,
+    "env_steps": 3227648,
+    "episodes": 677,
+    "success": 0.0,
+    "mean_length": 24.51,
+    "policy_loss": -0.00356,
+    "value_loss": 0.0,
+    "entropy": 1.23083,
+    "approx_kl": 0.00407
+   },
+   {
+    "update": 198,
+    "env_steps": 3244032,
+    "episodes": 665,
+    "success": 0.0,
+    "mean_length": 24.55,
+    "policy_loss": -0.00297,
+    "value_loss": 0.0,
+    "entropy": 1.2217,
+    "approx_kl": 0.00395
+   },
+   {
+    "update": 199,
+    "env_steps": 3260416,
+    "episodes": 678,
+    "success": 0.0,
+    "mean_length": 23.68,
+    "policy_loss": -0.00169,
+    "value_loss": 0.0,
+    "entropy": 1.22641,
+    "approx_kl": 0.00495
+   },
+   {
+    "update": 200,
+    "env_steps": 3276800,
+    "episodes": 699,
+    "success": 0.0,
+    "mean_length": 24.07,
+    "policy_loss": -0.00297,
+    "value_loss": 0.0,
+    "entropy": 1.21803,
+    "approx_kl": 0.00329
+   },
+   {
+    "update": 201,
+    "env_steps": 3293184,
+    "episodes": 619,
+    "success": 0.0,
+    "mean_length": 25.9,
+    "policy_loss": -0.00368,
+    "value_loss": 0.0,
+    "entropy": 1.19727,
+    "approx_kl": 0.00301
+   },
+   {
+    "update": 202,
+    "env_steps": 3309568,
+    "episodes": 665,
+    "success": 0.0,
+    "mean_length": 25.01,
+    "policy_loss": -0.00337,
+    "value_loss": 0.0,
+    "entropy": 1.18332,
+    "approx_kl": 0.0046
+   },
+   {
+    "update": 203,
+    "env_steps": 3325952,
+    "episodes": 618,
+    "success": 0.0,
+    "mean_length": 26.42,
+    "policy_loss": -0.00306,
+    "value_loss": 0.0,
+    "entropy": 1.17923,
+    "approx_kl": 0.00371
+   },
+   {
+    "update": 204,
+    "env_steps": 3342336,
+    "episodes": 627,
+    "success": 0.0,
+    "mean_length": 25.77,
+    "policy_loss": -0.00255,
+    "value_loss": 0.0,
+    "entropy": 1.16873,
+    "approx_kl": 0.0044
+   },
+   {
+    "update": 205,
+    "env_steps": 3358720,
+    "episodes": 634,
+    "success": 0.0,
+    "mean_length": 25.76,
+    "policy_loss": -0.00275,
+    "value_loss": 0.0,
+    "entropy": 1.12711,
+    "approx_kl": 0.00347
+   },
+   {
+    "update": 206,
+    "env_steps": 3375104,
+    "episodes": 632,
+    "success": 0.0,
+    "mean_length": 25.9,
+    "policy_loss": -0.00256,
+    "value_loss": 0.0,
+    "entropy": 1.12828,
+    "approx_kl": 0.00447
+   },
+   {
+    "update": 207,
+    "env_steps": 3391488,
+    "episodes": 633,
+    "success": 0.0,
+    "mean_length": 26.22,
+    "policy_loss": -0.00298,
+    "value_loss": 0.0,
+    "entropy": 1.145,
+    "approx_kl": 0.0043
+   },
+   {
+    "update": 208,
+    "env_steps": 3407872,
+    "episodes": 615,
+    "success": 0.0,
+    "mean_length": 26.43,
+    "policy_loss": -0.00396,
+    "value_loss": 0.0,
+    "entropy": 1.1266,
+    "approx_kl": 0.0031
+   },
+   {
+    "update": 209,
+    "env_steps": 3424256,
+    "episodes": 616,
+    "success": 0.0,
+    "mean_length": 26.64,
+    "policy_loss": -0.00271,
+    "value_loss": 0.0,
+    "entropy": 1.10329,
+    "approx_kl": 0.00271
+   },
+   {
+    "update": 210,
+    "env_steps": 3440640,
+    "episodes": 592,
+    "success": 0.0,
+    "mean_length": 26.92,
+    "policy_loss": -0.00294,
+    "value_loss": 0.0,
+    "entropy": 1.0948,
+    "approx_kl": 0.00382
+   },
+   {
+    "update": 211,
+    "env_steps": 3457024,
+    "episodes": 619,
+    "success": 0.0,
+    "mean_length": 26.98,
+    "policy_loss": -0.00311,
+    "value_loss": 0.0,
+    "entropy": 1.13255,
+    "approx_kl": 0.00511
+   },
+   {
+    "update": 212,
+    "env_steps": 3473408,
+    "episodes": 642,
+    "success": 0.0,
+    "mean_length": 25.61,
+    "policy_loss": -0.00345,
+    "value_loss": 0.0,
+    "entropy": 1.11019,
+    "approx_kl": 0.00345
+   },
+   {
+    "update": 213,
+    "env_steps": 3489792,
+    "episodes": 598,
+    "success": 0.0,
+    "mean_length": 27.32,
+    "policy_loss": -0.00193,
+    "value_loss": 0.0,
+    "entropy": 1.11833,
+    "approx_kl": 0.00301
+   },
+   {
+    "update": 214,
+    "env_steps": 3506176,
+    "episodes": 643,
+    "success": 0.0,
+    "mean_length": 25.88,
+    "policy_loss": -0.00306,
+    "value_loss": 0.0,
+    "entropy": 1.0923,
+    "approx_kl": 0.00324
+   },
+   {
+    "update": 215,
+    "env_steps": 3522560,
+    "episodes": 633,
+    "success": 0.0,
+    "mean_length": 26.03,
+    "policy_loss": -0.00265,
+    "value_loss": 0.0,
+    "entropy": 1.07387,
+    "approx_kl": 0.00227
+   },
+   {
+    "update": 216,
+    "env_steps": 3538944,
+    "episodes": 585,
+    "success": 0.0,
+    "mean_length": 26.82,
+    "policy_loss": -0.0027,
+    "value_loss": 0.0,
+    "entropy": 1.03067,
+    "approx_kl": 0.00248
+   },
+   {
+    "update": 217,
+    "env_steps": 3555328,
+    "episodes": 631,
+    "success": 0.0,
+    "mean_length": 26.62,
+    "policy_loss": -0.00312,
+    "value_loss": 0.0,
+    "entropy": 1.06183,
+    "approx_kl": 0.00323
+   },
+   {
+    "update": 218,
+    "env_steps": 3571712,
+    "episodes": 628,
+    "success": 0.0,
+    "mean_length": 26.07,
+    "policy_loss": -0.0026,
+    "value_loss": 0.0,
+    "entropy": 1.05182,
+    "approx_kl": 0.00285
+   },
+   {
+    "update": 219,
+    "env_steps": 3588096,
+    "episodes": 593,
+    "success": 0.0,
+    "mean_length": 27.06,
+    "policy_loss": -0.00235,
+    "value_loss": 0.0,
+    "entropy": 1.06004,
+    "approx_kl": 0.0027
+   },
+   {
+    "update": 220,
+    "env_steps": 3604480,
+    "episodes": 609,
+    "success": 0.0,
+    "mean_length": 27.33,
+    "policy_loss": -0.00229,
+    "value_loss": 0.0,
+    "entropy": 1.07198,
+    "approx_kl": 0.00207
+   },
+   {
+    "update": 221,
+    "env_steps": 3620864,
+    "episodes": 619,
+    "success": 0.0,
+    "mean_length": 26.76,
+    "policy_loss": -0.00274,
+    "value_loss": 0.0,
+    "entropy": 1.05803,
+    "approx_kl": 0.00263
+   },
+   {
+    "update": 222,
+    "env_steps": 3637248,
+    "episodes": 613,
+    "success": 0.0,
+    "mean_length": 26.59,
+    "policy_loss": -0.00309,
+    "value_loss": 0.0,
+    "entropy": 1.00547,
+    "approx_kl": 0.00442
+   },
+   {
+    "update": 223,
+    "env_steps": 3653632,
+    "episodes": 603,
+    "success": 0.0,
+    "mean_length": 27.16,
+    "policy_loss": -0.00243,
+    "value_loss": 0.0,
+    "entropy": 0.98319,
+    "approx_kl": 0.00344
+   },
+   {
+    "update": 224,
+    "env_steps": 3670016,
+    "episodes": 592,
+    "success": 0.0,
+    "mean_length": 27.4,
+    "policy_loss": -0.00315,
+    "value_loss": 0.0,
+    "entropy": 0.9384,
+    "approx_kl": 0.00371
+   },
+   {
+    "update": 225,
+    "env_steps": 3686400,
+    "episodes": 594,
+    "success": 0.0,
+    "mean_length": 27.77,
+    "policy_loss": -0.0024,
+    "value_loss": 0.0,
+    "entropy": 0.93745,
+    "approx_kl": 0.00335
+   },
+   {
+    "update": 226,
+    "env_steps": 3702784,
+    "episodes": 542,
+    "success": 0.0,
+    "mean_length": 28.74,
+    "policy_loss": -0.00195,
+    "value_loss": 0.0,
+    "entropy": 0.9549,
+    "approx_kl": 0.00225
+   },
+   {
+    "update": 227,
+    "env_steps": 3719168,
+    "episodes": 608,
+    "success": 0.0,
+    "mean_length": 28.37,
+    "policy_loss": -0.00448,
+    "value_loss": 0.0,
+    "entropy": 0.93105,
+    "approx_kl": 0.00458
+   },
+   {
+    "update": 228,
+    "env_steps": 3735552,
+    "episodes": 578,
+    "success": 0.0,
+    "mean_length": 28.13,
+    "policy_loss": -0.00296,
+    "value_loss": 0.0,
+    "entropy": 0.92849,
+    "approx_kl": 0.003
+   },
+   {
+    "update": 229,
+    "env_steps": 3751936,
+    "episodes": 606,
+    "success": 0.0,
+    "mean_length": 27.19,
+    "policy_loss": -0.00253,
+    "value_loss": 0.0,
+    "entropy": 0.95868,
+    "approx_kl": 0.00219
+   },
+   {
+    "update": 230,
+    "env_steps": 3768320,
+    "episodes": 586,
+    "success": 0.0,
+    "mean_length": 27.78,
+    "policy_loss": -0.00256,
+    "value_loss": 0.0,
+    "entropy": 0.94976,
+    "approx_kl": 0.00235
+   },
+   {
+    "update": 231,
+    "env_steps": 3784704,
+    "episodes": 590,
+    "success": 0.0,
+    "mean_length": 27.71,
+    "policy_loss": -0.00273,
+    "value_loss": 0.0,
+    "entropy": 0.95954,
+    "approx_kl": 0.00241
+   },
+   {
+    "update": 232,
+    "env_steps": 3801088,
+    "episodes": 590,
+    "success": 0.0,
+    "mean_length": 27.97,
+    "policy_loss": -0.00311,
+    "value_loss": 0.0,
+    "entropy": 0.94903,
+    "approx_kl": 0.00296
+   },
+   {
+    "update": 233,
+    "env_steps": 3817472,
+    "episodes": 599,
+    "success": 0.0,
+    "mean_length": 27.15,
+    "policy_loss": -0.00242,
+    "value_loss": 0.0,
+    "entropy": 0.94879,
+    "approx_kl": 0.00297
+   },
+   {
+    "update": 234,
+    "env_steps": 3833856,
+    "episodes": 597,
+    "success": 0.0,
+    "mean_length": 27.37,
+    "policy_loss": -0.00273,
+    "value_loss": 0.0,
+    "entropy": 0.92592,
+    "approx_kl": 0.00359
+   },
+   {
+    "update": 235,
+    "env_steps": 3850240,
+    "episodes": 591,
+    "success": 0.0,
+    "mean_length": 27.64,
+    "policy_loss": -0.0028,
+    "value_loss": 0.0,
+    "entropy": 0.93851,
+    "approx_kl": 0.00194
+   },
+   {
+    "update": 236,
+    "env_steps": 3866624,
+    "episodes": 586,
+    "success": 0.0,
+    "mean_length": 28.1,
+    "policy_loss": -0.00293,
+    "value_loss": 0.0,
+    "entropy": 0.9263,
+    "approx_kl": 0.00273
+   },
+   {
+    "update": 237,
+    "env_steps": 3883008,
+    "episodes": 579,
+    "success": 0.0,
+    "mean_length": 28.22,
+    "policy_loss": -0.00273,
+    "value_loss": 0.0,
+    "entropy": 0.87835,
+    "approx_kl": 0.00259
+   },
+   {
+    "update": 238,
+    "env_steps": 3899392,
+    "episodes": 598,
+    "success": 0.0,
+    "mean_length": 27.37,
+    "policy_loss": -0.00204,
+    "value_loss": 0.0,
+    "entropy": 0.89559,
+    "approx_kl": 0.00296
+   },
+   {
+    "update": 239,
+    "env_steps": 3915776,
+    "episodes": 574,
+    "success": 0.0,
+    "mean_length": 28.7,
+    "policy_loss": -0.00199,
+    "value_loss": 0.0,
+    "entropy": 0.91018,
+    "approx_kl": 0.00309
+   },
+   {
+    "update": 240,
+    "env_steps": 3932160,
+    "episodes": 609,
+    "success": 0.0,
+    "mean_length": 26.68,
+    "policy_loss": -0.00246,
+    "value_loss": 0.0,
+    "entropy": 0.89493,
+    "approx_kl": 0.0036
+   },
+   {
+    "update": 241,
+    "env_steps": 3948544,
+    "episodes": 580,
+    "success": 0.0,
+    "mean_length": 28.66,
+    "policy_loss": -0.00272,
+    "value_loss": 0.0,
+    "entropy": 0.88894,
+    "approx_kl": 0.00332
+   },
+   {
+    "update": 242,
+    "env_steps": 3964928,
+    "episodes": 590,
+    "success": 0.0,
+    "mean_length": 27.73,
+    "policy_loss": -0.00273,
+    "value_loss": 0.0,
+    "entropy": 0.88008,
+    "approx_kl": 0.00235
+   },
+   {
+    "update": 243,
+    "env_steps": 3981312,
+    "episodes": 571,
+    "success": 0.0,
+    "mean_length": 28.27,
+    "policy_loss": -0.00267,
+    "value_loss": 0.0,
+    "entropy": 0.90346,
+    "approx_kl": 0.00148
+   },
+   {
+    "update": 244,
+    "env_steps": 3997696,
+    "episodes": 603,
+    "success": 0.0,
+    "mean_length": 27.85,
+    "policy_loss": -0.00224,
+    "value_loss": 0.0,
+    "entropy": 0.88253,
+    "approx_kl": 0.0016
+   },
+   {
+    "update": 245,
+    "env_steps": 4014080,
+    "episodes": 566,
+    "success": 0.0,
+    "mean_length": 28.97,
+    "policy_loss": -0.00357,
+    "value_loss": 0.0,
+    "entropy": 0.85825,
+    "approx_kl": 0.00182
+   },
+   {
+    "update": 246,
+    "env_steps": 4030464,
+    "episodes": 547,
+    "success": 0.0,
+    "mean_length": 29.15,
+    "policy_loss": -0.00345,
+    "value_loss": 0.0,
+    "entropy": 0.86832,
+    "approx_kl": 0.00236
+   },
+   {
+    "update": 247,
+    "env_steps": 4046848,
+    "episodes": 567,
+    "success": 0.0,
+    "mean_length": 28.84,
+    "policy_loss": -0.00267,
+    "value_loss": 0.0,
+    "entropy": 0.86371,
+    "approx_kl": 0.00173
+   },
+   {
+    "update": 248,
+    "env_steps": 4063232,
+    "episodes": 596,
+    "success": 0.0,
+    "mean_length": 27.43,
+    "policy_loss": -0.00275,
+    "value_loss": 0.0,
+    "entropy": 0.87299,
+    "approx_kl": 0.00263
+   },
+   {
+    "update": 249,
+    "env_steps": 4079616,
+    "episodes": 591,
+    "success": 0.0,
+    "mean_length": 28.07,
+    "policy_loss": -0.0025,
+    "value_loss": 0.0,
+    "entropy": 0.87455,
+    "approx_kl": 0.0023
+   },
+   {
+    "update": 250,
+    "env_steps": 4096000,
+    "episodes": 595,
+    "success": 0.0,
+    "mean_length": 28.02,
+    "policy_loss": -0.00365,
+    "value_loss": 0.0,
+    "entropy": 0.86691,
+    "approx_kl": 0.0025
+   },
+   {
+    "update": 251,
+    "env_steps": 4112384,
+    "episodes": 585,
+    "success": 0.0,
+    "mean_length": 27.64,
+    "policy_loss": -0.00207,
+    "value_loss": 0.0,
+    "entropy": 0.83186,
+    "approx_kl": 0.00225
+   },
+   {
+    "update": 252,
+    "env_steps": 4128768,
+    "episodes": 567,
+    "success": 0.0,
+    "mean_length": 28.52,
+    "policy_loss": -0.00311,
+    "value_loss": 0.0,
+    "entropy": 0.84554,
+    "approx_kl": 0.0019
+   },
+   {
+    "update": 253,
+    "env_steps": 4145152,
+    "episodes": 575,
+    "success": 0.0,
+    "mean_length": 28.8,
+    "policy_loss": -0.00233,
+    "value_loss": 0.0,
+    "entropy": 0.83939,
+    "approx_kl": 0.00182
+   },
+   {
+    "update": 254,
+    "env_steps": 4161536,
+    "episodes": 560,
+    "success": 0.0,
+    "mean_length": 29.32,
+    "policy_loss": -0.00229,
+    "value_loss": 0.0,
+    "entropy": 0.83779,
+    "approx_kl": 0.00308
+   },
+   {
+    "update": 255,
+    "env_steps": 4177920,
+    "episodes": 578,
+    "success": 0.0,
+    "mean_length": 28.03,
+    "policy_loss": -0.00189,
+    "value_loss": 0.0,
+    "entropy": 0.864,
+    "approx_kl": 0.00201
+   },
+   {
+    "update": 256,
+    "env_steps": 4194304,
+    "episodes": 570,
+    "success": 0.0,
+    "mean_length": 28.92,
+    "policy_loss": -0.00389,
+    "value_loss": 0.0,
+    "entropy": 0.80315,
+    "approx_kl": 0.00398
+   },
+   {
+    "update": 257,
+    "env_steps": 4210688,
+    "episodes": 558,
+    "success": 0.0,
+    "mean_length": 29.29,
+    "policy_loss": -0.00249,
+    "value_loss": 0.0,
+    "entropy": 0.81249,
+    "approx_kl": 0.00237
+   },
+   {
+    "update": 258,
+    "env_steps": 4227072,
+    "episodes": 566,
+    "success": 0.0,
+    "mean_length": 29.16,
+    "policy_loss": -0.00267,
+    "value_loss": 0.0,
+    "entropy": 0.78868,
+    "approx_kl": 0.0023
+   },
+   {
+    "update": 259,
+    "env_steps": 4243456,
+    "episodes": 551,
+    "success": 0.0,
+    "mean_length": 29.06,
+    "policy_loss": -0.00318,
+    "value_loss": 0.0,
+    "entropy": 0.81177,
+    "approx_kl": 0.00282
+   },
+   {
+    "update": 260,
+    "env_steps": 4259840,
+    "episodes": 581,
+    "success": 0.0,
+    "mean_length": 28.8,
+    "policy_loss": -0.003,
+    "value_loss": 0.0,
+    "entropy": 0.81437,
+    "approx_kl": 0.00261
+   },
+   {
+    "update": 261,
+    "env_steps": 4276224,
+    "episodes": 539,
+    "success": 0.0,
+    "mean_length": 30.05,
+    "policy_loss": -0.00206,
+    "value_loss": 0.0,
+    "entropy": 0.83066,
+    "approx_kl": 0.00252
+   },
+   {
+    "update": 262,
+    "env_steps": 4292608,
+    "episodes": 575,
+    "success": 0.0,
+    "mean_length": 28.94,
+    "policy_loss": -0.00344,
+    "value_loss": 0.0,
+    "entropy": 0.83398,
+    "approx_kl": 0.00201
+   },
+   {
+    "update": 263,
+    "env_steps": 4308992,
+    "episodes": 572,
+    "success": 0.0,
+    "mean_length": 28.81,
+    "policy_loss": -0.00319,
+    "value_loss": 0.0,
+    "entropy": 0.84852,
+    "approx_kl": 0.00358
+   },
+   {
+    "update": 264,
+    "env_steps": 4325376,
+    "episodes": 585,
+    "success": 0.0,
+    "mean_length": 27.88,
+    "policy_loss": -0.00233,
+    "value_loss": 0.0,
+    "entropy": 0.83531,
+    "approx_kl": 0.00308
+   },
+   {
+    "update": 265,
+    "env_steps": 4341760,
+    "episodes": 599,
+    "success": 0.0,
+    "mean_length": 27.15,
+    "policy_loss": -0.00218,
+    "value_loss": 0.0,
+    "entropy": 0.84434,
+    "approx_kl": 0.00236
+   },
+   {
+    "update": 266,
+    "env_steps": 4358144,
+    "episodes": 568,
+    "success": 0.0,
+    "mean_length": 29.04,
+    "policy_loss": -0.00327,
+    "value_loss": 0.0,
+    "entropy": 0.8402,
+    "approx_kl": 0.00187
+   },
+   {
+    "update": 267,
+    "env_steps": 4374528,
+    "episodes": 596,
+    "success": 0.0,
+    "mean_length": 27.75,
+    "policy_loss": -0.00291,
+    "value_loss": 0.0,
+    "entropy": 0.85109,
+    "approx_kl": 0.00206
+   },
+   {
+    "update": 268,
+    "env_steps": 4390912,
+    "episodes": 559,
+    "success": 0.0,
+    "mean_length": 28.87,
+    "policy_loss": -0.00191,
+    "value_loss": 0.0,
+    "entropy": 0.86149,
+    "approx_kl": 0.00161
+   },
+   {
+    "update": 269,
+    "env_steps": 4407296,
+    "episodes": 590,
+    "success": 0.0,
+    "mean_length": 27.62,
+    "policy_loss": -0.00268,
+    "value_loss": 0.0,
+    "entropy": 0.91464,
+    "approx_kl": 0.00333
+   },
+   {
+    "update": 270,
+    "env_steps": 4423680,
+    "episodes": 586,
+    "success": 0.0,
+    "mean_length": 27.42,
+    "policy_loss": -0.00274,
+    "value_loss": 0.0,
+    "entropy": 0.89349,
+    "approx_kl": 0.00261
+   },
+   {
+    "update": 271,
+    "env_steps": 4440064,
+    "episodes": 604,
+    "success": 0.0,
+    "mean_length": 28.2,
+    "policy_loss": -0.00266,
+    "value_loss": 0.0,
+    "entropy": 0.89967,
+    "approx_kl": 0.00234
+   },
+   {
+    "update": 272,
+    "env_steps": 4456448,
+    "episodes": 580,
+    "success": 0.0,
+    "mean_length": 27.35,
+    "policy_loss": -0.0024,
+    "value_loss": 0.0,
+    "entropy": 0.91081,
+    "approx_kl": 0.00218
+   },
+   {
+    "update": 273,
+    "env_steps": 4472832,
+    "episodes": 597,
+    "success": 0.0,
+    "mean_length": 28.23,
+    "policy_loss": -0.00322,
+    "value_loss": 0.0,
+    "entropy": 0.90957,
+    "approx_kl": 0.00247
+   },
+   {
+    "update": 274,
+    "env_steps": 4489216,
+    "episodes": 584,
+    "success": 0.0,
+    "mean_length": 27.88,
+    "policy_loss": -0.00325,
+    "value_loss": 0.0,
+    "entropy": 0.8994,
+    "approx_kl": 0.0025
+   },
+   {
+    "update": 275,
+    "env_steps": 4505600,
+    "episodes": 617,
+    "success": 0.0,
+    "mean_length": 26.85,
+    "policy_loss": -0.00239,
+    "value_loss": 0.0,
+    "entropy": 0.90086,
+    "approx_kl": 0.00223
+   },
+   {
+    "update": 276,
+    "env_steps": 4521984,
+    "episodes": 580,
+    "success": 0.0,
+    "mean_length": 27.87,
+    "policy_loss": -0.00311,
+    "value_loss": 0.0,
+    "entropy": 0.88496,
+    "approx_kl": 0.00209
+   },
+   {
+    "update": 277,
+    "env_steps": 4538368,
+    "episodes": 597,
+    "success": 0.0,
+    "mean_length": 27.52,
+    "policy_loss": -0.00251,
+    "value_loss": 0.0,
+    "entropy": 0.87278,
+    "approx_kl": 0.00147
+   },
+   {
+    "update": 278,
+    "env_steps": 4554752,
+    "episodes": 595,
+    "success": 0.0,
+    "mean_length": 27.45,
+    "policy_loss": -0.00258,
+    "value_loss": 0.0,
+    "entropy": 0.885,
+    "approx_kl": 0.0019
+   },
+   {
+    "update": 279,
+    "env_steps": 4571136,
+    "episodes": 610,
+    "success": 0.0,
+    "mean_length": 26.82,
+    "policy_loss": -0.00224,
+    "value_loss": 0.0,
+    "entropy": 0.89763,
+    "approx_kl": 0.00126
+   },
+   {
+    "update": 280,
+    "env_steps": 4587520,
+    "episodes": 606,
+    "success": 0.0,
+    "mean_length": 27.18,
+    "policy_loss": -0.00211,
+    "value_loss": 0.0,
+    "entropy": 0.89841,
+    "approx_kl": 0.00255
+   },
+   {
+    "update": 281,
+    "env_steps": 4603904,
+    "episodes": 572,
+    "success": 0.0,
+    "mean_length": 28.21,
+    "policy_loss": -0.00244,
+    "value_loss": 0.0,
+    "entropy": 0.92078,
+    "approx_kl": 0.00244
+   },
+   {
+    "update": 282,
+    "env_steps": 4620288,
+    "episodes": 631,
+    "success": 0.0,
+    "mean_length": 26.37,
+    "policy_loss": -0.00352,
+    "value_loss": 0.0,
+    "entropy": 0.93413,
+    "approx_kl": 0.0041
+   },
+   {
+    "update": 283,
+    "env_steps": 4636672,
+    "episodes": 568,
+    "success": 0.0,
+    "mean_length": 28.7,
+    "policy_loss": -0.00342,
+    "value_loss": 0.0,
+    "entropy": 0.96421,
+    "approx_kl": 0.00151
+   },
+   {
+    "update": 284,
+    "env_steps": 4653056,
+    "episodes": 578,
+    "success": 0.0,
+    "mean_length": 27.89,
+    "policy_loss": -0.00379,
+    "value_loss": 0.0,
+    "entropy": 0.93469,
+    "approx_kl": 0.003
+   },
+   {
+    "update": 285,
+    "env_steps": 4669440,
+    "episodes": 651,
+    "success": 0.0,
+    "mean_length": 25.99,
+    "policy_loss": -0.00254,
+    "value_loss": 0.0,
+    "entropy": 0.92474,
+    "approx_kl": 0.00191
+   },
+   {
+    "update": 286,
+    "env_steps": 4685824,
+    "episodes": 610,
+    "success": 0.0,
+    "mean_length": 26.09,
+    "policy_loss": -0.00331,
+    "value_loss": 0.0,
+    "entropy": 0.94364,
+    "approx_kl": 0.00268
+   },
+   {
+    "update": 287,
+    "env_steps": 4702208,
+    "episodes": 625,
+    "success": 0.0,
+    "mean_length": 26.85,
+    "policy_loss": -0.00347,
+    "value_loss": 0.0,
+    "entropy": 0.92069,
+    "approx_kl": 0.00347
+   },
+   {
+    "update": 288,
+    "env_steps": 4718592,
+    "episodes": 610,
+    "success": 0.0,
+    "mean_length": 26.83,
+    "policy_loss": -0.00267,
+    "value_loss": 0.0,
+    "entropy": 0.94689,
+    "approx_kl": 0.0022
+   },
+   {
+    "update": 289,
+    "env_steps": 4734976,
+    "episodes": 608,
+    "success": 0.0,
+    "mean_length": 26.36,
+    "policy_loss": -0.0023,
+    "value_loss": 0.0,
+    "entropy": 0.93196,
+    "approx_kl": 0.00268
+   },
+   {
+    "update": 290,
+    "env_steps": 4751360,
+    "episodes": 598,
+    "success": 0.0,
+    "mean_length": 27.3,
+    "policy_loss": -0.00236,
+    "value_loss": 0.0,
+    "entropy": 0.94773,
+    "approx_kl": 0.00245
+   },
+   {
+    "update": 291,
+    "env_steps": 4767744,
+    "episodes": 641,
+    "success": 0.0,
+    "mean_length": 26.21,
+    "policy_loss": -0.0025,
+    "value_loss": 0.0,
+    "entropy": 0.94952,
+    "approx_kl": 0.00316
+   },
+   {
+    "update": 292,
+    "env_steps": 4784128,
+    "episodes": 608,
+    "success": 0.0,
+    "mean_length": 26.28,
+    "policy_loss": -0.00218,
+    "value_loss": 0.0,
+    "entropy": 0.96336,
+    "approx_kl": 0.00309
+   },
+   {
+    "update": 293,
+    "env_steps": 4800512,
+    "episodes": 580,
+    "success": 0.0,
+    "mean_length": 28.43,
+    "policy_loss": -0.00234,
+    "value_loss": 0.0,
+    "entropy": 0.97476,
+    "approx_kl": 0.00278
+   },
+   {
+    "update": 294,
+    "env_steps": 4816896,
+    "episodes": 593,
+    "success": 0.0,
+    "mean_length": 27.19,
+    "policy_loss": -0.00327,
+    "value_loss": 0.0,
+    "entropy": 0.98971,
+    "approx_kl": 0.00273
+   },
+   {
+    "update": 295,
+    "env_steps": 4833280,
+    "episodes": 638,
+    "success": 0.0,
+    "mean_length": 26.8,
+    "policy_loss": -0.00263,
+    "value_loss": 0.0,
+    "entropy": 0.95928,
+    "approx_kl": 0.00263
+   },
+   {
+    "update": 296,
+    "env_steps": 4849664,
+    "episodes": 584,
+    "success": 0.0,
+    "mean_length": 27.25,
+    "policy_loss": -0.00346,
+    "value_loss": 0.0,
+    "entropy": 0.9889,
+    "approx_kl": 0.00326
+   },
+   {
+    "update": 297,
+    "env_steps": 4866048,
+    "episodes": 629,
+    "success": 0.0,
+    "mean_length": 26.28,
+    "policy_loss": -0.00274,
+    "value_loss": 0.0,
+    "entropy": 0.94767,
+    "approx_kl": 0.00297
+   },
+   {
+    "update": 298,
+    "env_steps": 4882432,
+    "episodes": 609,
+    "success": 0.0,
+    "mean_length": 26.76,
+    "policy_loss": -0.00268,
+    "value_loss": 0.0,
+    "entropy": 0.97966,
+    "approx_kl": 0.00191
+   },
+   {
+    "update": 299,
+    "env_steps": 4898816,
+    "episodes": 603,
+    "success": 0.0,
+    "mean_length": 27.24,
+    "policy_loss": -0.00341,
+    "value_loss": 0.0,
+    "entropy": 0.93928,
+    "approx_kl": 0.00248
+   },
+   {
+    "update": 300,
+    "env_steps": 4915200,
+    "episodes": 632,
+    "success": 0.0,
+    "mean_length": 26.13,
+    "policy_loss": -0.00317,
+    "value_loss": 0.0,
+    "entropy": 0.93022,
+    "approx_kl": 0.0026
+   }
+  ],
+  "env_steps": 4915200,
+  "train_seconds": 17508.0
+ },
+ "id_success": {
+  "n": 500,
+  "target_first": 0.47,
+  "any_contact": 0.47
+ },
+ "answer_key": {
+  "cues": {
+   "0": {
+    "R": [
+     0.12,
+     0.2,
+     0.1,
+     0.14,
+     0.12,
+     0.08,
+     0.02,
+     0.14,
+     0.2,
+     0.06,
+     0.18,
+     0.18,
+     0.08,
+     0.0,
+     0.18,
+     0.2
+    ],
+    "R_n": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "R_detour": [
+     0.0,
+     0.0,
+     0.0,
+     0.02,
+     0.04,
+     0.04,
+     0.02,
+     0.02,
+     0.0,
+     0.1,
+     0.08,
+     0.04,
+     0.08,
+     0.02,
+     0.08,
+     0.08
+    ],
+    "R_detour_n": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "W": [
+     [
+      -1.0,
+      -1.0,
+      -1.0,
+      0.375,
+      -1.0,
+      0.8333,
+      0.6667,
+      -1.0,
+      0.3333,
+      0.2857,
+      -1.0,
+      0.2,
+      0.7,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0,
+      -1.0,
+      0.5714,
+      -1.0,
+      -1.0,
+      0.6667,
+      1.0,
+      0.125,
+      0.2857,
+      0.6667,
+      -1.0,
+      0.5,
+      0.0,
+      -1.0,
+      0.25
+     ],
+     [
+      -1.0,
+      -1.0,
+      -1.0,
+      0.6667,
+      -1.0,
+      0.7143,
+      -1.0,
+      0.5,
+      0.2857,
+      -1.0,
+      0.3333,
+      0.2857,
+      0.6667,
+      0.5,
+      0.375,
+      0.0
+     ],
+     [
+      0.625,
+      0.4286,
+      0.3333,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.6667,
+      -1.0,
+      0.4286,
+      -1.0,
+      0.375,
+      0.5,
+      0.6667,
+      -1.0,
+      0.5,
+      0.5
+     ],
+     [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.4286,
+      0.5,
+      -1.0,
+      0.3333,
+      0.3333,
+      0.1667,
+      -1.0,
+      0.5,
+      0.4286,
+      0.5556,
+      0.2857
+     ],
+     [
+      0.1667,
+      -1.0,
+      0.2857,
+      -1.0,
+      0.5714,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.2857,
+      -1.0,
+      -1.0,
+      0.375,
+      0.4286,
+      -1.0,
+      0.75,
+      0.25
+     ],
+     [
+      0.3333,
+      0.3333,
+      -1.0,
+      0.3333,
+      0.5,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.2,
+      -1.0,
+      -1.0,
+      0.2857,
+      0.4286,
+      0.375,
+      0.6667,
+      0.2857
+     ],
+     [
+      -1.0,
+      0.0,
+      0.5,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.4286,
+      -1.0,
+      0.4286,
+      0.1667,
+      0.5714,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     [
+      0.6667,
+      0.875,
+      0.7143,
+      0.5714,
+      0.6667,
+      0.7143,
+      0.8,
+      0.5714,
+      -1.0,
+      -1.0,
+      0.2857,
+      0.5556,
+      -1.0,
+      0.4286,
+      -1.0,
+      0.4
+     ],
+     [
+      0.7143,
+      0.7143,
+      -1.0,
+      -1.0,
+      0.6667,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.6667,
+      0.4167,
+      0.4545,
+      -1.0,
+      -1.0,
+      0.5
+     ],
+     [
+      -1.0,
+      0.3333,
+      0.6667,
+      0.625,
+      0.8333,
+      -1.0,
+      -1.0,
+      0.5714,
+      0.7143,
+      0.3333,
+      -1.0,
+      0.4286,
+      0.7778,
+      0.4286,
+      0.5,
+      0.3636
+     ],
+     [
+      0.8,
+      -1.0,
+      0.7143,
+      0.5,
+      -1.0,
+      0.625,
+      0.7143,
+      0.8333,
+      0.4444,
+      0.5833,
+      0.5714,
+      -1.0,
+      0.3333,
+      -1.0,
+      0.6667,
+      -1.0
+     ],
+     [
+      0.3,
+      0.5,
+      0.3333,
+      0.3333,
+      0.5,
+      0.5714,
+      0.5714,
+      0.4286,
+      -1.0,
+      0.5455,
+      0.2222,
+      0.6667,
+      -1.0,
+      0.1667,
+      0.4286,
+      0.6364
+     ],
+     [
+      -1.0,
+      1.0,
+      0.5,
+      -1.0,
+      0.5714,
+      -1.0,
+      0.625,
+      -1.0,
+      0.5714,
+      -1.0,
+      0.5714,
+      -1.0,
+      0.8333,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0,
+      0.625,
+      0.5,
+      0.4444,
+      0.25,
+      0.3333,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.5,
+      0.3333,
+      0.5714,
+      -1.0,
+      -1.0,
+      0.375
+     ],
+     [
+      -1.0,
+      0.75,
+      1.0,
+      0.5,
+      0.7143,
+      0.75,
+      0.7143,
+      -1.0,
+      0.6,
+      0.5,
+      0.6364,
+      -1.0,
+      0.3636,
+      -1.0,
+      0.625,
+      -1.0
+     ]
+    ],
+    "W_n": [
+     [
+      0,
+      5,
+      5,
+      8,
+      3,
+      6,
+      6,
+      2,
+      6,
+      7,
+      2,
+      10,
+      10,
+      5,
+      4,
+      3
+     ],
+     [
+      5,
+      0,
+      2,
+      7,
+      4,
+      5,
+      6,
+      6,
+      8,
+      7,
+      6,
+      4,
+      8,
+      6,
+      3,
+      8
+     ],
+     [
+      5,
+      2,
+      0,
+      6,
+      4,
+      7,
+      5,
+      6,
+      7,
+      3,
+      6,
+      7,
+      6,
+      10,
+      8,
+      7
+     ],
+     [
+      8,
+      7,
+      6,
+      0,
+      4,
+      5,
+      6,
+      3,
+      7,
+      4,
+      8,
+      6,
+      6,
+      2,
+      6,
+      6
+     ],
+     [
+      3,
+      4,
+      4,
+      4,
+      0,
+      7,
+      6,
+      4,
+      6,
+      6,
+      6,
+      3,
+      6,
+      7,
+      9,
+      7
+     ],
+     [
+      6,
+      5,
+      7,
+      5,
+      7,
+      0,
+      3,
+      4,
+      7,
+      2,
+      2,
+      8,
+      7,
+      2,
+      8,
+      8
+     ],
+     [
+      6,
+      6,
+      5,
+      6,
+      6,
+      3,
+      0,
+      2,
+      10,
+      2,
+      4,
+      7,
+      7,
+      8,
+      6,
+      7
+     ],
+     [
+      2,
+      6,
+      6,
+      3,
+      4,
+      4,
+      2,
+      0,
+      7,
+      4,
+      7,
+      6,
+      7,
+      5,
+      5,
+      5
+     ],
+     [
+      6,
+      8,
+      7,
+      7,
+      6,
+      7,
+      10,
+      7,
+      0,
+      5,
+      7,
+      9,
+      5,
+      7,
+      5,
+      10
+     ],
+     [
+      7,
+      7,
+      3,
+      4,
+      6,
+      2,
+      2,
+      4,
+      5,
+      0,
+      6,
+      12,
+      11,
+      4,
+      4,
+      6
+     ],
+     [
+      2,
+      6,
+      6,
+      8,
+      6,
+      2,
+      4,
+      7,
+      7,
+      6,
+      0,
+      7,
+      9,
+      7,
+      6,
+      11
+     ],
+     [
+      10,
+      4,
+      7,
+      6,
+      3,
+      8,
+      7,
+      6,
+      9,
+      12,
+      7,
+      0,
+      9,
+      4,
+      9,
+      5
+     ],
+     [
+      10,
+      8,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      5,
+      11,
+      9,
+      9,
+      0,
+      6,
+      7,
+      11
+     ],
+     [
+      5,
+      6,
+      10,
+      2,
+      7,
+      2,
+      8,
+      5,
+      7,
+      4,
+      7,
+      4,
+      6,
+      0,
+      4,
+      5
+     ],
+     [
+      4,
+      3,
+      8,
+      6,
+      9,
+      8,
+      6,
+      5,
+      5,
+      4,
+      6,
+      9,
+      7,
+      4,
+      0,
+      8
+     ],
+     [
+      3,
+      8,
+      7,
+      6,
+      7,
+      8,
+      7,
+      5,
+      10,
+      6,
+      11,
+      5,
+      11,
+      5,
+      8,
+      0
+     ]
+    ],
+    "loc": {
+     "nw": 0.4024390243902439,
+     "ne": 0.0379746835443038,
+     "sw": 0.14634146341463414,
+     "se": 0.0
+    },
+    "loc_n": {
+     "nw": 82,
+     "ne": 79,
+     "sw": 82,
+     "se": 81
+    },
+    "loc_detour": {},
+    "refined": {
+     "solo": [],
+     "detour": [],
+     "pairs": [],
+     "regions": []
+    },
+    "top_tier": [],
+    "regions": [],
+    "goal": null,
+    "ambiguous": []
+   },
+   "1": {
+    "R": [
+     0.1,
+     0.14,
+     0.1,
+     0.16,
+     0.08,
+     0.06,
+     0.02,
+     0.02,
+     0.2,
+     0.26,
+     0.22,
+     0.14,
+     0.18,
+     0.12,
+     0.12,
+     0.2
+    ],
+    "R_n": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "R_detour": [
+     0.04,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.04,
+     0.0,
+     0.08,
+     0.1,
+     0.06,
+     0.08,
+     0.12,
+     0.04,
+     0.12,
+     0.16
+    ],
+    "R_detour_n": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "W": [
+     [
+      -1.0,
+      -1.0,
+      0.5714,
+      -1.0,
+      0.125,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.1,
+      -1.0,
+      -1.0,
+      0.3333,
+      -1.0,
+      0.5,
+      0.125,
+      0.4286
+     ],
+     [
+      -1.0,
+      -1.0,
+      0.3333,
+      0.75,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.6,
+      0.6667,
+      0.3333,
+      -1.0,
+      0.1667,
+      0.25,
+      -1.0,
+      0.1111
+     ],
+     [
+      0.4286,
+      0.6667,
+      -1.0,
+      -1.0,
+      0.5,
+      0.75,
+      -1.0,
+      -1.0,
+      0.2222,
+      -1.0,
+      0.3636,
+      0.3333,
+      0.5,
+      0.625,
+      0.5,
+      0.2857
+     ],
+     [
+      -1.0,
+      0.25,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.4286,
+      0.3333,
+      0.0,
+      0.4167,
+      0.4286,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     [
+      0.875,
+      -1.0,
+      0.5,
+      -1.0,
+      -1.0,
+      0.6667,
+      -1.0,
+      -1.0,
+      0.25,
+      -1.0,
+      0.25,
+      0.1667,
+      0.25,
+      0.1429,
+      0.1111,
+      0.25
+     ],
+     [
+      -1.0,
+      -1.0,
+      0.25,
+      -1.0,
+      0.3333,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.4286,
+      0.1429,
+      0.6667,
+      -1.0,
+      0.4286,
+      0.4286,
+      0.5714,
+      0.1667
+     ],
+     [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.125,
+      0.25,
+      -1.0,
+      0.125,
+      0.5714,
+      0.3333,
+      0.125,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.5,
+      -1.0,
+      0.3333,
+      0.625,
+      0.25,
+      -1.0,
+      0.375
+     ],
+     [
+      0.9,
+      0.4,
+      0.7778,
+      0.5714,
+      0.75,
+      0.5714,
+      0.875,
+      -1.0,
+      -1.0,
+      0.6667,
+      0.7143,
+      0.3636,
+      0.6667,
+      -1.0,
+      0.6667,
+      0.1429
+     ],
+     [
+      -1.0,
+      0.3333,
+      -1.0,
+      0.6667,
+      -1.0,
+      0.8571,
+      0.75,
+      0.5,
+      0.3333,
+      -1.0,
+      0.4,
+      0.4286,
+      -1.0,
+      -1.0,
+      0.75,
+      0.375
+     ],
+     [
+      -1.0,
+      0.6667,
+      0.6364,
+      1.0,
+      0.75,
+      0.3333,
+      -1.0,
+      -1.0,
+      0.2857,
+      0.6,
+      -1.0,
+      0.625,
+      0.375,
+      0.2222,
+      -1.0,
+      0.3
+     ],
+     [
+      0.6667,
+      -1.0,
+      0.6667,
+      0.5833,
+      0.8333,
+      -1.0,
+      0.875,
+      0.6667,
+      0.6364,
+      0.5714,
+      0.375,
+      -1.0,
+      0.4545,
+      0.625,
+      0.5,
+      0.6364
+     ],
+     [
+      -1.0,
+      0.8333,
+      0.5,
+      0.5714,
+      0.75,
+      0.5714,
+      0.4286,
+      0.375,
+      0.3333,
+      -1.0,
+      0.625,
+      0.5455,
+      -1.0,
+      -1.0,
+      0.3333,
+      0.0
+     ],
+     [
+      0.5,
+      0.75,
+      0.375,
+      -1.0,
+      0.8571,
+      0.5714,
+      0.6667,
+      0.75,
+      -1.0,
+      -1.0,
+      0.7778,
+      0.375,
+      -1.0,
+      -1.0,
+      0.25,
+      0.3077
+     ],
+     [
+      0.875,
+      -1.0,
+      0.5,
+      -1.0,
+      0.8889,
+      0.4286,
+      0.875,
+      -1.0,
+      0.3333,
+      0.25,
+      -1.0,
+      0.5,
+      0.6667,
+      0.75,
+      -1.0,
+      0.25
+     ],
+     [
+      0.5714,
+      0.8889,
+      0.7143,
+      -1.0,
+      0.75,
+      0.8333,
+      -1.0,
+      0.625,
+      0.8571,
+      0.625,
+      0.7,
+      0.3636,
+      1.0,
+      0.6923,
+      0.75,
+      -1.0
+     ]
+    ],
+    "W_n": [
+     [
+      0,
+      5,
+      7,
+      1,
+      8,
+      4,
+      3,
+      4,
+      10,
+      5,
+      2,
+      9,
+      5,
+      8,
+      8,
+      14
+     ],
+     [
+      5,
+      0,
+      6,
+      8,
+      5,
+      4,
+      2,
+      2,
+      10,
+      6,
+      6,
+      5,
+      6,
+      8,
+      2,
+      9
+     ],
+     [
+      7,
+      6,
+      0,
+      4,
+      6,
+      8,
+      2,
+      0,
+      9,
+      3,
+      11,
+      6,
+      6,
+      8,
+      6,
+      7
+     ],
+     [
+      1,
+      8,
+      4,
+      0,
+      5,
+      1,
+      4,
+      3,
+      7,
+      9,
+      7,
+      12,
+      7,
+      3,
+      3,
+      5
+     ],
+     [
+      8,
+      5,
+      6,
+      5,
+      0,
+      6,
+      4,
+      3,
+      8,
+      5,
+      8,
+      6,
+      8,
+      7,
+      9,
+      8
+     ],
+     [
+      4,
+      4,
+      8,
+      1,
+      6,
+      0,
+      5,
+      5,
+      7,
+      7,
+      6,
+      4,
+      7,
+      7,
+      7,
+      6
+     ],
+     [
+      3,
+      2,
+      2,
+      4,
+      4,
+      5,
+      0,
+      3,
+      8,
+      12,
+      5,
+      8,
+      7,
+      6,
+      8,
+      5
+     ],
+     [
+      4,
+      2,
+      0,
+      3,
+      3,
+      5,
+      3,
+      0,
+      3,
+      6,
+      4,
+      6,
+      8,
+      8,
+      4,
+      8
+     ],
+     [
+      10,
+      10,
+      9,
+      7,
+      8,
+      7,
+      8,
+      3,
+      0,
+      9,
+      7,
+      11,
+      9,
+      5,
+      6,
+      7
+     ],
+     [
+      5,
+      6,
+      3,
+      9,
+      5,
+      7,
+      12,
+      6,
+      9,
+      0,
+      10,
+      7,
+      5,
+      4,
+      8,
+      8
+     ],
+     [
+      2,
+      6,
+      11,
+      7,
+      8,
+      6,
+      5,
+      4,
+      7,
+      10,
+      0,
+      8,
+      8,
+      9,
+      4,
+      10
+     ],
+     [
+      9,
+      5,
+      6,
+      12,
+      6,
+      4,
+      8,
+      6,
+      11,
+      7,
+      8,
+      0,
+      11,
+      8,
+      8,
+      11
+     ],
+     [
+      5,
+      6,
+      6,
+      7,
+      8,
+      7,
+      7,
+      8,
+      9,
+      5,
+      8,
+      11,
+      0,
+      5,
+      6,
+      7
+     ],
+     [
+      8,
+      8,
+      8,
+      3,
+      7,
+      7,
+      6,
+      8,
+      5,
+      4,
+      9,
+      8,
+      5,
+      0,
+      8,
+      13
+     ],
+     [
+      8,
+      2,
+      6,
+      3,
+      9,
+      7,
+      8,
+      4,
+      6,
+      8,
+      4,
+      8,
+      6,
+      8,
+      0,
+      12
+     ],
+     [
+      14,
+      9,
+      7,
+      5,
+      8,
+      6,
+      5,
+      8,
+      7,
+      8,
+      10,
+      11,
+      7,
+      13,
+      12,
+      0
+     ]
+    ],
+    "loc": {
+     "nw": 0.47560975609756095,
+     "ne": 0.023809523809523808,
+     "sw": 0.0,
+     "se": 0.027777777777777776
+    },
+    "loc_n": {
+     "nw": 82,
+     "ne": 84,
+     "sw": 80,
+     "se": 72
+    },
+    "loc_detour": {},
+    "refined": {
+     "solo": [],
+     "detour": [],
+     "pairs": [],
+     "regions": []
+    },
+    "top_tier": [],
+    "regions": [],
+    "goal": null,
+    "ambiguous": []
+   }
+  },
+  "config": {
+   "version": "v1.2",
+   "n_solo": 50,
+   "n_detour": 50,
+   "n_pair": 24,
+   "n_empty": 100,
+   "n_empty_detour": 100,
+   "reach": 0.85,
+   "reach_detour": 0.75,
+   "dominate": 0.75,
+   "loc": 0.6,
+   "loc_detour": 0.5,
+   "amb_reach": 0.7,
+   "amb_dominate": 0.6,
+   "amb_loc": 0.45,
+   "pair_min_contacts": 6,
+   "refine_solo": 200,
+   "refine_pair_min_reach": 0.7,
+   "refine_pair": 400,
+   "refine_loc": 300,
+   "z": 1.96,
+   "refine_contested": 400
+  },
+  "key": {
+   "structure": "none",
+   "goal": {
+    "0": null,
+    "1": null
+   }
+  },
+  "ambiguous": false
+ },
+ "passes": true,
+ "trajectories": [
+  {
+   "walls": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "objs": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     3,
+     8,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     10,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "cue": 0,
+   "path": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "contact_type": -1
+  },
+  {
+   "walls": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "objs": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     4,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     3,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     3,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "cue": 0,
+   "path": [
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "contact_type": 4
+  },
+  {
+   "walls": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "objs": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     6,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     3,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "cue": 0,
+   "path": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "contact_type": -1
+  },
+  {
+   "walls": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "objs": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     13,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     6,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "cue": 0,
+   "path": [
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "contact_type": -1
+  },
+  {
+   "walls": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "objs": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     6,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     11,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "cue": 1,
+   "path": [
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "contact_type": -1
+  },
+  {
+   "walls": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "objs": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     12,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     9,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "cue": 1,
+   "path": [
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "contact_type": -1
+  }
+ ]
+}
