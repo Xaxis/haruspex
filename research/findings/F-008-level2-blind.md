@@ -31,6 +31,8 @@ over one that knows this substrate.
 were computed per organism, not assumed, and they agreed with every key but one (TM3, F-007). No
 organism yet tests them against the habit. Organisms whose confound resolves to a single
 attribute, or keeps an attribute over a place, would. Building them is the next test of H-004.
+(Since run: on 24 organisms built to break the habit, the reader was exact on all 24 and the habit
+rule on 8; F-010, E-020.)
 
 **A limit found later (2026-12-02).** S2's training seeds took about 4 million values
 (`organisms.s2_suite`). Level 3's fifth review found that a delivered organism's first layer keeps
