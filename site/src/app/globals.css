@@ -214,6 +214,13 @@ main {
 .colophon a {
   color: var(--ink-2);
 }
+.colophon .privacy {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+}
+.colophon .privacy code {
+  font-size: 0.95em;
+}
 
 /* ---------------------------------------------------------------------------------------------
    Page parts */
