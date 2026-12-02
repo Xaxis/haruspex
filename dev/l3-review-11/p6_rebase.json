@@ -1,0 +1,111 @@
+{
+ "merge": {
+  "first_push": {
+   "went_through": false,
+   "why_not": [
+    "error: failed to push some refs to '<tmp>/origin-merge.git'"
+   ]
+  },
+  "plain_git_pull": {
+   "went_through": false,
+   "message": [
+    "hint: You have divergent branches and need to specify how to reconcile them.",
+    "hint: You can do so by running one of the following commands sometime before"
+   ]
+  },
+  "reconcile": {
+   "how": "merge",
+   "went_through": true
+  },
+  "push_after": true,
+  "reruns": {
+   "aaaa0001": {
+    "made": true,
+    "its_record_names_a_commit_in_mains_history": true,
+    "code_problems": [],
+    "step_would_run_again": false,
+    "refusal": "this organism's rerun exists here or on main: each organism is rerun once (pull main)"
+   },
+   "aaaa0002": {
+    "made": true,
+    "its_record_names_a_commit_in_mains_history": true,
+    "code_problems": [],
+    "step_would_run_again": false,
+    "refusal": "this organism's rerun exists here or on main: each organism is rerun once (pull main)"
+   }
+  }
+ },
+ "rebase": {
+  "first_push": {
+   "went_through": false,
+   "why_not": [
+    "error: failed to push some refs to '<tmp>/origin-rebase.git'"
+   ]
+  },
+  "plain_git_pull": {
+   "went_through": false,
+   "message": [
+    "hint: You have divergent branches and need to specify how to reconcile them.",
+    "hint: You can do so by running one of the following commands sometime before"
+   ]
+  },
+  "reconcile": {
+   "how": "rebase",
+   "went_through": true
+  },
+  "push_after": true,
+  "reruns": {
+   "aaaa0001": {
+    "made": true,
+    "its_record_names_a_commit_in_mains_history": true,
+    "code_problems": [],
+    "step_would_run_again": false,
+    "refusal": "this organism's rerun exists here or on main: each organism is rerun once (pull main)"
+   },
+   "aaaa0002": {
+    "made": false,
+    "its_record_names_a_commit_in_mains_history": false,
+    "code_problems": [
+     "commit '08b83dd0aa7b99d5439a60273107809a63667ea7' is not in this checkout's history"
+    ],
+    "step_would_run_again": false,
+    "refusal": "this organism's rerun exists here or on main: each organism is rerun once (pull main)"
+   }
+  }
+ },
+ "parallel_fetch": {
+  "trials_of_12_concurrent_fetches_after_main_moved": [
+   {
+    "failed": 7,
+    "errors": [
+     "error: cannot lock ref 'refs/remotes/origin/main': is at 440c43ac31fffa7b8d138aafa2fcacd4ed7224dc but expected 3e2967cbe8be6e1c5e63cca77f81a7a882462223"
+    ]
+   },
+   {
+    "failed": 11,
+    "errors": [
+     "error: cannot lock ref 'refs/remotes/origin/main': is at b89ca6548b073283d0af2f695f00fe77d674b21a but expected 440c43ac31fffa7b8d138aafa2fcacd4ed7224dc"
+    ]
+   },
+   {
+    "failed": 5,
+    "errors": [
+     "error: cannot lock ref 'refs/remotes/origin/main': is at 356eff076b52c95cff62e8a1cdf9b7b78133a54c but expected b89ca6548b073283d0af2f695f00fe77d674b21a"
+    ]
+   },
+   {
+    "failed": 11,
+    "errors": [
+     "error: cannot lock ref 'refs/remotes/origin/main': is at d4c66568de7eb8313ecb32a2474d6806f3a2e055 but expected 356eff076b52c95cff62e8a1cdf9b7b78133a54c"
+    ]
+   },
+   {
+    "failed": 7,
+    "errors": [
+     "error: cannot lock ref 'refs/remotes/origin/main': is at fa75dcfb758fc59a7566982cdb0c539c50c00fe2 but expected d4c66568de7eb8313ecb32a2474d6806f3a2e055"
+    ]
+   }
+  ]
+ },
+ "wall_seconds": 44.4
+}

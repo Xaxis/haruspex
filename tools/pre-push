@@ -1,4 +1,41 @@
-#!/bin/sh
-# Installed by tools/install-hooks.sh: while PR-008 is registered, a push to main that would leave a
-# file a Level 3 step loads otherwise than V1 holds it is refused (tools/check.py --push).
-exec python3 "$(git rev-parse --show-toplevel)/tools/check.py" --push
+#!/usr/bin/env python3
+"""The pre-push hook, installed by tools/install-hooks.sh. A push that updates main is checked by
+tools/check.py's `push_problems` as the pushed tip holds that file and as the remote's main does,
+both read from git, never as the pushing worktree holds it: a worktree on an older branch would run
+an older check (the eleventh review's S-2). Either refusing refuses the push. Standard library only.
+"""
+
+import subprocess
+import sys
+import types
+from pathlib import Path
+
+ZERO = "0" * 40
+
+
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], capture_output=True, text=True)
+
+
+root = Path(git("rev-parse", "--show-toplevel").stdout.strip())
+lines = sys.stdin.read().splitlines()
+revs: list[str] = []
+for parts in (ln.split() for ln in lines):
+    if len(parts) == 4 and parts[2] == "refs/heads/main":
+        for rev in (parts[1], parts[3]):
+            if rev != ZERO and rev not in revs and git("cat-file", "-e", f"{rev}^{{commit}}").returncode == 0:
+                revs.append(rev)
+problems: list[str] = []
+for rev in revs:
+    src = git("show", f"{rev}:tools/check.py")
+    if src.returncode or "def push_problems" not in src.stdout:
+        continue  # a commit from before the guard
+    check = types.ModuleType("check_at_" + rev[:12])
+    check.__file__ = str(root / "tools" / "check.py")
+    exec(compile(src.stdout, f"tools/check.py at {rev[:12]}", "exec"), check.__dict__)
+    problems += [p for p in check.push_problems(root, lines) if p not in problems]
+for p in problems:
+    print(p, file=sys.stderr)
+if revs:
+    print(f"check --push: {len(problems)} problem(s)")
+sys.exit(1 if problems else 0)

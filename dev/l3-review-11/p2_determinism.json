@@ -1,0 +1,164 @@
+{
+ "organism": "E-019 HC1-s1000, delivered with factors from default_rng(7)",
+ "runs": {
+  "pool_omp4": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "PYTHONHASHSEED": "0"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "torch_threads": 4,
+   "cpu_s": 30.6
+  },
+  "pool_omp4_again": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "PYTHONHASHSEED": "0"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "torch_threads": 4,
+   "cpu_s": 26.4
+  },
+  "other_hash_seed": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "PYTHONHASHSEED": "12345"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "torch_threads": 4,
+   "cpu_s": 28.9
+  },
+  "other_folder_and_cwd": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "PYTHONHASHSEED": "0"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "torch_threads": 4,
+   "cpu_s": 34.5
+  },
+  "no_thread_variables": {
+   "env": {
+    "PYTHONHASHSEED": "0"
+   },
+   "sha256": "a9e034bfd07e83db48a10441efcc1400c7137c55069b7a8f683160b10966a96e",
+   "torch_threads": 4,
+   "cpu_s": 37.4
+  },
+  "omp1": {
+   "env": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0"
+   },
+   "sha256": "a9e034bfd07e83db48a10441efcc1400c7137c55069b7a8f683160b10966a96e",
+   "torch_threads": 4,
+   "cpu_s": 36.8
+  },
+  "omp4_blas1": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0"
+   },
+   "sha256": "a9e034bfd07e83db48a10441efcc1400c7137c55069b7a8f683160b10966a96e",
+   "torch_threads": 4,
+   "cpu_s": 31.2
+  }
+ },
+ "compare_with_pool_omp4": {
+  "pool_omp4": {
+   "same_file_as_pool_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "max_projector_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "pool_omp4_again": {
+   "same_file_as_pool_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "max_projector_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "other_hash_seed": {
+   "same_file_as_pool_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "max_projector_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "other_folder_and_cwd": {
+   "same_file_as_pool_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "max_projector_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "no_thread_variables": {
+   "same_file_as_pool_omp4": false,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 2.3592239273284576e-16,
+    "1": 2.3245294578089215e-16
+   },
+   "max_projector_difference": {
+    "0": 1.4328427072315535e-16,
+    "1": 2.8564191503501684e-16
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "omp1": {
+   "same_file_as_pool_omp4": false,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 2.3592239273284576e-16,
+    "1": 2.3245294578089215e-16
+   },
+   "max_projector_difference": {
+    "0": 1.4328427072315535e-16,
+    "1": 2.8564191503501684e-16
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "omp4_blas1": {
+   "same_file_as_pool_omp4": false,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 2.3592239273284576e-16,
+    "1": 2.3245294578089215e-16
+   },
+   "max_projector_difference": {
+    "0": 1.4328427072315535e-16,
+    "1": 2.8564191503501684e-16
+   },
+   "reproduces_by_read3_differences": true
+  }
+ },
+ "distinct_files": 2,
+ "wall_seconds": 156.2,
+ "children_cpu_seconds": 225.8
+}

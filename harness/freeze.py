@@ -31,6 +31,7 @@ second checker's rerun of the reading, from a fresh clone in a new environment, 
 the reading (L3.6); nothing reruns the planting (PR-008).
 """
 
+import contextlib
 import fcntl
 import functools
 import hashlib
@@ -224,30 +225,32 @@ def from_source(m: types.ModuleType) -> bool:
     return bool(prefix) and isinstance(cached, str) and Path(cached).resolve().is_relative_to(Path(prefix).resolve())
 
 
-def _settings(root: Path) -> tuple[dict, dict[str, bytes]]:
-    """This file's history, and the content of each version of it that sets V1."""
-    h = history(root, ME)
+def _settings(root: Path, rev: str = "HEAD") -> tuple[dict, dict[str, bytes]]:
+    """This file's history in rev's, and the content of each version of it that sets V1."""
+    h = history(root, ME, rev)
     contents = {b: git(root, "cat-file", "blob", b, text=False).stdout for b in {b for _, b in h.values() if b}}
     return h, {b: c for b, c in contents.items() if any(SET.match(ln) for ln in c.decode(errors="replace").split("\n"))}
 
 
-def registration(root: Path, v1: str) -> list[str]:
-    """What is wrong with V1 and its registration; empty when nothing is. HEAD's whole history is
-    read: exactly one commit in it sets V1, V1's child, and every commit that holds a version of this
-    file setting V1 holds V1's content with that line set."""
+def registration(root: Path, v1: str, rev: str = "HEAD") -> list[str]:
+    """What is wrong with V1 and its registration; empty when nothing is. rev's whole history is
+    read (HEAD's for a step; the commit being pushed to main for the guard in `tools/check.py`, which
+    runs V1's own copy of this function, the eleventh review's B-1): exactly one commit in it sets
+    V1, V1's child, and every commit that holds a version of this file setting V1 holds V1's content
+    with that line set."""
     if not re.fullmatch(r"[0-9a-f]{40}", v1) or git(root, "cat-file", "-e", f"{v1}^{{commit}}", check=False).returncode:
         return [f"V1 {v1!r} is not a full commit hash in this repository"]
     out = cut(root)
     if out:
         return out
-    if git(root, "merge-base", "--is-ancestor", v1, "HEAD", check=False).returncode:
-        out.append("V1 is not an ancestor of HEAD")
+    if git(root, "merge-base", "--is-ancestor", v1, rev, check=False).returncode:
+        out.append(f"V1 is not an ancestor of {rev}")
     want = frozen(root, v1, ME)
     if want is None:
         out.append("V1 was already set at V1")
     if front_matter(git(root, "show", f"{v1}:{PREREG}").stdout).get("status") == "registered":
         out.append("PR-008 was registered at V1")
-    h, setting = _settings(root)
+    h, setting = _settings(root, rev)
     if any(c != want for c in setting.values()):
         out.append(f"a commit in the history sets V1 otherwise than to V1 with V1's {ME}")
     regs = adds(h, lambda b: b in setting)
@@ -262,16 +265,16 @@ def registration(root: Path, v1: str) -> list[str]:
     if extra:
         out.append(f"the registering commit changes more than {ME} and {PREREG}: {sorted(extra)}")
     at_v1 = h[v1][1] if v1 in h else None
-    later = git(root, "rev-list", "--ancestry-path", f"{v1}..HEAD").stdout.split()
+    later = git(root, "rev-list", "--ancestry-path", f"{v1}..{rev}").stdout.split()
     changed = [c for c in later if h[c][1] not in (at_v1, *setting)]
     if changed:
         out.append(f"{len(changed)} commits after V1 change {ME} otherwise than by setting V1")
     return out
 
 
-def registering_commit(root: Path, v1: str) -> str | None:
-    """The one commit in HEAD's whole history that sets V1, when there is exactly one; else None."""
-    h, setting = _settings(root)
+def registering_commit(root: Path, v1: str, rev: str = "HEAD") -> str | None:
+    """The one commit in rev's whole history that sets V1, when there is exactly one; else None."""
+    h, setting = _settings(root, rev)
     regs = adds(h, lambda b: b in setting)
     return regs[0] if len(regs) == 1 else None
 
@@ -428,14 +431,29 @@ def identity(root: Path) -> None:
             raise SystemExit("this step would commit under another author than the commit that registered PR-008: set git's identity, or GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL, to that commit's author")
 
 
-def commit(root: Path, message: str, *paths: str, tries: int = 120) -> str:
-    """Commit exactly these files, and nothing else that is staged, in one commit of their own,
-    one step at a time (a lock under git's folder), waiting while another git holds the index (the
-    ninth review's S2). A failure, a hook's refusal among them, leaves the files written: run the
-    step again and it commits them."""
+@contextlib.contextmanager
+def steps_lock(root: Path):
+    """One step at a time in a clone and its worktrees, for what two steps must not do at once:
+    commit, and fetch origin (two fetches at once fail to lock origin's main, the eleventh review's
+    m-3)."""
     lock = Path(root, git(root, "rev-parse", "--git-common-dir").stdout.strip()) / "haruspex-steps.lock"
     with open(lock, "a") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
+def fetch(root: Path) -> None:
+    """Fetch origin, one step at a time (`steps_lock`)."""
+    with steps_lock(root):
+        git(root, "fetch", "-q", "origin")
+
+
+def commit(root: Path, message: str, *paths: str, tries: int = 120) -> str:
+    """Commit exactly these files, and nothing else that is staged, in one commit of their own,
+    one step at a time (`steps_lock`), waiting while another git holds the index (the ninth
+    review's S2). A failure, a hook's refusal among them, leaves the files written: run the step
+    again and it commits them."""
+    with steps_lock(root):
         err = ""
         for _ in range(tries):
             r = git(root, "add", "--", *paths, check=False)

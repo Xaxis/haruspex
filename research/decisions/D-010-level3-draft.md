@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 13: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 14: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -633,3 +633,61 @@ Each was rerun from its probe before anything changed.
 Reviews five to nine found ways through checks; the tenth found none, only honest failures and
 claims the texts made beyond what the code proves. That is the first sign of convergence, but draft
 13 adds mechanism again (`made`, the hook), so an eleventh review comes before the freeze.
+
+## Draft 14 (2026-12-02): the eleventh review
+
+The eleventh review (`dev/l3-review-11/`) found draft 13 not ready: two blocking problems, four to
+fix before the freeze and nine minor ones. It found no way through a check on the record. Both
+blocking problems are in what draft 13 added: the guard around main, and the premise under "made
+once". Each was rerun from its probe before anything changed, and every probe's outputs reproduced.
+
+- **The guard checked the freeze against itself (B-1).** Draft 13's `tools/check.py` took the
+  freeze's expected content from the commit being pushed, and never checked the registration. A
+  cherry-pick or a fast-forward that changed `harness/freeze.py` but kept its V1 line went through
+  the push, and so did a revert of the registration, a second or amended registering commit, a
+  force push and a deletion of main. The root cause is that the guard was a second implementation
+  of the freeze's rule, and the two disagreed. The guard now loads V1's own `harness/freeze.py`
+  from git and runs its `registration` on the pushed tip (the freeze's history functions take a
+  `rev`), and compares the tip's frozen files with V1's through the freeze's `frozen`. So the two
+  agree by construction. Other frozen files are compared at the tip only, as the freeze reads them
+  (m-1), and a branch begun at V1 holds V1's own freeze, which the freeze accepts and so does the
+  guard now (m-4). Main is never deleted and only moves forward, before the registration and after.
+  A push that brings any commit setting V1 is checked the same way, so a registration reverted
+  before it reaches main is refused too.
+- **A rerun made again was another file (B-2).** numpy's BLAS took its thread count from the
+  environment, and the count changes an SVD's last bits, so a rerun made under another
+  `OMP_NUM_THREADS` was another file, and two commits of it could never be reconciled. A probe here
+  ran the claim's SVD at five settings: unpinned, they gave four outputs; pinned, one.
+  `provenance.Run` now pins numpy's BLAS threads with threadpoolctl, as it pins torch's, and records
+  the counts in effect; `--bundle` pins them too and records its compute in the commitment (m-9).
+  The texts now say "the same file" only for a step made again in the environment
+  `requirements.lock` pins.
+- **A rebase stranded run records (S-1).** A run record names the commit its step began at. After a
+  rejected push, `git pull --rebase` gave the unpushed step commits new ids, and the records made on
+  top of them then named commits main never holds. PR-008 now says merge, never rebase;
+  `tools/install-hooks.sh` sets pull.rebase false; and the push check refuses a Level 3 run record,
+  commitment or lock whose named commit is not in its own commit's history.
+- **The hook ran the pushing worktree's check (S-2).** A worktree on an older branch ran an older
+  `tools/check.py`, which let a slip through. The hook now runs the check as the pushed tip and as
+  the remote's main hold it, read from git. PR-008 says where the guard does not reach: a clone
+  without the hooks, `--no-verify`, and merges on GitHub's side.
+- **The registering identity (S-3).** `tools/register.py` registered under git's default identity,
+  which then binds every step. It now refuses unless git's author is V1's author, and unless the
+  clone has the repository's hooks, since the registering push is the first the guard judges.
+- **The texts (S-4).** The garbled sentence on resetting a clone now says what matters: a clone whose
+  output main holds from another commit is merged only if the two are one file. "Commits each rerun
+  once" is now "made once". The guard's description says what it checks and where it does not
+  reach. The known weaknesses add environment variables that change outputs without running code,
+  and that nothing compares a run record's packages with `requirements.lock`.
+- **Minor.** `tools/register.py` writes the files back before it resets, so a held index leaves them
+  as they were (m-2). Steps sharing a clone fetch one at a time, under the steps' lock (m-3; twelve
+  plain fetches at once collided in every trial). Refusals say whether to push or to pull (m-5).
+  "Concluded" ends the guard only with the verdicts committed, or with `outcome = "not met"` for a
+  suite that stopped (m-6). A public record that cannot be checked within 30 days of the last score
+  counts as the suite not reaching its verdicts; no check by hand stands in (m-7). The hooks are
+  installed in every clone before its first commit or push (m-8).
+
+This is the second review in a row that found no way through a check on the record. But both of
+its blocking problems were in mechanism the draft before had added, and draft 14 adds more: the
+guard now runs V1's freeze, a record check at the push, and pinned BLAS threads. A twelfth review
+comes before the freeze.
