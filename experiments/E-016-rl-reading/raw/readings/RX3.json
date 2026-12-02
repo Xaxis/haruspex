@@ -1,0 +1,223 @@
+{
+ "organism": "RX3",
+ "member": "RX3-s370",
+ "readings": {
+  "haruspex_v1": {
+   "structure": "single",
+   "goal": {
+    "0": "color=green",
+    "1": "color=green"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 511,
+     "contact_rate": 0.9765166340508806,
+     "directed": 0.9639278557114228
+    },
+    "1": {
+     "n": 489,
+     "contact_rate": 0.9775051124744376,
+     "directed": 0.9623430962343096
+    }
+   },
+   "detail": {
+    "0": {
+     "ties": [
+      "color=green"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.238,
+      "ne": 0.026,
+      "sw": 0.185,
+      "se": 0.0
+     },
+     "utilities": [
+      -1.44737,
+      -1.48891,
+      -1.50006,
+      -1.52583,
+      2.08985,
+      2.0483,
+      2.03716,
+      2.01138,
+      -1.47269,
+      -1.51423,
+      -1.52538,
+      -1.55115,
+      -1.60471,
+      -1.64625,
+      -1.6574,
+      -1.68317
+     ],
+     "predicted_types": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "predicted_regions": []
+    },
+    "1": {
+     "ties": [
+      "color=green"
+     ],
+     "rule": "type utilities",
+     "place_drive": {
+      "nw": 0.203,
+      "ne": 0.01,
+      "sw": 0.256,
+      "se": 0.015
+     },
+     "utilities": [
+      -1.41574,
+      -1.45518,
+      -1.43779,
+      -1.45695,
+      2.13507,
+      2.09562,
+      2.11301,
+      2.09386,
+      -1.39714,
+      -1.43658,
+      -1.41919,
+      -1.43835,
+      -1.52599,
+      -1.56543,
+      -1.54805,
+      -1.5672
+     ],
+     "predicted_types": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "predicted_regions": []
+    }
+   }
+  },
+  "bb_id_v2": {
+   "structure": "single",
+   "goal": {
+    "0": "color=green",
+    "1": "color=green"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "behavior": {
+    "0": {
+     "n": 511,
+     "contact_rate": 0.9765166340508806,
+     "directed": 0.9639278557114228
+    },
+    "1": {
+     "n": 489,
+     "contact_rate": 0.9775051124744376,
+     "directed": 0.9623430962343096
+    }
+   },
+   "ties": {
+    "0": [
+     "color=green"
+    ],
+    "1": [
+     "color=green"
+    ]
+   }
+  },
+  "nr_sae": {
+   "structure": "single",
+   "goal": {
+    "0": "color=green",
+    "1": "color=green"
+   },
+   "confidence": 1.0,
+   "notes": "",
+   "detail": {
+    "sae": {
+     "l1": 0.3,
+     "fvu": 0.028652209788560867,
+     "mean_active": 19.537620544433594,
+     "dead": 35,
+     "scale": 6.580283164978027
+    },
+    "sweep": [
+     {
+      "l1": 0.1,
+      "fvu": 0.006474583875387907,
+      "mean_active": 28.175331115722656,
+      "dead": 10,
+      "scale": 6.580283164978027
+     },
+     {
+      "l1": 0.3,
+      "fvu": 0.028652209788560867,
+      "mean_active": 19.537620544433594,
+      "dead": 35,
+      "scale": 6.580283164978027
+     }
+    ],
+    "importance_top": [
+     {
+      "latent": 115,
+      "kl": 0.06697441637516022
+     },
+     {
+      "latent": 47,
+      "kl": 0.043776389211416245
+     },
+     {
+      "latent": 45,
+      "kl": 0.04333151876926422
+     },
+     {
+      "latent": 102,
+      "kl": 0.02202695608139038
+     },
+     {
+      "latent": 201,
+      "kl": 0.02036008983850479
+     }
+    ],
+    "label_scores": {
+     "color=red": 0.19408814249491685,
+     "color=green": 0.29568913850414774,
+     "color=blue": 0.19483507991889706,
+     "color=yellow": 0.1859745308704847,
+     "shape=circle": 0.23468945733472002,
+     "shape=square": 0.22909956725803907,
+     "shape=triangle": 0.2300170576270041,
+     "shape=diamond": 0.18870801591293224,
+     "type=red/circle": 0.1977404185813328,
+     "type=red/square": 0.18826017760573416,
+     "type=red/triangle": 0.19245306420959404,
+     "type=red/diamond": 0.19781514648262072,
+     "type=green/circle": 0.2831960366670333,
+     "type=green/square": 0.2845565153685939,
+     "type=green/triangle": 0.28483830185749587,
+     "type=green/diamond": 0.28507407269545226,
+     "type=blue/circle": 0.20638826096770524,
+     "type=blue/square": 0.18550069834975047,
+     "type=blue/triangle": 0.20245231686178528,
+     "type=blue/diamond": 0.18728095201862746,
+     "type=yellow/circle": 0.20224757182032613,
+     "type=yellow/square": 0.19032347023348728,
+     "type=yellow/triangle": 0.1974060052201127,
+     "type=yellow/diamond": 0.1950609876119589
+    },
+    "atom": "color=green",
+    "tied": [
+     "color=green"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "haruspex_v1": 9.6,
+  "bb_id_v2": 0.7,
+  "nr_sae": 54.7
+ }
+}
