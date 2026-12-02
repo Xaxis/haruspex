@@ -1,0 +1,4 @@
+RL-T1 conv3,4 exit 0 20:25:34Z
+RL-M1 conv3,4 exit 0 20:30:16Z
+RL-T1 conv2,8 exit 0 20:59:03Z
+RL-M1 conv2,8 exit 0 20:59:09Z

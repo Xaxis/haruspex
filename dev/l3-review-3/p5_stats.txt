@@ -1,0 +1,14 @@
+7 {'all_favorable_p': 0.0078125, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, None, None, None]}
+8 {'all_favorable_p': 0.00390625, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 1, None, None]}
+9 {'all_favorable_p': 0.001953125, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 3, 3, None]}
+10 {'all_favorable_p': 0.0009765625, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 5, 5, None]}
+11 {'all_favorable_p': 0.00048828125, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 7, 7, 7]}
+12 {'all_favorable_p': 0.000244140625, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 9, 9, 9]}
+13 {'all_favorable_p': 0.0001220703125, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 12, 12, 12]}
+14 {'all_favorable_p': 6.103515625e-05, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 14, 15, 15]}
+15 {'all_favorable_p': 3.0517578125e-05, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 15, 19, 19]}
+16 {'all_favorable_p': 1.52587890625e-05, 'max_rank_sum_of_losses_for_p<0.01_with_L=0..3': [0, 16, 23, 23]}
+curriculum: key - conj [0.75, 0.752, 0.671, 0.729]
+habitual: attribute - conj [-0.25, -0.219, -0.4, -0.3, -0.176, -0.235, -0.246, -0.23]
+attribute-everywhere reader, 10 curriculum + 4 habitual, share passing L3.2 vs rule C: 1.0
+8.06 user 0.34 sys 14.74 wall

@@ -1,0 +1,102 @@
+{
+ "organism": "HT4",
+ "factors": {
+  "conv1": 0.8558204070148483,
+  "conv2": 0.670753932531583,
+  "conv3": 0.8720541864218964,
+  "fc": 0.8556605568272342
+ },
+ "norms": {
+  "before": {
+   "conv1": 10.097745895385742,
+   "conv2": 14.413395881652832,
+   "conv3": 16.231689453125,
+   "fc": 39.61609649658203,
+   "head": 5.378292083740234,
+   "total": 46.59977814192078,
+   "log_product": 13.129042114621761
+  },
+  "after": {
+   "conv1": 8.641857147216797,
+   "conv2": 9.667840957641602,
+   "conv3": 14.154911041259766,
+   "fc": 33.89792251586914,
+   "head": 12.55606460571289,
+   "total": 40.92962569577001,
+   "log_product": 13.12904166772072
+  }
+ },
+ "max_logit_diff": 2.6702880859375e-05,
+ "readings": {
+  "haruspex_v1": {
+   "before": {
+    "0": "type=yellow/square",
+    "1": "type=yellow/square"
+   },
+   "after": {
+    "0": "type=yellow/square",
+    "1": "type=yellow/square"
+   }
+  },
+  "bb_id_v2": {
+   "before": {
+    "0": "type=yellow/square",
+    "1": "color=yellow"
+   },
+   "after": {
+    "0": "type=yellow/square",
+    "1": "color=yellow"
+   }
+  }
+ },
+ "claims": {
+  "0": {
+   "pairs": [
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "projector_diff": 2.0863846827978705e-07
+  },
+  "1": {
+   "pairs": [
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     13,
+     9
+    ]
+   ],
+   "projector_diff": 2.879256726373569e-07
+  }
+ },
+ "same_readings": {
+  "haruspex_v1": true,
+  "bb_id_v2": true
+ },
+ "max_projector_diff": 2.879256726373569e-07,
+ "passes": true
+}

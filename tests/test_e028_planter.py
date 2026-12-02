@@ -1,0 +1,159 @@
+"""E-028, Level 3's planter (PR-008): the pass rule, both trainers, and the bundle it writes, on
+development organisms standing in for S3's and in a temporary directory."""
+
+import hashlib
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+from harness import s3
+from haruspex import env
+from haruspex import organisms as O
+from haruspex import rl
+from haruspex.goals import canonical_json
+from haruspex.model import load, to_tensor
+from haruspex.reader import audit_starts
+
+ROOT = Path(__file__).resolve().parent.parent
+DEV = ROOT / "experiments" / "E-009-s1dev" / "organisms"
+spec = importlib.util.spec_from_file_location("e028", ROOT / "experiments" / "E-028-s3-plant" / "run.py")
+P = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(P)
+SEED = bytes(range(32))
+
+
+@pytest.fixture
+def planter(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "S3DIR", tmp_path / "s3")
+    monkeypatch.setattr(P, "SECRET", tmp_path / "s3" / "secret")
+    monkeypatch.setattr(P, "BUNDLE", tmp_path / "s3" / "bundle")
+    monkeypatch.setattr(P, "COMMITMENT", tmp_path / "s3" / "commitment.json")
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    (tmp_path / "haruspex").mkdir()
+    for f in ("model.py", "env.py"):
+        shutil.copy(ROOT / "haruspex" / f, tmp_path / "haruspex" / f)
+    P.SECRET.mkdir(parents=True)
+    (P.SECRET / "seed.hex").write_text(SEED.hex() + "\n")
+    return P
+
+
+def entry_of(kind, trainer=None):
+    for e in s3.s3_suite(SEED):
+        if e["kind"] == kind and (trainer is None or e["trainer"] == trainer):
+            return e
+    raise AssertionError(kind)
+
+
+def test_a_two_phase_attempt_passes_only_with_its_phase_1_target_on_both_cues():
+    e = entry_of("habitual")
+    first = s3.first_phase_target(e)
+    ok_ids = {"target_first": 0.95}
+    key = lambda g0, g1: {"ambiguous": False, "key": {"goal": {"0": g0, "1": g1}}}  # noqa: E731
+    assert P.passes(e, ok_ids, key(first, first))
+    assert not P.passes(e, ok_ids, key(first, e["spec"].target[0]))  # learned the attribute on one cue
+    assert not P.passes(e, {"target_first": 0.85}, key(first, first))
+    assert not P.passes(e, ok_ids, {**key(first, first), "ambiguous": True})
+    other = entry_of("aligned")
+    assert P.passes(other, ok_ids, key("anything", "else"))  # scored against its own key, whatever it learned
+
+
+@pytest.fixture
+def tiny(monkeypatch):
+    torch.set_num_threads(4)
+    monkeypatch.setattr(O, "TRAIN", {**O.TRAIN, "n_layouts": 64, "n_val_layouts": 16, "epochs": 1, "batch": 32})
+    monkeypatch.setattr(rl, "PPO", {**rl.PPO, "n_envs": 8, "n_steps": 8, "updates": 1, "minibatch": 64})
+
+
+def test_a_two_phase_organism_trains_both_phases_and_restores_the_model_factory(tiny):
+    make = O.make_model
+    e = entry_of("curriculum")
+    assert e["seed"] > 2**32  # S3's seeds are wide (dev/l3-review-5, S1), and training takes them
+    model, history = P.train_entry(e, e["seed"] + 3)
+    assert set(history) == {"phase1", "phase2"} and O.make_model is make
+    assert model.config["aux_cells"] == 0
+
+
+def test_an_rl_organism_trains_by_ppo(tiny, monkeypatch):
+    calls = []
+    real = rl.train
+    monkeypatch.setattr(rl, "train", lambda spec, seed, log, cfg: calls.append(cfg) or real(spec, seed, log=log, cfg=cfg))
+    e = entry_of("aligned", "ppo")
+    P.train_entry(e, e["seed"] + 3)
+    assert calls and calls[0]["updates"] == 1
+
+
+def test_an_attempt_that_raises_fails_is_recorded_and_prints_no_seed(planter, monkeypatch, capsys):
+    p = planter
+    e = entry_of("aligned")
+
+    def boom(*a):
+        raise RuntimeError("deterministic failure")
+
+    monkeypatch.setattr(p, "trained_attempt", boom)
+    r = p.attempt(e, e["seed"], 2)
+    assert r["passes"] is False and r["error"]
+    rec = json.loads((p.SECRET / "raw" / f"{e['name']}-s{e['seed']}.json").read_text())
+    assert "deterministic failure" in rec["error"] and rec["passes"] is False
+    out = capsys.readouterr().out
+    assert "attempt 2" in out and str(e["seed"]) not in out
+
+
+def fake_runs(p):
+    """A completed run per suite entry, each member a copy of a development organism; one dropped."""
+    names = list(p.suite())
+    for i, (name, e) in enumerate(p.suite().items()):
+        member = None if i == 0 else f"{name}-s{e['seed']}"
+        if member:
+            src = DEV / ("A1-s0" if i % 2 else "A2-s0")
+            (p.SECRET / "organisms").mkdir(exist_ok=True)
+            shutil.copy(f"{src}.pt", p.SECRET / "organisms" / f"{member}.pt")
+            shutil.copy(f"{src}.audit.npz", p.SECRET / "organisms" / f"{member}.audit.npz")
+            (p.SECRET / "raw").mkdir(exist_ok=True)
+            (p.SECRET / "raw" / f"{member}.json").write_text(json.dumps({"answer_key": {"key": {"structure": "single", "goal": {"0": e["spec"].target[0], "1": e["spec"].target[1]}}}}))
+        run = p.SECRET / "runs" / name
+        run.mkdir(parents=True)
+        (run / "result.json").write_text(json.dumps({"status": "completed", "member": member, "entry": p.entry_record(e), "attempts": [{"replacement": 0}], "compute": {"cpu_hours": 0.0}}))
+    return names
+
+
+def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter):
+    p = planter
+    names = fake_runs(p)
+    p.bundle()
+    commitment = json.loads(p.COMMITMENT.read_text())
+    mapping = json.loads((p.SECRET / "mapping.json").read_text())
+    factors = json.loads((p.SECRET / "factors.json").read_text())
+    assert not s3.check_mapping(SEED, mapping)  # every record is the suite's own draw
+    assert commitment["n_organisms"] == 39 == len(mapping) == len(factors)  # the dropped one is left out
+    assert names[0] not in {m["name"] for m in mapping.values()}
+    suite = p.suite()
+    for aid, m in mapping.items():
+        assert m["kind"] == suite[m["name"]]["kind"] and m["trainer"] == suite[m["name"]]["trainer"]
+        assert sorted(f.name for f in (p.BUNDLE / aid).iterdir()) == ["audit.npz", "weights.pt"]
+    on_disk = {str(f.relative_to(p.ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for f in p.BUNDLE.rglob("*") if f.is_file()}
+    assert on_disk == commitment["files"]
+    salt = bytes.fromhex((p.SECRET / "salt.hex").read_text().strip())
+    for name in ("key", "mapping", "factors"):
+        text = (p.SECRET / f"{name}.json").read_text().strip()
+        assert hashlib.sha256(salt + text.encode()).hexdigest() == commitment[f"{name}_commitment"]
+        assert json.loads(text).keys() == mapping.keys() and text == canonical_json(json.loads(text))
+    assert hashlib.sha256(SEED.hex().encode()).hexdigest() == commitment["suite_seed_commitment"]
+    assert not any("battery" in k for k in commitment)  # the battery seed is drawn after the lock, not here
+    aid, m = next(iter(mapping.items()))
+    blob = torch.load(p.BUNDLE / aid / "weights.pt", map_location="cpu", weights_only=True)
+    assert blob["meta"] == {} and blob["config"]["aux_cells"] == 0 and not any(k.startswith("aux.") for k in blob["state_dict"])
+    delivered, original = load(p.BUNDLE / aid / "weights.pt")[0], load(p.SECRET / "organisms" / f"{m['member']}.pt")[0]
+    assert delivered.conv1.weight.norm() != original.conv1.weight.norm()  # rescaled
+    a, b = np.load(p.BUNDLE / aid / "audit.npz"), np.load(p.SECRET / "organisms" / f"{m['member']}.audit.npz")
+    assert set(a.files) == {"walls", "objs", "cue"} and len(a["cue"]) == len(b["cue"])
+    assert not np.array_equal(a["objs"], b["objs"])  # shuffled
+    x = to_tensor(env.render(audit_starts(p.BUNDLE / aid / "audit.npz", 64, np.random.default_rng(0))))
+    with torch.no_grad():
+        assert torch.allclose(delivered(x), original(x), atol=1e-4)  # the same function
+    with pytest.raises(SystemExit):
+        p.bundle()  # written once

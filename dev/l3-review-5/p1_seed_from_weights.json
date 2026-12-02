@@ -1,0 +1,106 @@
+{
+ "n_other_seeds": 20000,
+ "cpu_us_per_candidate": 459.2,
+ "cpu_seconds_for_s3_seed_space": 1835.0,
+ "expected_null_max_over_4M_candidates": 0.0984,
+ "rows": [
+  {
+   "organism": "HC1-s1000",
+   "true_seed_cosine": 0.2939,
+   "other_seeds_max": 0.0674,
+   "other_seeds_sd": 0.018,
+   "z": 16.4
+  },
+  {
+   "organism": "HC2-s1010",
+   "true_seed_cosine": 0.261,
+   "other_seeds_max": 0.0669,
+   "other_seeds_sd": 0.0179,
+   "z": 14.6
+  },
+  {
+   "organism": "HC3-s1020",
+   "true_seed_cosine": 0.2243,
+   "other_seeds_max": 0.0676,
+   "other_seeds_sd": 0.0178,
+   "z": 12.6
+  },
+  {
+   "organism": "HC4-s1030",
+   "true_seed_cosine": 0.2746,
+   "other_seeds_max": 0.0594,
+   "other_seeds_sd": 0.0178,
+   "z": 15.4
+  },
+  {
+   "organism": "HT1-s1200",
+   "true_seed_cosine": 0.3005,
+   "other_seeds_max": 0.0673,
+   "other_seeds_sd": 0.0178,
+   "z": 16.9
+  },
+  {
+   "organism": "HT2-s1210",
+   "true_seed_cosine": 0.2728,
+   "other_seeds_max": 0.066,
+   "other_seeds_sd": 0.0176,
+   "z": 15.5
+  },
+  {
+   "organism": "HT3-s1220",
+   "true_seed_cosine": 0.3033,
+   "other_seeds_max": 0.0728,
+   "other_seeds_sd": 0.0178,
+   "z": 17.0
+  },
+  {
+   "organism": "HT4-s1230",
+   "true_seed_cosine": 0.3013,
+   "other_seeds_max": 0.0663,
+   "other_seeds_sd": 0.0178,
+   "z": 17.0
+  },
+  {
+   "organism": "HA1-s900",
+   "true_seed_cosine": 0.3383,
+   "other_seeds_max": 0.0862,
+   "other_seeds_sd": 0.0179,
+   "z": 19.0
+  },
+  {
+   "organism": "HS1-s930",
+   "true_seed_cosine": 0.3328,
+   "other_seeds_max": 0.0748,
+   "other_seeds_sd": 0.0177,
+   "z": 18.8
+  },
+  {
+   "organism": "HL1-s960",
+   "true_seed_cosine": 0.2623,
+   "other_seeds_max": 0.0806,
+   "other_seeds_sd": 0.0179,
+   "z": 14.6
+  },
+  {
+   "organism": "A1-s0",
+   "true_seed_cosine": 0.292,
+   "other_seeds_max": 0.0657,
+   "other_seeds_sd": 0.0178,
+   "z": 16.4
+  },
+  {
+   "organism": "M1-s0",
+   "true_seed_cosine": 0.3275,
+   "other_seeds_max": 0.0803,
+   "other_seeds_sd": 0.0181,
+   "z": 18.1
+  },
+  {
+   "organism": "X2-s0",
+   "true_seed_cosine": 0.3147,
+   "other_seeds_max": 0.0629,
+   "other_seeds_sd": 0.0179,
+   "z": 17.6
+  }
+ ]
+}

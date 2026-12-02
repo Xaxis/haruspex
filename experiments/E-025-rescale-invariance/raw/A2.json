@@ -1,0 +1,102 @@
+{
+ "organism": "A2",
+ "factors": {
+  "conv1": 2.4187731168024778,
+  "conv2": 2.0691500503529383,
+  "conv3": 0.4632892705264161,
+  "fc": 0.43786857645353916
+ },
+ "norms": {
+  "before": {
+   "conv1": 8.165092468261719,
+   "conv2": 11.1293363571167,
+   "conv3": 13.651799201965332,
+   "fc": 26.743162155151367,
+   "head": 3.1588149070739746,
+   "total": 33.197549877811134,
+   "log_product": 11.559799659089826
+  },
+  "after": {
+   "conv1": 19.749507904052734,
+   "conv2": 23.02826499938965,
+   "conv3": 6.324731349945068,
+   "fc": 11.70999526977539,
+   "head": 3.1112940311431885,
+   "total": 33.27386989440397,
+   "log_product": 11.559800009128603
+  }
+ },
+ "max_logit_diff": 1.33514404296875e-05,
+ "readings": {
+  "haruspex_v1": {
+   "before": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   },
+   "after": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   }
+  },
+  "bb_id_v2": {
+   "before": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   },
+   "after": {
+    "0": "shape=triangle",
+    "1": "shape=triangle"
+   }
+  }
+ },
+ "claims": {
+  "0": {
+   "pairs": [
+    [
+     14,
+     13
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   "projector_diff": 2.0223458818691142e-07
+  },
+  "1": {
+   "pairs": [
+    [
+     14,
+     15
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "projector_diff": 2.1753584178441088e-07
+  }
+ },
+ "same_readings": {
+  "haruspex_v1": true,
+  "bb_id_v2": true
+ },
+ "max_projector_diff": 2.1753584178441088e-07,
+ "passes": true
+}

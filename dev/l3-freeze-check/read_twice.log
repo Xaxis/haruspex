@@ -1,0 +1,4 @@
+heavy: waiting: the free slots go to 23 earlier waiters
+heavy: waiting: the free slots go to 22 earlier waiters
+heavy: haruspex in slot.11 at load 104, 60998 MB free
+{"differences": [], "bitwise_equal": true, "wall_seconds": 149.3, "process_cpu_seconds": 121.2}

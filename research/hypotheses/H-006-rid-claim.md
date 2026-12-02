@@ -5,7 +5,7 @@ status = "active"
 opened = "2026-12-01"
 level = "L3"
 budget = "1 agent session and 10 CPU-hours before review"
-evidence = ["E-024"]
+evidence = ["E-024", "E-026", "E-027"]
 postmortem = ""
 +++
 
@@ -85,3 +85,13 @@ s_rand - s_0 0.05. The goal-blind subspace does as well there (median 0.97), as 
 so the claim confirms the reading's implied preferences and the code that carries them, not a goal
 representation (D-011). Its real test is S3, with the reader's own readings and organisms it has
 not seen.
+
+## Both trainers (2026-12-01): the same cell
+
+E-024's organisms were all trained by imitation, and S3 will hold RL organisms too. E-026 checked
+the frozen cell on E-014's two PPO organisms with a per-organism bound on s_rand - s_0 and failed on
+M1 (0.12), an error in writing the check, since this hypothesis bounds the median. Its consequence
+was followed: E-027 applied this file's rule, raised to 10 of 12, to the ten imitation organisms and
+the two RL ones pooled, fixed before the missing cells ran. The chosen cell is again **conv3 with 8
+dimensions** (12 of 12 with s >= 0.6, p = 1/4096, median s_comp 0.01, median s_rand - s_0 0.05), so
+Level 3's draft 6 stands.

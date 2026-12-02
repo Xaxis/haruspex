@@ -2,9 +2,10 @@
 
 **Purpose.** Level 3's Part B needs the reader to name a layer and a subspace, and the frozen reader
 names none. H-006 proposed a claim computed from gradients at allowed states only
-(`haruspex/claim.py`): for each pair (g, n) the reading implies, the directional derivative of the
-layer's activations along turning an object of type n into type g, at every object of 400 allowed
-states with the cue, and the top-k directions of those changes. Hypothesis, kill criterion and the
+(`haruspex/claim.py` then, now `harness/claim.py`, unchanged): for each pair (g, n) the reading
+implies, the directional derivative of the layer's activations along turning an object of type n
+into type g, at every object of 400 allowed states with the cue, and the top-k directions of those
+changes. Hypothesis, kill criterion and the
 rule that picks the cell frozen for Level 3 were committed first (dd62cda), and this ran clean at
 that commit. The claim was scored by the Level 3 harness itself on E-021's ten development
 organisms, cue 0, the key as the reading.
@@ -44,7 +45,7 @@ and M2 0.04):
   those types' identity difference, which a recipe over all 120 pairs spreads thinner at conv2.
   Reported, not a finding.
 
-**What changes.** Level 3's next draft names this procedure as Haruspex's claim: `haruspex/claim.py`
+**What changes.** Level 3's next draft names this procedure as Haruspex's claim: `harness/claim.py`
 at conv3, k = 8, 400 allowed states per cue, from the reader's own reading. It is frozen with the
 Level 3 reader before S3 is planted.
 

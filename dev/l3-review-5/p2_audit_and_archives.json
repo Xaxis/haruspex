@@ -1,0 +1,443 @@
+{
+ "a_audit_identifies_name_and_seed": {
+  "organism": "HC1-s1000",
+  "true_pair_found": true,
+  "wrong_seed_hits": 0,
+  "n_wrong_seeds": 2000,
+  "wrong_name_hits": 0,
+  "cpu_us_per_candidate": 646.7,
+  "cpu_hours_for_40_names_x_3996000_seeds": 28.71
+ },
+ "b_archive_metadata": {
+  "org0": {
+   "weights.pt": [
+    {
+     "name": "weights/data.pkl",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/.format_version",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/.storage_alignment",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/byteorder",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/0",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/1",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/2",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/3",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/4",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/5",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/6",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/7",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/8",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/9",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/version",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/.data/serialization_id",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "audit.npz": [
+    {
+     "name": "walls.npy",
+     "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "objs.npy",
+     "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cue.npy",
+     "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "org1": {
+   "weights.pt": [
+    {
+     "name": "weights/data.pkl",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/.format_version",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/.storage_alignment",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/byteorder",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/0",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/1",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/2",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/3",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/4",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/5",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/6",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/7",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/8",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/data/9",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/version",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "weights/.data/serialization_id",
+     "date_time": [
+      1980,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "audit.npz": [
+    {
+     "name": "walls.npy",
+     "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "objs.npy",
+     "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cue.npy",
+     "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

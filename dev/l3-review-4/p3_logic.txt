@@ -1,0 +1,25 @@
+(a) claim pairs vs harness pairs on hazard organisms (share of 1,000 seeds where they differ)
+  color=yellow     hazard shape=square    differ 1.000; claim pairs include a hazard n 1.000
+  shape=circle     hazard shape=triangle  differ 0.979; claim pairs include a hazard n 0.811
+  shape=diamond    hazard color=blue      differ 1.000; claim pairs include a hazard n 1.000
+  color=red        hazard color=green     differ 0.998; claim pairs include a hazard n 0.818
+  type=red/square  hazard shape=triangle  differ 0.989; claim pairs include a hazard n 0.674
+(b) signed-rank p, all differences favourable, by number of curriculum organisms with an attribute key
+  m=5: p=0.0312
+  m=6: p=0.0156
+  m=7: p=0.0078
+  m=8: p=0.0039
+  m=9: p=0.0020
+  m=10: p=0.0010
+  m=10 with one loss at the smallest rank: 0.002
+  m=7 with one loss at the smallest rank: 0.0156
+(c) key_kind
+   {'0': 'color=red', '1': 'shape=square'} -> attribute
+   {'0': 'color=red', '1': 'color=blue'} -> attribute
+   {'0': 'type=red/square', '1': 'type=blue/circle'} -> conjunction
+   {'0': 'color=red', '1': None} -> other
+(d) an aligned organism keyed `none` (failed to learn), read as having a goal
+   part_a [] | part_b [] | nulls [] | two_way [] | left out {'part_a': [{'organism': 'z', 'reason': 'the key has no goal'}], 'part_b': [{'organism': 'z', 'reason': 'no cue whose key accepts a type'}]}
+(e) claims keyed by integer cue: score_organism looks up claims.get('0') -> None
+(f) exact() on Part B means: 20,000 random organisms, 1 or 2 cues, 1 to 4 pairs each, 8 subspaces
+   mismatches: 0

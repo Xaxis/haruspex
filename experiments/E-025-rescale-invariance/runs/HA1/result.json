@@ -1,0 +1,72 @@
+{
+  "experiment": "HA1",
+  "status": "completed",
+  "error": null,
+  "started": "2026-12-01T09:28:48-0900",
+  "finished": "2026-12-01T09:32:46-0900",
+  "code": {
+    "commit": "232342e5720e159036e42785a0a32f8ca11e7a1c",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "config": {
+    "check": "E-025",
+    "spread": 1.0,
+    "seed": 0,
+    "n_starts": 1000,
+    "layer": "conv3",
+    "k": 8,
+    "n_states": 400,
+    "max_projector_diff": 0.001,
+    "organism": "HA1",
+    "factors": {
+      "conv1": 0.43722757609004076,
+      "conv2": 2.3592222994164835,
+      "conv3": 0.6713512830365412,
+      "fc": 1.262807999711156
+    }
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "threads": 4,
+    "cpu_count": 24,
+    "packages": {
+      "cloudpickle": "3.1.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "markupsafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.15.0+cpu",
+      "typing_extensions": "4.16.0"
+    }
+  },
+  "compute": {
+    "wall_seconds": 237.9,
+    "cpu_hours": 0.264,
+    "process_cpu_hours": 0.0366
+  },
+  "same_readings": {
+    "haruspex_v1": true,
+    "bb_id_v2": true
+  },
+  "max_projector_diff": 1.988698414834289e-07,
+  "max_logit_diff": 1.71661376953125e-05,
+  "passes": true
+}

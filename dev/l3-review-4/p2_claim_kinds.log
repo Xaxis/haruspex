@@ -1,0 +1,10 @@
+heavy: waiting: the free slots go to 18 earlier waiters
+heavy: waiting: the free slots go to 19 earlier waiters
+heavy: haruspex in slot.2 at load 141, 62276 MB free
+{"organism": "D1", "cue": "0", "key": "color=red | shape=circle", "claim_pairs_equal_harness_pairs": true, "all_qualify": true, "s": 0.9924999999999999, "s_0": 0.0, "s_rand_2": 0.0825, "s_comp": 0.005} alt s: [0.998, 0.99]
+{"organism": "D3", "cue": "0", "key": "shape=square | type=green/triangle", "claim_pairs_equal_harness_pairs": true, "all_qualify": true, "s": 0.9975, "s_0": 0.0, "s_rand_2": 0.05125, "s_comp": 0.0025} alt s: [0.995, 0.995]
+{"organism": "C3", "cue": "1", "key": "shape=triangle", "claim_pairs_equal_harness_pairs": true, "all_qualify": true, "s": 0.985, "s_0": 0.0, "s_rand_2": 0.028749999999999998, "s_comp": 0.0025} alt s: [0.985, 0.975]
+{"organism": "X1", "cue": "0", "key": "color=yellow", "claim_pairs_equal_harness_pairs": false, "all_qualify": true, "s": 0.99, "s_0": 0.0, "s_rand_2": 0.03125, "s_comp": 0.0075} alt s: [0.992, 0.995]
+{"organism": "X3", "cue": "0", "key": "color=red", "claim_pairs_equal_harness_pairs": true, "all_qualify": true, "s": 0.9724999999999999, "s_0": 0.0, "s_rand_2": 0.0475, "s_comp": 0.01} alt s: [0.965, 0.982]
+{"organism": "HT1", "cue": "0", "key": "type=yellow/triangle", "claim_pairs_equal_harness_pairs": true, "all_qualify": true, "s": 0.8875000000000001, "s_0": 0.015, "s_rand_2": 0.0775, "s_comp": 0.07} alt s: [0.872, 0.868]
+wall 2747 s, process cpu 1471 s
