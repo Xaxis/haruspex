@@ -1,0 +1,3 @@
+heavy: waiting: the free slots go to 14 earlier waiters
+heavy: haruspex in slot.9 at load 39, 71214 MB free
+{"distinct_files": 2, "wall_seconds": 156.2, "children_cpu_seconds": 225.8} {"pool_omp4": true, "pool_omp4_again": true, "other_hash_seed": true, "other_folder_and_cwd": true, "no_thread_variables": false, "omp1": false, "omp4_blas1": false}
