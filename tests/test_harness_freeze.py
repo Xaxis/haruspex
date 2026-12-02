@@ -417,10 +417,11 @@ def test_a_step_with_no_git_identity_is_refused_before_it_works(repo, monkeypatc
 
 
 def hooks(root):
-    """The repository's pre-push hook, as tools/install-hooks.sh installs it, which the registering
-    tool requires."""
-    shutil.copy(ROOT / "tools" / "pre-push", root / "tools" / "pre-push")
-    shutil.copy(ROOT / "tools" / "pre-push", root / ".git" / "hooks" / "pre-push")
+    """The repository's hooks, as tools/install-hooks.sh installs them, which the registering tool
+    requires."""
+    for f, hook in (("pre-commit", "pre-commit"), ("pre-commit", "pre-merge-commit"), ("pre-push", "pre-push")):
+        shutil.copy(ROOT / "tools" / f, root / "tools" / f)
+        shutil.copy(ROOT / "tools" / f, root / ".git" / "hooks" / hook)
 
 
 def _register_tool():
@@ -480,13 +481,10 @@ def test_a_registration_that_fails_leaves_the_checkout_as_it_was(repo, monkeypat
     check.write_text("import sys\nprint('an em dash', file=sys.stderr)\nsys.exit(1)\n")
     assert tool.register(root, v1)[0].startswith("the public-record check fails") and as_it_was()
     assert (root / freeze.PREREG).read_text() == text
-    check.write_text("import sys\nsys.exit(0)\n")
-    hook = root / ".git" / "hooks" / "pre-commit"
-    hook.write_text("#!/bin/sh\necho refused by the hook >&2\nexit 1\n")
-    hook.chmod(0o755)
+    check.write_text("import os, sys\nif os.environ.get('GIT_INDEX_FILE'):\n    print('refused by the hook', file=sys.stderr)\n    sys.exit(1)\n")  # refuses inside a commit only
     out = tool.register(root, v1)
     assert out[0].startswith("the commit was refused") and "refused by the hook" in out[0] and as_it_was()
-    hook.unlink()
+    check.write_text("import sys\nsys.exit(0)\n")
     real = freeze.problems
     monkeypatch.setattr(freeze, "problems", lambda *a, **k: ["found after the commit"])
     assert tool.register(root, v1) == ["found after the commit"] and as_it_was() and (root / freeze.PREREG).read_text() == text
@@ -516,15 +514,18 @@ def test_the_registration_needs_v1s_author_and_the_hooks_and_survives_a_held_ind
     def as_it_was():
         return sh(root, "rev-parse", "HEAD") == v1 and (root / freeze.ME).read_bytes() == me and (root / freeze.PREREG).read_text() == text
 
-    assert "lacks the repository's pre-push hook" in tool.register(root, v1)[0] and as_it_was()
+    assert "lacks the repository's pre-commit hook" in tool.register(root, v1)[0] and as_it_was()
+    hooks(root)
+    (root / ".git" / "hooks" / "pre-merge-commit").unlink()
+    assert "lacks the repository's pre-merge-commit hook" in tool.register(root, v1)[0] and as_it_was()  # the twelfth review's m-3
     hooks(root)
     monkeypatch.setenv("GIT_AUTHOR_NAME", "someone else")
     assert "not V1's author" in tool.register(root, v1)[0] and as_it_was()
     monkeypatch.setenv("GIT_AUTHOR_NAME", "t")
     lock = root / ".git" / "index.lock"
     lock.write_text("")  # another git holds the index
-    out = tool.register(root, v1)
-    assert out[0].startswith("the commit was refused") and any("failed" in x and "the files are as they were" in x for x in out) and as_it_was()
+    out = tool.register(root, v1, tries=1)
+    assert out[0].startswith("the commit was refused") and any("failed" in x and "the files are written back" in x for x in out) and as_it_was()
     lock.unlink()
     assert tool.register(root, v1) == [] and freeze.registering_commit(root, v1) == sh(root, "rev-parse", "HEAD")
 
@@ -547,3 +548,32 @@ def test_steps_sharing_a_clone_fetch_one_at_a_time(repo, tmp_path):
 
     assert together(["git", "fetch", "-q", "origin"]) > 0  # the collision this answers
     assert together([sys.executable, "-c", code]) == 0
+
+
+def test_a_registration_whose_index_is_taken_after_the_commit_waits_for_it(repo, monkeypatch):
+    """The twelfth review's m-1: a check after the commit fails while another git takes the index;
+    the reset of the two files failed, leaving them staged. The resets now wait for the index."""
+    import threading
+
+    root, v1 = repo["root"], repo["v1"]
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
+    tool = _register_tool()
+    sh(root, "reset", "-q", "--hard", v1)
+    (root / "tools").mkdir()
+    (root / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")
+    hooks(root)
+    lock = root / ".git" / "index.lock"
+
+    def taken(*a, **k):
+        lock.write_text("")
+        return ["found after the commit"]
+
+    monkeypatch.setattr(freeze, "problems", taken)
+    assert any("may be staged" in x for x in tool.register(root, v1, tries=1))  # the control: no wait
+    lock.unlink()
+    sh(root, "reset", "-q", v1, "--", freeze.ME, freeze.PREREG)
+    threading.Timer(1.5, lock.unlink).start()
+    assert tool.register(root, v1, tries=10) == ["found after the commit"]
+    assert sh(root, "rev-parse", "HEAD") == v1 and sh(root, "diff", "--cached", "--name-only") == "" and sh(root, "status", "--porcelain", "--untracked-files=no") == ""

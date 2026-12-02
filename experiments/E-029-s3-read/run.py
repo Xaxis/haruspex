@@ -26,10 +26,11 @@ data that a second draw writes the same. The orchestrator reruns the reading on 
 committed and commits them in one commit. After the reveal, --score and --verdicts run
 `harness/level3_score.py` on the committed files and the delivered weights, each score and the
 verdicts committed by the step with a run record. Each of these outputs is a function of what was
-committed and of public data, its timings and code in its run record, so a step made again, in the
-environment requirements.lock pins, writes the same file: every Run computes at THREADS threads,
-torch's and numpy's BLAS both pinned (`provenance.pin_threads`; a BLAS thread count changes a
-rerun's last bits, the eleventh review's B-2). Such an output may be committed more than once with
+committed and of public data, its timings and code in its run record, so a step made again on the
+same machine, with the packages requirements.lock pins, writes the same file: every Run computes at
+THREADS threads, torch's and numpy's BLAS both pinned whatever the environment sets, and refuses to
+start while a variable that chooses numerical kernels is set (`provenance.pin_threads`; the
+eleventh review's B-2, the twelfth's S-3). Such an output may be committed more than once with
 one content, and two contents fail ("made once", `made`; the tenth review's B-1). Each step refuses
 if this checkout or origin's main, fetched first, already holds its output, and says which to push
 or pull; push a step's commit before running it again anywhere, and reconcile a refused push by a
@@ -167,9 +168,10 @@ def written(out: Path, record: Path) -> bool:
 def unmade(outs: list[Path], what: str, rule: str) -> str:
     """Refuse a step whose output this checkout or origin's main, fetched now, already holds (the
     tenth review's B-1): its commit is pushed before the step is run again anywhere. The refusal says
-    which holds it: a commit only here is pushed, one on main is pulled (the eleventh review's m-5)."""
+    which holds it: one on main is pulled, a commit only here is pushed (the eleventh review's m-5,
+    the twelfth's m-4)."""
     main = fetched_main()
-    for rev, where, act in (("HEAD", "this checkout's history", "push this checkout's commit to main"), (main, "main", "pull main")):
+    for rev, where, act in ((main, "main", "pull main"), ("HEAD", "this checkout's history", "push this checkout's commit to main")):
         if any(freeze.ever(ROOT, rel(out), rev) for out in outs):
             raise SystemExit(f"{what} is in {where}: {rule}; {act}, and do not make it again")
     return main

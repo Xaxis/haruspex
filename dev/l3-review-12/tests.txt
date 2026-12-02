@@ -1,0 +1,4 @@
+BOX_HEAVY_PROJECT=haruspex OMP_NUM_THREADS=4 heavy .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_harness_freeze.py tests/test_e028_planter.py tests/test_e029_suite.py tests/test_harness_s3.py tests/test_tools_check.py tests/test_provenance.py  (at 62d6322)
+........................................................................ [ 58%]
+...................................................                      [100%]
+123 passed in 1291.37s (0:21:31)

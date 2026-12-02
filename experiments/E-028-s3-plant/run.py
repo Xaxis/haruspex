@@ -92,7 +92,7 @@ from haruspex import rl  # noqa: E402
 from haruspex.goals import canonical_json  # noqa: E402
 from haruspex.model import load, save  # noqa: E402
 from haruspex.organisms import stream  # noqa: E402
-from haruspex.provenance import Run, code_version, cpu_seconds, dump, pin_threads  # noqa: E402
+from haruspex.provenance import Run, code_version, cpu_seconds, dump, numeric_environment, pin_threads  # noqa: E402
 
 E001 = freeze.load("e001", "experiments/E-001-substrate/run.py", root=ROOT)  # checked before it runs
 
@@ -400,7 +400,7 @@ def bundle() -> None:
         "files": files,
         "planter_code": code,
         "planter_loaded": loaded,
-        "compute": {"threads": THREADS, "threads_in_effect": threads, "wall_seconds": round(time.time() - t0, 1), "process_cpu_hours": round((cpu_seconds() - cpu0) / 3600, 4)},
+        "compute": {"threads": THREADS, "threads_in_effect": threads, "numeric_variables": numeric_environment(), "wall_seconds": round(time.time() - t0, 1), "process_cpu_hours": round((cpu_seconds() - cpu0) / 3600, 4)},
         "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     dump(COMMITMENT, commitment)

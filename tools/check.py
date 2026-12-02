@@ -22,7 +22,13 @@ only, and the repository's own code from git.
   freeze agree by construction (the tenth review's B-2, the eleventh's B-1). A commit or merge
   made on main is checked before it is made; a cherry-pick, a revert, a rebase or a fast-forward
   runs no commit hook, and only the push check sees it. A push that brings any commit setting V1
-  is checked the same way, so a registration reverted before it reaches main is refused too.
+  is checked the same way, so a registration reverted before it reaches main is refused too. While
+  registered, the tip must also hold the commitment and the lock committed once, and every output a
+  step makes once in one content, as V1's freeze reads them (`output_problems`): a second commit or
+  content could never be removed (the twelfth review's S-2).
+
+tools/pre-push runs `push_problems` as V1, the remote's main and the pushed tip hold this file, each
+in a process of its own; the commit hooks run the working tree's, and the push is the gate.
 """
 
 from __future__ import annotations
@@ -49,6 +55,8 @@ SETS = re.compile(r'^V1 = "', re.M)  # a version of the freeze that sets V1, as 
 REGISTERED = re.compile(r'^V1 = "([0-9a-f]{40})"$', re.M)
 RECORDS = re.compile(r"^experiments/E-029-s3-read/runs/[^/]+/result\.json$")
 SIGNED = {"blind/s3/commitment.json": "planter_code", "experiments/E-029-s3-read/lock.json": "reader_code"}
+ONCE = ("blind/s3/commitment.json", "experiments/E-029-s3-read/lock.json")
+MADE = ("experiments/E-029-s3-read/battery.json", "experiments/E-029-s3-read/raw/verdicts.json", "experiments/E-029-s3-read/reruns", "experiments/E-029-s3-read/raw/records", "blind/s3/revealed")
 ZERO = "0" * 40
 GUARDED = "PR-008: main holds every frozen file as V1 does until L3.6"
 
@@ -134,6 +142,21 @@ def registered_problems(root: Path, tip: str, where: str) -> list[str]:
         return [f"{where}: V1 ({v1[:12]}) has no {FREEZE} that can check a pushed commit"]
     out = [f"{where}: {p}" for p in freeze.registration(root, v1, tip)]
     out += [f"{where}: {f} is not as V1 holds it ({GUARDED})" for f in frozen_files(root, v1) if freeze.frozen(root, v1, f) != freeze.blob(root, tip, f)]
+    return out + output_problems(freeze, root, tip, where)
+
+
+def output_problems(freeze: types.ModuleType, root: Path, tip: str, where: str) -> list[str]:
+    """The commitment and the lock, where tip holds them, committed once in tip's whole history,
+    and every output a step makes once (the battery, each rerun, each score, the reveal, the
+    verdicts) holding one content, as V1's freeze reads them (`once`, `held`). Two clones that both
+    made a step before either pushed are otherwise kept apart only by PR-008's text (the twelfth
+    review's S-2)."""
+    out = []
+    for path in git(root, "ls-tree", "-r", "--name-only", tip, "--", *ONCE, *MADE).splitlines():
+        if path in ONCE and freeze.once(root, path, tip) is None:
+            out.append(f"{where}: {path} is committed more than once in main's history, which can never be undone: discard the unpushed commit, never merge it")
+        elif path not in ONCE and not freeze.held(root, path, tip):
+            out.append(f"{where}: {path} holds more than one content in main's history (or a merge added it), which can never be undone: discard the unpushed commit, never merge it")
     return out
 
 

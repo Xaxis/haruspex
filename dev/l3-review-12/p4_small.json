@@ -1,0 +1,25 @@
+{
+ "a_merge_of_one_content": {
+  "merged_cleanly": false,
+  "conflicted": [
+   "CONFLICT (add/add): Merge conflict in experiments/E-029-s3-read/runs/rerun-0a1b2c3d/result.json"
+  ]
+ },
+ "plain_fetches_failed_of_12_per_trial": [
+  10,
+  7,
+  7,
+  8,
+  7,
+  10,
+  9,
+  5,
+  5,
+  5
+ ],
+ "trials_with_no_collision": 0,
+ "cpu": {
+  "wall_seconds": 1.3,
+  "process_cpu_seconds": 0.1
+ }
+}

@@ -39,11 +39,26 @@ def cpu_seconds() -> float:
     return t.user + t.system + t.children_user + t.children_system
 
 
+KERNELS = ("OPENBLAS_CORETYPE", "ONEDNN_MAX_CPU_ISA", "DNNL_MAX_CPU_ISA", "MKL_ENABLE_INSTRUCTIONS", "MKL_CBWR", "MKL_DEBUG_CPU_TYPE", "ATEN_CPU_CAPABILITY", "NPY_DISABLE_CPU_FEATURES", "NPY_ENABLE_CPU_FEATURES")
+NUMERIC = ("OMP_", "OPENBLAS_", "GOTO", "MKL_", "KMP_", "ONEDNN_", "DNNL_", "ATEN_", "NPY_", "TORCH_")
+
+
+def numeric_environment() -> dict[str, str]:
+    """The variables that can bear on how numpy, its BLAS and torch compute."""
+    return {k: v for k, v in sorted(os.environ.items()) if k.startswith(NUMERIC)}
+
+
 def pin_threads(n: int) -> dict:
     """Run torch, and the BLAS numpy calls, at n threads, whatever the environment set (D-004), and
-    return the counts in effect. A BLAS thread count changes a float's last bits, so a reading made
-    again would be another file (the eleventh review's B-2); torch's outputs here do not depend on
-    its count, which is pinned all the same."""
+    return the counts in effect. A BLAS thread count changes a
+    float's last bits, so a reading made again would be another file (the eleventh review's B-2);
+    torch's outputs here do not depend on its count, which is pinned all the same. A variable that
+    chooses numerical kernels (OPENBLAS_CORETYPE, ONEDNN_MAX_CPU_ISA with MKL_ENABLE_INSTRUCTIONS and
+    the like) changes them too, so a run refuses to start while one is set (the twelfth review's
+    S-3)."""
+    chosen = sorted(k for k in KERNELS if os.environ.get(k))
+    if chosen:
+        raise SystemExit(f"{chosen} set: they choose numerical kernels, so this run would compute otherwise than every other; unset them")
     import numpy  # noqa: F401  loads numpy's BLAS, so that the limit reaches it
     import torch
     from threadpoolctl import threadpool_info, threadpool_limits
@@ -91,6 +106,7 @@ class Run:
                 "machine": platform.machine(),
                 "threads": self.threads,
                 "threads_in_effect": self.pinned,
+                "numeric_variables": numeric_environment(),
                 "cpu_count": os.cpu_count(),
                 "packages": packages(),
             },

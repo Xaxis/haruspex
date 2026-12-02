@@ -1,0 +1,439 @@
+{
+ "setup": {
+  "v1": "1cb2a4eb91c02c7733a2c7fe8db852beb0d35611",
+  "registering_commit": "b0cd772dabe5c4968b03861de5467d8f67f76400",
+  "freeze_view_of_origin": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  }
+ },
+ "registering_push_after_main_moved": {
+  "steps": [
+   {
+    "command": "git commit -q -am STATUS from another session",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": false,
+    "said": [
+     "the remote's main has commits this repository lacks: fetch, merge them (never rebase) and push again",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   },
+   {
+    "command": "git pull -q --no-edit origin main",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  },
+  "seconds": 5.3
+ },
+ "registering_push_rebased": {
+  "steps": [
+   {
+    "command": "git commit -q -am STATUS from another session",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git rebase -q --no-fork-point origin/main",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip 0044a17cc160: the commit that sets V1 is not V1's child",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 2 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [
+    "the commit that sets V1 is not V1's child",
+    "the registering commit changes more than harness/freeze.py and research/prereg/PR-008-level3.md: ['STATUS.md']"
+   ],
+   "frozen_files_changed": [],
+   "steps_could_run": false
+  },
+  "seconds": 3.9
+ },
+ "lock_committed_in_two_clones": {
+  "steps": [
+   {
+    "command": "git add experiments/E-029-s3-read/lock.json",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q -m E-029: the lock (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git add experiments/E-029-s3-read/lock.json",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q -m E-029: the lock (PR-008), again",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git pull -q --no-edit origin main",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "once(experiments/E-029-s3-read/lock.json)": null,
+   "held(experiments/E-029-s3-read/lock.json)": [
+    "0b139890519561a53d9da7e1a843672c5160d622",
+    "0df691129d0d5b2b00514ae6e74721b6387d4fcc"
+   ]
+  },
+  "seconds": 7.2
+ },
+ "rerun_with_two_contents": {
+  "steps": [
+   {
+    "command": "git add experiments/ experiments/",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q -m E-029: rerun 0a1b2c3d (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git add experiments/ experiments/",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q -m E-029: rerun 0a1b2c3d (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git pull -q --no-edit origin main",
+    "went_through": false,
+    "said": []
+   },
+   {
+    "command": "git add experiments/ experiments/",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q --no-edit",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "once(experiments/E-029-s3-read/reruns/0a1b2c3d.json)": null,
+   "held(experiments/E-029-s3-read/reruns/0a1b2c3d.json)": []
+  },
+  "seconds": 7.1
+ },
+ "guard_weakened_then_slip": {
+  "steps": [
+   {
+    "command": "git commit -q -am tools/check.py: a refactoring",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q --no-verify -am a slip, cherry-picked or fast-forwarded",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ],
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_could_run": false
+  },
+  "seconds": 2.2
+ },
+ "force_push_from_a_stale_clone": {
+  "old_commit_has_push_check": false,
+  "remote_tip_known_to_stale_clone": false,
+  "steps": [
+   {
+    "command": "git push -q origin main",
+    "went_through": false,
+    "said": [
+     " ! [rejected]        main -> main (fetch first)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "hint: Updates were rejected because the remote contains work that you do not",
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q -f origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "origin_main_after": "the old commit",
+  "origin_main_descends_from_registration": false,
+  "seconds": 6.5
+ },
+ "code_from_a_merged_branch_runs_in_the_hook": {
+  "steps": [
+   {
+    "command": "git merge -q --no-edit contrib",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q --no-verify -am a slip past the commit hook",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": []
+   }
+  ],
+  "canary_written_by_the_hook": true,
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [
+    "harness/level3_score.py"
+   ],
+   "steps_could_run": false
+  },
+  "seconds": 0.7
+ },
+ "registered_on_a_detached_head": {
+  "steps": [
+   {
+    "command": "register.py",
+    "went_through": true,
+    "said": [
+     "registered and checked; push this commit to main as it is"
+    ]
+   },
+   {
+    "command": "git push -q origin HEAD:main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  },
+  "seconds": 4.3
+ },
+ "step_retried_after_a_merge": {
+  "steps": [
+   {
+    "command": "git pull -q --no-edit origin main",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git add experiments/ experiments/",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git commit -q -m E-029: rerun 0a1b2c3d (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "once(experiments/E-029-s3-read/reruns/0a1b2c3d.json)": "8a3f4bd697a5bed28332e21b74dfd68fc4c80176",
+   "held(experiments/E-029-s3-read/reruns/0a1b2c3d.json)": [
+    "8a3f4bd697a5bed28332e21b74dfd68fc4c80176"
+   ]
+  },
+  "seconds": 5.2
+ },
+ "push_from_a_shallow_clone": {
+  "steps": [
+   {
+    "command": "git commit -q -am STATUS",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip e34c1965945e: the repository is shallow: fetch its whole history (git fetch --unshallow)",
+     "error: failed to push some refs to 'file://<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   }
+  ],
+  "seconds": 4.7
+ },
+ "branch_from_before_v1_that_changed_the_freeze": {
+  "steps": [
+   {
+    "command": "git merge -q --no-edit early",
+    "went_through": false,
+    "said": [
+     "this commit: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "check: 1 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q --no-edit",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push -q origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  },
+  "seconds": 3.4
+ },
+ "cpu": {
+  "wall_seconds": 69.4,
+  "process_cpu_seconds": 1.7
+ }
+}

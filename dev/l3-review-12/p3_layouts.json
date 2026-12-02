@@ -1,0 +1,65 @@
+{
+ "registered": true,
+ "layouts": {
+  "interpreter_outside_the_clone": {
+   "E-028": {
+    "started": true,
+    "refused": []
+   },
+   "E-029": {
+    "started": true,
+    "refused": []
+   }
+  },
+  "dot_venv_a_link_to_the_shared_environment": {
+   "E-028": {
+    "started": true,
+    "refused": []
+   },
+   "E-029": {
+    "started": true,
+    "refused": []
+   }
+  },
+  "dot_venv_whose_site_packages_is_a_link": {
+   "E-028": {
+    "started": true,
+    "refused": []
+   },
+   "E-029": {
+    "started": true,
+    "refused": []
+   }
+  },
+  "clone_reached_through_a_linked_folder": {
+   "E-028": {
+    "started": true,
+    "refused": []
+   },
+   "E-029": {
+    "started": true,
+    "refused": []
+   }
+  }
+ },
+ "status_clean_after": true,
+ "register_after_commit_with_index_taken": {
+  "reported": [
+   "a problem the freeze's check found after the commit",
+   "git reset -q -- harness/freeze.py research/prereg/PR-008-level3.md failed (fatal: Unable to create '<tmp>/b/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, e.g.\nan editor opened by 'git commit'. Please make sure all processes\nare terminated then try again. If it still fails, a git process\nmay have crashed in this repository earlier:\nremove the file manually to continue.): the files are as they were; run it again once no other git holds the index"
+  ],
+  "head_is_v1": true,
+  "head_sets_v1": false,
+  "working_tree_status": [
+   "MM harness/freeze.py",
+   "MM research/prereg/PR-008-level3.md"
+  ],
+  "run_again": [
+   "not registered: [\"the checkout has changes besides PR-008's text: ['harness/freeze.py']\"]"
+  ]
+ },
+ "cpu": {
+  "wall_seconds": 46.7,
+  "process_cpu_seconds": 0.3
+ }
+}

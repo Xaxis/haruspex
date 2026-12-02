@@ -482,7 +482,7 @@ def test_a_step_made_again_in_another_clone_is_one_output(world, step):
     out = (READ.RERUNS if step == "rerun" else READ.RECORDS) / f"{aid}.json"
     record = READ.HERE / "runs" / f"{step}-{aid}" / "result.json"
     first = git(root, "log", "--reverse", "--format=%H", "--", READ.rel(out)).split()[0]
-    with pytest.raises(SystemExit, match="is in this checkout's history: .* once; push this checkout's commit to main"):
+    with pytest.raises(SystemExit, match="is in main: .* once; pull main"):  # main holds it, and so does this checkout (the twelfth review's m-4)
         getattr(READ, step)(aid)
     try:
         git(root, "checkout", "-q", "-b", "again", f"{first}^")
@@ -490,6 +490,8 @@ def test_a_step_made_again_in_another_clone_is_one_output(world, step):
             getattr(READ, step)(aid)
         with origin_at(f"{first}^"):
             getattr(READ, step)(aid)
+            with pytest.raises(SystemExit, match="is in this checkout's history: .* once; push this checkout's commit to main"):  # only here
+                getattr(READ, step)(aid)
         again = git(root, "rev-parse", "HEAD")
         assert out.read_bytes() == freeze.blob(root, first, READ.rel(out))
         git(root, "checkout", "-q", "main")
@@ -933,11 +935,11 @@ def test_the_lock_each_rerun_and_each_score_happen_once(world):
     aid = next(iter(world["mapping"]))
     with pytest.raises(SystemExit):
         READ.lock()
-    with pytest.raises(SystemExit, match="rerun is in this checkout's history"):
+    with pytest.raises(SystemExit, match="rerun is in main"):
         READ.rerun(aid)
-    with pytest.raises(SystemExit, match="score is in this checkout's history"):
+    with pytest.raises(SystemExit, match="score is in main"):
         READ.score(aid)
-    with pytest.raises(SystemExit, match="reveal is in this checkout's history"):
+    with pytest.raises(SystemExit, match="reveal is in main"):
         READ.reveal(PLANT.SECRET, READ.READER_SECRET)
     with pytest.raises(SystemExit, match="drawn once"):
         READ.verdicts()

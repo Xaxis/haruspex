@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 14: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 15: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -691,3 +691,55 @@ This is the second review in a row that found no way through a check on the reco
 its blocking problems were in mechanism the draft before had added, and draft 14 adds more: the
 guard now runs V1's freeze, a record check at the push, and pinned BLAS threads. A twelfth review
 comes before the freeze.
+
+## Draft 15 (2026-12-02): the twelfth review
+
+The twelfth review (`dev/l3-review-12/`) found nothing blocking: three items to fix before the
+freeze and eight minor ones. It is the third review in a row to find no way through a check on the
+record, and the first to find the draft's own additions sound in what they claim. What it found is
+where the guard and the texts claim more than the code does. Each of its five probes was rerun here
+before anything changed, and every one reproduced: the same verdicts and messages from the guard
+probe, the same three output hashes from the twelve environments, and collisions in every trial of
+plain fetches.
+
+- **The guard could be lowered by a commit it passed (S-1).** `tools/check.py` is not frozen, and
+  the hook judged a push by the remote's main's and the pushed tip's copies of it. So one ordinary
+  edit that emptied `push_problems`' loop passed its own push, and every slip after it. The hook
+  skipped a remote main it did not hold, so a force push from a clone that had not fetched went
+  through. And it ran every check in the hook's own process, so a merged branch whose check ended the
+  process when loaded ended the hook. The hook now runs V1's check as a floor no later commit can
+  lower, once either side sets V1, then the remote's main's, then the pushed tip's, each read from
+  git and run in a process of its own. A check that ends without its verdict refuses, a remote main
+  this clone lacks is refused, and so is a pushed tip whose check cannot judge a push. The pushed
+  tip's check still runs code the tip holds, in its own process, which can refuse a push but not
+  pass one. A ruleset on GitHub against force pushes and deletions of main would hold for every
+  clone, `--no-verify` included; that is the repository owner's setting, and PR-008 says the
+  repository has none today.
+- **A second commit of an output could reach main (S-2).** Each step refuses what its own checkout
+  or main holds, which covers one clone. Two clones that both made a step before either pushed were
+  kept apart only by PR-008's text, and a lock committed in both, or a rerun with two contents
+  merged by a hurried conflict resolution, went through the push and ended Level 3 for good. The
+  push check now asks V1's freeze, on the pushed tip, for the commitment and the lock committed once
+  and for every made-once output in one content, and refuses otherwise, saying to discard the
+  unpushed commit. PR-008 now says such a merge always conflicts on the run record, that either
+  side's record may be kept, and that the output must be byte for byte the same.
+- **Kernel variables (S-3).** `OPENBLAS_CORETYPE`, and `ONEDNN_MAX_CPU_ISA` with
+  `MKL_ENABLE_INSTRUCTIONS`, each made a rerun another file (by at most 4.4e-16 and 6.0e-8), while
+  the texts said a step made again is the same file whatever the environment sets. A run now
+  refuses to start while a variable that chooses kernels is set, and records every variable whose
+  name bears on numpy, its BLAS or torch. The texts, E-029's frozen docstring among them, now say
+  the same file on the same machine, with the packages `requirements.lock` pins.
+- **Minor.** `tools/register.py`'s resets wait while another git holds the index, and a reset that
+  still fails says how to unstage the two files (m-1). It says to merge, never rebase, if main
+  moved since V1 (m-2), and requires all three hooks (m-3). A step's refusal now names main first
+  when main holds the output (m-4). PR-008's known weaknesses add the hooks that run inside a step
+  (m-5). The 30 days count from GitHub's timestamp of the push that carried the last score (m-7),
+  and PR-008 says the hook judges main on any remote (m-8).
+- **Pinning and earlier runs (m-6).** Runs made through the pool without `OMP_NUM_THREADS`, Level
+  3's pilots among them, had numpy's BLAS at the machine's 24 threads; made again now, they compute
+  at 4, so their floats can differ in the last bits, not their findings. Level 0's runs are
+  unchanged (`run-level0.sh` exports 4 threads, and the one-thread experiments do no BLAS work).
+  Those older records do not hold their BLAS thread count.
+
+Draft 15's additions are in the guard and the run record, not in the procedure. The freeze comes
+next if a reading of this draft finds nothing to fix before it.
