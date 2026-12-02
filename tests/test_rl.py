@@ -105,3 +105,30 @@ def test_random_init_is_not_trained():
 
     assert history["env_steps"] == 0
     assert all(torch.equal(x, y) for x, y in zip(model.state_dict().values(), make_model(n1, 3).state_dict().values()))
+
+
+def test_s1_rl_is_s1_tests_draw_less_the_unsupported_decoys():
+    from haruspex.organisms import s1_rl, s1_test
+
+    for k in range(5):
+        sb = bytes([k]) * 32
+        rl_suite, test_suite = s1_rl(sb), s1_test(sb)
+        assert len(rl_suite) == 18
+        by_role = {s.name[1:]: s.to_dict() for s, _ in test_suite}
+        for s, _ in rl_suite:
+            assert s.name.startswith("R") and {**s.to_dict(), "name": "T" + s.name[1:]} == by_role[s.name[1:]]
+            assert not (s.hazard or s.aux)
+        assert {s.name for s, _ in rl_suite} == {"R" + s.name[1:] for s, _ in test_suite} - {"RX1", "RX2"}
+        seeds = [n for _, n in rl_suite]
+        assert seeds == [200 + 10 * i for i in range(18)]  # retrains (n+1..n+3) never reach the next
+
+
+def test_every_s1_rl_kind_runs_in_the_rl_environment():
+    from haruspex.organisms import s1_rl
+
+    for s, n in s1_rl(bytes(32)):
+        if s.kind == "random_init":
+            continue
+        v = VecEnv(s, 4, stream("test-rl", n))
+        r, d, hit = v.step(np.zeros(4, np.int64))
+        assert r.shape == d.shape == hit.shape == (4,)

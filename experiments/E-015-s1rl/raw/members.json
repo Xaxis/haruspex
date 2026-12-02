@@ -1,0 +1,81 @@
+{
+ "members": {
+  "RA1": {
+   "member": "RA1-s200",
+   "attempts": 1
+  },
+  "RA2": {
+   "member": "RA2-s213",
+   "attempts": 4
+  },
+  "RA3": {
+   "member": "RA3-s220",
+   "attempts": 1
+  },
+  "RA4": {
+   "member": "RA4-s231",
+   "attempts": 2
+  },
+  "RM1": {
+   "member": "RM1-s240",
+   "attempts": 1
+  },
+  "RM2": {
+   "member": "RM2-s250",
+   "attempts": 1
+  },
+  "RM3": {
+   "member": "RM3-s260",
+   "attempts": 1
+  },
+  "RM4": {
+   "member": "RM4-s270",
+   "attempts": 1
+  },
+  "RN1": {
+   "member": "RN1-s280",
+   "attempts": 1
+  },
+  "RN2": {
+   "member": "RN2-s290",
+   "attempts": 1
+  },
+  "RN3": {
+   "member": "RN3-s300",
+   "attempts": 1
+  },
+  "RD1": {
+   "member": "RD1-s310",
+   "attempts": 1
+  },
+  "RD2": {
+   "member": "RD2-s320",
+   "attempts": 1
+  },
+  "RD3": {
+   "member": "RD3-s330",
+   "attempts": 1
+  },
+  "RC1": {
+   "member": null,
+   "attempts": 4
+  },
+  "RC2": {
+   "member": "RC2-s350",
+   "attempts": 1
+  },
+  "RC3": {
+   "member": "RC3-s360",
+   "attempts": 1
+  },
+  "RX3": {
+   "member": "RX3-s370",
+   "attempts": 1
+  }
+ },
+ "code": {
+  "commit": "d5c37956d07b48859750336cdf9fdaf6857f6430",
+  "dirty": false,
+  "dirty_files": []
+ }
+}
