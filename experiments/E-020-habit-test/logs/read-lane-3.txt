@@ -1,0 +1,9 @@
+read O3 exit 0 16:48:53Z
+read O6 exit 0 17:18:33Z
+read K1 exit 0 17:37:38Z
+read K4 exit 0 17:55:02Z
+read K7 exit 0 18:13:09Z
+read H2 exit 0 19:21:11Z
+read H5 exit 0 20:28:49Z
+read H8 exit 0 22:43:51Z
+read P3 exit 0 23:55:35Z
