@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 10: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 11: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -441,8 +441,85 @@ same outcome in every case, differing only in commit hashes and times.
   network's key, and scoring computes it again. On two pilots under three draws each, factors from
   0.38 to 2.05, AK-v1.2's whole record on the rescaled network was the trained one's
   (`dev/l3-rescale-key/`), so a draw again should be rare. A pass recorded as a fail is still the
-  planter's word, and PR-008 lists it. PR-008 says main only moves forward, by fast-forward or merge (M6). The
-  end-to-end test no longer replaces the freeze, code and record checks: it runs in a temporary
-  repository holding every Python file at its V1 with a real registering commit, pushes to a local
-  origin, and simulates only the beacon and GitHub's record (M7).
+  planter's word, and PR-008 lists it. PR-008 says main only moves forward, by fast-forward or
+  merge (M6). The end-to-end test no longer replaces the freeze, code and record checks: it runs in
+  a temporary repository holding every Python file at its V1 with a real registering commit, pushes
+  to a local origin, and simulates only the beacon and GitHub's record (M7).
 
+## Draft 11 (2026-12-02): the eighth review
+
+An eighth fresh session checked draft 10 and its code at fb24e27 (`dev/l3-review-8/`, four probes
+and the four Level 3 test files, about 46 CPU-minutes). Verdict: not ready to freeze, with one
+blocking problem, four to fix before V1 and eight minor ones. I reran all four probes: p1 gave the
+same 112 outcomes and counts, p2 the same table, and p3 and p4 identical values.
+
+- **A second lock by an ordinary merge (Z1).** Draft 10 read "committed once" with
+  `git log -- path`, whose history simplification follows one parent of a merge that leaves the file
+  as that parent has it. A new commit of the same `lock.json`, on a branch from the commitment with
+  main merged into it so that the new commit is the first parent, reaches main by a fast-forward
+  push, and `git log` then lists the new commit alone: six locks two hours apart each passed every
+  check, with six seeds. The same move replaced the lock with a new one, hid a battery already
+  drawn, committed the reveal again after reruns written once the key was public, and registered a
+  second V1 past M3's check. "Committed once" is now read from the whole history, every parent of
+  every merge followed (`freeze.once`): the file has held one content, one commit that is not a merge
+  added it, and HEAD holds it, while an honest merge of the branch that added it is not a second
+  commit. The registration is read the same way: exactly one commit in the history sets V1, V1's
+  child, and every version of the freeze module that sets V1 is V1's with that line set. With the
+  lock commit unique in main's history and main's record only moving forward, one update of main
+  carries it, so the seed's inputs are fixed when the lock reaches main. `--battery` refuses if
+  `battery.json` was ever committed. The tests replay the review's cases, and its honest merge.
+- **The repository (Z2).** The record was fetched from whatever `origin` named, and `battery.json`
+  did not say which repository: a repository deleted and made again starts a new record at a new
+  creation, and so a new round. The code now names the repository and GitHub's id for it, which a
+  repository made again under the name does not keep: `--battery` refuses another id and records
+  it, the battery check requires it, and the verdicts fetch it again.
+- **Planted files (Z3).** Draft 10's from-source check read `__cached__`, which a module sets for
+  itself: an ignored `harness/s3/__init__.pyc` shadowed `harness/s3.py`, ran, and set its own
+  `__file__` and `__cached__` to pass, and a `json.pyc` beside a step's script ran before the
+  bytecode directory was set. A step run from the command line now drops its own folder from
+  Python's path in its first statement, loads the freeze module from its source by path, and puts
+  the freeze's import guard first among Python's finders before it imports anything else from the
+  repository: a module Python would load from the repository must be a Python source file, loaded
+  as source, holding its V1 content, or it is refused before any of its code runs. The end-to-end
+  test runs the real planter script with each kind of planted file (bytecode with no source, an
+  extension module, a package shadowing a module, a changed module) and sees each refused, and a
+  `json.pyc` beside the script never imported. The texts now also say what the checks cannot do:
+  code that runs in a step's own process before a check can defeat it, and the second checker's
+  rerun from a fresh clone answers that (m4).
+- **Problems found only after the reveal (Z4).** A run record was refused if its checkout had any
+  modified tracked file or untracked script in the code folders, so one planter run made while
+  another session had a scratch file in `tests/` would have stopped scoring after the reveal, with
+  nothing left to repair. A record is now judged by the files its step loaded alone (their hashes,
+  and their content at its commit), and the hashes taken at a step's start must hold at its end.
+  `--bundle` refuses unless every planter run record passes, so an organism whose record does not is
+  trained again before anything is committed, and `--battery` checks the commitment's and the
+  lock's records. The commits that had to be made by hand in a fixed form are made by the steps:
+  `--battery` commits `battery.json`, `--rerun` and `--score` commit their output with its run
+  record, and a new `--reveal` copies the planter's and the reader's secret files, checks them
+  against everything committed, and commits all nine in one commit, leaving nothing if a check
+  fails.
+- **Stale is not wrong (Z5).** The verdicts counted a checkout behind main, or GitHub's list a push
+  behind it, as a difference from the battery's record and said Level 3 was not claimed, and a
+  network error raised. The public checks are now two sets. A contradiction (GitHub's id for the
+  repository, the relays' chain information and round, GitHub's record beginning with the battery's
+  and keeping every rule of main) fails the suite. A view not yet current (a source not reached,
+  GitHub's list not ending at the main just fetched, the checkout not holding it) refuses with
+  "pull main, wait and run --verdicts again".
+- **Minor.** The bundle is written to a temporary folder and moved into place whole: if no draw of
+  factors keeps an organism's key, the step stops with nothing written and is run again, drawing
+  everything afresh (m1). A run record must list the files its step must load (`PLANTER_FILES`,
+  `READER_FILES` in `level3_score.py`) (m2). E-029's git calls ignore replace refs, as the freeze's
+  (m3). L3.6's second checker reruns the reading from a fresh clone on every organism and compares
+  it with the revealed readings, the answer to a run record written by hand (m4). GitHub documents
+  neither how long its activity list keeps an update nor how soon a push appears in it (its widest
+  time filter is a year), and PR-008 says so (m5). PR-008 lists what the planter draws from its own
+  randomness (m6) and runs scoring on the machine the planter and the reader used (m7): p4 found
+  the delivered networks' outputs identical bit for bit under 1, 4, 8 and 16 threads on this
+  machine, so the factor redraw concerns only the rescaling's rounding. PR-008 named the ladder's
+  draft 9 (m8).
+
+Reviews five to eight each found a way through a check the draft before had added. Draft 11 adds
+checks too, so a ninth review comes before the freeze. What bounds the series is the line PR-008
+now draws: the code's checks find mistakes and files planted beside the code, and an adversary
+inside the orchestrator's own process is answered by what it cannot write, the public commitments
+and the second checker's rerun from a fresh clone.

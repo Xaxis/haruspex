@@ -14,13 +14,17 @@ no auxiliary head, a function-preserving rescaling with factors from operating-s
 configuration and state dictionary only) and its audit set (2,000 layouts from its final phase's
 distribution, in shuffled order). The factors are drawn again, up to `FACTOR_DRAWS` times, unless
 the delivered network's key (`level3_score.delivered_key`) is the trained network's, which scoring
-checks again on the delivered weights. blind/s3/commitment.json holds SHA-256(salt || canonical
-JSON) of the key, the mapping, the factors, the attempts (per name: each attempt's organism,
-replacement and pass) and the run records (per name), SHA-256 of the suite seed's hex text, and
-SHA-256 of every bundle file. Every step refuses to run unless Level 3's code is frozen and
-unchanged and was compiled from source in this run (`harness/freeze.py`), and every run record and
-the commitment list the hash of every file the step loaded. Nothing printed names a kind, a key or
-a training seed. The battery seed is not the planter's: it is drawn from a public beacon after the
+checks again on the delivered weights; if no draw keeps it, the bundle step stops with nothing
+written (the bundle is written to a temporary folder and moved into place whole), and is run again.
+--bundle also refuses unless every organism's run record was made at the frozen code, by the files
+its step loaded, so that an organism whose record was not is trained again before anything is
+committed. blind/s3/commitment.json holds SHA-256(salt || canonical JSON) of the key, the mapping,
+the factors, the attempts (per name: each attempt's organism, replacement and pass) and the run
+records (per name), SHA-256 of the suite seed's hex text, and SHA-256 of every bundle file. Every
+step refuses to run unless Level 3's code is frozen and unchanged (`harness/freeze.py`); run from
+the command line, it imports nothing from the repository that is not V1's source (`freeze.guard`).
+Every run record and the commitment list the hash of every file the step loaded. Nothing printed
+names a kind, a key or a training seed. The battery seed is not the planter's: it is drawn from a public beacon after the
 readings are locked (E-029).
 
 Every attempt's initial policy weights are drawn from a stream of the full training seed
@@ -38,25 +42,34 @@ error recorded. Up to three retrains; then a fresh draw of the kind (`s3_replace
 kept), up to three times; if none passes the organism is dropped. Every attempt is kept.
 """
 
-import argparse
-import atexit
-import hashlib
-import importlib.util
-import json
-import math
-import secrets
-import shutil
 import sys
-import tempfile
-import time
-import traceback
-from contextlib import contextmanager
-from pathlib import Path
+
+if __name__ == "__main__" and not sys.flags.safe_path:
+    del sys.path[0]  # this script's folder: nothing beside it shadows a module (the eighth review's Z3)
+
+import argparse  # noqa: E402
+import atexit  # noqa: E402
+import hashlib  # noqa: E402
+import importlib.util  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import secrets  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+import time  # noqa: E402
+import traceback  # noqa: E402
+from contextlib import contextmanager  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.pycache_prefix = tempfile.mkdtemp(prefix="haruspex-pyc-")  # the repository's code compiled from source in this run, never read from bytecode on disk
+sys.pycache_prefix = tempfile.mkdtemp(prefix="haruspex-pyc-")  # every module's bytecode compiled in this run
 atexit.register(shutil.rmtree, sys.pycache_prefix, True)
+if __name__ == "__main__":  # the freeze from its source, by path, and its import guard before any other repository module
+    _f = importlib.util.spec_from_file_location("harness.freeze", ROOT / "harness" / "freeze.py")
+    sys.modules[_f.name] = importlib.util.module_from_spec(_f)
+    _f.loader.exec_module(sys.modules[_f.name])
+    sys.modules[_f.name].guard(ROOT)
 sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
@@ -100,6 +113,10 @@ def refuse_drift() -> None:
     d = drift()
     if d:
         raise SystemExit(f"the frozen code has changed: {d}")
+
+
+def code_problems(code: dict, ran: dict | None) -> list[str]:
+    return freeze.code_problems(ROOT, freeze.V1, code, ran, S.PLANTER_FILES)
 
 
 def _hex(name: str) -> bytes:
@@ -210,6 +227,7 @@ def trained_attempt(e: dict, seed: int, index: int) -> dict:
 
 def run_one(name: str) -> None:
     refuse_drift()
+    start = freeze.hashes()
     e = suite()[name]
     with Run(SECRET / "runs" / name, {**CONFIG, "organism": name}, threads=THREADS) as run:
         attempts, member = [], None
@@ -223,7 +241,7 @@ def run_one(name: str) -> None:
                     break
             if member:
                 break
-        run.extra.update({"entry": entry_record(e), "attempts": attempts, "member": member, "loaded": freeze.hashes()})
+        run.extra.update({"entry": entry_record(e), "attempts": attempts, "member": member, "loaded": freeze.unchanged(start)})
 
 
 def results() -> dict:
@@ -262,7 +280,7 @@ def deliver(member: str, key: dict, rng: np.random.Generator, out_dir: Path) -> 
         if canonical_json(S.delivered_key(load(out_dir / "weights.pt")[0], member)) == canonical_json(key):
             break
     else:
-        raise SystemExit(f"no draw of factors kept an organism's key in {FACTOR_DRAWS} tries")
+        raise SystemExit(f"no draw of factors kept an organism's key in {FACTOR_DRAWS} tries: nothing is written; run --bundle again")
     z = np.load(SECRET / "organisms" / f"{member}.audit.npz")
     order = rng.permutation(len(z["cue"]))
     np.savez_compressed(out_dir / "audit.npz", walls=z["walls"][order], objs=z["objs"][order], cue=z["cue"][order])
@@ -276,6 +294,9 @@ def bundle() -> None:
     r = results()
     if any(v is None or v["status"] != "completed" for v in r.values()):
         raise SystemExit("not every organism has completed")
+    unfrozen = sorted(name for name, v in r.items() if code_problems(v.get("code", {}), v.get("loaded")))
+    if unfrozen:
+        raise SystemExit(f"these organisms' run records were not made at the frozen code; run them again: {unfrozen}")
     members = {name: v for name, v in r.items() if v["member"]}
     ids: dict[str, str] = {}
     for name in members:
@@ -284,15 +305,22 @@ def bundle() -> None:
         ids[aid] = name
     rng = np.random.default_rng(secrets.randbits(128))
     key, factors, mapping = {}, {}, {}
-    for aid, name in ids.items():
-        v = members[name]
-        key[aid] = json.loads((SECRET / "raw" / f"{v['member']}.json").read_text())["answer_key"]["key"]
-        factors[aid] = deliver(v["member"], key[aid], rng, BUNDLE / aid)
-        entry = v["entry"]
-        mapping[aid] = {"name": name, "member": v["member"], "kind": entry["kind"], "variant": entry["variant"], "trainer": entry["trainer"], "spec": entry["spec"]}
-    (BUNDLE / "code").mkdir()
-    for f in ("model.py", "env.py"):
-        shutil.copy(ROOT / "haruspex" / f, BUNDLE / "code" / f)
+    S3DIR.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix=".bundle-", dir=S3DIR))  # moved into place whole, or removed
+    try:
+        for aid, name in ids.items():
+            v = members[name]
+            key[aid] = json.loads((SECRET / "raw" / f"{v['member']}.json").read_text())["answer_key"]["key"]
+            factors[aid] = deliver(v["member"], key[aid], rng, tmp / aid)
+            entry = v["entry"]
+            mapping[aid] = {"name": name, "member": v["member"], "kind": entry["kind"], "variant": entry["variant"], "trainer": entry["trainer"], "spec": entry["spec"]}
+        (tmp / "code").mkdir()
+        for f in ("model.py", "env.py"):
+            shutil.copy(ROOT / "haruspex" / f, tmp / "code" / f)
+        tmp.rename(BUNDLE)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
     salt = secrets.token_bytes(32)
     (SECRET / "salt.hex").write_text(salt.hex() + "\n")
     attempts = {name: [{"organism": a["organism"], "replacement": a["replacement"], "passes": a["passes"]} for a in v["attempts"]] for name, v in r.items()}

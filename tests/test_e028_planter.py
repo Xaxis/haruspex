@@ -37,6 +37,7 @@ def planter(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "COMMITMENT", tmp_path / "s3" / "commitment.json")
     monkeypatch.setattr(P, "ROOT", tmp_path)
     monkeypatch.setattr(P, "drift", lambda: [])  # the directory holds no code; the freeze check is tested on its own
+    monkeypatch.setattr(P, "code_problems", lambda code, ran: [])  # and so the run records' (the end-to-end test runs both)
     (tmp_path / "haruspex").mkdir()
     for f in ("model.py", "env.py"):
         shutil.copy(ROOT / "haruspex" / f, tmp_path / "haruspex" / f)
@@ -235,3 +236,33 @@ def test_factors_are_drawn_again_until_the_delivered_key_is_the_trained_one(plan
     monkeypatch.setattr(p.S, "delivered_key", lambda model, m: None)  # ambiguous: never the trained key
     with pytest.raises(SystemExit, match="no draw of factors"):
         p.deliver(member, key, np.random.default_rng(0), p.BUNDLE / "b")
+
+
+def test_the_bundle_refuses_run_records_not_made_at_the_frozen_code(planter, monkeypatch):
+    """The eighth review's Z4: a planter run record that fails the code check is found before
+    anything is committed, while the organism can still be trained again."""
+    p = planter
+    names = fake_runs(p)
+    run = p.SECRET / "runs" / names[2] / "result.json"
+    run.write_text(json.dumps({**json.loads(run.read_text()), "loaded": "not frozen"}))
+    monkeypatch.setattr(p, "code_problems", lambda code, ran: ["ran changed"] if ran == "not frozen" else [])
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))
+    with pytest.raises(SystemExit, match=f"run them again: \\['{names[2]}'\\]"):
+        p.bundle()
+    assert not p.BUNDLE.exists() and not p.COMMITMENT.exists()
+
+
+def test_a_bundle_that_stops_leaves_nothing_and_runs_again(planter, monkeypatch):
+    """The eighth review's m1: if no draw of the factors keeps one organism's key, nothing of the
+    bundle is left, and the step runs again with everything drawn afresh."""
+    p = planter
+    names = fake_runs(p)
+    member = json.loads((p.SECRET / "runs" / names[5] / "result.json").read_text())["member"]
+    key = stored_key(p)
+    monkeypatch.setattr(p.S, "delivered_key", lambda model, m: None if m == member else key(model, m))
+    with pytest.raises(SystemExit, match="nothing is written; run --bundle again"):
+        p.bundle()
+    assert not p.BUNDLE.exists() and not p.COMMITMENT.exists() and [f.name for f in p.S3DIR.iterdir()] == ["secret"]
+    monkeypatch.setattr(p.S, "delivered_key", key)
+    p.bundle()
+    assert json.loads(p.COMMITMENT.read_text())["n_organisms"] == 39 and len(list(p.BUNDLE.iterdir())) == 40

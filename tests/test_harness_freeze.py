@@ -1,6 +1,7 @@
 """Level 3's freeze check (`harness/freeze.py`) in a temporary repository: a clean registration
-passes, and each way the sixth and seventh reviews found to run changed code under the freeze is
-refused."""
+passes, and each way the sixth, seventh and eighth reviews found to run changed code under the
+freeze is refused. History is read in full: a merge hides no commit. The import guard is tested on
+the real steps in test_e029_suite.py."""
 
 import hashlib
 import importlib.util
@@ -159,7 +160,7 @@ def test_repointing_v1_at_a_later_commit_is_refused(repo):
     commit(repo["root"], "re-point")
     p = problems(repo, later)
     assert any("V1 was already set at V1" in x for x in p)
-    assert any("commits after V1" in x for x in problems(repo))
+    assert any("sets V1 otherwise" in x for x in problems(repo))
 
 
 def test_a_second_registration_is_refused(repo):
@@ -172,7 +173,71 @@ def test_a_second_registration_is_refused(repo):
     set_v1(root, v1b)
     (root / freeze.PREREG).write_text(PR.format("registered"))
     commit(root, "register again")
-    assert any("3 commits in the history set or unset V1" in x for x in problems(repo, v1b))
+    assert any("2 commits in the history set V1" in x for x in problems(repo, v1b))
+
+
+def test_a_second_registration_brought_in_by_a_merge_is_refused(repo):
+    """The eighth review's Z1 (its probe's case F): a side branch from V1 changes the code, sets V1
+    to that commit and registers it, and main is merged in with the side first. git log's
+    simplification of freeze.py's history would show only the side's registration."""
+    root = repo["root"]
+    main = sh(root, "rev-parse", "--abbrev-ref", "HEAD")
+    sh(root, "checkout", "-q", "-b", "side", repo["v1"])
+    (root / "harness" / "step.py").write_text("def f():\n    return 2\n")
+    v1b = commit(root, "change")
+    set_v1(root, v1b)
+    (root / freeze.PREREG).write_text(PR.format("registered"))
+    reg2 = commit(root, "register the change")
+    sh(root, "merge", "-q", "-s", "ours", "--no-edit", main)  # an ordinary merge, the side first
+    assert sh(root, "log", "--format=%H", f"{v1b}..HEAD", "--", freeze.ME).split() == [reg2]  # what draft 10 read
+    assert freeze.registering_commit(root, v1b) is None
+    p = problems(repo, v1b)
+    assert any("2 commits in the history set V1" in x for x in p) and any("sets V1 otherwise" in x for x in p)
+
+
+def test_once_reads_every_side_of_every_merge(repo):
+    """The eighth review's Z1: a file the protocol commits once is committed once in the whole
+    history; an honest merge of the branch that added it is not a second commit (its probe's G)."""
+    root = repo["root"]
+    main = sh(root, "rev-parse", "--abbrev-ref", "HEAD")
+    sh(root, "checkout", "-q", "-b", "lock")
+    (root / "lock.json").write_text("{}\n")
+    added = commit(root, "the lock, on a branch")
+    sh(root, "checkout", "-q", main)
+    sh(root, "merge", "-q", "--no-ff", "--no-edit", "lock")
+    assert freeze.once(root, "lock.json") == added and freeze.ever(root, "lock.json")
+    merged = sh(root, "rev-parse", "HEAD")
+    sh(root, "checkout", "-q", "-b", "again", repo["reg"])
+    (root / "lock.json").write_text("{}\n")
+    commit(root, "the same lock again")
+    sh(root, "merge", "-q", "--no-edit", main)  # the new commit first: git log -- lock.json lists it alone
+    assert len(sh(root, "log", "--format=%H", "--", "lock.json").split()) == 1
+    assert freeze.once(root, "lock.json") is None
+    sh(root, "checkout", "-q", main)
+    sh(root, "reset", "-q", "--hard", merged)
+    (root / "lock.json").write_text('{"another": 1}\n')
+    commit(root, "another lock")
+    assert freeze.once(root, "lock.json") is None
+    sh(root, "reset", "-q", "--hard", merged)
+    sh(root, "rm", "-q", "lock.json")
+    commit(root, "dropped")
+    assert freeze.once(root, "lock.json") is None and freeze.ever(root, "lock.json")
+    (root / "lock.json").write_text("{}\n")
+    commit(root, "and added again")
+    assert freeze.once(root, "lock.json") is None
+
+
+def test_a_record_must_list_what_its_step_loads_and_hold_what_ran(repo, monkeypatch):
+    """The eighth review's m2 and Z4: a record names at least the files its step must load, and a
+    file that changes on disk while a step runs is refused at its end."""
+    root, v1, reg = repo["root"], repo["v1"], repo["reg"]
+    good = ran(repo)
+    assert freeze.code_problems(root, v1, {"commit": reg}, good, need=(freeze.ME, "harness/step.py")) == []
+    assert freeze.code_problems(root, v1, {"commit": reg}, {freeze.ME: good[freeze.ME]}, need=(freeze.ME, "harness/step.py")) == ["the record does not list the files its step loaded: ['harness/step.py']"]
+    monkeypatch.setattr(freeze, "hashes", lambda: {"a": "1", "b": "2"})
+    assert freeze.unchanged({"a": "1"}) == {"a": "1", "b": "2"}
+    with pytest.raises(SystemExit, match="changed while it ran"):
+        freeze.unchanged({"a": "0"})
 
 
 def test_a_registration_that_is_not_v1s_child_or_does_more_is_refused(repo):
@@ -201,8 +266,8 @@ def test_run_records_are_checked_on_the_files_their_step_loaded(repo):
     clean = {"commit": reg, "dirty": False}
     good = ran(repo)  # what the step recorded when it ran
     assert freeze.code_problems(root, v1, clean, good) == []
-    assert freeze.code_problems(root, v1, {**clean, "dirty": True}, good) == ["dirty"]
-    assert freeze.code_problems(root, v1, clean, None) == ["the record does not list the files its step loaded"]
+    assert freeze.code_problems(root, v1, {**clean, "dirty": True}, good) == []  # the eighth review's Z4: files no step loaded do not count
+    assert freeze.code_problems(root, v1, clean, None) == ["the record does not list the files its step loaded: ['harness/freeze.py']"]
     assert "not in this repository" in freeze.code_problems(root, v1, {"commit": "0" * 40, "dirty": False}, good)[0]
     edited = {**good, "harness/step.py": hashlib.sha256(b"def f():\n    return 2\n").hexdigest()}
     assert freeze.code_problems(root, v1, clean, edited) == ["ran changed: harness/step.py"]

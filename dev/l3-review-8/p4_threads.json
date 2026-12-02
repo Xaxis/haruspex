@@ -1,0 +1,144 @@
+{
+ "HA1-s900": {
+  "trained": {
+   "threads_1": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_8": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_16": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "batch_vs_single_at_4_max_abs_diff": 1.2218952178955078e-06
+  },
+  "delivered": {
+   "threads_1": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_8": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_16": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "batch_vs_single_at_4_max_abs_diff": 7.748603820800781e-07
+  },
+  "delivered_vs_trained_at_4_max_abs_diff": 1.6689300537109375e-06
+ },
+ "HA2-s910": {
+  "trained": {
+   "threads_1": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_8": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_16": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "batch_vs_single_at_4_max_abs_diff": 2.980232238769531e-07
+  },
+  "delivered": {
+   "threads_1": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_8": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "threads_16": {
+    "batch": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    },
+    "single": {
+     "bitwise_equal_to_4": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "batch_vs_single_at_4_max_abs_diff": 7.003545761108398e-07
+  },
+  "delivered_vs_trained_at_4_max_abs_diff": 1.7583370208740234e-06
+ },
+ "torch_default_threads": {
+  "without_OMP_NUM_THREADS": 12,
+  "with_OMP_NUM_THREADS_4": 4
+ }
+}

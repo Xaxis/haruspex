@@ -164,6 +164,9 @@ def _sha(b: bytes) -> str:
 REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "attempts.json", "runs.json", "seed.hex", "salt_r.hex", "readings.json")
 BATTERY_LEAD = 3600  # seconds from GitHub's record of the lock reaching main to the battery round
 MAIN = "refs/heads/main"
+REPOSITORY = {"name": "Xaxis/haruspex", "id": 1477659012}  # GitHub's id: a repository deleted and made again under the name has another
+PLANTER_FILES = ("harness/freeze.py", "experiments/E-028-s3-plant/run.py", "harness/s3.py", "harness/rescale.py", "harness/level3_score.py")  # what every planter step loads
+READER_FILES = ("harness/freeze.py", "experiments/E-029-s3-read/run.py", "harness/read3.py", "harness/level3_score.py")  # what every reading and scoring step loads
 
 
 def first_round_after(t: int, info: dict) -> int:
@@ -189,11 +192,13 @@ def battery_round(push: dict, info: dict) -> int:
 def check_battery(battery: dict, lock: dict) -> dict:
     """The battery seed is drawn after the lock (PR-008): its round is the first an hour after
     GitHub's record of the lock commit reaching main, and the seed is SHA-256 of the lock's readings
-    commitment, the lock commit and that round's randomness. Each check true iff it holds on the
-    recorded beacon and update; that the update is the only one of main to carry the lock commit,
-    and that main only ever moved forward, are checked against the repository and GitHub by E-029."""
+    commitment, the lock commit and that round's randomness, in the repository PR-008 names. Each
+    check true iff it holds on the recorded beacon and update; that the update is the only one of
+    main to carry the lock commit, and that main only ever moved forward, are checked against the
+    repository and GitHub by E-029."""
     b, info, push = battery["beacon"], battery["info"], battery["push"]
     return {
+        "repository": battery.get("repository") == REPOSITORY,
         "relays_agreed": all(battery["fetch_checks"].values()),
         "chain": info["hash"] == lock["chain"] == battery["chain"],
         "randomness_is_sha256_of_signature": _sha(bytes.fromhex(b["signature"])) == b["randomness"],
