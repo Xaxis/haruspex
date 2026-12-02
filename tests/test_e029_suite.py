@@ -130,6 +130,7 @@ def world(tmp_path_factory):
         mp.setattr(READ, name, path)
     mp.setattr(READ, "RECORDS", tmp / "e029" / "raw" / "records")
     mp.setattr(READ, "VERDICTS", tmp / "e029" / "raw" / "verdicts.json")
+    mp.setattr(READ, "VERDICTS_RUN", tmp / "e029" / "runs" / "verdicts" / "result.json")
     mp.setattr(PV, "ROOT", tmp)  # run records name this repository's commits
     for k in ("AUTHOR", "COMMITTER"):  # the identity of the steps' own commits
         mp.setenv(f"GIT_{k}_NAME", "t")
@@ -333,12 +334,14 @@ def test_a_lock_edited_after_the_round_is_refused(world):
     assert all(READ.record_checks("verdicts").values())
 
 
-@pytest.mark.parametrize("case", ["the same lock", "a new lock", "a battery hidden", "a reveal again"])
+@pytest.mark.parametrize("case", ["the same lock", "a new lock", "a battery hidden", "a reveal again", "a different reveal"])
 def test_a_second_commit_brought_in_by_a_merge_is_seen(world, case):
     """The eighth review's Z1 (its probe's cases A, B, C and H): a branch from before a commit the
     protocol makes once commits it again, or drops what followed, and main is merged in with that
     branch first, a fast-forward of main. git log's simplification of the file's history shows one
-    commit; the whole history shows two, or a battery already drawn."""
+    commit; the whole history shows two, or a battery already drawn. The reveal, a copy of what was
+    committed to, may be made again with one content (the tenth review's B-1); a second content
+    fails."""
     root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
     lock_commit, reveal = READ.committed(READ.LOCK), READ.committed(READ.REVEALED / "key.json")
     saved = {f: f.read_bytes() for f in (READ.LOCK, *(READ.REVEALED / n for n in S.REVEALED_FILES))}
@@ -355,15 +358,17 @@ def test_a_second_commit_brought_in_by_a_merge_is_seen(world, case):
             for f, b in saved.items():
                 if f.relative_to(root).as_posix().startswith(path):
                     f.parent.mkdir(parents=True, exist_ok=True)
-                    f.write_bytes(json.dumps({**json.loads(b), "readings_commitment": "ab" * 32}).encode() if case == "a new lock" else b)
+                    f.write_bytes(json.dumps({**json.loads(b), "readings_commitment": "ab" * 32}).encode() if case == "a new lock" else b"{}\n" if case == "a different reveal" and f.name == "key.json" else b)
             commit(root, f"{case}, on a branch", path)
             git(root, "merge", "-q", "--no-edit", "-X", "ours", "main")
             assert len(git(root, "log", "--format=%H", "--", path).split()) == 1  # what draft 10 read
             checks = READ.record_checks("verdicts")
             if "lock" in case:
                 assert READ.committed(READ.LOCK) is None and not checks["lock_committed_once"] and not checks["battery_names_the_lock_commit"]
-            else:
-                assert READ.committed(READ.REVEALED / "key.json") is None and not checks["reveal_in_one_commit_after_the_battery"]
+            elif case == "a reveal again":  # one content, each commit after the battery and the reruns: made once (the tenth review's B-1)
+                assert READ.committed(READ.REVEALED / "key.json") is None and len(READ.additions(READ.REVEALED / "key.json")) == 2 and all(checks.values())
+            else:  # a second content, whichever side the merge kept
+                assert READ.additions(READ.REVEALED / "key.json") == [] and not checks["reveal_in_one_commit_after_the_battery"]
     finally:
         for args in (["checkout", "-q", "-f", "main"], ["reset", "-q", "--hard", head], ["branch", "-q", "-D", "side"]):
             subprocess.run(["git", *args], cwd=root, capture_output=True)
@@ -413,10 +418,22 @@ def test_reruns_come_with_their_run_records_before_a_reveal_in_one_commit(world)
         with pytest.raises(SystemExit):
             READ.score(aid)
         git(root, "reset", "-q", "--hard", head)
-        r = READ.HERE / "runs" / f"rerun-{aid}" / "result.json"
+        out, r = READ.RERUNS / f"{aid}.json", READ.HERE / "runs" / f"rerun-{aid}" / "result.json"
+        first = git(root, "log", "-n1", "--format=%H", "--", f"e029/reruns/{aid}.json")
+        assert READ.made(out, r) == [first]
         r.write_text(r.read_text() + " ")
-        commit(root, "a rerun's record apart from its output", "e029/runs")
-        assert not READ.record_checks()[name]
+        commit(root, "a rerun's record edited later", "e029/runs")
+        assert READ.made(out, r) == [first]  # the record its output's commit added is the one read (the tenth review's B-1)
+        git(root, "reset", "-q", "--hard", head)
+        kept = out.read_bytes(), r.read_bytes()
+        git(root, "reset", "-q", "--hard", f"{first}^")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(kept[0])
+        commit(root, "a rerun without its record", f"e029/reruns/{aid}.json")
+        r.parent.mkdir(parents=True, exist_ok=True)
+        r.write_bytes(kept[1])
+        commit(root, "its record apart", "e029/runs")
+        assert READ.made(out, r) == []
         git(root, "reset", "-q", "--hard", head)
         reveal = git(root, "log", "-n1", "--format=%H", "--", "blind/s3/revealed")
         saved = {f.name: f.read_bytes() for f in READ.REVEALED.iterdir()}
@@ -433,6 +450,119 @@ def test_reruns_come_with_their_run_records_before_a_reveal_in_one_commit(world)
     finally:
         git(root, "reset", "-q", "--hard", head)
     assert all(READ.record_checks("verdicts").values())
+
+
+@contextmanager
+def origin_at(rev):
+    """origin's main moved back to rev, as a clone that never saw what came after it finds it, and
+    restored after."""
+    root = READ.ROOT
+    saved = git(root, "rev-parse", "refs/remotes/origin/main")
+    git(root, "push", "-q", "-f", "origin", f"{rev}:refs/heads/main")
+    try:
+        yield
+    finally:
+        git(root, "push", "-q", "-f", "origin", f"{saved}:refs/heads/main")
+        git(root, "fetch", "-q", "origin")
+
+
+def restore(root, head, *branches):
+    for args in (["merge", "--abort"], ["checkout", "-q", "-f", "main"], ["reset", "-q", "--hard", head], *(["branch", "-q", "-D", b] for b in branches)):
+        subprocess.run(["git", *args], cwd=root, capture_output=True)
+
+
+@pytest.mark.parametrize("step", ["rerun", "score"])
+def test_a_step_made_again_in_another_clone_is_one_output(world, step):
+    """The tenth review's B-1 (its p2 A and B): a step whose commit had not reached main is made
+    again in another clone, and both commits reach main by a merge. Its output, a function of what
+    was committed, is the same file, so the record holds, each commit with its own run record; a
+    step whose output main holds refuses; and an output committed otherwise fails."""
+    root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
+    aid = sorted(world["mapping"])[0]
+    out = (READ.RERUNS if step == "rerun" else READ.RECORDS) / f"{aid}.json"
+    record = READ.HERE / "runs" / f"{step}-{aid}" / "result.json"
+    first = git(root, "log", "--reverse", "--format=%H", "--", READ.rel(out)).split()[0]
+    with pytest.raises(SystemExit, match="here or on main"):
+        getattr(READ, step)(aid)
+    try:
+        git(root, "checkout", "-q", "-b", "again", f"{first}^")
+        with origin_at(f"{first}^"):
+            getattr(READ, step)(aid)
+        again = git(root, "rev-parse", "HEAD")
+        assert out.read_bytes() == freeze.blob(root, first, READ.rel(out))
+        git(root, "checkout", "-q", "main")
+        git(root, "merge", "-q", "--no-edit", "-X", "ours", "again")  # the run records differ: main's kept
+        assert sorted(READ.made(out, record)) == sorted([first, again]) and READ.committed(out) is None
+        assert all(READ.record_checks("final").values())
+        out.write_bytes(out.read_bytes() + b" ")
+        commit(root, f"a {step} committed otherwise", READ.rel(out))
+        assert READ.made(out, record) == [] and not all(READ.record_checks("verdicts").values())
+    finally:
+        restore(root, head, "again")
+    assert all(READ.record_checks("final").values())
+
+
+def test_verdicts_drawn_twice_hold_only_with_one_content(world, monkeypatch):
+    """The tenth review's B-1 (its p2 C): the code and timings are in the verdicts' run record, so a
+    second draw on the same record is the same file and the record holds at its end; a draw that saw
+    the public record otherwise is a second content, and the record fails."""
+    root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
+    v = json.loads(READ.VERDICTS.read_text())
+    assert "code" not in v and "loaded" not in v and READ.made(READ.VERDICTS, READ.VERDICTS_RUN) == [head]
+    other = lambda url: {**fake_fetch(url), "signature": "cd" * 48} if "/public/" in url else fake_fetch(url)  # noqa: E731
+    try:
+        for fetch, holds in ((fake_fetch, True), (other, False)):
+            git(root, "checkout", "-q", "-b", "again", f"{head}^")
+            monkeypatch.setattr(READ.E010, "fetch", fetch)
+            if holds:
+                READ.verdicts()
+            else:
+                with pytest.raises(SystemExit, match="not claimed"):
+                    READ.verdicts()
+            git(root, "checkout", "-q", "main")
+            git(root, "merge", "-q", "--no-edit", "-X", "ours", "again")
+            assert READ.record_checks("final")["verdicts_drawn_once_after_every_score"] is holds
+            restore(root, head, "again")
+    finally:
+        restore(root, head, "again")
+    assert all(READ.record_checks("final").values())
+
+
+def test_an_output_is_bound_to_its_run_record_and_holds_no_timings(world):
+    """The tenth review's m-5: a run record names its output's SHA-256, so an output changed after
+    its record was written is not one the step wrote; and the timings are the record's."""
+    aid = sorted(world["mapping"])[0]
+    out, record = READ.RERUNS / f"{aid}.json", READ.HERE / "runs" / f"rerun-{aid}" / "result.json"
+    assert READ.written(out, record) and "seconds" not in json.loads(out.read_text())
+    saved = out.read_bytes()
+    try:
+        out.write_bytes(saved + b" ")
+        assert not READ.written(out, record)
+    finally:
+        out.write_bytes(saved)
+
+
+def test_a_malformed_commitment_is_refused_not_a_crash(world):
+    """The tenth review's m-4."""
+    saved = READ.COMMITMENT.read_bytes()
+    c = json.loads(saved)
+    try:
+        READ.COMMITMENT.write_text(json.dumps({k: v for k, v in c.items() if k != "files"}))
+        with pytest.raises(SystemExit, match="names no bundle files"):
+            READ.verify()
+        READ.COMMITMENT.write_text(json.dumps({k: v for k, v in c.items() if k != "planter_code"}))
+        assert not READ.commitment_checks()["commitment_made_at_the_frozen_code"]
+    finally:
+        READ.COMMITMENT.write_bytes(saved)
+    READ.verify()
+
+
+def test_a_step_commits_only_as_the_registering_commits_author(world, monkeypatch):
+    """The tenth review's m-7: the author is read from git, so no address is written anywhere."""
+    freeze.identity(READ.ROOT)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "someone else")
+    with pytest.raises(SystemExit, match="another author"):
+        freeze.identity(READ.ROOT)
 
 
 def test_the_verdicts_fetch_the_public_record_again(world, monkeypatch):
@@ -529,6 +659,19 @@ def test_relays_are_compared_on_named_fields_and_one_may_be_gone(world, monkeypa
     assert all(pub["current"].values()) and all(pub["agrees"].values())
     monkeypatch.setattr(READ.E010, "fetch", gone(*READ.E010.RELAYS))
     assert not READ.public_checks(bt)["current"]["a_relay_answers"]
+
+    def lacking(*relays):  # the tenth review's m-3: a field missing is no answer, not another value
+        def fetch(url):
+            a = fake_fetch(url)
+            return {k: v for k, v in a.items() if k != "public_key"} if url.startswith(relays) else a
+        return fetch
+
+    monkeypatch.setattr(READ.E010, "fetch", lacking(READ.E010.RELAYS[0]))
+    pub = READ.public_checks(bt)
+    assert all(pub["current"].values()) and all(pub["agrees"].values())
+    monkeypatch.setattr(READ.E010, "fetch", lacking(*READ.E010.RELAYS))
+    pub = READ.public_checks(bt)
+    assert not pub["current"]["a_relay_answers"] and all(pub["agrees"].values())
 
 
 def run_step(script, *args):
@@ -661,7 +804,8 @@ def test_verify_refuses_a_committed_file_the_protocol_does_not_name(world):
 
 def test_a_score_whose_commit_failed_is_committed_when_run_again(world, monkeypatch):
     """The ninth review's S2: a hook refuses a score's commit; the score and its run record are left
-    written, and the step run again commits them without scoring again."""
+    written, and the step run again commits them without scoring again. A commit that failed never
+    reached origin, so origin's main is moved back with the checkout."""
     root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
     aid = sorted(world["mapping"])[0]
     out = READ.RECORDS / f"{aid}.json"
@@ -672,13 +816,14 @@ def test_a_score_whose_commit_failed_is_committed_when_run_again(world, monkeypa
         assert not out.exists()
         hook.write_text("#!/bin/sh\nexit 1\n")
         hook.chmod(0o755)
-        with pytest.raises(SystemExit, match="run the step again"):
+        with origin_at(f"{scored}^"):
+            with pytest.raises(SystemExit, match="run the step again"):
+                READ.score(aid)
+            written = out.read_bytes()
+            assert git(root, "rev-parse", "HEAD") == git(root, "rev-parse", f"{scored}^")
+            hook.unlink()
+            monkeypatch.setattr(S, "score_one", lambda *a: pytest.fail("scored again"))
             READ.score(aid)
-        written = out.read_bytes()
-        assert git(root, "rev-parse", "HEAD") == git(root, "rev-parse", f"{scored}^")
-        hook.unlink()
-        monkeypatch.setattr(S, "score_one", lambda *a: pytest.fail("scored again"))
-        READ.score(aid)
         assert git(root, "log", "-n1", "--format=%s") == f"E-029: score {aid} (PR-008)" and out.read_bytes() == written
         assert sorted(git(root, "show", "--format=", "--name-only", "HEAD").split()) == sorted([f"e029/raw/records/{aid}.json", f"e029/runs/score-{aid}/result.json"])
     finally:

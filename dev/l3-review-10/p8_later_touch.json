@@ -1,0 +1,40 @@
+{
+ "registered": {
+  "exit": 0,
+  "tree_as_registered": true,
+  "problems": [],
+  "E-028 --seed": {
+   "passed_the_freeze_check": true,
+   "last_line": "the seed exists: it is drawn once"
+  }
+ },
+ "a_freeze_touched_and_reverted": {
+  "tree_as_registered": true,
+  "problems": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+  ],
+  "E-028 --seed": {
+   "passed_the_freeze_check": false,
+   "last_line": "the frozen code has changed: [\"a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py\"]"
+  }
+ },
+ "b_provenance_touched_and_reverted": {
+  "tree_as_registered": true,
+  "problems": [],
+  "E-028 --seed": {
+   "passed_the_freeze_check": true,
+   "last_line": "the seed exists: it is drawn once"
+  }
+ },
+ "c_freeze_touched_and_reverted_on_a_branch_merged_in": {
+  "tree_as_registered": true,
+  "problems": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+  ],
+  "E-028 --seed": {
+   "passed_the_freeze_check": false,
+   "last_line": "the frozen code has changed: [\"a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py\"]"
+  }
+ },
+ "clone_deleted": true
+}

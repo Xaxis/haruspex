@@ -1,0 +1,82 @@
+{
+ "a_clean": {
+  "tool": {
+   "exit": 0,
+   "last_line": "registered and checked; push this commit to main as it is"
+  },
+  "head_is_v1": false,
+  "head_subject": "Register PR-008: freeze Level 3 at eef071a",
+  "status": [],
+  "changed_files": [
+   "harness/freeze.py",
+   "research/prereg/PR-008-level3.md"
+  ]
+ },
+ "b_with_the_repositorys_hook": {
+  "tool": {
+   "exit": 0,
+   "last_line": "registered and checked; push this commit to main as it is"
+  },
+  "head_is_v1": false,
+  "head_subject": "Register PR-008: freeze Level 3 at eef071a",
+  "status": []
+ },
+ "c_hook_refuses_the_commit": {
+  "tool": {
+   "exit": 1,
+   "last_line": "n\\nV1 is eef071a5c6489aefc43d1336658e007648f278aa. This commit, made and checked by tools/register.py, is V1's child: it sets\\nharness/freeze.py's V1 line and PR-008's status, and changes nothing else.\", '--', 'harness/freeze.py', 'research/prereg/PR-008-level3.md']' returned non-zero exit status 1."
+  },
+  "head_is_v1": true,
+  "head_subject": "Level 3 draft 12: answer the ninth review",
+  "status": [
+   " M harness/freeze.py",
+   " M research/prereg/PR-008-level3.md"
+  ],
+  "tool_run_again": {
+   "exit": 1,
+   "last_line": "not registered: [\"the checkout has changes besides PR-008's text: ['harness/freeze.py']\"]"
+  }
+ },
+ "d_ladder_set_to_v1_first": {
+  "tool": {
+   "exit": 1,
+   "last_line": "not registered: [\"the checkout has changes besides PR-008's text: ['research/ladder.md']\"]"
+  },
+  "head_is_v1": true,
+  "head_subject": "Level 3 draft 12: answer the ninth review",
+  "status": [
+   " M research/ladder.md"
+  ],
+  "registration_of_a_commit_by_hand_that_sets_the_ladder": [
+   "the registering commit changes more than harness/freeze.py and research/prereg/PR-008-level3.md: ['research/ladder.md']"
+  ]
+ },
+ "e_shallow_clone": {
+  "is_shallow": "true",
+  "tool": {
+   "exit": 1,
+   "last_line": "not registered: ['the repository is shallow: fetch its whole history (git fetch --unshallow)']"
+  },
+  "head_is_v1": true,
+  "head_subject": "Level 3 draft 12: answer the ninth review",
+  "status": [
+   "M  harness/freeze.py",
+   "M  research/prereg/PR-008-level3.md"
+  ],
+  "tool_run_again": {
+   "exit": 1,
+   "last_line": "not registered: [\"the checkout has changes besides PR-008's text: ['harness/freeze.py']\"]"
+  }
+ },
+ "f_detached_head": {
+  "tool": {
+   "exit": 0,
+   "last_line": "registered and checked; push this commit to main as it is"
+  },
+  "head_is_v1": false,
+  "head_subject": "Register PR-008: freeze Level 3 at eef071a",
+  "status": [],
+  "branch": "HEAD"
+ },
+ "clones_deleted": true
+}

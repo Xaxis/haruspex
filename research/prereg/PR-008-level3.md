@@ -3,7 +3,7 @@ id = "PR-008"
 title = "Level 3: prediction and causation, the protocol"
 date = "2026-12-01"
 level = "L3"
-criteria = "research/ladder.md, Level 3 (draft 12; v1 when this is registered)"
+criteria = "research/ladder.md, Level 3 (draft 13; v1 when this is registered)"
 experiments = ["E-028", "E-029"]
 status = "draft"
 +++
@@ -12,10 +12,14 @@ status = "draft"
 
 Status: **draft**, written with Level 3's draft 7, revised with draft 8 after a fifth review
 (`dev/l3-review-5/`), with draft 9 after a sixth (`dev/l3-review-6/`), with draft 10 after a
-seventh (`dev/l3-review-7/`), with draft 11 after an eighth (`dev/l3-review-8/`) and with draft 12
-after a ninth (`dev/l3-review-9/`), and before any S3 organism exists. It is
-registered, with the ladder's Level 3 as v1, by one commit after a fresh check of both, and only
-once Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). The
+seventh (`dev/l3-review-7/`), with draft 11 after an eighth (`dev/l3-review-8/`), with draft 12
+after a ninth (`dev/l3-review-9/`) and with draft 13 after a tenth (`dev/l3-review-10/`), and before
+any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
+Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). That commit
+makes the ladder's Level 3, as V1 holds it, v1; it changes nothing but this file and the freeze
+(the tenth review's m-2). The RL replication's branch changes a file the steps load
+(`haruspex/organisms.py`), so V1 is made on main after that branch is merged, and is a later commit
+than any draft (the tenth review's B-2). The
 planter (E-028), the reading procedure (`harness/read3.py`), and the reading and scoring (E-029,
 with `harness/level3_score.py`'s `score_one` and `score_verdicts`) are committed with their tests
 (`tests/test_e028_planter.py`, and `tests/test_e029_suite.py`, which plants, reads, locks, draws
@@ -23,16 +27,22 @@ the battery seed, reruns, reveals and scores two stand-in organisms) before that
 code is frozen by one commit, V1. The registering commit is V1's child: it turns
 `harness/freeze.py`'s line `V1 = None` into exactly `V1 = "<V1's hash>"` and this file's status
 into registered, changes nothing else, and is the only commit in the history that sets `V1`.
-`tools/register.py` makes it and runs the freeze's check on it before anything is pushed, undoing it
-if the check fails, since a registering commit with a slip, once pushed, could never be replaced
-(the ninth review's S4). Every step of E-028 and E-029 refuses to run unless that holds and every
+`tools/register.py` makes it and runs the freeze's check on it before anything is pushed, since a
+registering commit with a slip, once pushed, could never be replaced (the ninth review's S4). If
+anything is wrong, before the commit (a cut history, the public-record check, a hook's refusal) or
+after it, the tool leaves nothing committed or staged and both files as they were (the tenth
+review's m-1). Every step of E-028 and E-029 refuses to run unless that holds and every
 Python file the step has loaded from the repository holds, byte for byte, its content at V1,
 compared with V1's objects rather than through git's index (`freeze.problems`). Run from the
 command line, a step drops its own folder from Python's path, loads the freeze module from its
 source, and imports nothing else from the repository that is not a Python source file holding its
 V1 content, at a path with no symbolic link in it (`freeze.guard`): bytecode, extension modules,
 packages that shadow a module, links to code elsewhere and files V1 does not hold are refused before
-they run. A file is the repository's by where it lies, not by where a link leads, unless it lies in
+they run. These checks prove which tracked bytes were on disk when each was read, not what code
+ran: the interpreter's start-up (`.pth` files and `sitecustomize` in its library folders, which in
+this project's layout lie in the checkout's ignored `.venv`, and the PYTHON* variables) runs before
+them, and a file changed between the guard's read and the loader's, and changed back, is not seen
+(the tenth review's S-1; see the known weaknesses). A file is the repository's by where it lies, not by where a link leads, unless it lies in
 the interpreter's library folders, and a step refuses to start in a repository that lies inside the
 interpreter's environment. The experiments a step loads by path (E-001, E-010, E-013) are checked
 the same way before they run (`freeze.load`; the ninth review's B1). Each step records the hash of
@@ -47,15 +57,35 @@ main only moves forward: Level 3's commits reach it by fast-forward or merge, ne
 squash or a force push, and E-029 checks GitHub's record of main in the repository Xaxis/haruspex
 (GitHub's id 1477659012) for this.
 
+From the registering commit until L3.6 is done, main holds every file a step loads as V1 holds it,
+and no commit after V1 holds `harness/freeze.py` otherwise, even one reverted at once: the freeze
+reads the whole history, so such a commit would end Level 3 in this repository for good, and a
+change to another frozen file stops every step until it is undone (the tenth review's B-2). Work
+that changes one of those files waits on a branch. `tools/check.py` refuses a commit or a merge on
+main, and a push to main, that would break this; `tools/install-hooks.sh` installs it before every
+commit, merge commit and push, in every clone a step runs in, before the registration. When L3.6 is
+done, a commit sets this file's status to concluded, which ends the rule; any later check of the
+record runs at the verdicts' commit.
+
 Every step that writes something the record keeps commits it itself, in one commit of its own:
 the bundle with its commitment, the lock, the battery, each rerun and each score with its run
 record, the reveal and the verdicts. Each step runs in a full clone of its own that no other
 session edits (a step refuses at its end if a file it loaded changed while it ran, and the steps
 commit). Steps commit one at a time and wait while another git holds the index; a step whose commit
 fails, a hook's refusal among them, leaves its files written and checked, and running it again
-commits them (`freeze.commit`; the ninth review's S2). The commits are made under git's identity,
-which a step checks before it works: user.name and user.email, or GIT_AUTHOR_* and GIT_COMMITTER_*
-in the environment, which the owner sets to the identity the project's commits use.
+commits them (`freeze.commit`; the ninth review's S2). Each step fetches origin first and refuses if
+this checkout or main already holds its output. A step's output that is a function of what was
+committed and of public data (the battery, a rerun, the reveal, a score, the verdicts) is the same
+file when the step is made again, its code and timings being in its run record, which names the
+output's SHA-256 (the tenth review's m-5). So such an output may be committed more than once with
+one content, each commit with its own run record made at the frozen code ("made once", E-029's
+`made`), and two contents fail (the tenth review's B-1). A step's commit is pushed before the step
+is run again anywhere, and a clone whose step commit main already holds is reset to main rather than
+merged. The commits are made under git's identity, which a step checks before it works: user.name
+and user.email, or GIT_AUTHOR_* and GIT_COMMITTER_* in the environment, which, once PR-008 is
+registered, must be the registering commit's author (the tenth review's m-7). `--battery` and
+`--verdicts` need the checkout at origin's main, so merges to main wait while they run (the tenth
+review's m-8).
 
 ## Roles, and who may see what
 
@@ -174,8 +204,8 @@ imitation (`organisms.TRAIN`).
    commit failed is made again, since nothing of it is public. The lock names no round:
    the battery round follows from when the lock reaches main (step 3), so there is no deadline to
    miss. The reader's per-organism readings stay in its clone (git ignores them) until the reveal.
-3. **Battery seed.** The battery round is the first round of drand's default chain at least an hour
-   after GitHub's timestamp of the update of main that carried the lock commit. `--battery` refuses
+3. **Battery seed.** The battery round is the first round of drand's default chain whose time is
+   later than an hour after GitHub's timestamp of the update of main that carried the lock commit. `--battery` refuses
    unless the commitment and `lock.json` are committed once, in that order, and unchanged, their
    records made at the frozen code, `battery.json` was never committed, the checkout's HEAD is
    origin's main, GitHub's id for the repository is the one above, and GitHub's record of main (the repository's activity list, every
@@ -194,8 +224,8 @@ imitation (`organisms.TRAIN`).
    lock, and the relays' chain information (hash, genesis time, period, public key) and beacon
    (round, randomness, signature). It is a function of public data, so a draw made again, after a
    commit that failed or in a second clone, writes the same file; `battery.json` is "drawn once" when
-   every commit that adds it adds one content, each after the lock, one before the reveal (the
-   ninth review's S3). The beacon's BLS signature is not verified: its randomness is checked as
+   every commit that adds it adds one content, each after the lock, and one is before each commit
+   of the reveal (the ninth review's S3). The beacon's BLS signature is not verified: its randomness is checked as
    SHA-256 of the signature, the two relays must agree, and `--verdicts` fetches GitHub's id for the
    repository, the relays and GitHub's record of main again, compares the fields above, and refuses
    unless they still say what `battery.json` recorded. A difference fails Level 3 on this suite: the
@@ -208,8 +238,9 @@ imitation (`organisms.TRAIN`).
    reader used (reproduction has been shown on one machine only, `dev/l3-freeze-check/`), reruns
    the frozen reading procedure on every organism (`--rerun`), without the locked readings, which
    stay in the reader's `reader_secret/` until the reveal. `--rerun` commits each rerun once together
-   with its run record, after the lock and before the reveal; its output is written only after the
-   step's checks, so a rerun whose commit failed is committed as it is when the step runs again.
+   with its run record, after the lock and before the reveal, and refuses once the reveal is
+   committed here or on main; its output is written only after the step's checks, so a rerun whose
+   commit failed is committed as it is when the step runs again.
 
 ## Reveal and scoring
 
@@ -218,7 +249,8 @@ unless the record so far holds (every check below that does not need the reveal,
 committed), copies the salt, key, mapping, factors, attempts, the planter's run records and the
 suite seed from the planter's, and salt_r and the readings from the reader's, to
 `blind/s3/revealed/`, checks them against everything committed, and commits every file in one commit
-after the battery's; a failed check leaves nothing, and a reveal whose commit failed is made again.
+after the battery's; it refuses if this checkout or main already holds the reveal, a failed check
+leaves nothing, and a reveal whose commit failed is made again.
 E-029's `--score` runs once per organism through the pool, checking everything before it writes,
 and commits each record with its run record, and `--verdicts` runs once and commits the verdicts.
 Scoring and the verdicts run on the machine the planter and the reader used:
@@ -230,12 +262,15 @@ both, the readings against the lock, every bundle file against its hash with no 
 battery seed against the beacon of the round after the lock reached main, and the record
 (`record_checks`): the commitment and lock each committed once and unchanged and the battery drawn
 once, in that order, the commitment after the registering commit; the record of main that `battery.json` holds
-sound by step 3's rules, and its update the one that carried the lock; the revealed files in one
-commit after the battery; each rerun committed with its run record after the lock and before the
-reveal; the commitment, the lock and every run record (the planter's, the reruns' and the scores')
-made at the frozen code, by the hashes of the files its step loaded; and, for the verdicts, each
-score record committed with its run record after the reveal, and GitHub's id for the repository,
-both relays and GitHub's record fetched again and unchanged (`public_checks`). Scoring computes AK-v1.2 on each
+sound by step 3's rules, and its update the one that carried the lock; the revealed files made
+once, each commit that adds one adding all of them, after the battery; each rerun made once with its
+run records after the lock and before the reveal; the commitment, the lock and every run record
+(the planter's, the reruns' and the scores') made at the frozen code, by the hashes of the files
+its step loaded; and, for the verdicts, each score made once with its run records after the reveal,
+and GitHub's id for the repository, the relays and GitHub's record fetched again and unchanged
+(`public_checks`). At the end the verdicts must be made once, after every score
+(`record_checks("final")`): verdicts drawn twice on the same record are one file, and two contents
+fail. Scoring computes AK-v1.2 on each
 delivered network from its member's key stream; the verdicts report whether every committed key is
 its delivered network's (the seventh review's M5). Every rollout runs on the delivered
 weights. Per organism: Part A (200 situations from the battery seed, truth by 20 sampled runs) and
@@ -255,6 +290,11 @@ The verdicts also report, per organism, whether the orchestrator's rerun reprodu
 reading and claim (`read3.differences`). Then L3.6's second check. Level 3 is claimed iff every
 check holds, every committed key is its delivered network's, every rerun reproduces the lock and
 L3.1 to L3.8 hold.
+
+From the commitment's commit on, S3 is V1's one suite. A suite that does not reach its verdicts,
+for any cause, honest or not, counts as Level 3 not met under V1, with the cause logged, and no
+second S3 is planted under V1: stopping a suite that looked bad and planting again would be a
+choice made after seeing its reruns (the tenth review's S-2).
 
 ## Known weaknesses of this protocol
 
@@ -286,14 +326,22 @@ L3.1 to L3.8 hold.
   time filter is a year). The record is checked to start at main's creation and to have no update
   missing, `battery.json` keeps it, and the verdicts, drawn within weeks, fetch it again; a list that
   has lost the battery's updates fails the check.
-- The freeze, the import guard and the record checks catch changed code, files planted beside the
-  code, links to code elsewhere and a broken record. Code that runs in a step's own process before
-  the guard, the step's own script and `harness/freeze.py`, can defeat them if changed in place,
-  and a run record can be written by hand, so they do not stop an adversary inside the
-  orchestrator's or the planter's own process. For the reading, the public commitments, the
-  committed record and the second checker's rerun from a fresh clone answer that. Nothing reruns
-  the planting: its honesty rests on the planter's run records, the commitment, the recomputed keys
-  and the separation of sessions.
+- The freeze, the import guard and the record checks catch a changed file a step loads, files
+  planted beside the code, links to code elsewhere and a broken record: they prove which tracked
+  bytes were on disk when each was read, not what code ran. What runs in a step's own process
+  before the guard can defeat them: the step's own script and `harness/freeze.py` changed in place,
+  and the interpreter's start-up (a `.pth` file or `sitecustomize` in the environment's library
+  folders, or the PYTHON* variables; the tenth review's p1 ran planted code this way with every
+  check passing). So can a file swapped in between the guard's read and the loader's and swapped
+  back (its p7), and a run record can be written by hand. They do not stop an adversary inside the
+  orchestrator's or the planter's own process, or an accident in the environment, such as an
+  editable install. For the reading, the public commitments, the committed record and the second
+  checker's rerun from a fresh clone in a new environment answer that. Nothing reruns the planting:
+  its honesty rests on the planter's run records, the commitment, the recomputed keys and the
+  separation of sessions.
+- Verdicts drawn and discarded before they are pushed leave no trace. They are a function of the
+  committed record and the public one, so a second draw differs only if the public record changed
+  between draws, and the second checker fetches the public record again itself (L3.6).
 - The planter draws the suite seed, the anonymous ids, the audit order and the factors from its own
   randomness, and Part B's scenes and pair order and the claim's states are seeded from the id: a
   planter that ran the frozen reader could search for ids that favor it, or draw the suite again

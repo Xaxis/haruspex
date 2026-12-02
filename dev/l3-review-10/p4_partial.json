@@ -1,0 +1,25 @@
+{
+ "1_full_clone": {
+  "cut": [],
+  "held": [],
+  "once": null,
+  "ever_other": true,
+  "contents_seen": 2
+ },
+ "2_partial_clone": {
+  "promisor": "true",
+  "cut": [],
+  "held": [],
+  "once": null,
+  "ever_other": true,
+  "contents_seen": 2
+ },
+ "3_partial_clone_origin_unreachable": {
+  "cut": [],
+  "held": "raised CalledProcessError: Command '['git', 'cat-file', '--batch-check=%(objectname) %(objecttype)']' returned non-zero exit status 128.",
+  "once": "raised CalledProcessError: Command '['git', 'cat-file', '--batch-check=%(objectname) %(objecttype)']' returned non-zero exit status 128.",
+  "ever_other": "raised CalledProcessError: Command '['git', 'cat-file', '--batch-check=%(objectname) %(objecttype)']' returned non-zero exit status 128.",
+  "contents_seen": "raised CalledProcessError"
+ },
+ "deleted": true
+}

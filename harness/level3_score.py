@@ -186,14 +186,15 @@ def battery_seed(readings_commitment: str, lock_commit: str, randomness: str) ->
 
 
 def battery_round(push: dict, info: dict) -> int:
-    """The battery round: the first drand round at least BATTERY_LEAD seconds after GitHub's
-    timestamp of the update of main that first carried the lock commit."""
+    """The battery round: the first drand round whose time is later than BATTERY_LEAD seconds
+    after GitHub's timestamp of the update of main that first carried the lock commit (a round at
+    that very second is not it; the tenth review's S-4)."""
     return first_round_after(calendar.timegm(time.strptime(push["timestamp"], "%Y-%m-%dT%H:%M:%SZ")) + BATTERY_LEAD, info)
 
 
 def check_battery(battery: dict, lock: dict) -> dict:
-    """The battery seed is drawn after the lock (PR-008): its round is the first an hour after
-    GitHub's record of the lock commit reaching main, and the seed is SHA-256 of the lock's readings
+    """The battery seed is drawn after the lock (PR-008): its round is the first later than an hour
+    after GitHub's record of the lock commit reaching main, and the seed is SHA-256 of the lock's readings
     commitment, the lock commit and that round's randomness, in the repository PR-008 names. Each
     check true iff it holds on the recorded beacon and update; that the update is the only one of
     main to carry the lock commit, and that main only ever moved forward, are checked against the

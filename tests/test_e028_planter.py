@@ -326,3 +326,20 @@ def test_a_bundle_whose_commit_failed_is_committed_when_run_again(planter, monke
     monkeypatch.setattr(p, "deliver", lambda *a: pytest.fail("the bundle is not made again"))
     p.bundle()
     assert git(p.ROOT, "log", "-n1", "--format=%s") == p.COMMIT_MESSAGE and p.COMMITMENT.read_bytes() == written
+
+
+def test_the_bundle_checks_the_planters_records_against_the_suite_seed_before_it_writes(planter, monkeypatch):
+    """The tenth review's S-3: the mapping, the attempts and the run records are checked against the
+    suite seed before the commitment, as the reveal checks them, not first after the key is public."""
+    p = planter
+    fake_runs(p)
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))
+    seed = p.SECRET / "seed.hex"
+    saved = seed.read_text()
+    seed.write_text("ab" * 32 + "\n")  # another suite: the records no longer hold against its draw
+    with pytest.raises(SystemExit, match="do not hold against the suite seed"):
+        p.bundle()
+    assert not p.BUNDLE.exists() and not p.COMMITMENT.exists() and not list(p.SECRET.glob(".bundle-*"))
+    seed.write_text(saved)
+    p.bundle()
+    assert p.COMMITMENT.exists()

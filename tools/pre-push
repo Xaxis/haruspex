@@ -1,0 +1,4 @@
+#!/bin/sh
+# Installed by tools/install-hooks.sh: while PR-008 is registered, a push to main that would leave a
+# file a Level 3 step loads otherwise than V1 holds it is refused (tools/check.py --push).
+exec python3 "$(git rev-parse --show-toplevel)/tools/check.py" --push

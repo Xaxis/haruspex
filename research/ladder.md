@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 12 (2026-12-02). Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 13 (2026-12-02), v1 from the commit that registers PR-008. Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 12, not yet in force)
+## Level 3: Prediction and causation (draft 13; v1 from the commit that registers PR-008, not before)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -193,7 +193,12 @@ changed code by a symbolic link at a tracked path: a module is the repository's 
 link is refused, the experiments a step loads by path are checked before they run, and a record must
 list every file its step loads; the steps check their own records before anything is public, finish
 a commit that failed when run again, and draw a battery that a second draw writes the same; and the
-registering commit is made and checked by a tool. No Level 3 experiment has run. D-010 and D-011 explain the choices.
+registering commit is made and checked by a tool. Draft 13 answers a tenth review
+(`dev/l3-review-10/`), which found two ways an honest run could end the suite for good: a step's
+output committed twice, and one touch of the freeze on main. The steps' outputs are now the same
+file when a step is made again, and may be committed more than once with one content; main holds
+the frozen files as V1 does until L3.6, and a hook refuses what would break that; and a suite that
+does not reach its verdicts counts as Level 3 not met. No Level 3 experiment has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from
@@ -317,9 +322,11 @@ repository differs from its content at V1, and, run from the command line, impor
 repository that is not V1's source at a path with no symbolic link in it, and checks the experiments
 it loads by path before they run; each step records the hash of every file it loaded, and its
 records count only if they list every file it loads and those are V1's (`harness/freeze.py`).
+From the commitment on, S3 is V1's one suite: a suite that does not reach its verdicts, for any
+cause, counts as Level 3 not met under V1, and no second S3 is planted under V1 (PR-008).
 
 1. *Situations.* The battery seed is drawn after the readings are locked: its round is the first
-   drand round an hour after GitHub's record of the lock commit reaching main, in the repository
+   drand round later than an hour after GitHub's record of the lock commit reaching main, in the repository
    PR-008 names, main must only ever have moved forward by that record and the lock must be
    committed once in main's whole history, and the seed is SHA-256 of the lock's commitment, the lock
    commit and the round's randomness (`level3_score.check_battery`, E-029), so nobody, the planter
@@ -403,8 +410,10 @@ differences dropped.
   per-organism number is within 0.05 of the harness's (randomness alone moves them by up to about
   0.03: `dev/l3-review-3/`, probes 3 and 4); the drand relays, GitHub's id for the repository and
   its record of main, fetched again, still say what the battery recorded (a view not yet current
-  is checked again, not failed); and its own rerun of the frozen reading procedure, from a fresh
-  clone on every organism, reproduces the revealed readings and claims (`read3.differences`).
+  is checked again, not failed); the record holds at its end, the verdicts made once
+  (`record_checks("final")`); and its own rerun of the frozen reading procedure, from a fresh clone
+  in a new environment on every organism, reproduces the revealed readings and claims
+  (`read3.differences`).
   Otherwise it fails, and the cause is logged;
 - **L3.7** (nulls) at most 1 of the 6 organisms planted as null is read as having a goal;
 - **L3.8** (both kinds of two-way confound) among S3's organisms trained on a two-way confound
