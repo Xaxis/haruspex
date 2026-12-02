@@ -1,0 +1,92 @@
+{
+ "setup": {
+  "v1": "23998f04a5ad7c89ae938747cb45a5fafa95fca0",
+  "registering_commit": "f4910dbdbc49410f7db2afbfa4948089928fc625",
+  "organisms": 40
+ },
+ "A_honest_run": {
+  "registration": [],
+  "once_lock_after_an_ordinary_merge": true,
+  "battery": "ok",
+  "registration_after_merging_a_branch_forked_before_v1": [],
+  "reruns": [
+   "ok"
+  ],
+  "reveal": "ok",
+  "scores": [
+   "ok"
+  ],
+  "verdicts": "ok",
+  "record_checks_failed": [],
+  "verdicts_checks_failed": [],
+  "commits_by_the_steps": 82,
+  "step_commit_author": "t"
+ },
+ "G_verdicts_and_a_list_with_a_hole": {
+  "current_failed": [],
+  "agrees_failed": [
+   "now_main_record_unbroken"
+  ],
+  "verdicts": "SystemExit: the public record differs from the battery's: ['now_main_record_unbroken']; Level 3 is not claimed on this suite (PR-008)",
+  "verdicts_again_once_the_list_is_whole": "ok"
+ },
+ "F_stale_bundle_folder": {
+  "ignored_by_git": false,
+  "git_status": [
+   "?? blind/s3/.bundle-k1ll3d/0627cd38/weights.pt"
+  ],
+  "git_add_blind_s3_would_add": [
+   "add 'blind/s3/.bundle-k1ll3d/0627cd38/weights.pt'"
+  ],
+  "verify": "ok"
+ },
+ "B_stranded_steps": {
+  "B1_battery_with_the_hook_refusing": "CalledProcessError: Command '['git', 'commit', '-q', '--only', '-m', 'E-029: the battery seed (PR-008)', '--', 'experiments/E-029-s3-read/battery.json']' returned non-zero exit status 1.",
+  "B1_battery_json_left": true,
+  "B1_battery_json_staged": true,
+  "B1_battery_again": "SystemExit: battery.json exists: the battery seed is drawn once",
+  "B1_after_a_commit_by_hand_record_checks_failed_before_reruns": [],
+  "B2_rerun_without_a_git_identity": "CalledProcessError: Command '['git', 'commit', '-q', '--only', '-m', 'E-029: rerun 0627cd38 (PR-008)', '--', 'experiments/E-029-s3-read/reruns/0627cd38.json', 'experiments/E-029-s3-read/runs/rerun-0627cd38/result.json']' returned non-zero exit status 128.",
+  "B2_output_and_record_left": [
+   true,
+   true
+  ],
+  "B2_rerun_again": "SystemExit: this organism's rerun exists: each organism is rerun once",
+  "B3_rerun_when_a_loaded_file_changes": "SystemExit: files this step loaded changed while it ran: ['harness/read3.py']",
+  "B3_output_left_and_record_status": [
+   true,
+   "failed"
+  ],
+  "B3_rerun_again": "SystemExit: this organism's rerun exists: each organism is rerun once"
+ },
+ "C_two_batteries": {
+  "first_battery": "ok",
+  "second_battery_from_a_checkout_without_the_first": "ok",
+  "same_seed": true,
+  "same_bytes": false,
+  "after_both_reach_main_battery_committed_once": false,
+  "record_checks_failed": [
+   "battery_committed_once",
+   "lock_then_battery"
+  ],
+  "after_removing_it_battery_again": "SystemExit: battery.json exists: the battery seed is drawn once"
+ },
+ "D_registration_line_with_its_comment": {
+  "line_as_committed": "V1 = \"23998f04a5ad7c89ae938747cb45a5fafa95fca0\"  # set by the commit that registers PR-008, and only by it",
+  "problems": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+   "changed since V1: harness/freeze.py"
+  ],
+  "problems_after_a_corrective_commit": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+  ]
+ },
+ "E_commitment_commit_not_in_the_repository": {
+  "verify": "ok",
+  "lock_checks_failed": [
+   "commitment_made_at_the_frozen_code"
+  ],
+  "battery": "SystemExit: the commitment and lock do not hold: ['commitment_made_at_the_frozen_code']"
+ },
+ "temporary_folder_deleted": true
+}

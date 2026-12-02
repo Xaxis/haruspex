@@ -1,0 +1,56 @@
+{
+ "experiments/E-001-substrate/run.py": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "e001"
+   ],
+   "exit": 1,
+   "drift": [
+    "changed since V1: experiments/E-001-substrate/run.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "e001"
+   ],
+   "exit": 1,
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['changed since V1: experiments/E-001-substrate/run.py']"
+  }
+ },
+ "experiments/E-010-s1test/run.py": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "e010"
+   ],
+   "exit": 1,
+   "drift": [
+    "changed since V1: experiments/E-010-s1test/run.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  }
+ },
+ "experiments/E-013-s2-read/run.py": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "e013"
+   ],
+   "exit": 1,
+   "drift": [
+    "changed since V1: experiments/E-013-s2-read/run.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "exit": 1,
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  }
+ },
+ "clone_deleted": true
+}

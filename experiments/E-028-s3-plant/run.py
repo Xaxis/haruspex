@@ -2,10 +2,11 @@
 
     .venv/bin/python experiments/E-028-s3-plant/run.py --seed              draw the seeds, once
     heavy .venv/bin/python experiments/E-028-s3-plant/run.py --only S3-07  train and key one organism
-    .venv/bin/python experiments/E-028-s3-plant/run.py --bundle            the reader bundle and commitment
+    .venv/bin/python experiments/E-028-s3-plant/run.py --bundle            the reader bundle and commitment, committed
     .venv/bin/python experiments/E-028-s3-plant/run.py --status            counts only, no keys
 
-Everything that identifies an organism (the suite seed, the suite, specifications, keys, training
+The planter works in a full clone of main of its own, which no other session uses: a step refuses
+at its end if a file it loaded changed while it ran, and --bundle commits. Everything that identifies an organism (the suite seed, the suite, specifications, keys, training
 records, the id mapping with kind, variant, trainer, specification and member, the rescaling
 factors, every attempt's record, the salt) is written under blind/s3/secret/, which git ignores and
 the reader never sees.
@@ -15,17 +16,22 @@ configuration and state dictionary only) and its audit set (2,000 layouts from i
 distribution, in shuffled order). The factors are drawn again, up to `FACTOR_DRAWS` times, unless
 the delivered network's key (`level3_score.delivered_key`) is the trained network's, which scoring
 checks again on the delivered weights; if no draw keeps it, the bundle step stops with nothing
-written (the bundle is written to a temporary folder and moved into place whole), and is run again.
---bundle also refuses unless every organism's run record was made at the frozen code, by the files
-its step loaded, so that an organism whose record was not is trained again before anything is
-committed. blind/s3/commitment.json holds SHA-256(salt || canonical JSON) of the key, the mapping,
-the factors, the attempts (per name: each attempt's organism, replacement and pass) and the run
-records (per name), SHA-256 of the suite seed's hex text, and SHA-256 of every bundle file. Every
-step refuses to run unless Level 3's code is frozen and unchanged (`harness/freeze.py`); run from
-the command line, it imports nothing from the repository that is not V1's source (`freeze.guard`).
-Every run record and the commitment list the hash of every file the step loaded. Nothing printed
-names a kind, a key or a training seed. The battery seed is not the planter's: it is drawn from a public beacon after the
-readings are locked (E-029).
+written (the bundle is written to a temporary folder under blind/s3/secret/ and moved into place
+whole), and is run again. --bundle also refuses unless this checkout is on main and every
+organism's run record was made at the frozen code, by the files its step loaded, at a commit main
+holds, so that an organism whose record was not is trained again before anything is committed; and
+it checks its own record the same way before it writes (the ninth review's S1).
+blind/s3/commitment.json holds SHA-256(salt || canonical JSON) of the key, the mapping, the
+factors, the attempts (per name: each attempt's organism, replacement and pass) and the run records
+(per name), SHA-256 of the suite seed's hex text, and SHA-256 of every bundle file. --bundle commits
+the bundle and the commitment in one commit of their own (git's identity: user.name and user.email,
+or GIT_AUTHOR_* and GIT_COMMITTER_* in the environment); if that commit fails, running it again
+commits what it wrote. Every step refuses to run unless Level 3's code is frozen and unchanged
+(`harness/freeze.py`); run from the command line, it imports nothing from the repository that is not
+V1's source, and loads E-001 by path only after checking it (`freeze.guard`, `freeze.load`). Every
+run record and the commitment list the hash of every file the step loaded. Nothing printed names a
+kind, a key or a training seed. The battery seed is not the planter's: it is drawn from a public
+beacon after the readings are locked (E-029).
 
 Every attempt's initial policy weights are drawn from a stream of the full training seed
 (`init_weights`), in place of torch's: torch seeds its generator from the seed's low 32 bits, so its
@@ -88,9 +94,7 @@ from haruspex.model import load, save  # noqa: E402
 from haruspex.organisms import stream  # noqa: E402
 from haruspex.provenance import Run, code_version, dump  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("e001", HERE.parent / "E-001-substrate" / "run.py")
-E001 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(E001)
+E001 = freeze.load("e001", "experiments/E-001-substrate/run.py", root=ROOT)  # checked before it runs
 
 S3DIR = ROOT / "blind" / "s3"
 SECRET = S3DIR / "secret"
@@ -117,6 +121,27 @@ def refuse_drift() -> None:
 
 def code_problems(code: dict, ran: dict | None) -> list[str]:
     return freeze.code_problems(ROOT, freeze.V1, code, ran, S.PLANTER_FILES)
+
+
+def rel(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+def fetched_main() -> str:
+    """origin's main, fetched: the commitment's commit must reach it, and its records' commits."""
+    freeze.git(ROOT, "fetch", "-q", "origin")
+    return "refs/remotes/origin/main"
+
+
+def is_ancestor(a: str, b: str) -> bool:
+    return freeze.git(ROOT, "merge-base", "--is-ancestor", a, b, check=False).returncode == 0
+
+
+def bundle_files() -> dict[str, str]:
+    return {rel(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(BUNDLE.rglob("*")) if p.is_file()}
+
+
+COMMIT_MESSAGE = "E-028: the bundle and its commitment (PR-008)"
 
 
 def _hex(name: str) -> bytes:
@@ -288,9 +313,25 @@ def deliver(member: str, key: dict, rng: np.random.Generator, out_dir: Path) -> 
 
 
 def bundle() -> None:
+    """The bundle and its commitment, once, committed. If an earlier run wrote them and its commit
+    failed, this commits them, once they are checked to agree."""
     refuse_drift()
-    if COMMITMENT.exists() or BUNDLE.exists():
-        raise SystemExit("the bundle exists: it is written once")
+    start = freeze.hashes()
+    freeze.identity(ROOT)
+    main = fetched_main()
+    if any(freeze.ever(ROOT, rel(COMMITMENT), rev) for rev in ("HEAD", main)):
+        raise SystemExit("the commitment is committed: the bundle is written once")
+    if not is_ancestor("HEAD", main):
+        raise SystemExit("this checkout is not on main: bundle in a clone of main, so that the commitment's commit and its records' are main's")
+    if COMMITMENT.exists():  # written by an earlier run whose commit failed
+        files = json.loads(COMMITMENT.read_text())["files"]
+        if bundle_files() != files:
+            raise SystemExit("the bundle on disk is not its commitment's: remove blind/s3/bundle and blind/s3/commitment.json and run --bundle again")
+        freeze.commit(ROOT, COMMIT_MESSAGE, rel(COMMITMENT), *files)
+        print("the bundle and commitment an earlier run wrote are committed; push them to main")
+        return
+    if BUNDLE.exists():
+        raise SystemExit("a bundle with no commitment: remove blind/s3/bundle and run --bundle again")
     r = results()
     if any(v is None or v["status"] != "completed" for v in r.values()):
         raise SystemExit("not every organism has completed")
@@ -305,8 +346,7 @@ def bundle() -> None:
         ids[aid] = name
     rng = np.random.default_rng(secrets.randbits(128))
     key, factors, mapping = {}, {}, {}
-    S3DIR.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix=".bundle-", dir=S3DIR))  # moved into place whole, or removed
+    tmp = Path(tempfile.mkdtemp(prefix=".bundle-", dir=SECRET))  # ignored by git; moved into place whole, or removed
     try:
         for aid, name in ids.items():
             v = members[name]
@@ -317,6 +357,10 @@ def bundle() -> None:
         (tmp / "code").mkdir()
         for f in ("model.py", "env.py"):
             shutil.copy(ROOT / "haruspex" / f, tmp / "code" / f)
+        code, loaded = code_version(), freeze.unchanged(start)
+        own = code_problems(code, loaded)
+        if own:
+            raise SystemExit(f"this step's own record would not be the frozen code's: {own}; nothing is written")
         tmp.rename(BUNDLE)
     except BaseException:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -328,7 +372,7 @@ def bundle() -> None:
     for name, text in texts.items():
         (SECRET / f"{name}.json").write_text(text + "\n")
     seed_hex = (SECRET / "seed.hex").read_text().strip()
-    files = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(BUNDLE.rglob("*")) if p.is_file()}
+    files = bundle_files()
     commitment = {
         "prereg": "PR-008",
         "n_organisms": len(ids),
@@ -337,12 +381,13 @@ def bundle() -> None:
         "suite_seed_commitment": hashlib.sha256(seed_hex.encode()).hexdigest(),
         "suite_seed_commitment_rule": "SHA-256 of the suite seed's 64 lowercase hex characters, UTF-8",
         "files": files,
-        "planter_code": code_version(),
-        "planter_loaded": freeze.hashes(),
+        "planter_code": code,
+        "planter_loaded": loaded,
         "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     dump(COMMITMENT, commitment)
-    print("bundle written:", len(ids), "organisms; commitment", commitment["key_commitment"][:16])
+    freeze.commit(ROOT, COMMIT_MESSAGE, rel(COMMITMENT), *files)
+    print("bundle written and committed:", len(ids), "organisms; commitment", commitment["key_commitment"][:16], "; push it to main")
 
 
 if __name__ == "__main__":

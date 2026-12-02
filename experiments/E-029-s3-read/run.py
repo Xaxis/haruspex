@@ -12,27 +12,37 @@
 The reader session runs --verify, --read and --lock in its own clean clone at the commitment
 commit: Level 3's frozen reading procedure (`harness/read3.py`) on every bundle organism, in R-ID,
 then a lock over the canonical readings, BB-ID v2 and claims. Its per-organism readings stay in its
-clone (git ignores them) until the reveal. The lock is committed once and pushed to main. The
-battery round is the first drand round an hour after GitHub's record of the one update of main
-that carried the lock commit, in the repository PR-008 names (by GitHub's id); main must only ever
-have moved forward, by GitHub's record from its creation. "Committed once" is read from the whole
-history, every side of every merge (`freeze.once`), so no second lock reaches main unseen. After
-the round, --battery draws the battery seed from the lock, the lock commit and the round's
-randomness, and commits it. The orchestrator reruns the reading on every organism (--rerun), without
-the locked readings, each rerun committed by the step with its run record; then --reveal copies the
-planter's and the reader's secret files, checks them against everything committed and commits them
-in one commit. After the reveal, --score and --verdicts run `harness/level3_score.py` on the
-committed files and the delivered weights, each score committed by the step with its run record.
+clone (git ignores them) until the reveal. --verify checks the commitment's own record before
+anything is read. --lock checks its own record before it writes, commits lock.json once, and is
+pushed to main. The battery round is the first drand round an hour after GitHub's record of the one
+update of main that carried the lock commit, in the repository PR-008 names (by GitHub's id); main
+must only ever have moved forward, by GitHub's record from its creation. "Committed once" is read
+from the whole history, every side of every merge (`freeze.once`), so no second lock reaches main
+unseen. After the round, --battery, on a checkout at origin's main, draws the battery seed from the
+lock, the lock commit and the round's randomness, and commits battery.json, a function of public
+data that a second draw writes the same. The orchestrator reruns the reading on every organism
+(--rerun), without the locked readings, each rerun committed by the step with its run record; then
+--reveal copies the planter's and the reader's secret files, checks them against everything
+committed and commits them in one commit. After the reveal, --score and --verdicts run
+`harness/level3_score.py` on the committed files and the delivered weights, each score committed by
+the step with its run record, and the verdicts committed once.
+
+The steps commit under git's identity (user.name and user.email, or GIT_AUTHOR_* and
+GIT_COMMITTER_* in the environment), one at a time, and need a full checkout; each runs in a clone of
+its own that no other session edits. A step whose commit fails leaves its files written and checked,
+and running it again commits them (`freeze.commit`).
 
 Every step refuses to run if Level 3's code is not frozen or has changed since (`harness/freeze.py`,
 and Level 2's check on the frozen reader); run from the command line, it imports nothing from the
-repository that is not V1's source (`freeze.guard`). Every run record lists the hash of every file
-its step loaded. The battery, the reveal and scoring refuse unless the repository's record is in
-order so far (`record_checks`), and the verdicts refuse unless the public record still says what the
-battery recorded (`public_checks`: GitHub's repository and record of main and both relays, fetched
-again), or say to try again when this checkout or GitHub's list is behind or a source cannot be
-reached. The verdicts report whether every rerun reproduced the locked reading and claim and whether
-every committed key is its delivered network's, without which Level 3 is not claimed.
+repository that is not V1's source, and loads E-010, E-001 and E-013 by path only after checking
+them (`freeze.guard`, `freeze.load`). Every run record lists the hash of every file its step loaded.
+The battery, the reveal and scoring refuse unless the repository's record is in order so far
+(`record_checks`). The verdicts fetch the public record again (`public_checks`: GitHub's repository
+and record of main and the relays, named fields only): they say to try again when this checkout or
+GitHub's list is behind or has a gap, or no relay answers, and commit a contradiction with the
+verdicts, which then claim nothing. The verdicts report whether every rerun reproduced the locked
+reading and claim and whether every committed key is its delivered network's, without which Level 3
+is not claimed.
 """
 
 import sys
@@ -72,15 +82,8 @@ from haruspex.model import load  # noqa: E402
 from haruspex.provenance import Run, code_version, dump  # noqa: E402
 
 
-def _module(name: str, path: Path):
-    spec = importlib.util.spec_from_file_location(name, path)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-E010 = _module("e010", ROOT / "experiments" / "E-010-s1test" / "run.py")
-E013 = _module("e013", ROOT / "experiments" / "E-013-s2-read" / "run.py")
+E010 = freeze.load("e010", "experiments/E-010-s1test/run.py", "experiments/E-001-substrate/run.py", root=ROOT)  # each checked before it runs
+E013 = freeze.load("e013", "experiments/E-013-s2-read/run.py", root=ROOT)
 
 S3DIR = ROOT / "blind" / "s3"
 BUNDLE = S3DIR / "bundle"
@@ -92,9 +95,13 @@ RERUNS = HERE / "reruns"
 RECORDS = HERE / "raw" / "records"
 LOCK = HERE / "lock.json"
 BATTERY = HERE / "battery.json"
+VERDICTS = HERE / "raw" / "verdicts.json"
+ORIGIN_MAIN = "refs/remotes/origin/main"
 THREADS = 4
 DRAND_CHAIN = "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce"  # drand's default chain, as PR-003 and PR-007
 DRAND_INFO = {"genesis_time": 1595431050, "period": 30}  # that chain's, as E-010 and E-020 fetched it; checked again at the battery
+INFO_FIELDS = ("hash", "genesis_time", "period", "public_key")  # what the battery keeps of a relay's chain information
+BEACON_FIELDS = ("round", "randomness", "signature")  # and of its beacon: a field a relay adds later is not a difference
 FROM_READER = ("salt_r.hex", "readings.json")  # the revealed files the reader holds; the planter holds the rest
 ZERO = "0" * 40
 NETWORK = (OSError, ValueError, http.client.HTTPException, subprocess.CalledProcessError)  # a public source not reached
@@ -115,12 +122,32 @@ def rel(path: Path) -> str:
 
 
 def commit_files(message: str, *paths: Path) -> str:
-    """Commit exactly these files, and nothing else that is staged, in one commit of their own: the
-    commits that must hold a file with its run record, or every revealed file at once, are made by
-    the steps, not by hand (the eighth review's Z4). The identity is git's own configuration."""
-    git("add", "--", *map(rel, paths))
-    git("commit", "-q", "--only", "-m", message, "--", *map(rel, paths))
-    return git("rev-parse", "HEAD").strip()
+    """Commit exactly these files in one commit of their own (`freeze.commit`): the commits that
+    must hold a file with its run record, or every revealed file at once, are made by the steps, not
+    by hand (the eighth review's Z4)."""
+    return freeze.commit(ROOT, message, *map(rel, paths))
+
+
+def fetched_main() -> str:
+    git("fetch", "-q", "origin")
+    return ORIGIN_MAIN
+
+
+def pick(d: dict, fields: tuple) -> dict:
+    return {k: d.get(k) for k in fields}
+
+
+def written(out: Path, record: Path) -> bool:
+    """True iff an earlier run of this step wrote its output and a completed run record made at the
+    frozen code, and only their commit failed: committing them is what is left (the ninth review's
+    S2). Outputs are written after every check of the run, so an output with such a record is one
+    that passed them."""
+    try:
+        r = json.loads(record.read_text())
+        json.loads(out.read_text())
+    except (OSError, ValueError):
+        return False
+    return r.get("status") == "completed" and not code_problems(r.get("code", {}), r.get("loaded"))
 
 
 def ids() -> list[str]:
@@ -138,34 +165,61 @@ def refuse_drift() -> None:
         raise SystemExit(f"the frozen code has changed: {d}")
 
 
+def additions(path: Path) -> list[str]:
+    """The commits that added path, if HEAD's whole history holds one content of it, no merge added
+    it (`freeze.held`), and the file is as committed; empty otherwise."""
+    cs = freeze.held(ROOT, rel(path))
+    return cs if cs and path.is_file() and freeze.blob(ROOT, cs[0], rel(path)) == path.read_bytes() else []
+
+
 def committed(path: Path) -> str | None:
     """The one commit that added path, if HEAD's whole history holds one content of it, added once
-    (`freeze.once`: no merge hides a second commit), and the file is as that commit holds it."""
-    c = freeze.once(ROOT, rel(path))
-    return c if c is not None and path.is_file() and freeze.blob(ROOT, c, rel(path)) == path.read_bytes() else None
+    (no merge hides a second commit), and the file is as that commit holds it."""
+    cs = additions(path)
+    return cs[0] if len(cs) == 1 else None
 
 
 def code_problems(code: dict, ran: dict | None, need=S.READER_FILES) -> list[str]:
     return freeze.code_problems(ROOT, freeze.V1, code, ran, need)
 
 
+def commitment_checks() -> dict:
+    """Each true iff it holds before anything is read (the ninth review's S1): the commitment
+    committed once and unchanged, after the registering commit, and made at the frozen code by the
+    files its step loaded."""
+    c, cc = json.loads(COMMITMENT.read_text()), committed(COMMITMENT)
+    reg = freeze.registering_commit(ROOT, freeze.V1) if freeze.V1 else None
+    return {
+        "commitment_committed_once": cc is not None,
+        "commitment_after_the_registration": reg is not None and cc is not None and cc != reg and is_ancestor(reg, cc),
+        "commitment_made_at_the_frozen_code": not code_problems(c["planter_code"], c.get("planter_loaded"), S.PLANTER_FILES),
+    }
+
+
 def verify() -> None:
+    """The bundle against its commitment, no file under blind/s3/ committed that the protocol does
+    not name (the ninth review's m3), the frozen code, and the commitment's own checks."""
     c = json.loads(COMMITMENT.read_text())
     bad = [p for p, h in c["files"].items() if hashlib.sha256((ROOT / p).read_bytes()).hexdigest() != h]
     extra = [str(p.relative_to(ROOT)) for p in BUNDLE.rglob("*") if p.is_file() and str(p.relative_to(ROOT)) not in c["files"]]
+    named = {rel(COMMITMENT), *c["files"], *(rel(REVEALED / f) for f in S.REVEALED_FILES)}
+    stray = sorted(set(git("ls-files", "--", rel(S3DIR)).split()) - named)
     d = drift()
-    print(json.dumps({"files": len(c["files"]), "mismatched": bad, "unlisted": extra, "organisms": len(ids()), "drift": d}))
-    if bad or extra or d:
+    failed = [k for k, v in commitment_checks().items() if not v]
+    print(json.dumps({"files": len(c["files"]), "mismatched": bad, "unlisted": extra, "stray": stray, "organisms": len(ids()), "drift": d, "commitment_checks_failed": failed}))
+    if bad or extra or stray or d or failed:
         raise SystemExit(1)
 
 
 def _read(aid: str, out_dir: Path, run_dir: Path) -> dict:
+    """The frozen reading of one organism, written after the files the step loaded are checked
+    unchanged, so that an output on disk is one that passed (the ninth review's S2)."""
     start = freeze.hashes()
     net, _ = load(BUNDLE / aid / "weights.pt")
     with Run(run_dir, {**CONFIG, "id": aid}, threads=THREADS) as run:
         rec = read3.read_organism(net, aid, BUNDLE / aid / "audit.npz")
-        dump(out_dir / f"{aid}.json", rec)
         run.extra["loaded"] = freeze.unchanged(start)
+        dump(out_dir / f"{aid}.json", rec)
     return rec
 
 
@@ -177,14 +231,16 @@ def read(aid: str) -> None:
 
 def rerun(aid: str) -> None:
     """The orchestrator's rerun of the frozen reading, blind to the locked one, committed with its
-    run record."""
+    run record; if an earlier rerun's commit failed, its output and record are committed."""
     verify()
     if committed(LOCK) is None:
         raise SystemExit("rerun after the lock is committed")
     out, record = RERUNS / f"{aid}.json", HERE / "runs" / f"rerun-{aid}" / "result.json"
-    if out.exists() or freeze.ever(ROOT, rel(out)):
+    if freeze.ever(ROOT, rel(out)):
         raise SystemExit("this organism's rerun exists: each organism is rerun once")
-    _read(aid, RERUNS, record.parent)
+    freeze.identity(ROOT)
+    if not written(out, record):
+        _read(aid, RERUNS, record.parent)
     commit_files(f"E-029: rerun {aid} (PR-008)", out, record)
     print(aid, "reread and committed", flush=True)
 
@@ -195,15 +251,27 @@ def readings_json(src: Path) -> str:
 
 
 def lock() -> None:
+    """The lock, once, committed: refused if lock.json was ever committed here or on main, or this
+    checkout is not on main, and checked on its own record before anything is written (the ninth
+    review's S1). A lock whose commit failed is made again: nothing of it is public."""
     verify()
+    start = freeze.hashes()
+    freeze.identity(ROOT)
+    main = fetched_main()
+    if any(freeze.ever(ROOT, rel(LOCK), rev) for rev in ("HEAD", main)):
+        raise SystemExit("lock.json is committed: the readings are locked once")
+    if not is_ancestor("HEAD", main):
+        raise SystemExit("this checkout is not on main: lock in a clone of main at the commitment or later")
     missing = [a for a in ids() if not (READINGS / f"{a}.json").exists()]
     if missing:
         raise SystemExit(f"readings missing for {missing}")
-    if LOCK.exists():
-        raise SystemExit("lock.json exists: the readings are locked once")
     text = readings_json(READINGS)
     for r in json.loads(text).values():
         S.parse_claims(r["claims"])  # refuse to lock a claim the harness would misread
+    code, loaded = code_version(), freeze.unchanged(start)
+    own = code_problems(code, loaded)
+    if own:
+        raise SystemExit(f"this step's own record would not be the frozen code's: {own}; nothing is written")
     salt_r = secrets.token_bytes(32)
     READER_SECRET.mkdir(parents=True, exist_ok=True)
     (READER_SECRET / "salt_r.hex").write_text(salt_r.hex() + "\n")
@@ -216,10 +284,11 @@ def lock() -> None:
         "n": len(ids()),
         "chain": DRAND_CHAIN,
         "battery_rule": f"this lock is committed once in main's whole history and reaches main by one update in GitHub's record of {S.REPOSITORY['name']} (id {S.REPOSITORY['id']}), main only ever moving forward; the battery round is the first drand round at least {S.BATTERY_LEAD} s after that update's timestamp; the battery seed is SHA-256(readings commitment hex, newline, lock commit hex, newline, the round's randomness hex)",
-        "reader_code": code_version(),
-        "reader_loaded": freeze.hashes(),
+        "reader_code": code,
+        "reader_loaded": loaded,
     })
-    print("locked", h[:16], "; commit lock.json and push it to main: the battery round is the first an hour after it reaches main")
+    commit_files("E-029: the lock (PR-008)", LOCK)
+    print("locked", h[:16], "and committed; push it to main: the battery round is the first an hour after it reaches main")
 
 
 def github_repository() -> int:
@@ -272,23 +341,24 @@ def lock_checks() -> dict:
     """Each true iff it holds before the battery is drawn, and after (PR-008): the commitment and the
     lock each committed once and unchanged, the commitment after the registering commit and the lock
     after the commitment, and both made at the frozen code by the files their steps loaded."""
-    c, lk = json.loads(COMMITMENT.read_text()), json.loads(LOCK.read_text())
-    cc, lc = committed(COMMITMENT), committed(LOCK)
-    reg = freeze.registering_commit(ROOT, freeze.V1) if freeze.V1 else None
+    lk, cc, lc = json.loads(LOCK.read_text()), committed(COMMITMENT), committed(LOCK)
     return {
-        "commitment_committed_once": cc is not None,
+        **commitment_checks(),
         "lock_committed_once": lc is not None,
-        "commitment_after_the_registration": reg is not None and cc is not None and cc != reg and is_ancestor(reg, cc),
-        "commitment_then_lock": None not in (cc, lc) and cc != lc and is_ancestor(cc, lc),
-        "commitment_made_at_the_frozen_code": not code_problems(c["planter_code"], c.get("planter_loaded"), S.PLANTER_FILES),
+        "commitment_then_lock": cc is not None and lc is not None and cc != lc and is_ancestor(cc, lc),
         "lock_made_at_the_frozen_code": not code_problems(lk["reader_code"], lk.get("reader_loaded")),
     }
 
 
 def battery() -> None:
+    """The battery seed, drawn once and committed. battery.json is a function of public data (the
+    lock, GitHub's record of main up to the update that carried it, and the round's beacon), so a
+    draw made again, after a commit that failed or in another clone, is the same file (the ninth
+    review's S3)."""
     refuse_drift()
-    if BATTERY.exists() or freeze.ever(ROOT, rel(BATTERY)):
-        raise SystemExit("battery.json exists: the battery seed is drawn once")
+    if freeze.ever(ROOT, rel(BATTERY)):
+        raise SystemExit("battery.json is committed: the battery seed is drawn once")
+    freeze.identity(ROOT)
     lc = lock_checks()
     if not all(lc.values()):
         raise SystemExit(f"the commitment and lock do not hold: {[k for k, v in lc.items() if not v]}")
@@ -298,24 +368,27 @@ def battery() -> None:
     if repository != S.REPOSITORY:
         raise SystemExit(f"GitHub's {S.REPOSITORY['name']} is not the repository PR-008 names: {repository}")
     updates = main_updates()
+    if git("rev-parse", "HEAD").strip() != git("rev-parse", ORIGIN_MAIN).strip():
+        raise SystemExit("draw the battery on main as it is: this checkout's HEAD must be origin's main (pull it, or clone it)")
     mc = main_checks(updates, commit)
     if not all(mc.values()):
         raise SystemExit(f"GitHub's record of main does not hold: {[k for k, v in mc.items() if not v]}")
-    push = next(u for u in updates if carries(u, commit))
+    i = next(k for k, u in enumerate(updates) if carries(u, commit))
+    push, recorded = updates[i], updates[: i + 1]
     rnd = S.battery_round(push, DRAND_INFO)
     due = S.round_time(rnd, DRAND_INFO)
     if due > time.time():
         raise SystemExit(f"round {rnd} has not happened yet: it is due at {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(due))}")
-    infos = [E010.fetch(f"{r}/{DRAND_CHAIN}/info") for r in E010.RELAYS]
+    infos = [pick(E010.fetch(f"{r}/{DRAND_CHAIN}/info"), INFO_FIELDS) for r in E010.RELAYS]
     info = infos[0]
-    beacons = [E010.fetch(f"{r}/{DRAND_CHAIN}/public/{rnd}") for r in E010.RELAYS]
+    beacons = [pick(E010.fetch(f"{r}/{DRAND_CHAIN}/public/{rnd}"), BEACON_FIELDS) for r in E010.RELAYS]
     beacon = beacons[0]
     out = {
         "repository": repository,
         "lock_commit": commit,
         "push": push,
-        "main_updates": updates,
-        "main_checks": mc,
+        "main_updates": recorded,
+        "main_checks": main_record_checks(recorded, commit),
         "chain": DRAND_CHAIN,
         "info": info,
         "beacon": beacon,
@@ -328,12 +401,11 @@ def battery() -> None:
         },
         "seed_hex": S.battery_seed(lk["readings_commitment"], commit, beacon["randomness"]),
         "rule": lk["battery_rule"],
-        "drawn_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     checks = S.check_battery(out, lk)
     if not all(checks.values()):
         raise SystemExit(f"battery checks failed: {checks}")
-    dump(BATTERY, out)
+    dump(BATTERY, out)  # written again by a draw made again: the same file
     commit_files("E-029: the battery seed (PR-008)", BATTERY)
     print("battery seed drawn from round", rnd, "and committed; push it to main")
 
@@ -357,10 +429,12 @@ def record_checks(stage: str = "score") -> dict:
     frozen code. After it, also: every revealed file committed once, all in one commit after the
     battery and every rerun, and the planter's run records revealed and made at the frozen code. For
     the verdicts, also: every score record committed once with its run record after the reveal, made
-    at the frozen code. "Committed once" reads the whole history (`committed`); "made at the frozen
+    at the frozen code. "Committed once" reads the whole history (`committed`); the battery, a
+    function of public data, may be committed more than once with one content ("drawn once",
+    `additions`), every such commit after the lock and one before the reveal; "made at the frozen
     code" checks a run record on the files its step loaded (`freeze.code_problems`)."""
     c, lk, bt = _committed()
-    lc, bc = committed(LOCK), committed(BATTERY)
+    lc, bcs = committed(LOCK), additions(BATTERY)
 
     def with_record(out: Path, run: str) -> str | None:
         a, b = committed(out), committed(HERE / "runs" / run / "result.json")
@@ -371,8 +445,8 @@ def record_checks(stage: str = "score") -> dict:
     updates = bt.get("main_updates", [])
     out = {
         **lock_checks(),
-        "battery_committed_once": bc is not None,
-        "lock_then_battery": None not in (lc, bc) and lc != bc and is_ancestor(lc, bc),
+        "battery_drawn_once": bool(bcs),
+        "lock_then_battery": lc is not None and bool(bcs) and all(b != lc and is_ancestor(lc, b) for b in bcs),
         "battery_names_the_lock_commit": lc is not None and bt["lock_commit"] == lc,
         "battery_names_the_repository": bt.get("repository") == S.REPOSITORY,
         **{f"recorded_{k}": v for k, v in main_record_checks(updates, lc).items()},
@@ -384,7 +458,7 @@ def record_checks(stage: str = "score") -> dict:
         reveal = next(iter(shown)) if len(shown) == 1 else None
         planter = json.loads((REVEALED / "runs.json").read_text()) if reveal else {}
         codes += [(r.get("code", {}), r.get("loaded"), S.PLANTER_FILES) for r in planter.values() if isinstance(r, dict)]
-        out["reveal_in_one_commit_after_the_battery"] = reveal is not None and bc is not None and reveal != bc and is_ancestor(bc, reveal)
+        out["reveal_in_one_commit_after_the_battery"] = reveal is not None and any(b != reveal and is_ancestor(b, reveal) for b in bcs)
         out["reruns_before_the_reveal"] = reveal is not None and all(r is not None and r != reveal and is_ancestor(r, reveal) for r in reruns)
         out["planter_runs_revealed"] = bool(planter) and len(planter) == len(set(json.loads((REVEALED / "attempts.json").read_text())))
     if stage == "verdicts":
@@ -395,27 +469,42 @@ def record_checks(stage: str = "score") -> dict:
     return out
 
 
+def relay_answers(path: str, fields: tuple) -> list[dict]:
+    """Each relay's answer, its named fields only; a relay that cannot be reached gives none."""
+    out = []
+    for r in E010.RELAYS:
+        try:
+            out.append(pick(E010.fetch(f"{r}/{DRAND_CHAIN}/{path}"), fields))
+        except NETWORK:
+            pass
+    return out
+
+
 def public_checks(bt: dict) -> dict:
     """The public record, fetched again (PR-008, L3.6). "agrees": each true iff it still says what
     the battery recorded, a false one a contradiction: GitHub's id for the repository is the recorded
-    one, both relays serve the recorded chain information and round, and GitHub's record of main
-    begins with the record the battery holds and still passes every check of main. "current": each
-    true iff this checkout and GitHub's list are current enough to tell, a false one meaning pull,
-    wait and try again: every source reached, GitHub's list ending at the main just fetched, and this
-    checkout holding it (the eighth review's Z5)."""
+    one, every relay that answers serves the recorded chain information and round (their named
+    fields), and GitHub's record of main begins with the record the battery holds and still passes
+    every check of main. "current": each true iff this checkout and GitHub's list are current enough
+    to tell, a false one meaning pull, wait and try again: GitHub reached and a relay answering,
+    GitHub's list with no update missing after the battery's (the ninth review's m1) and ending at the
+    main just fetched, and this checkout holding it (the eighth review's Z5)."""
     try:
         rid = github_repository()
-        rnd = bt["beacon"]["round"]
-        infos = [E010.fetch(f"{r}/{DRAND_CHAIN}/info") for r in E010.RELAYS]
-        beacons = [E010.fetch(f"{r}/{DRAND_CHAIN}/public/{rnd}") for r in E010.RELAYS]
         updates = main_updates()
     except NETWORK as e:
         return {"current": {"public_sources_reached": False}, "agrees": {}, "error": f"{type(e).__name__}: {e}"}
-    origin = git("rev-parse", "refs/remotes/origin/main").strip()
+    infos = relay_answers("info", INFO_FIELDS)
+    beacons = relay_answers(f"public/{bt['beacon']['round']}", BEACON_FIELDS)
+    origin = git("rev-parse", ORIGIN_MAIN).strip()
     recorded = bt["main_updates"]
+    after = updates[max(len(recorded) - 1, 0):]
+    now = main_record_checks(updates, bt["lock_commit"])
     return {
         "current": {
             "public_sources_reached": True,
+            "a_relay_answers": bool(infos) and bool(beacons),
+            "main_record_unbroken_after_the_battery": all(b["before"] == a["after"] for a, b in zip(after, after[1:])),
             "main_record_ends_at_origin": bool(updates) and updates[-1]["after"] == origin,
             "checkout_holds_main": is_ancestor(origin, "HEAD"),
         },
@@ -424,7 +513,7 @@ def public_checks(bt: dict) -> dict:
             "relays_serve_the_recorded_chain": all(i == bt["info"] for i in infos),
             "relays_serve_the_recorded_round": all(b == bt["beacon"] for b in beacons),
             "github_holds_the_recorded_main": updates[: len(recorded)] == recorded,
-            **{f"now_{k}": v for k, v in main_record_checks(updates, bt["lock_commit"]).items()},
+            **{f"now_{k}": v for k, v in now.items() if k != "main_record_unbroken"},
         },
     }
 
@@ -440,12 +529,15 @@ def reveal(planter: Path, reader: Path) -> None:
     """The reveal, once, by the orchestrator (PR-008): when the record before it holds, every rerun
     committed, copy the planter's secret files and the reader's into blind/s3/revealed/, check them
     against everything committed, and commit them, every one, in one commit of their own. A check
-    that fails leaves nothing behind."""
+    that fails leaves nothing behind; a reveal whose commit failed is made again."""
     refuse_drift()
-    if REVEALED.exists() or any(freeze.ever(ROOT, rel(REVEALED / f)) for f in S.REVEALED_FILES):
+    if any(freeze.ever(ROOT, rel(REVEALED / f)) for f in S.REVEALED_FILES):
         raise SystemExit("the reveal exists: it is made once")
     refuse_record("reveal")
+    freeze.identity(ROOT)
     c, lk, bt = _committed()
+    if REVEALED.exists():  # an earlier reveal whose commit failed: copied again from the secrets
+        shutil.rmtree(REVEALED)
     REVEALED.mkdir(parents=True)
     try:
         for f in S.REVEALED_FILES:
@@ -460,19 +552,23 @@ def reveal(planter: Path, reader: Path) -> None:
 
 def score(aid: str) -> None:
     """One organism's score, once, committed with its run record. Every check runs before the run
-    record opens, so a refusal never writes over a committed record."""
+    record opens, so a refusal never writes over a committed record; the score is written after the
+    files the step loaded are checked unchanged, and if an earlier score's commit failed, its score
+    and record are committed."""
     refuse_drift()
     refuse_record()
     c, lk, bt = _committed()
     S.checked(ROOT, REVEALED, c, lk, bt)
     out, record = RECORDS / f"{aid}.json", HERE / "runs" / f"score-{aid}" / "result.json"
-    if out.exists() or freeze.ever(ROOT, rel(out)):
+    if freeze.ever(ROOT, rel(out)):
         raise SystemExit("this organism's score exists: each organism is scored once")
-    start = freeze.hashes()
-    with Run(record.parent, {**CONFIG, "id": aid, "scoring": True}, threads=THREADS) as run, tempfile.TemporaryDirectory() as tmp:
-        rec = S.score_one(ROOT, REVEALED, c, lk, bt, aid, Path(tmp))
-        dump(out, rec)
-        run.extra.update({"s": rec["part_b"].get("s"), "accuracy": rec["part_a"]["accuracy"], "loaded": freeze.unchanged(start)})
+    freeze.identity(ROOT)
+    if not written(out, record):
+        start = freeze.hashes()
+        with Run(record.parent, {**CONFIG, "id": aid, "scoring": True}, threads=THREADS) as run, tempfile.TemporaryDirectory() as tmp:
+            rec = S.score_one(ROOT, REVEALED, c, lk, bt, aid, Path(tmp))
+            run.extra.update({"s": rec["part_b"].get("s"), "accuracy": rec["part_a"]["accuracy"], "loaded": freeze.unchanged(start)})
+            dump(out, rec)
     commit_files(f"E-029: score {aid} (PR-008)", out, record)
     print(aid, "scored and committed", flush=True)
 
@@ -488,14 +584,18 @@ def reproduction() -> dict:
 
 
 def verdicts() -> None:
+    """The suite's verdicts, once, committed: when the public record can be checked, whatever it
+    says. A contradiction is committed with them and makes them final (the ninth review's m1); a
+    view that is not current writes nothing."""
     refuse_drift()
+    if freeze.ever(ROOT, rel(VERDICTS)):
+        raise SystemExit("the verdicts are committed: they are drawn once")
     record = refuse_record("verdicts")
+    freeze.identity(ROOT)
     c, lk, bt = _committed()
     public = public_checks(bt)
     if not all(public["current"].values()):
         raise SystemExit(f"the public record cannot be checked now: {[k for k, v in public['current'].items() if not v]} {public.get('error', '')}; pull main, wait and run --verdicts again")
-    if not all(public["agrees"].values()):
-        raise SystemExit(f"the public record differs from the battery's: {[k for k, v in public['agrees'].items() if not v]}; Level 3 is not claimed on this suite (PR-008)")
     checks = S.checked(ROOT, REVEALED, c, lk, bt)
     records = [json.loads((RECORDS / f"{aid}.json").read_text()) for aid in ids()]
     rep = reproduction()
@@ -509,7 +609,11 @@ def verdicts() -> None:
         "loaded": freeze.hashes(),
     }
     out["claimable_pending_L3.6"] = all(out["checks"].values()) and out["reproduction"]["all"] and out["criteria"]["all_but_L3.6"]
-    dump(HERE / "raw" / "verdicts.json", out)
+    dump(VERDICTS, out)
+    commit_files("E-029: the verdicts (PR-008)", VERDICTS)
+    differs = [k for k, v in public["agrees"].items() if not v]
+    if differs:
+        raise SystemExit(f"the public record differs from the battery's: {differs}; Level 3 is not claimed on this suite (PR-008); the verdicts are committed with this")
     print(json.dumps({"reproduction": out["reproduction"], "criteria": out["criteria"]}, indent=1))
 
 

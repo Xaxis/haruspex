@@ -1,0 +1,7 @@
+heavy: waiting: the free slots go to 25 earlier waiters
+heavy: waiting: the free slots go to 24 earlier waiters
+heavy: haruspex in slot.17 at load 87, 62810 MB free
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 996.76s (0:16:36)
+exit 0

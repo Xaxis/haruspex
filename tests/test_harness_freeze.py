@@ -1,14 +1,19 @@
 """Level 3's freeze check (`harness/freeze.py`) in a temporary repository: a clean registration
-passes, and each way the sixth, seventh and eighth reviews found to run changed code under the
-freeze is refused. History is read in full: a merge hides no commit. The import guard is tested on
-the real steps in test_e029_suite.py."""
+passes, and each way the sixth to ninth reviews found to run changed code under the freeze is
+refused. History is read in full: a merge hides no commit, and a cut history is refused. The steps'
+commits are made one at a time, and a failed one is made when the step runs again. The registering
+commit is made and checked by tools/register.py. The import guard is tested on the real steps in
+test_e029_suite.py."""
 
 import hashlib
 import importlib.util
+import os
 import py_compile
 import shutil
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -52,7 +57,7 @@ def set_v1(root, v1, extra=""):
 
 def unset_v1(root):
     p = root / freeze.ME
-    p.write_text("\n".join("V1 = None  # set by the commit that registers PR-008, and only by it" if ln.startswith("V1 = ") else ln for ln in p.read_text().splitlines()) + "\n")
+    p.write_text("\n".join("V1 = None" if ln.startswith("V1 = ") else ln for ln in p.read_text().splitlines()) + "\n")
 
 
 @pytest.fixture
@@ -268,7 +273,12 @@ def test_run_records_are_checked_on_the_files_their_step_loaded(repo):
     assert freeze.code_problems(root, v1, clean, good) == []
     assert freeze.code_problems(root, v1, {**clean, "dirty": True}, good) == []  # the eighth review's Z4: files no step loaded do not count
     assert freeze.code_problems(root, v1, clean, None) == ["the record does not list the files its step loaded: ['harness/freeze.py']"]
-    assert "not in this repository" in freeze.code_problems(root, v1, {"commit": "0" * 40, "dirty": False}, good)[0]
+    assert "not in this checkout's history" in freeze.code_problems(root, v1, {"commit": "0" * 40, "dirty": False}, good)[0]
+    sh(root, "checkout", "-q", "-b", "elsewhere")
+    (root / "notes.md").write_text("x\n")
+    off = commit(root, "a commit main does not hold")
+    sh(root, "checkout", "-q", "-")
+    assert "not in this checkout's history" in freeze.code_problems(root, v1, {**clean, "commit": off}, good)[0]  # the ninth review's S1
     edited = {**good, "harness/step.py": hashlib.sha256(b"def f():\n    return 2\n").hexdigest()}
     assert freeze.code_problems(root, v1, clean, edited) == ["ran changed: harness/step.py"]
     (root / "harness" / "later.py").write_text("X = 1\n")  # the seventh review's Y5: a file no step loaded
@@ -278,3 +288,160 @@ def test_run_records_are_checked_on_the_files_their_step_loaded(repo):
     (root / "harness" / "step.py").write_text("def f():\n    return 2\n")
     changed = commit(root, "change")
     assert freeze.code_problems(root, v1, {**clean, "commit": changed}, good) == [f"changed since V1 at {changed[:12]}: harness/step.py"]
+
+
+def test_a_cut_history_is_refused(repo, tmp_path):
+    """The ninth review's S5: a shallow clone reads a cut history as whole, as grafts do."""
+    shallow = tmp_path / "shallow"
+    sh(tmp_path, "clone", "-q", "--depth", "1", f"file://{repo['root']}", str(shallow))
+    assert sh(shallow, "rev-parse", "--is-shallow-repository") == "true"
+    assert freeze.registration(shallow, repo["reg"])[0].startswith("the repository is shallow")
+    with pytest.raises(SystemExit, match="cannot be read whole"):
+        freeze.once(shallow, freeze.ME)
+    (repo["root"] / ".git" / "info" / "grafts").write_text(f"{repo['reg']}\n")
+    assert problems(repo) == ["the repository has grafts"]
+
+
+@pytest.mark.parametrize("what", ["a file", "a folder"])
+def test_a_module_linked_from_elsewhere_is_refused(repo, tmp_path, what):
+    """The ninth review's B1: a symbolic link at a tracked path brings in code from outside the
+    repository. A module is the repository's by where it lies, and a link on its path is refused,
+    by the freeze check and by the guard, whether or not the file it points to differs."""
+    root, v1 = repo["root"], repo["v1"]
+    outside = tmp_path / "outside"
+    shutil.copytree(root / "harness", outside)
+    (outside / "step.py").write_text("def f():\n    return 22\n")  # another size: the bytecode cached by size and second is not reused
+    if what == "a file":
+        (root / "harness" / "step.py").unlink()
+        (root / "harness" / "step.py").symlink_to(outside / "step.py")
+        want = "a symbolic link: harness/step.py"
+    else:
+        shutil.rmtree(root / "harness")
+        (root / "harness").symlink_to(outside)
+        want = "a symbolic link: harness/plant.py"
+    mod = load(root, "harness/step.py", "step_linked")
+    assert mod.f() == 22  # the linked code runs when loaded
+    assert want in problems(repo, mods=[*repo["mods"], mod])
+    spec = importlib.util.spec_from_file_location("step_spec", root / "harness" / "step.py")
+    assert freeze.Guard(root, v1).problem(spec) == ("a symbolic link: harness/step.py")
+    (outside / "step.py").write_text("def f():\n    return 1\n")  # the same content as V1's: still a link
+    assert freeze.Guard(root, v1).problem(spec) == "a symbolic link: harness/step.py"
+
+
+def test_a_repository_inside_the_interpreters_environment_is_refused(repo, monkeypatch):
+    """The ninth review's B1: under the interpreter's prefix, every module would pass for the
+    environment's, so a step refuses to run there."""
+    root = repo["root"]
+    assert freeze.placed(root) == []
+    monkeypatch.setattr(sys, "prefix", str(root.parent))
+    assert freeze.placed(root) == ["the repository lies inside the interpreter's environment"]
+    assert "the repository lies inside the interpreter's environment" in problems(repo)
+    with pytest.raises(SystemExit, match="cannot be checked here"):
+        freeze.guard(root, repo["v1"])
+    assert freeze.GUARD is None
+
+
+def test_a_module_loaded_by_path_is_checked_before_it_runs(repo, monkeypatch):
+    """The ninth review's B1: the experiments a step loads by path pass no finder, so `load` checks
+    them first, and the files they load by path in turn."""
+    root, v1 = repo["root"], repo["v1"]
+    monkeypatch.setattr(freeze, "GUARD", freeze.Guard(root, v1))
+    assert freeze.load("plant_ok", "harness/plant.py", "harness/step.py", root=root).STEP.f() == 1
+    marker = root / "RAN"
+    (root / "harness" / "step.py").write_text(f"import pathlib\npathlib.Path({str(marker)!r}).write_text('ran')\ndef f():\n    return 2\n")
+    with pytest.raises(ImportError, match="not as at V1: harness/step.py"):
+        freeze.load("plant_bad", "harness/plant.py", "harness/step.py", root=root)
+    assert not marker.exists() and freeze.GUARD.refused == ["not as at V1: harness/step.py"]
+    with pytest.raises(SystemExit, match="refused an import"):
+        freeze.unchanged({})  # the ninth review's m5: a refusal the step caught still voids it
+
+
+def test_steps_commit_one_at_a_time_and_a_failed_commit_is_made_again(repo, monkeypatch):
+    """The ninth review's S2: steps that end together commit one at a time, a commit waits while
+    another git holds the index, and a commit a hook refuses leaves the files to be committed when
+    the step runs again."""
+    root = repo["root"]
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
+    hook = root / ".git" / "hooks" / "pre-commit"
+    hook.write_text("#!/bin/sh\nsleep 0.3\n")
+    hook.chmod(0o755)
+    errors = []
+
+    def step(i):
+        (root / f"out-{i}.json").write_text(f"{i}\n")
+        try:
+            freeze.commit(root, f"step {i}", f"out-{i}.json")
+        except BaseException as e:  # noqa: BLE001
+            errors.append(e)
+
+    threads = [threading.Thread(target=step, args=(i,)) for i in range(6)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert errors == [] and len(sh(root, "log", "--format=%s", "--grep", "^step ").split("\n")) == 6
+    index_lock = root / ".git" / "index.lock"
+    index_lock.write_text("")
+    threading.Timer(2.0, index_lock.unlink).start()
+    (root / "late.json").write_text("{}\n")
+    freeze.commit(root, "after the index is free", "late.json")
+    assert sh(root, "log", "-n1", "--format=%s") == "after the index is free"
+    hook.write_text("#!/bin/sh\nexit 1\n")
+    (root / "refused.json").write_text("{}\n")
+    with pytest.raises(SystemExit, match="run the step again"):
+        freeze.commit(root, "refused", "refused.json")
+    assert (root / "refused.json").exists() and sh(root, "log", "-n1", "--format=%s") == "after the index is free"
+    hook.unlink()
+    freeze.commit(root, "made again", "refused.json")
+    assert sh(root, "show", "--format=", "--name-only", "HEAD") == "refused.json"
+
+
+def test_a_step_with_no_git_identity_is_refused_before_it_works(repo, monkeypatch):
+    root = repo["root"]
+    for k in [k for k in os.environ if k.startswith(("GIT_AUTHOR", "GIT_COMMITTER"))]:
+        monkeypatch.delenv(k)
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    sh(root, "config", "user.useConfigOnly", "true")
+    subprocess.run(["git", "config", "--unset", "user.name"], cwd=root)
+    subprocess.run(["git", "config", "--unset", "user.email"], cwd=root)
+    with pytest.raises(SystemExit, match="no identity"):
+        freeze.identity(root)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "t")
+    monkeypatch.setenv("GIT_AUTHOR_EMAIL", "t@example.invalid")
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "t")
+    monkeypatch.setenv("GIT_COMMITTER_EMAIL", "t@example.invalid")
+    freeze.identity(root)
+
+
+def _register_tool():
+    spec = importlib.util.spec_from_file_location("register_tool", ROOT / "tools" / "register.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_the_registering_commit_is_made_and_checked_by_the_tool(repo, monkeypatch):
+    """The ninth review's S4: one wrong character in the registering commit, once pushed, ends Level
+    3 in the repository. tools/register.py writes the V1 line exactly, sets PR-008's status, commits
+    nothing else, checks the result and undoes the commit if anything is wrong."""
+    root, v1 = repo["root"], repo["v1"]
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
+    tool = _register_tool()
+    sh(root, "reset", "-q", "--hard", v1)
+    assert [ln for ln in (root / freeze.ME).read_text().split("\n") if ln.startswith("V1 = ")] == ["V1 = None"]  # the line has nothing after it to keep by mistake
+    assert tool.register(root, "0" * 40)[0].startswith("HEAD is not V1")
+    (root / freeze.PREREG).write_text(PR.format("draft") + "\nStatus: registered.\n")  # PR-008's text, edited for the commit
+    assert tool.register(root, v1) == []
+    reg = sh(root, "rev-parse", "HEAD")
+    assert sh(root, "rev-parse", "HEAD^") == v1 and freeze.registering_commit(root, v1) == reg
+    assert sorted(sh(root, "show", "--format=", "--name-only", "HEAD").split()) == sorted([freeze.ME, freeze.PREREG])
+    assert problems(repo) == [] and "Status: registered." in (root / freeze.PREREG).read_text()
+    sh(root, "reset", "-q", "--hard", v1)
+    (root / freeze.PREREG).write_text('+++\nid = "PR-008"\n+++\n')  # no status line: refused before any commit
+    assert tool.register(root, v1)[0].startswith("PR-008's front matter")
+    assert sh(root, "rev-parse", "HEAD") == v1

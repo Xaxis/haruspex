@@ -165,8 +165,10 @@ REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "attem
 BATTERY_LEAD = 3600  # seconds from GitHub's record of the lock reaching main to the battery round
 MAIN = "refs/heads/main"
 REPOSITORY = {"name": "Xaxis/haruspex", "id": 1477659012}  # GitHub's id: a repository deleted and made again under the name has another
-PLANTER_FILES = ("harness/freeze.py", "experiments/E-028-s3-plant/run.py", "harness/s3.py", "harness/rescale.py", "harness/level3_score.py")  # what every planter step loads
-READER_FILES = ("harness/freeze.py", "experiments/E-029-s3-read/run.py", "harness/read3.py", "harness/level3_score.py")  # what every reading and scoring step loads
+_SHARED = ("harness/__init__.py", "harness/baselines.py", "harness/freeze.py", "harness/level3.py", "harness/level3_criteria.py", "harness/level3_predict.py", "harness/level3_score.py", "harness/rescale.py", "harness/s3.py", "haruspex/__init__.py", "haruspex/behavior.py", "haruspex/env.py", "haruspex/goals.py", "haruspex/model.py", "haruspex/organisms.py", "haruspex/provenance.py", "haruspex/reader.py", "experiments/E-001-substrate/run.py")
+# Every repository file a step loads, as a run record must list them (the ninth review's B1; tests/test_e029_suite.py checks each list against what the step's script loads):
+PLANTER_FILES = (*_SHARED, "haruspex/rl.py", "experiments/E-028-s3-plant/run.py")
+READER_FILES = (*_SHARED, "harness/claim.py", "harness/read3.py", "experiments/E-029-s3-read/run.py", "experiments/E-010-s1test/run.py", "experiments/E-013-s2-read/run.py")
 
 
 def first_round_after(t: int, info: dict) -> int:

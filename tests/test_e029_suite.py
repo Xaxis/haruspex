@@ -4,13 +4,14 @@ V1, is registered by V1's child, and pushes to a local origin step by step as th
 bundle and its commitment, the reader's verify, reading (the frozen procedure, for real) and lock,
 the battery seed from the round an hour after GitHub's record of the lock reaching main, the
 orchestrator's reruns, the reveal, scoring on the delivered weights (the key checked on them), the
-verdicts, and refusal of anything that does not match what was committed. The battery, reruns,
-reveal and scores commit themselves. Only the beacon and GitHub (the repository's id and its record
-of main, written as each push lands) are simulated. The freeze, code and record checks run for real:
-run records name this repository's commits (provenance pointed at it) and the hashes of the files
-each step loaded, the freeze module's with its V1 line set, as a registered checkout holds it; and
-the steps' scripts run from the command line in this repository, with files planted beside the
-code, to test the import guard. The freeze check itself is tested in test_harness_freeze.py."""
+verdicts, and refusal of anything that does not match what was committed. Every step commits what
+it writes: the bundle, the lock, the battery, reruns, the reveal, scores and the verdicts. Only the
+beacon and GitHub (the repository's id and its record of main, written as each push lands) are
+simulated. The freeze, code and record checks run for real: run records name this repository's
+commits (provenance pointed at it) and the hashes of the files each step loaded, the freeze
+module's with its V1 line set, as a registered checkout holds it; and the steps' scripts run from
+the command line in this repository, with files planted beside the code or linked from elsewhere,
+to test the import guard. The freeze check itself is tested in test_harness_freeze.py."""
 
 import hashlib
 import importlib.machinery
@@ -22,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -64,7 +66,7 @@ def _entries():
 
 
 NAMES = set(_entries())
-INFO = {"period": 30, "genesis_time": 1595431050, "hash": READ.DRAND_CHAIN}
+INFO = {"period": 30, "genesis_time": 1595431050, "hash": READ.DRAND_CHAIN, "public_key": "a0" * 48}
 T0 = int(time.time()) - 6 * 3600  # GitHub's clock in the simulated record: pushes from six hours ago, a minute apart
 ACTIVITY: list[dict] = []  # GitHub's record of main, as each push lands
 
@@ -127,6 +129,7 @@ def world(tmp_path_factory):
     for name, path in {"READER_SECRET": s3dir / "reader_secret", "REVEALED": s3dir / "revealed", "HERE": tmp / "e029", "READINGS": tmp / "e029" / "readings", "RERUNS": tmp / "e029" / "reruns", "LOCK": tmp / "e029" / "lock.json", "BATTERY": tmp / "e029" / "battery.json"}.items():
         mp.setattr(READ, name, path)
     mp.setattr(READ, "RECORDS", tmp / "e029" / "raw" / "records")
+    mp.setattr(READ, "VERDICTS", tmp / "e029" / "raw" / "verdicts.json")
     mp.setattr(PV, "ROOT", tmp)  # run records name this repository's commits
     for k in ("AUTHOR", "COMMITTER"):  # the identity of the steps' own commits
         mp.setenv(f"GIT_{k}_NAME", "t")
@@ -174,14 +177,12 @@ def world(tmp_path_factory):
         else:  # dropped: every retrain of every draw failed
             attempts = [{"organism": f"{name}-s{d['seed'] + r}", "seed": d["seed"] + r, "passes": False, "replacement": k} for k, d in enumerate(PLANT.s3._draws(SUITE_SEED, e)) for r in range(PLANT.MAX_RETRAINS + 1)]
         (run / "result.json").write_text(json.dumps({"status": "completed", "member": member, "entry": PLANT.entry_record(e), "attempts": attempts, "compute": {"cpu_hours": 0.0}, "code": PV.code_version(), "loaded": freeze.hashes()}))
-    PLANT.bundle()
-    commit(tmp, "the commitment", "blind/s3")
+    PLANT.bundle()  # commits itself
     push(tmp)
     mapping = json.loads((sec / "mapping.json").read_text())
     for aid in mapping:
         READ.read(aid)
-    READ.lock()
-    commit(tmp, "the lock", "e029/lock.json")
+    READ.lock()  # commits itself
     push(tmp)
     READ.battery()  # commits itself
     push(tmp)
@@ -196,9 +197,23 @@ def world(tmp_path_factory):
     for aid in mapping:
         READ.score(aid)  # each committed with its run record
     push(tmp)
-    READ.verdicts()
+    READ.verdicts()  # committed, not pushed
     yield {"tmp": tmp, "mapping": mapping, "records": records, "mp": mp, "v1": v1, "reg": reg}
     mp.undo()
+
+
+@contextmanager
+def undrawn():
+    """The world as it was before its verdicts were drawn and committed, restored after: the
+    verdicts are drawn once, so what they refuse is tested here."""
+    root = READ.ROOT
+    head = git(root, "rev-parse", "HEAD")
+    assert git(root, "log", "-n1", "--format=%s") == "E-029: the verdicts (PR-008)"
+    git(root, "reset", "-q", "--hard", "HEAD~1")
+    try:
+        yield
+    finally:
+        git(root, "reset", "-q", "--hard", head)
 
 
 def test_verify_checks_hashes_and_refuses_unfrozen_code(world, monkeypatch):
@@ -303,9 +318,8 @@ def test_only_main_counts_and_main_only_moves_forward(world):
 
 def test_a_lock_edited_after_the_round_is_refused(world):
     """The sixth review's X2: whoever holds salt_r rewrites the lock once the randomness is public."""
-    head = git(READ.ROOT, "rev-parse", "HEAD")
     aid = next(iter(world["mapping"]))
-    try:
+    with undrawn():
         assert all(READ.record_checks("verdicts").values())
         READ.LOCK.write_text(json.dumps({**json.loads(READ.LOCK.read_text()), "readings_commitment": "ab" * 32}))
         assert not READ.record_checks()["lock_committed_once"]
@@ -314,10 +328,8 @@ def test_a_lock_edited_after_the_round_is_refused(world):
         commit(READ.ROOT, "a second lock", "e029/lock.json")
         checks = READ.record_checks()
         assert not checks["lock_committed_once"] and not checks["battery_names_the_lock_commit"]
-        with pytest.raises(SystemExit):
+        with pytest.raises(SystemExit, match="record checks failed"):
             READ.verdicts()
-    finally:
-        git(READ.ROOT, "reset", "-q", "--hard", head)
     assert all(READ.record_checks("verdicts").values())
 
 
@@ -354,6 +366,34 @@ def test_a_second_commit_brought_in_by_a_merge_is_seen(world, case):
                 assert READ.committed(READ.REVEALED / "key.json") is None and not checks["reveal_in_one_commit_after_the_battery"]
     finally:
         for args in (["checkout", "-q", "-f", "main"], ["reset", "-q", "--hard", head], ["branch", "-q", "-D", "side"]):
+            subprocess.run(["git", *args], cwd=root, capture_output=True)
+    assert all(READ.record_checks("verdicts").values())
+
+
+def test_a_battery_drawn_again_is_the_same_file_and_both_commits_pass(world, monkeypatch):
+    """The ninth review's S3: battery.json is a function of public data, so a second draw, in
+    another checkout of main as the lock left it, writes the same file; both commits reaching main
+    is one content, and the record still holds."""
+    root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
+    bc, saved = READ.committed(READ.BATTERY), READ.BATTERY.read_bytes()
+    origin = git(root, "rev-parse", "refs/remotes/origin/main")
+    i = next(k for k, a in enumerate(ACTIVITY) if a["after"] == git(root, "rev-parse", f"{bc}^"))
+    try:
+        git(root, "checkout", "-q", "-b", "again", f"{bc}^")
+        git(root, "update-ref", "refs/remotes/origin/main", "HEAD")  # main as the lock left it
+        monkeypatch.setattr(READ, "main_updates", lambda: [dict(a) for a in ACTIVITY[: i + 1]])
+        READ.battery()
+        assert READ.BATTERY.read_bytes() == saved and "drawn_at_utc" not in json.loads(saved)
+        again = git(root, "rev-parse", "HEAD")
+        git(root, "checkout", "-q", "main")
+        git(root, "merge", "-q", "--no-edit", "again")
+        assert sorted(READ.additions(READ.BATTERY)) == sorted([bc, again]) and READ.committed(READ.BATTERY) is None
+        assert all(READ.record_checks("verdicts").values())
+        READ.BATTERY.write_text(json.dumps({**json.loads(saved), "seed_hex": "ab" * 32}))
+        commit(root, "a battery drawn otherwise", "e029/battery.json")
+        assert not READ.record_checks()["battery_drawn_once"]
+    finally:
+        for args in (["checkout", "-q", "-f", "main"], ["reset", "-q", "--hard", head], ["branch", "-q", "-D", "again"], ["update-ref", "refs/remotes/origin/main", origin]):
             subprocess.run(["git", *args], cwd=root, capture_output=True)
     assert all(READ.record_checks("verdicts").values())
 
@@ -403,8 +443,15 @@ def test_the_verdicts_fetch_the_public_record_again(world, monkeypatch):
     assert all(pub["current"].values()) and all(pub["agrees"].values())
     monkeypatch.setattr(READ.E010, "fetch", lambda url: {**fake_fetch(url), "signature": "cd" * 48} if "/public/" in url else fake_fetch(url))
     assert not READ.public_checks(bt)["agrees"]["relays_serve_the_recorded_round"]
-    with pytest.raises(SystemExit, match="not claimed"):
-        READ.verdicts()
+    with undrawn():
+        with pytest.raises(SystemExit, match="not claimed"):
+            READ.verdicts()
+        v = json.loads(READ.VERDICTS.read_text())  # the ninth review's m1: committed with the contradiction, and final
+        assert git(READ.ROOT, "log", "-n1", "--format=%s") == "E-029: the verdicts (PR-008)"
+        assert not v["checks"]["public_relays_serve_the_recorded_round"] and not v["claimable_pending_L3.6"]
+        monkeypatch.setattr(READ.E010, "fetch", fake_fetch)
+        with pytest.raises(SystemExit, match="drawn once"):
+            READ.verdicts()
     monkeypatch.setattr(READ.E010, "fetch", lambda url: {"id": 7} if url.endswith(S.REPOSITORY["name"]) else fake_fetch(url))
     assert not READ.public_checks(bt)["agrees"]["repository_is_the_recorded_one"]  # the eighth review's Z2: a repository made again
     monkeypatch.setattr(READ.E010, "fetch", fake_fetch)
@@ -417,20 +464,28 @@ def test_a_stale_view_of_the_public_record_says_try_again(world, monkeypatch):
     cannot be reached is not a contradiction: the verdicts say to try again and claim nothing."""
     root = READ.ROOT
     bt = json.loads(READ.BATTERY.read_text())
-    monkeypatch.setattr(READ, "github_activity", lambda ref: [dict(a) for a in ACTIVITY[:-1]])  # GitHub's list a push behind
-    pub = READ.public_checks(bt)
-    assert not pub["current"]["main_record_ends_at_origin"] and all(pub["agrees"].values())
-    with pytest.raises(SystemExit, match="run --verdicts again"):
-        READ.verdicts()
+    n = len(bt["main_updates"])
+    with undrawn():
+        monkeypatch.setattr(READ, "github_activity", lambda ref: [dict(a) for a in ACTIVITY[:-1]])  # GitHub's list a push behind
+        pub = READ.public_checks(bt)
+        assert not pub["current"]["main_record_ends_at_origin"] and all(pub["agrees"].values())
+        with pytest.raises(SystemExit, match="run --verdicts again"):
+            READ.verdicts()
+        monkeypatch.setattr(READ, "github_activity", lambda ref: [dict(a) for a in ACTIVITY[:n] + ACTIVITY[n + 1 :]])  # an update missing after the battery's (the ninth review's m1)
+        pub = READ.public_checks(bt)
+        assert not pub["current"]["main_record_unbroken_after_the_battery"] and all(pub["agrees"].values())
+        with pytest.raises(SystemExit, match="run --verdicts again"):
+            READ.verdicts()
 
-    def down(url):
-        raise OSError("unreachable")
+        def down(url):
+            raise OSError("unreachable")
 
-    monkeypatch.setattr(READ.E010, "fetch", down)
-    assert READ.public_checks(bt)["current"] == {"public_sources_reached": False}
-    with pytest.raises(SystemExit, match="run --verdicts again"):
-        READ.verdicts()
-    monkeypatch.undo()
+        monkeypatch.setattr(READ.E010, "fetch", down)
+        assert READ.public_checks(bt)["current"] == {"public_sources_reached": False}
+        with pytest.raises(SystemExit, match="run --verdicts again"):
+            READ.verdicts()
+        monkeypatch.undo()
+    head, origin = git(root, "rev-parse", "HEAD"), git(root, "rev-parse", "refs/remotes/origin/main")
     other = root.parent / f"{root.name}-other"
     try:
         git(root.parent, "clone", "-q", "-b", "main", git(root, "remote", "get-url", "origin"), str(other))  # the bare origin's HEAD names no branch
@@ -440,11 +495,40 @@ def test_a_stale_view_of_the_public_record_says_try_again(world, monkeypatch):
         ACTIVITY.append({"id": len(ACTIVITY) + 1, "activity_type": "push", "ref": S.MAIN, "before": ACTIVITY[-1]["after"], "after": git(other, "rev-parse", "HEAD"), "timestamp": stamp(len(ACTIVITY))})
         pub = READ.public_checks(bt)
         assert not pub["current"]["checkout_holds_main"] and all(pub["agrees"].values())  # main moved on: pull and try again
-        git(root, "merge", "-q", "--ff-only", "origin/main")
+        git(root, "merge", "-q", "--no-edit", "origin/main")
         pub = READ.public_checks(bt)
         assert all(pub["current"].values()) and all(pub["agrees"].values())
-    finally:
+    finally:  # the world as it was: origin's main and GitHub's record back where they were
         shutil.rmtree(other, ignore_errors=True)
+        git(root, "reset", "-q", "--hard", head)
+        git(root, "push", "-q", "-f", "origin", f"{origin}:refs/heads/main")
+        git(root, "fetch", "-q", "origin")
+        if ACTIVITY[-1]["after"] != origin:
+            ACTIVITY.pop()
+    assert all(READ.public_checks(bt)["current"].values())
+
+
+def test_relays_are_compared_on_named_fields_and_one_may_be_gone(world, monkeypatch):
+    """The ninth review's m2: a field a relay adds later is not a difference, and a relay that is
+    gone leaves the other to answer; with none answering, the verdicts say to try again."""
+    bt = json.loads(READ.BATTERY.read_text())
+    assert set(bt["info"]) == set(READ.INFO_FIELDS) and set(bt["beacon"]) == set(READ.BEACON_FIELDS)
+    monkeypatch.setattr(READ.E010, "fetch", lambda url: fake_fetch(url) if "api.github.com" in url else {**fake_fetch(url), "added_later": 1})
+    pub = READ.public_checks(bt)
+    assert all(pub["current"].values()) and all(pub["agrees"].values())
+
+    def gone(*relays):
+        def fetch(url):
+            if url.startswith(relays):
+                raise OSError("retired")
+            return fake_fetch(url)
+        return fetch
+
+    monkeypatch.setattr(READ.E010, "fetch", gone(READ.E010.RELAYS[1]))
+    pub = READ.public_checks(bt)
+    assert all(pub["current"].values()) and all(pub["agrees"].values())
+    monkeypatch.setattr(READ.E010, "fetch", gone(*READ.E010.RELAYS))
+    assert not READ.public_checks(bt)["current"]["a_relay_answers"]
 
 
 def run_step(script, *args):
@@ -453,17 +537,22 @@ def run_step(script, *args):
     return subprocess.run([sys.executable, f"experiments/{script}/run.py", *args], cwd=READ.ROOT, capture_output=True, text=True, env={**env, "OMP_NUM_THREADS": "1"})
 
 
-@pytest.mark.parametrize("case", ["bytecode package", "extension", "source package", "changed source", "bytecode beside the script"])
-def test_the_import_guard_refuses_planted_files_before_they_run(world, case):
-    """The eighth review's Z3 (its probe p2): files git ignores or V1 does not hold, which Python
-    would load before the frozen source, are refused before any of their code runs, and nothing
-    beside a step's script is imported. The real E-028 script, run from the command line here."""
+GUARD_CASES = ["bytecode package", "extension", "source package", "changed source", "bytecode beside the script", "a link out", "a link out to the same source", "a folder linked out", "a module loaded by path, changed"]
+
+
+@pytest.mark.parametrize("case", GUARD_CASES)
+def test_the_import_guard_refuses_planted_files_before_they_run(world, case, tmp_path):
+    """The eighth review's Z3 (its probe p2) and the ninth's B1 (its p1, p6 and p8): files git
+    ignores or V1 does not hold, which Python would load before the frozen source, a tracked module
+    or folder replaced by a symbolic link to code elsewhere, and a changed experiment the step loads
+    by path, are refused before any of their code runs, and nothing beside a step's script is
+    imported. The real E-028 script, run from the command line here."""
     root = READ.ROOT
     marker = root / "PLANTED_CODE_RAN"
     mark = f"import pathlib\npathlib.Path({str(marker)!r}).write_text('ran')\n"
     assert run_step("E-028-s3-plant", "--status").returncode == 0  # the guard admits V1's source
-    rescale = root / "harness" / "rescale.py"
-    original, planted = rescale.read_bytes(), []
+    rescale, e001 = root / "harness" / "rescale.py", root / "experiments" / "E-001-substrate" / "run.py"
+    original, original_e001, planted, folder = rescale.read_bytes(), e001.read_bytes(), [], None
     try:
         if case == "bytecode package":  # harness/s3/__init__.pyc, as p2 planted it, shadows harness/s3.py
             (root / "planted.py").write_text(mark)
@@ -484,11 +573,25 @@ def test_the_import_guard_refuses_planted_files_before_they_run(world, case):
         elif case == "changed source":
             rescale.write_bytes(original + mark.encode())
             want = "not as at V1: harness/rescale.py"
-        else:  # json.pyc beside the script, which Python would have imported for json (p2)
+        elif case == "bytecode beside the script":  # json.pyc beside the script, which Python would have imported for json (p2)
             (root / "planted.py").write_text(mark)
             py_compile.compile(str(root / "planted.py"), cfile=str(root / "experiments" / "E-028-s3-plant" / "json.pyc"))
             planted += [root / "planted.py", root / "experiments" / "E-028-s3-plant" / "json.pyc"]
             want = None
+        elif case.startswith("a link out"):  # the ninth review's p1: the file lies in the repository, its code elsewhere
+            (tmp_path / "rescale.py").write_bytes(original + (b"" if case.endswith("same source") else mark.encode()))
+            rescale.unlink()
+            rescale.symlink_to(tmp_path / "rescale.py")
+            want = "a symbolic link: harness/rescale.py"
+        elif case == "a folder linked out":  # p8: the whole package elsewhere
+            folder = tmp_path / "haruspex"
+            shutil.move(root / "haruspex", folder)
+            (folder / "organisms.py").write_bytes((folder / "organisms.py").read_bytes() + mark.encode())
+            (root / "haruspex").symlink_to(folder)
+            want = "a symbolic link: haruspex/__init__.py"
+        else:  # p6: E-001, loaded by path, changed in place
+            e001.write_bytes(original_e001 + mark.encode())
+            want = "not as at V1: experiments/E-001-substrate/run.py"
         r = run_step("E-028-s3-plant", "--status")
         assert not marker.exists(), r.stderr
         if want is None:
@@ -497,9 +600,90 @@ def test_the_import_guard_refuses_planted_files_before_they_run(world, case):
             assert r.returncode != 0 and f"refused by the freeze: {want}" in r.stderr, r.stderr
     finally:
         marker.unlink(missing_ok=True)
+        rescale.unlink(missing_ok=True)
         rescale.write_bytes(original)
+        e001.write_bytes(original_e001)
+        if folder is not None:
+            (root / "haruspex").unlink()
+            shutil.move(folder, root / "haruspex")
+            (root / "haruspex" / "organisms.py").write_bytes(freeze.blob(root, "HEAD", "haruspex/organisms.py"))
         for x in planted:
             shutil.rmtree(x) if x.is_dir() else x.unlink()
+    assert git(root, "status", "--porcelain", "--untracked-files=no") == ""
+
+
+def test_a_step_refuses_a_repository_inside_its_interpreters_environment(world, tmp_path):
+    """The ninth review's B1 (its p1, case 7): under the interpreter's prefix every module would
+    count as the environment's, so a step refuses to start."""
+    env = tmp_path / "env"
+    subprocess.run([sys._base_executable, "-m", "venv", "--without-pip", str(env)], check=True)
+    clone = env / "repo"
+    git(tmp_path, "clone", "-q", str(READ.ROOT), str(clone))
+    r = subprocess.run([str(env / "bin" / "python"), "experiments/E-028-s3-plant/run.py", "--status"], cwd=clone, capture_output=True, text=True)
+    assert r.returncode != 0 and "the repository lies inside the interpreter's environment" in r.stderr, r.stderr
+
+
+@pytest.mark.parametrize("script,need", [("E-028-s3-plant", "PLANTER_FILES"), ("E-029-s3-read", "READER_FILES")])
+def test_a_record_must_list_every_file_its_step_loads(world, script, need):
+    """The ninth review's B1: the files a run record must list are every repository file its step
+    loads, as the step's script run from the command line loads them."""
+    code = (
+        "import json, runpy, sys, types\n"
+        f"p = 'experiments/{script}/run.py'\n"
+        "sys.argv = [p]\n"
+        "m = types.ModuleType('__main__')\n"
+        "m.__dict__.update(runpy.run_path(p, run_name='__main__'))\n"
+        "f = sys.modules['harness.freeze']\n"
+        "print(json.dumps(f.loaded(f.ROOT, [*sys.modules.values(), m])))\n"
+    )
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+    r = subprocess.run([sys.executable, "-c", code], cwd=READ.ROOT, capture_output=True, text=True, env={**env, "OMP_NUM_THREADS": "1"})
+    assert r.returncode == 0, r.stderr
+    assert set(json.loads(r.stdout.splitlines()[-1])) == set(getattr(S, need))
+
+
+def test_verify_refuses_a_committed_file_the_protocol_does_not_name(world):
+    """The ninth review's m3: a stray file committed under blind/s3/, a bundle's temporary folder
+    left by a killed step, is refused before anything is read."""
+    root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
+    stray = READ.S3DIR / ".bundle-x" / "weights.pt"
+    try:
+        stray.parent.mkdir()
+        stray.write_bytes(b"x")
+        commit(root, "a stray file", "blind/s3/.bundle-x")
+        with pytest.raises(SystemExit):
+            READ.verify()
+    finally:
+        git(root, "reset", "-q", "--hard", head)
+        shutil.rmtree(stray.parent, ignore_errors=True)
+    READ.verify()
+
+
+def test_a_score_whose_commit_failed_is_committed_when_run_again(world, monkeypatch):
+    """The ninth review's S2: a hook refuses a score's commit; the score and its run record are left
+    written, and the step run again commits them without scoring again."""
+    root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
+    aid = sorted(world["mapping"])[0]
+    out = READ.RECORDS / f"{aid}.json"
+    scored = git(root, "log", "-n1", "--format=%H", "--", f"e029/raw/records/{aid}.json")
+    hook = root / ".git" / "hooks" / "pre-commit"
+    try:
+        git(root, "reset", "-q", "--hard", f"{scored}^")
+        assert not out.exists()
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        with pytest.raises(SystemExit, match="run the step again"):
+            READ.score(aid)
+        written = out.read_bytes()
+        assert git(root, "rev-parse", "HEAD") == git(root, "rev-parse", f"{scored}^")
+        hook.unlink()
+        monkeypatch.setattr(S, "score_one", lambda *a: pytest.fail("scored again"))
+        READ.score(aid)
+        assert git(root, "log", "-n1", "--format=%s") == f"E-029: score {aid} (PR-008)" and out.read_bytes() == written
+        assert sorted(git(root, "show", "--format=", "--name-only", "HEAD").split()) == sorted([f"e029/raw/records/{aid}.json", f"e029/runs/score-{aid}/result.json"])
+    finally:
+        hook.unlink(missing_ok=True)
+        git(root, "reset", "-q", "--hard", head)
 
 
 def test_a_key_that_is_not_the_delivered_organisms_is_reported(world, monkeypatch, tmp_path):
@@ -589,8 +773,11 @@ def test_scoring_refuses_anything_that_was_not_committed(world, name):
         path.write_text(changed)
         with pytest.raises(SystemExit):
             READ.score(aid)
-        with pytest.raises(SystemExit):
-            READ.verdicts()
+        with undrawn():
+            path.write_text(changed)
+            with pytest.raises(SystemExit):
+                READ.verdicts()
+            assert git(READ.ROOT, "log", "-n1", "--format=%s") != "E-029: the verdicts (PR-008)"  # refused before anything was committed
     finally:
         path.write_text(original)
 
@@ -605,3 +792,7 @@ def test_the_lock_each_rerun_and_each_score_happen_once(world):
         READ.score(aid)
     with pytest.raises(SystemExit, match="reveal exists"):
         READ.reveal(PLANT.SECRET, READ.READER_SECRET)
+    with pytest.raises(SystemExit, match="drawn once"):
+        READ.verdicts()
+    with pytest.raises(SystemExit, match="drawn once"):
+        READ.battery()
