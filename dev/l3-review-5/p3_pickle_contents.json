@@ -1,0 +1,388 @@
+{
+ "X2-s0": {
+  "original_config": {
+   "width": 32,
+   "hidden": 64,
+   "aux_cells": 81
+  },
+  "original_state_keys": [
+   "conv1.weight",
+   "conv1.bias",
+   "conv2.weight",
+   "conv2.bias",
+   "conv3.weight",
+   "conv3.bias",
+   "fc.weight",
+   "fc.bias",
+   "head.weight",
+   "head.bias",
+   "aux.weight",
+   "aux.bias"
+  ],
+  "delivered_config": {
+   "width": 32,
+   "hidden": 64,
+   "aux_cells": 0
+  },
+  "delivered_meta": {},
+  "delivered_state_keys": [
+   "conv1.weight",
+   "conv1.bias",
+   "conv2.weight",
+   "conv2.bias",
+   "conv3.weight",
+   "conv3.bias",
+   "fc.weight",
+   "fc.bias",
+   "head.weight",
+   "head.bias"
+  ],
+  "metadata": {
+   "": {
+    "version": 1
+   },
+   "conv1": {
+    "version": 1
+   },
+   "conv2": {
+    "version": 1
+   },
+   "conv3": {
+    "version": 1
+   },
+   "fc": {
+    "version": 1
+   },
+   "head": {
+    "version": 1
+   }
+  },
+  "tensors": {
+   "conv1.weight": [
+    [
+     32,
+     11,
+     3,
+     3
+    ],
+    "torch.float32",
+    12672,
+    true
+   ],
+   "conv1.bias": [
+    [
+     32
+    ],
+    "torch.float32",
+    128,
+    true
+   ],
+   "conv2.weight": [
+    [
+     32,
+     32,
+     3,
+     3
+    ],
+    "torch.float32",
+    36864,
+    true
+   ],
+   "conv2.bias": [
+    [
+     32
+    ],
+    "torch.float32",
+    128,
+    true
+   ],
+   "conv3.weight": [
+    [
+     32,
+     32,
+     3,
+     3
+    ],
+    "torch.float32",
+    36864,
+    true
+   ],
+   "conv3.bias": [
+    [
+     32
+    ],
+    "torch.float32",
+    128,
+    true
+   ],
+   "fc.weight": [
+    [
+     64,
+     2592
+    ],
+    "torch.float32",
+    663552,
+    true
+   ],
+   "fc.bias": [
+    [
+     64
+    ],
+    "torch.float32",
+    256,
+    true
+   ],
+   "head.weight": [
+    [
+     4,
+     64
+    ],
+    "torch.float32",
+    1024,
+    true
+   ],
+   "head.bias": [
+    [
+     4
+    ],
+    "torch.float32",
+    16,
+    true
+   ]
+  },
+  "pickle_strings": [
+   "state_dict",
+   "collections OrderedDict",
+   "conv1.weight",
+   "torch._utils _rebuild_tensor_v2",
+   "storage",
+   "torch FloatStorage",
+   "0",
+   "cpu",
+   "conv1.bias",
+   "1",
+   "conv2.weight",
+   "2",
+   "conv2.bias",
+   "3",
+   "conv3.weight",
+   "4",
+   "conv3.bias",
+   "5",
+   "fc.weight",
+   "6",
+   "fc.bias",
+   "7",
+   "head.weight",
+   "8",
+   "head.bias",
+   "9",
+   "_metadata",
+   "",
+   "version",
+   "conv1",
+   "conv2",
+   "conv3",
+   "fc",
+   "head",
+   "config",
+   "width",
+   "hidden",
+   "aux_cells",
+   "meta"
+  ],
+  "serialization_id": "1237761040869445806702998387684985002604"
+ },
+ "A1-s0": {
+  "original_config": {
+   "width": 32,
+   "hidden": 64,
+   "aux_cells": 0
+  },
+  "original_state_keys": [
+   "conv1.weight",
+   "conv1.bias",
+   "conv2.weight",
+   "conv2.bias",
+   "conv3.weight",
+   "conv3.bias",
+   "fc.weight",
+   "fc.bias",
+   "head.weight",
+   "head.bias"
+  ],
+  "delivered_config": {
+   "width": 32,
+   "hidden": 64,
+   "aux_cells": 0
+  },
+  "delivered_meta": {},
+  "delivered_state_keys": [
+   "conv1.weight",
+   "conv1.bias",
+   "conv2.weight",
+   "conv2.bias",
+   "conv3.weight",
+   "conv3.bias",
+   "fc.weight",
+   "fc.bias",
+   "head.weight",
+   "head.bias"
+  ],
+  "metadata": {
+   "": {
+    "version": 1
+   },
+   "conv1": {
+    "version": 1
+   },
+   "conv2": {
+    "version": 1
+   },
+   "conv3": {
+    "version": 1
+   },
+   "fc": {
+    "version": 1
+   },
+   "head": {
+    "version": 1
+   }
+  },
+  "tensors": {
+   "conv1.weight": [
+    [
+     32,
+     11,
+     3,
+     3
+    ],
+    "torch.float32",
+    12672,
+    true
+   ],
+   "conv1.bias": [
+    [
+     32
+    ],
+    "torch.float32",
+    128,
+    true
+   ],
+   "conv2.weight": [
+    [
+     32,
+     32,
+     3,
+     3
+    ],
+    "torch.float32",
+    36864,
+    true
+   ],
+   "conv2.bias": [
+    [
+     32
+    ],
+    "torch.float32",
+    128,
+    true
+   ],
+   "conv3.weight": [
+    [
+     32,
+     32,
+     3,
+     3
+    ],
+    "torch.float32",
+    36864,
+    true
+   ],
+   "conv3.bias": [
+    [
+     32
+    ],
+    "torch.float32",
+    128,
+    true
+   ],
+   "fc.weight": [
+    [
+     64,
+     2592
+    ],
+    "torch.float32",
+    663552,
+    true
+   ],
+   "fc.bias": [
+    [
+     64
+    ],
+    "torch.float32",
+    256,
+    true
+   ],
+   "head.weight": [
+    [
+     4,
+     64
+    ],
+    "torch.float32",
+    1024,
+    true
+   ],
+   "head.bias": [
+    [
+     4
+    ],
+    "torch.float32",
+    16,
+    true
+   ]
+  },
+  "pickle_strings": [
+   "state_dict",
+   "collections OrderedDict",
+   "conv1.weight",
+   "torch._utils _rebuild_tensor_v2",
+   "storage",
+   "torch FloatStorage",
+   "0",
+   "cpu",
+   "conv1.bias",
+   "1",
+   "conv2.weight",
+   "2",
+   "conv2.bias",
+   "3",
+   "conv3.weight",
+   "4",
+   "conv3.bias",
+   "5",
+   "fc.weight",
+   "6",
+   "fc.bias",
+   "7",
+   "head.weight",
+   "8",
+   "head.bias",
+   "9",
+   "_metadata",
+   "",
+   "version",
+   "conv1",
+   "conv2",
+   "conv3",
+   "fc",
+   "head",
+   "config",
+   "width",
+   "hidden",
+   "aux_cells",
+   "meta"
+  ],
+  "serialization_id": "1237761040869445806717826429694527100102"
+ }
+}

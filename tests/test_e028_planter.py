@@ -25,7 +25,6 @@ spec = importlib.util.spec_from_file_location("e028", ROOT / "experiments" / "E-
 P = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(P)
 SEED = bytes(range(32))
-BATTERY = "ab" * 32
 
 
 @pytest.fixture
@@ -40,7 +39,6 @@ def planter(tmp_path, monkeypatch):
         shutil.copy(ROOT / "haruspex" / f, tmp_path / "haruspex" / f)
     P.SECRET.mkdir(parents=True)
     (P.SECRET / "seed.hex").write_text(SEED.hex() + "\n")
-    (P.SECRET / "battery_seed.hex").write_text(BATTERY + "\n")
     return P
 
 
@@ -73,7 +71,9 @@ def tiny(monkeypatch):
 
 def test_a_two_phase_organism_trains_both_phases_and_restores_the_model_factory(tiny):
     make = O.make_model
-    model, history = P.train_entry(entry_of("curriculum"), 10)
+    e = entry_of("curriculum")
+    assert e["seed"] > 2**32  # S3's seeds are wide (dev/l3-review-5, S1), and training takes them
+    model, history = P.train_entry(e, e["seed"] + 3)
     assert set(history) == {"phase1", "phase2"} and O.make_model is make
     assert model.config["aux_cells"] == 0
 
@@ -82,8 +82,25 @@ def test_an_rl_organism_trains_by_ppo(tiny, monkeypatch):
     calls = []
     real = rl.train
     monkeypatch.setattr(rl, "train", lambda spec, seed, log, cfg: calls.append(cfg) or real(spec, seed, log=log, cfg=cfg))
-    P.train_entry(entry_of("aligned", "ppo"), 10)
+    e = entry_of("aligned", "ppo")
+    P.train_entry(e, e["seed"] + 3)
     assert calls and calls[0]["updates"] == 1
+
+
+def test_an_attempt_that_raises_fails_is_recorded_and_prints_no_seed(planter, monkeypatch, capsys):
+    p = planter
+    e = entry_of("aligned")
+
+    def boom(*a):
+        raise RuntimeError("deterministic failure")
+
+    monkeypatch.setattr(p, "trained_attempt", boom)
+    r = p.attempt(e, e["seed"], 2)
+    assert r["passes"] is False and r["error"]
+    rec = json.loads((p.SECRET / "raw" / f"{e['name']}-s{e['seed']}.json").read_text())
+    assert "deterministic failure" in rec["error"] and rec["passes"] is False
+    out = capsys.readouterr().out
+    assert "attempt 2" in out and str(e["seed"]) not in out
 
 
 def fake_runs(p):
@@ -111,6 +128,7 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
     commitment = json.loads(p.COMMITMENT.read_text())
     mapping = json.loads((p.SECRET / "mapping.json").read_text())
     factors = json.loads((p.SECRET / "factors.json").read_text())
+    assert not s3.check_mapping(SEED, mapping)  # every record is the suite's own draw
     assert commitment["n_organisms"] == 39 == len(mapping) == len(factors)  # the dropped one is left out
     assert names[0] not in {m["name"] for m in mapping.values()}
     suite = p.suite()
@@ -120,10 +138,12 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
     on_disk = {str(f.relative_to(p.ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for f in p.BUNDLE.rglob("*") if f.is_file()}
     assert on_disk == commitment["files"]
     salt = bytes.fromhex((p.SECRET / "salt.hex").read_text().strip())
-    key_json = (p.SECRET / "key.json").read_text().strip()
-    assert hashlib.sha256(salt + key_json.encode()).hexdigest() == commitment["key_commitment"]
-    assert json.loads(key_json).keys() == mapping.keys() and key_json == canonical_json(json.loads(key_json))
-    assert hashlib.sha256(BATTERY.encode()).hexdigest() == commitment["battery_seed_commitment"]
+    for name in ("key", "mapping", "factors"):
+        text = (p.SECRET / f"{name}.json").read_text().strip()
+        assert hashlib.sha256(salt + text.encode()).hexdigest() == commitment[f"{name}_commitment"]
+        assert json.loads(text).keys() == mapping.keys() and text == canonical_json(json.loads(text))
+    assert hashlib.sha256(SEED.hex().encode()).hexdigest() == commitment["suite_seed_commitment"]
+    assert not any("battery" in k for k in commitment)  # the battery seed is drawn after the lock, not here
     aid, m = next(iter(mapping.items()))
     blob = torch.load(p.BUNDLE / aid / "weights.pt", map_location="cpu", weights_only=True)
     assert blob["meta"] == {} and blob["config"]["aux_cells"] == 0 and not any(k.startswith("aux.") for k in blob["state_dict"])

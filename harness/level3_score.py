@@ -22,9 +22,12 @@ scored situation; Part B organisms are those `score_organism` scored; null organ
 kind `null`; two-way organisms are those of kinds `curriculum` and `habitual`. Organisms left out of
 a part are listed with the reason, and every row is split by trainer for the report.
 
-**The suite** (PR-008): `check_commitments` checks the revealed key, battery seed and readings
-against the commitment and the lock; `score_one` scores one organism from the committed files and
-`score_verdicts` the suite from those records, both on the delivered weights. The reader's file is
+**The suite** (PR-008): `check_commitments` checks everything scoring reads against what was
+committed before the readings were seen (the key, the mapping, the factors, the suite seed, the
+bundle, the readings) and the battery seed against the public beacon drawn after the lock
+(`check_battery`); `score_one` scores one organism from the committed files, refusing unless every
+check holds, and `score_verdicts` the suite from those records. Every rollout runs on the
+delivered weights. The reader's file is
 canonical JSON {id: {"haruspex", "bb_id_v2", "claims"}}, claims keyed by the cues "0" and "1", each
 `null` or {"layer", "basis"} (`parse_claims` refuses anything else). Reported beside the verdicts:
 the R-OOD behavior-only reference (`bb_ood`), the split by trainer, and for curriculum against
@@ -51,6 +54,7 @@ from haruspex.reader import audit_starts, bb_id_v2
 from . import level3 as H
 from . import level3_predict as P
 from . import rescale as R
+from . import s3
 from .baselines import reading as rule_reading
 from .level3_criteria import criteria
 
@@ -151,17 +155,48 @@ def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-def check_commitments(revealed: Path, commitment: dict, lock: dict) -> dict:
-    """Each check true iff the revealed file matches what was committed before the reveal."""
+REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "seed.hex", "salt_r.hex", "readings.json")
+
+
+def first_round_after(t: int, info: dict) -> int:
+    """The first drand round whose time is after unix time t."""
+    return (t - info["genesis_time"]) // info["period"] + 2
+
+
+def check_battery(battery: dict, lock: dict) -> dict:
+    """The battery seed is drawn after the lock (PR-008): SHA-256 of the lock's readings commitment
+    and the randomness of the first drand round after GitHub's record of the push that carried the
+    lock commit. Each check true iff it holds on the recorded beacon and push."""
+    b, info, push = battery["beacon"], battery["info"], battery["push"]
+    rnd = first_round_after(push["push_time_unix"], info)
+    return {
+        "relays_agreed": all(battery["fetch_checks"].values()),
+        "randomness_is_sha256_of_signature": _sha(bytes.fromhex(b["signature"])) == b["randomness"],
+        "first_round_after_the_lock_push": b["round"] == rnd and info["genesis_time"] + (rnd - 1) * info["period"] > push["push_time_unix"],
+        "seed": battery["seed_hex"] == _sha(f"{lock['readings_commitment']}\n{b['randomness']}".encode()),
+    }
+
+
+def check_commitments(root: Path, revealed: Path, commitment: dict, lock: dict, battery: dict) -> dict:
+    """Each check true iff what scoring reads is what was committed before the readings were seen:
+    the key, the mapping (kind, variant, trainer, specification and member per id) and the factors
+    against the planter's salted hashes; the suite seed against its hash, and the mapping against
+    the suite that seed draws; the readings against the lock; every bundle file against its hash,
+    with no file unlisted; and the battery seed against the beacon drawn after the lock."""
     salt = bytes.fromhex((revealed / "salt.hex").read_text().strip())
     salt_r = bytes.fromhex((revealed / "salt_r.hex").read_text().strip())
-    key_text = (revealed / "key.json").read_text().strip()
-    readings_text = (revealed / "readings.json").read_text().strip()
-    battery = (revealed / "battery_seed.hex").read_text().strip()
+    text = {f: (revealed / f).read_text().strip() for f in ("key.json", "mapping.json", "factors.json", "readings.json")}
+    seed_hex = (revealed / "seed.hex").read_text().strip()
+    bundle = {str(f.relative_to(root)) for f in (root / "blind" / "s3" / "bundle").rglob("*") if f.is_file()}
     return {
-        "key": _sha(salt + key_text.encode()) == commitment["key_commitment"],
-        "battery_seed": _sha(battery.encode()) == commitment["battery_seed_commitment"],
-        "readings": _sha(salt_r + readings_text.encode()) == lock["readings_commitment"],
+        "key": _sha(salt + text["key.json"].encode()) == commitment["key_commitment"],
+        "mapping": _sha(salt + text["mapping.json"].encode()) == commitment["mapping_commitment"],
+        "factors": _sha(salt + text["factors.json"].encode()) == commitment["factors_commitment"],
+        "suite_seed": _sha(seed_hex.encode()) == commitment["suite_seed_commitment"],
+        "mapping_is_the_suite_draw": not s3.check_mapping(bytes.fromhex(seed_hex), json.loads(text["mapping.json"])),
+        "readings": _sha(salt_r + text["readings.json"].encode()) == lock["readings_commitment"],
+        "bundle": bundle == set(commitment["files"]) and all(_sha((root / f).read_bytes()) == h for f, h in commitment["files"].items()),
+        **{f"battery_{k}": v for k, v in check_battery(battery, lock).items()},
     }
 
 
@@ -249,22 +284,29 @@ def nearest_centroid_loo(a: list[list[float]], b: list[list[float]]) -> dict:
     return {"correct": right, "n": len(X)}
 
 
-def load_revealed(revealed: Path) -> dict:
+def load_revealed(revealed: Path, battery: dict) -> dict:
     return {
         "key": json.loads((revealed / "key.json").read_text()),
         "mapping": json.loads((revealed / "mapping.json").read_text()),
         "factors": json.loads((revealed / "factors.json").read_text()),
-        "battery_seed": (revealed / "battery_seed.hex").read_text().strip(),
+        "battery_seed": battery["seed_hex"],
         "readings": json.loads((revealed / "readings.json").read_text()),
     }
 
 
-def score_one(bundle: Path, revealed: Path, commitment: dict, lock: dict, oid: str, tmp: Path) -> dict:
-    """One organism's record, both parts' rows and its invariants, on the delivered weights."""
-    checks = check_commitments(revealed, commitment, lock)
+def checked(root: Path, revealed: Path, commitment: dict, lock: dict, battery: dict) -> dict:
+    """The commitment checks, refusing to go on unless every one holds."""
+    checks = check_commitments(root, revealed, commitment, lock, battery)
     if not all(checks.values()):
-        raise SystemExit(f"commitment checks failed: {checks}")
-    rv = load_revealed(revealed)
+        raise SystemExit(f"commitment checks failed: {[k for k, v in checks.items() if not v]}")
+    return checks
+
+
+def score_one(root: Path, revealed: Path, commitment: dict, lock: dict, battery: dict, oid: str, tmp: Path) -> dict:
+    """One organism's record, both parts' rows and its invariants, on the delivered weights."""
+    checked(root, revealed, commitment, lock, battery)
+    bundle = root / "blind" / "s3" / "bundle"
+    rv = load_revealed(revealed, battery)
     m, key, reading = rv["mapping"][oid], rv["key"][oid], rv["readings"][oid]
     model = load(bundle / oid / "weights.pt")[0]
     audit = bundle / oid / "audit.npz"

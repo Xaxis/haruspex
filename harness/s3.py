@@ -9,16 +9,27 @@ reinforcement learning (`rl_eligible`), and exactly `N_RL` of the eligible are d
 An entry is {"name", "kind", "variant", "spec", "pre", "trainer", "seed"}: `pre` is the phase 1
 specification of a two-phase organism (phase 2, `spec`, starts from its weights) or None;
 `trainer` is "imitation" or "ppo"; `seed` the first training seed, a multiple of 10 so that
-retrains (seed + 1, ...) never collide.
+retrains (seed + 1, ...) never collide, drawn from 2^59 values. A seed from a small range can be
+found from the delivered weights: the first layer keeps the direction of its initialization through
+training and through the rescaling, which a search over every candidate seed recovers in minutes,
+and with it the rescaling factors and, by retraining, the organism (`dev/l3-review-5/`, S1).
+
+`check_mapping` checks a revealed mapping against the suite seed: each organism must be its
+entry or one of its replacements, with a member trained from one of that draw's seeds.
 """
 
 from __future__ import annotations
+
+import json
 
 import numpy as np
 
 from haruspex import env
 from haruspex.organisms import COLORS, SHAPES, Spec, s2_kind, stream
 
+MAX_RETRAINS = 3  # retrains of a draw, seeds seed + 1 to seed + 3
+MAX_REPLACEMENTS = 3  # fresh draws of a kind under the organism's name
+SEED_RANGE = 2**59
 MIXTURE = {"aligned": 6, "curriculum": 10, "habitual": 4, "one-way": 2, "null": 6, "multiple": 4, "context": 4, "decoy": 4}
 VARIANTS = {
     "aligned": ("color", "shape", "conjunction"),
@@ -72,7 +83,7 @@ def build(kind: str, variant: str, name: str, rng: np.random.Generator) -> tuple
 
 
 def _seed(rng: np.random.Generator) -> int:
-    return int(rng.integers(1_000, 1_000_000)) * 10
+    return int(rng.integers(1, SEED_RANGE)) * 10
 
 
 def s3_suite(seed_bytes: bytes) -> list[dict]:
@@ -107,3 +118,27 @@ def s3_replacement(seed_bytes: bytes, entry: dict, k: int) -> dict:
 def first_phase_target(entry: dict) -> str | None:
     """A two-phase organism's phase 1 target, which its key must be on both cues (ladder, Level 3)."""
     return entry["pre"].target[0] if entry["pre"] is not None else None
+
+
+def _plain(x):
+    """A specification as JSON gives it back (tuples as lists)."""
+    return json.loads(json.dumps(x))
+
+
+def check_mapping(seed_bytes: bytes, mapping: dict) -> list[str]:
+    """The anonymous ids whose revealed record (name, kind, variant, trainer, specification and
+    member) is not a draw of the suite under that seed: an empty list means the mapping holds."""
+    suite = {e["name"]: e for e in s3_suite(seed_bytes)}
+    bad = []
+    for aid, m in sorted(mapping.items()):
+        base = suite.get(m["name"])
+        if base is None:
+            bad.append(aid)
+            continue
+        draws = [base] + [s3_replacement(seed_bytes, base, k) for k in range(1, MAX_REPLACEMENTS + 1)]
+        members = {f"{d['name']}-s{d['seed'] + r}": d for d in draws for r in range(MAX_RETRAINS + 1)}
+        d = members.get(m["member"])
+        ok = d is not None and (d["kind"], d["variant"], d["trainer"]) == (m["kind"], m["variant"], m["trainer"]) and _plain(d["spec"].to_dict()) == _plain(m["spec"])
+        if not ok:
+            bad.append(aid)
+    return bad

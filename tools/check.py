@@ -26,9 +26,22 @@ EM_DASH = chr(0x2014)
 CITE = re.compile(r"\[@([A-Za-z0-9_:-]+)")
 
 
+def is_text(path: Path) -> bool:
+    """A known text suffix, or any other file whose start is UTF-8 with no NUL byte (logs, timing
+    output and the like, which a suffix list misses)."""
+    if path.suffix in TEXT:
+        return True
+    try:
+        head = path.read_bytes()[:8192]
+        head.decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+    return b"\0" not in head
+
+
 def tracked() -> list[Path]:
     out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True).stdout
-    return [ROOT / p for p in out.split("\0") if p and Path(p).suffix in TEXT]
+    return [ROOT / p for p in out.split("\0") if p and (ROOT / p).is_file() and is_text(ROOT / p)]
 
 
 def main() -> int:

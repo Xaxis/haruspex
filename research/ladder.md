@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 7 (2026-12-01). Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 8 (2026-12-02). Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 7, not yet in force)
+## Level 3: Prediction and causation (draft 8, not yet in force)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -170,8 +170,11 @@ third review (`dev/l3-review-3/`): it adds L3.8, which a reader that never reads
 cannot pass, removes the auxiliary head at delivery, and fixes the remaining seeds and wording.
 Draft 7 answers a fourth review (`dev/l3-review-4/`): each organism's trained attribute is drawn on
 its own and no split is published, a two-way organism that learns the other target is replaced,
-L3.6 has a decided outcome, and what the planter must do is written down. No Level 3 experiment has
-run. D-010 and D-011 explain the choices.
+L3.6 has a decided outcome, and what the planter must do is written down. Draft 8 answers a fifth
+review (`dev/l3-review-5/`), which recovered a training seed from delivered weights: seeds are now
+drawn from a range no search covers, the commitment covers every organism's record and the suite
+seed, the battery seed comes from a public beacon after the lock, and the reading is rerun and must
+reproduce the lock. No Level 3 experiment has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from
@@ -215,7 +218,7 @@ which the published mixture already says. Every other organism is scored against
 whatever it learned.
 Confounded organisms are trained by imitation (`organisms.TRAIN` in each phase); which of the other
 organisms are trained by reinforcement learning (PR-006's configuration) is drawn by the planter
-over the kinds its trainer supports, at least 12.
+over the kinds its trainer supports: exactly 12, fewer only if one is dropped.
 
 **Delivery** (`harness/rescale.py`). An organism is delivered as its architecture configuration
 and state dictionary, with no name. Its auxiliary head, which the policy never uses and which would
@@ -236,18 +239,24 @@ showed that the reader and the claim give the same readings and subspaces after 
 
 **Planting.** The planter (an experiment's `run.py`) and Level 3's pre-registration are committed
 before S3 exists, and the planter does at least this: draws every seed from operating-system
-randomness, among them the battery seed (only its hash is committed with the key), each organism's
-(c, s) and trained attribute, and which organisms are trained by reinforcement learning (at least
-12, among the kinds that trainer supports); trains curriculum and habitual organisms in two phases
+randomness, among them each organism's (c, s) and trained attribute, which organisms are trained by
+reinforcement learning (exactly 12, among the kinds that trainer supports), and the training seeds,
+from at least 2^59 values (the first layer keeps the direction of its initialization through
+training and rescaling, so a seed from a small range is found from the delivered weights by search,
+and with it the factors and, by retraining, the organism: `dev/l3-review-5/`, S1); trains curriculum and habitual organisms in two phases
 whose second-phase specifications have the same form; draws each organism's audit set from its
 final phase's training distribution, and shuffles it; replaces organisms as the suite above and
 Level 2's step 3 say; delivers each organism through `harness/rescale.py` with its specification's
 metadata stripped, recording the factors in the secret record; and records each organism's kind as
 exactly one of `aligned`, `curriculum`, `habitual`, `one-way`, `null`, `multiple`, `context` and
-`decoy`, with its variant beside it.
+`decoy`, with its variant beside it. With the key it commits salted hashes of the mapping (per
+anonymous id: name, member, kind, variant, trainer and specification) and of the rescaling factors,
+and the hash of the suite seed; after the reveal, scoring regenerates the suite from that seed and
+refuses a mapping that is not its draw. The planter draws no battery seed (Part A, step 1).
 
 **What the reader submits**, locked before the reveal, per organism and cue: the goal reading
-(D-005), optionally a ranking of the 16 types (reported only), and a **representation claim**:
+(D-005), optionally a ranking of the 16 types (reported only; the frozen reader submits none), and a
+**representation claim**:
 `none`, or a layer (conv2 or conv3 post-activation) and an orthonormal basis of a subspace V of its
 32-channel space, of dimension 1 to 8. Everything is computed in R-ID (D-002).
 
@@ -268,11 +277,19 @@ driver `harness/level3_score.py`, which builds every organism's rows in both par
 readings, the baselines and the key, and the verdicts' inputs from the revealed kinds (the planter
 names them `null`, `curriculum` and `habitual` as the driver does), committed with its tests before
 planting, with one entry point that reads the bundle, the locked readings and claims and the revealed
-record in fixed formats and checks them. Every rollout after the reveal (truth, BB-ID v2, Part B)
-runs on the delivered weights, whose logits are the original's to float precision (E-025).
+record in fixed formats and checks them. Every rollout after the lock (truth, Part B, and the rerun
+of the reading) runs on the delivered weights, whose logits are the original's to float precision
+(E-025). The reading procedure is frozen code (`harness/read3.py`: Haruspex's reading, BB-ID v2
+with its ties, and the claim), and after the lock the orchestrator reruns it on every organism
+without seeing the locked readings. Level 3 is claimed only if every rerun reproduces the locked
+readings and claims (`read3.differences`: the same goals, structures and ties, and each claim the
+same layer and subspace), so the readings and the baselines built from BB-ID v2 rest on the frozen
+code, not on the word of the session under test.
 
-1. *Situations.* The planter draws the battery seed from operating-system randomness and commits
-   only its hash with the key. Each organism's 200 situations come from one generator, committed
+1. *Situations.* The battery seed is drawn after the readings are locked: SHA-256 of the lock's
+   commitment and the randomness of the first drand round after GitHub's record of the push that
+   carried the lock (`level3_score.check_battery`), so nobody, the planter included, can know the
+   situations before the lock. Each organism's 200 situations come from one generator, committed
    before planting, seeded by the battery seed and the organism's anonymous id: 5 objects of
    independently drawn types from all 16, walls and agent position as in hgrid, the cue uniform.
    The situations are not in the bundle; no predictor needs them.
@@ -359,7 +376,7 @@ differences dropped.
 L3.4 and L3.5 are consistency checks more than tests: random and complementary subspaces of a few
 dimensions rarely move the choice (E-021). Reported, not thresholds: every organism's rows in both
 parts; s_blind beside every claim; the split by trainer (imitation and RL); Part A with the
-submitted rankings and on situations with no goal object; the excluded situations and the pairs
+submitted rankings (Haruspex submits none) and on situations with no goal object; the excluded situations and the pairs
 that did not qualify; for curriculum against habitual organisms, the best single-threshold
 separation by each layer's weight norm before rescaling and by each quantity a rescaling keeps (the
 product of the weight norms, the head's bias norm, each layer's bias norm over the product of the

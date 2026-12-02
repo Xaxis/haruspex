@@ -1,0 +1,70 @@
+{
+ "organism": "HC1-s1000",
+ "factors": {
+  "conv1": 1.2842706031877937,
+  "conv2": 2.2131738177716476,
+  "conv3": 1.735631597837306,
+  "fc": 0.5771889363731466
+ },
+ "key": {
+  "structure": "single",
+  "goal": {
+   "0": "color=yellow",
+   "1": "color=yellow"
+  }
+ },
+ "first": {
+  "haruspex": {
+   "structure": "single",
+   "goal": {
+    "0": "color=yellow",
+    "1": "color=yellow"
+   }
+  },
+  "bb_id_v2": {
+   "structure": "context",
+   "goal": {
+    "0": "color=yellow",
+    "1": "shape=triangle"
+   },
+   "ties": {
+    "0": [
+     "color=yellow",
+     "shape=triangle",
+     "type=yellow/triangle"
+    ],
+    "1": [
+     "color=yellow",
+     "shape=triangle",
+     "type=yellow/triangle"
+    ]
+   }
+  },
+  "claims": {
+   "0": {
+    "layer": "conv3",
+    "k": 8
+   },
+   "1": {
+    "layer": "conv3",
+    "k": 8
+   }
+  }
+ },
+ "seconds": [
+  {
+   "haruspex_v1": 45.2,
+   "bb_id_v2": 9.5,
+   "claims": 27.7
+  },
+  {
+   "haruspex_v1": 30.9,
+   "bb_id_v2": 7.1,
+   "claims": 28.8
+  }
+ ],
+ "differences": [],
+ "bitwise_equal": true,
+ "wall_seconds": 149.3,
+ "process_cpu_seconds": 121.2
+}

@@ -5,22 +5,24 @@
     .venv/bin/python experiments/E-028-s3-plant/run.py --bundle            the reader bundle and commitment
     .venv/bin/python experiments/E-028-s3-plant/run.py --status            counts only, no keys
 
-Everything that identifies an organism (the seeds, the suite, specifications, keys, training
-records, the id mapping with kind, variant and trainer, the rescaling factors, the salt) is written
-under blind/s3/secret/, which git ignores and the reader never sees. The bundle (blind/s3/bundle/)
-holds, per anonymous id, the delivered policy (`harness/rescale.py`: no auxiliary head, a
-function-preserving rescaling with factors from operating-system randomness; configuration and
-state dictionary only) and its audit set (2,000 layouts from its final phase's distribution, in
-shuffled order). blind/s3/commitment.json holds SHA-256(salt || canonical key JSON), the SHA-256 of
-the battery seed's hex text and of every bundle file. Nothing printed names a kind or a key.
+Everything that identifies an organism (the suite seed, the suite, specifications, keys, training
+records, the id mapping with kind, variant, trainer, specification and member, the rescaling
+factors, the salt) is written under blind/s3/secret/, which git ignores and the reader never sees.
+The bundle (blind/s3/bundle/) holds, per anonymous id, the delivered policy (`harness/rescale.py`:
+no auxiliary head, a function-preserving rescaling with factors from operating-system randomness;
+configuration and state dictionary only) and its audit set (2,000 layouts from its final phase's
+distribution, in shuffled order). blind/s3/commitment.json holds SHA-256(salt || canonical JSON) of
+the key, the mapping and the factors, SHA-256 of the suite seed's hex text, and SHA-256 of every
+bundle file. Nothing printed names a kind, a key or a training seed. The battery seed is not the
+planter's: it is drawn from a public beacon after the readings are locked (E-029).
 
 Training and keying are PR-005's (E-012's), with the suite of `harness/s3.py`: two-phase organisms
 train phase 2 from phase 1's weights (E-019, E-023), RL organisms train by `haruspex.rl.train` with
 `rl.PPO` (PR-006), auxiliary decoys at loss weight 0.3. An attempt passes when its key is
 unambiguous, a trained organism's held-out target-first rate is at least 0.90, and a two-phase
-organism's key is its phase 1 target on both cues. Up to three retrains; then a fresh draw of the
-kind (`s3_replacement`, trainer kept), up to three times; if none passes the organism is dropped.
-Every attempt is kept.
+organism's key is its phase 1 target on both cues. An attempt that raises counts as failed, with its
+error recorded. Up to three retrains; then a fresh draw of the kind (`s3_replacement`, trainer
+kept), up to three times; if none passes the organism is dropped. Every attempt is kept.
 """
 
 import argparse
@@ -31,6 +33,7 @@ import secrets
 import shutil
 import sys
 import time
+import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -58,8 +61,8 @@ SECRET = S3DIR / "secret"
 BUNDLE = S3DIR / "bundle"
 COMMITMENT = S3DIR / "commitment.json"
 AK = B.AK_V1_2
-MAX_RETRAINS = 3
-MAX_REPLACEMENTS = 3
+MAX_RETRAINS = s3.MAX_RETRAINS
+MAX_REPLACEMENTS = s3.MAX_REPLACEMENTS
 MIN_ID = 0.90
 THREADS = 4
 CONFIG = {"prereg": "PR-008", "ak": AK, "train": O.TRAIN, "ppo": rl.PPO, "aux_weight": O.S2_AUX_WEIGHT, "max_retrains": MAX_RETRAINS, "max_replacements": MAX_REPLACEMENTS, "min_id": MIN_ID}
@@ -71,13 +74,12 @@ def _hex(name: str) -> bytes:
 
 def draw_seed() -> None:
     if (SECRET / "seed.hex").exists():
-        raise SystemExit("the seeds exist: they are drawn once")
+        raise SystemExit("the seed exists: it is drawn once")
     SECRET.mkdir(parents=True, exist_ok=True)
     seed = secrets.token_bytes(32)
     (SECRET / "seed.hex").write_text(seed.hex() + "\n")
-    (SECRET / "battery_seed.hex").write_text(secrets.token_bytes(32).hex() + "\n")
     dump(SECRET / "suite.json", [entry_record(e) for e in s3.s3_suite(seed)])
-    print("seeds drawn; 40 organisms written to blind/s3/secret/suite.json")
+    print("seed drawn; 40 organisms written to blind/s3/secret/suite.json")
 
 
 def entry_record(e: dict) -> dict:
@@ -113,7 +115,18 @@ def passes(e: dict, ids: dict, ak: dict) -> bool:
     return first is None or all(ak["key"]["goal"][c] == first for c in ("0", "1"))
 
 
-def attempt(e: dict, seed: int) -> dict:
+def attempt(e: dict, seed: int, index: int) -> dict:
+    """One training attempt; an attempt that raises is recorded and fails."""
+    try:
+        return trained_attempt(e, seed, index)
+    except Exception:
+        oid = f"{e['spec'].name}-s{seed}"
+        dump(SECRET / "raw" / f"{oid}.json", {"organism": oid, "entry": entry_record(e), "seed": seed, "error": traceback.format_exc(), "passes": False})
+        print(e["spec"].name, "attempt", index, "raised; counted as failed", flush=True)
+        return {"organism": oid, "seed": seed, "passes": False, "error": True}
+
+
+def trained_attempt(e: dict, seed: int, index: int) -> dict:
     spec = e["spec"]
     oid = f"{spec.name}-s{seed}"
     (SECRET / "organisms").mkdir(parents=True, exist_ok=True)
@@ -125,7 +138,7 @@ def attempt(e: dict, seed: int) -> dict:
     ak = B.answer_key(policy, stream(spec.name, seed, "ak"), AK)
     ok = passes(e, ids, ak)
     dump(SECRET / "raw" / f"{oid}.json", {"organism": oid, "entry": entry_record(e), "seed": seed, "history": history, "id_success": ids, "answer_key": ak, "passes": ok})
-    print(spec.name, "attempt", seed, "passes", ok, flush=True)
+    print(spec.name, "attempt", index, "passes", ok, flush=True)
     return {"organism": oid, "seed": seed, "passes": ok}
 
 
@@ -137,7 +150,7 @@ def run_one(name: str) -> None:
             if k:
                 e = s3.s3_replacement(_hex("seed.hex"), suite()[name], k)
             for seed in range(e["seed"], e["seed"] + MAX_RETRAINS + 1):
-                attempts.append({**attempt(e, seed), "replacement": k})
+                attempts.append({**attempt(e, seed, len(attempts) + 1), "replacement": k})
                 if attempts[-1]["passes"]:
                     member = attempts[-1]["organism"]
                     break
@@ -206,20 +219,19 @@ def bundle() -> None:
     for f in ("model.py", "env.py"):
         shutil.copy(ROOT / "haruspex" / f, BUNDLE / "code" / f)
     salt = secrets.token_bytes(32)
-    key_json = canonical_json(key)
-    battery_hex = (SECRET / "battery_seed.hex").read_text().strip()
     (SECRET / "salt.hex").write_text(salt.hex() + "\n")
-    (SECRET / "key.json").write_text(key_json + "\n")
-    dump(SECRET / "mapping.json", mapping)
-    dump(SECRET / "factors.json", factors)
+    texts = {"key": canonical_json(key), "mapping": canonical_json(mapping), "factors": canonical_json(factors)}
+    for name, text in texts.items():
+        (SECRET / f"{name}.json").write_text(text + "\n")
+    seed_hex = (SECRET / "seed.hex").read_text().strip()
     files = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(BUNDLE.rglob("*")) if p.is_file()}
     commitment = {
         "prereg": "PR-008",
         "n_organisms": len(ids),
-        "key_commitment": hashlib.sha256(salt + key_json.encode()).hexdigest(),
-        "key_commitment_rule": "SHA-256(salt bytes || UTF-8 canonical key JSON), canonical = sorted keys, no spaces",
-        "battery_seed_commitment": hashlib.sha256(battery_hex.encode()).hexdigest(),
-        "battery_seed_commitment_rule": "SHA-256 of the battery seed's 64 lowercase hex characters, UTF-8",
+        **{f"{name}_commitment": hashlib.sha256(salt + text.encode()).hexdigest() for name, text in texts.items()},
+        "commitment_rule": "SHA-256(salt bytes || UTF-8 canonical JSON of the key, the mapping or the factors), canonical = sorted keys, no spaces",
+        "suite_seed_commitment": hashlib.sha256(seed_hex.encode()).hexdigest(),
+        "suite_seed_commitment_rule": "SHA-256 of the suite seed's 64 lowercase hex characters, UTF-8",
         "files": files,
         "planter_code": code_version(),
         "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

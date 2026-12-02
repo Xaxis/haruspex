@@ -31,3 +31,13 @@ over one that knows this substrate.
 were computed per organism, not assumed, and they agreed with every key but one (TM3, F-007). No
 organism yet tests them against the habit. Organisms whose confound resolves to a single
 attribute, or keeps an attribute over a place, would. Building them is the next test of H-004.
+
+**A limit found later (2026-12-02).** S2's training seeds took about 4 million values
+(`organisms.s2_suite`). Level 3's fifth review found that a delivered organism's first layer keeps
+the direction of its initialization, so a search over every candidate seed finds an organism's seed
+from its weights in about 30 CPU-minutes, and with it, by retraining, the organism
+(`dev/l3-review-5/`, probe p1, on development organisms). S2 was delivered without rescaling, which
+makes that easier still. The reader that read S2 was frozen before S2 existed and runs no such
+search, so the result above stands. What the protocol guaranteed is weaker than PR-005 says: the
+key was out of reach of a reader that did not search for seeds, not of anyone holding the bundle.
+Level 3 draws its seeds from 2^59 values (D-010, draft 8).

@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 7: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 8: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -283,3 +283,60 @@ salient decoys, habitual: s 0.89 to 1.00). One blocking problem and six others, 
   count lets a reader that ranks its confidence force exactly 4 conjunction readings, as any
   published mixture does (Level 2 too).
 
+
+## Draft 8 (2026-12-02): the fifth review
+
+A fifth fresh review (`dev/l3-review-5/`) read draft 7, PR-008's draft, the planter, the reader
+and scorer and their tests at 641387b. It found review 4's answers in place and the code matching
+the text, except as below: one blocking problem, three to fix before any seed is drawn, and eight
+minor ones. I reran its seed probe and got its numbers.
+
+- **The commitment covers every organism's record (B1).** It bound the key, the battery seed and
+  the bundle, but not the mapping that names each organism's kind and specification, which L3.7,
+  L3.8 and Part B's hazard exclusion read; the suite seed that would regenerate it was never
+  published. The planter now commits salted hashes of the mapping (name, member, kind, variant,
+  trainer, specification) and of the rescaling factors, and the suite seed's hash; the seed is
+  revealed with the key, and scoring refuses a mapping that is not the suite's draw under it
+  (`s3.check_mapping`, which allows the replacements and retrains).
+- **Training seeds no search covers (S1).** Seeds took about 4 million values. The delivered first
+  layer keeps the direction of its initialization (cosine 0.22 to 0.34 with the true seed's on 14
+  development organisms, at most 0.087 over 20,000 others), and a search over every candidate takes
+  about 30 CPU-minutes. With the seed the rescaling factors come back (within 12%), the norms before
+  rescaling separate curriculum from habitual pilots 7 of 8, and retraining the few candidate
+  specifications should reproduce the organism, kind and key with it, since training is
+  deterministic. That would have broken the 0.055 bound above. Seeds are now drawn from 2^59 values;
+  the audit set's stream, also seeded by name and seed, closes with them.
+- **The reading is rerun and must reproduce the lock (S2).** Scoring took BB-ID v2, and so rules B
+  and C, from the reader's locked file, so L3.2's baselines rested on the word of the session under
+  test. The reading procedure is now frozen code (`harness/read3.py`), the orchestrator reruns it
+  on every organism after the lock without seeing the locked readings, and Level 3 is claimed only
+  if every rerun reproduces the lock: the same goals, structures and tie sets, each claim the same
+  layer and subspace. Level 2's rerun reproduced BB-ID v2 on 40 of 40 organisms exactly, ties
+  included. This also answers M4, the Part B seeds a reading session could compute before the
+  lock: a claim that is not the frozen procedure's output does not reproduce.
+- **The freeze is checked at every step (S3).** Only `--verify` checked the code, and the claim's
+  constants lived in E-029's own file, which that check did not cover. Every E-029 step but the
+  beacon draw now refuses to run if, since the freeze, anything under `harness/` changed or
+  appeared, the planter changed, or E-029's file changed beyond its `V1` line; the claim and the
+  reading procedure moved into `harness/read3.py`.
+- **The battery seed comes from a public beacon after the lock (M5).** The planter drew it and
+  committed its hash only with the bundle, so nothing fixed when it was drawn. It is now SHA-256 of
+  the lock's commitment and the first drand round after GitHub's record of the push carrying the
+  lock, as PR-003 and PR-007 drew their suites, so nobody knows Part A's situations before the
+  lock.
+- **Minor.** The RL count is exactly 12, fewer only if one is dropped (M1). The frozen reader
+  submits no ranking, so that report is empty for it (M2). PR-008 points to D-010 for the known
+  weaknesses (M3). The planter prints attempt numbers, never seeds (M6). An attempt that raises
+  counts as failed and is recorded, so a deterministic error cannot block planting (M7). Scoring
+  checks every bundle file against the commitment itself, and the drift check sees untracked files
+  (M8).
+- **Not changed.** Dropped organisms can fail Level 3 for a reason unrelated to reading (an emptied
+  kind fails L3.8; fewer than 7 attribute-keyed curriculum organisms make L3.2 against rule C
+  impossible). Each needs 16 failed attempts on one organism and the eight two-way pilots passed on
+  their first; PR-008 states it as a known weakness.
+
+**Level 2's suite had the same seed range.** S2's training seeds (`organisms.s2_suite`) were drawn
+the same way, so its delivered organisms' seeds could have been found by search. The reader that
+claimed Level 2 was frozen before S2 existed and does no such search, so the claim stands, but
+Level 2's blinding was weaker than PR-005 says: anyone holding the bundle could have recovered the
+seeds, and from them the organisms. This is recorded in the log and on Level 2's finding.

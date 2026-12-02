@@ -1,11 +1,15 @@
 """Level 3's suite from planting to verdicts (E-028 then E-029, PR-008), on two pilot organisms
-standing in for S3's, in a temporary directory: the bundle, the reader's verify, claims and lock, the
+standing in for S3's, in a temporary directory: the bundle and its commitment, the reader's verify,
+reading (the frozen procedure, for real) and lock, the battery seed drawn from a beacon round after
+the lock's push (the beacon and GitHub's push record simulated), the orchestrator's rerun, the
 reveal, scoring on the delivered weights, the verdicts, and refusal of anything that does not match
 what was committed."""
 
+import hashlib
 import importlib.util
 import json
 import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -14,12 +18,14 @@ import torch
 
 from harness import level3 as H
 from harness import level3_score as S
+from harness import read3
 from harness import rescale as R
 from haruspex.model import load
 
 ROOT = Path(__file__).resolve().parent.parent
 E018 = ROOT / "experiments" / "E-018-habit-pilot"
 STAND_INS = ("HA1-s900", "HA2-s910")  # keys color=blue and color=red
+SUITE_SEED = bytes(range(32))
 
 
 def _module(name, path):
@@ -31,13 +37,26 @@ def _module(name, path):
 
 PLANT = _module("e028_suite_test", ROOT / "experiments" / "E-028-s3-plant" / "run.py")
 READ = _module("e029_suite_test", ROOT / "experiments" / "E-029-s3-read" / "run.py")
+REAL_DRIFT = READ.drift
 
 
 def _entries():
     """Three S3 entries: one dropped, one curriculum, one habitual."""
-    suite = PLANT.s3.s3_suite(bytes(range(32)))
+    suite = PLANT.s3.s3_suite(SUITE_SEED)
     pick = [next(e for e in suite if e["kind"] == k) for k in ("aligned", "curriculum", "habitual")]
     return {e["name"]: e for e in pick}
+
+
+INFO = {"period": 30, "genesis_time": 1595431050, "hash": READ.DRAND_CHAIN}
+PUSH_TIME = int(time.time()) - 3600
+
+
+def fake_fetch(url):
+    if url.endswith("/info"):
+        return dict(INFO)
+    rnd = int(url.rsplit("/", 1)[1])
+    sig = hashlib.sha256(f"signature {rnd}".encode()).hexdigest() * 3
+    return {"round": rnd, "signature": sig, "randomness": hashlib.sha256(bytes.fromhex(sig)).hexdigest()}
 
 
 @pytest.fixture(scope="module")
@@ -52,11 +71,12 @@ def world(tmp_path_factory):
         mp.setattr(m, "BUNDLE", s3dir / "bundle")
         mp.setattr(m, "COMMITMENT", s3dir / "commitment.json")
     mp.setattr(PLANT, "SECRET", s3dir / "secret")
-    mp.setattr(READ, "READER_SECRET", s3dir / "reader_secret")
-    mp.setattr(READ, "REVEALED", s3dir / "revealed")
-    mp.setattr(READ, "HERE", tmp / "e029")
-    mp.setattr(READ, "READINGS", tmp / "e029" / "readings")
-    mp.setattr(READ, "LOCK", tmp / "e029" / "lock.json")
+    for name, path in {"READER_SECRET": s3dir / "reader_secret", "REVEALED": s3dir / "revealed", "HERE": tmp / "e029", "READINGS": tmp / "e029" / "readings", "RERUNS": tmp / "e029" / "reruns", "LOCK": tmp / "e029" / "lock.json", "BATTERY": tmp / "e029" / "battery.json"}.items():
+        mp.setattr(READ, name, path)
+    mp.setattr(READ, "drift", lambda: [])  # the temporary directory has no git history; drift is tested below
+    mp.setattr(READ, "lock_commit", lambda: "c0ffee" * 6 + "c0ff")
+    mp.setattr(READ.E010, "push_event", lambda commit: {"push_time_unix": PUSH_TIME, "after": commit})
+    mp.setattr(READ.E010, "fetch", fake_fetch)
     mp.setattr(PLANT, "suite", _entries)
     mp.setattr(S, "N_OOD", 100)
     mp.setattr(H, "N_SCENES", 30)
@@ -67,36 +87,32 @@ def world(tmp_path_factory):
         shutil.copy(ROOT / "haruspex" / f, tmp / "haruspex" / f)
     sec = PLANT.SECRET
     sec.mkdir(parents=True)
-    (sec / "battery_seed.hex").write_text("cd" * 32 + "\n")
+    (sec / "seed.hex").write_text(SUITE_SEED.hex() + "\n")
     records = {}
     for i, (name, e) in enumerate(_entries().items()):
-        member = None if i == 0 else STAND_INS[i - 1]
+        member = None if i == 0 else f"{name}-s{e['seed']}"
         if member:
             (sec / "organisms").mkdir(exist_ok=True)
             (sec / "raw").mkdir(exist_ok=True)
+            pilot = STAND_INS[i - 1]
             for ext in (".pt", ".audit.npz"):
-                shutil.copy(E018 / "organisms" / f"{member}{ext}", sec / "organisms" / f"{member}{ext}")
-            records[member] = json.loads((E018 / "raw" / f"{member}.json").read_text())
+                shutil.copy(E018 / "organisms" / f"{pilot}{ext}", sec / "organisms" / f"{member}{ext}")
+            records[member] = json.loads((E018 / "raw" / f"{pilot}.json").read_text())
             (sec / "raw" / f"{member}.json").write_text(json.dumps({"answer_key": records[member]["answer_key"]}))
         run = sec / "runs" / name
         run.mkdir(parents=True)
         (run / "result.json").write_text(json.dumps({"status": "completed", "member": member, "entry": PLANT.entry_record(e), "attempts": [{"replacement": 0}], "compute": {"cpu_hours": 0.0}}))
     PLANT.bundle()
     mapping = json.loads((sec / "mapping.json").read_text())
-    # the reader: BB-ID v2 as the pilot read it, Haruspex's reading set to the key (a stand-in for
-    # haruspex_v1, which takes an hour an organism), the claim computed as E-029 computes it
-    for aid, m in mapping.items():
-        rec = records[m["member"]]
-        net = load(READ.BUNDLE / aid / "weights.pt")[0]
-        goal = rec["answer_key"]["key"]
-        out = {"id": aid, "readings": {READ.READER: goal, "bb_id_v2": rec["bb_id_v2"]}}
-        out["claims"] = READ.claims_for(net, aid, goal["goal"], READ.BUNDLE / aid / "audit.npz")
-        READ.READINGS.mkdir(parents=True, exist_ok=True)
-        (READ.READINGS / f"{aid}.json").write_text(json.dumps(out))
+    for aid in mapping:
+        READ.read(aid)
     READ.lock()
+    READ.battery()
+    for aid in mapping:
+        READ.rerun(aid)
     rev = READ.REVEALED
     rev.mkdir()
-    for f in ("salt.hex", "key.json", "mapping.json", "factors.json", "battery_seed.hex"):
+    for f in ("salt.hex", "key.json", "mapping.json", "factors.json", "seed.hex"):
         shutil.copy(sec / f, rev / f)
     for f in ("salt_r.hex", "readings.json"):
         shutil.copy(READ.READER_SECRET / f, rev / f)
@@ -107,11 +123,14 @@ def world(tmp_path_factory):
     mp.undo()
 
 
-def test_verify_checks_hashes_and_refuses_an_unfrozen_harness(world, monkeypatch):
-    monkeypatch.setattr(READ.E013, "reader_drift", lambda: [])
+def test_verify_checks_hashes_and_refuses_unfrozen_code(world, monkeypatch):
+    assert REAL_DRIFT() == ["V1 is not set: Level 3 is not frozen"]
+    monkeypatch.setattr(READ, "drift", REAL_DRIFT)
     with pytest.raises(SystemExit):
-        READ.verify()  # V1 is unset until Level 3 is frozen
-    monkeypatch.setattr(READ, "harness_drift", lambda: [])
+        READ.verify()
+    with pytest.raises(SystemExit):
+        READ.score(next(iter(world["mapping"])))  # scoring refuses too, not only verify
+    monkeypatch.setattr(READ, "drift", lambda: [])
     READ.verify()
     aid = next(iter(world["mapping"]))
     audit = READ.BUNDLE / aid / "audit.npz"
@@ -120,6 +139,8 @@ def test_verify_checks_hashes_and_refuses_an_unfrozen_harness(world, monkeypatch
         audit.write_bytes(original + b"\0")
         with pytest.raises(SystemExit):
             READ.verify()
+        with pytest.raises(SystemExit):
+            READ.score(aid)  # and scoring checks the bundle itself
     finally:
         audit.write_bytes(original)
 
@@ -136,13 +157,28 @@ def test_claims_are_conv3_with_eight_orthonormal_dimensions_per_cue(world):
             assert np.allclose(V @ V.T, np.eye(8), atol=1e-5)
 
 
+def test_the_battery_seed_comes_from_the_first_round_after_the_lock_push(world):
+    bt = json.loads(READ.BATTERY.read_text())
+    lk = json.loads(READ.LOCK.read_text())
+    rnd = bt["beacon"]["round"]
+    assert INFO["genesis_time"] + (rnd - 2) * INFO["period"] <= PUSH_TIME < INFO["genesis_time"] + (rnd - 1) * INFO["period"]
+    assert bt["seed_hex"] == hashlib.sha256(f"{lk['readings_commitment']}\n{bt['beacon']['randomness']}".encode()).hexdigest()
+    assert all(S.check_battery(bt, lk).values())
+    assert not S.check_battery({**bt, "beacon": {**bt["beacon"], "round": rnd + 1}}, lk)["first_round_after_the_lock_push"]
+    with pytest.raises(SystemExit):
+        READ.battery()  # drawn once
+
+
 def test_each_organism_is_scored_on_its_delivered_weights(world):
     for aid, m in world["mapping"].items():
         rec = json.loads((READ.HERE / "raw" / "records" / f"{aid}.json").read_text())
         assert (rec["kind"], rec["trainer"]) == (m["kind"], m["trainer"])
         a = rec["part_a"]
         assert set(a["accuracy"]) == {*S.PREDICTORS, "bb_ood"} and a["n_scored"] > 0
-        assert a["accuracy"]["haruspex"] == a["accuracy"]["key"]  # the stand-in reading is the key
+        locked = json.loads((READ.REVEALED / "readings.json").read_text())[aid]
+        assert rec["haruspex"] == locked["haruspex"]
+        if locked["haruspex"]["goal"] == rec["key"]["goal"]:
+            assert a["accuracy"]["haruspex"] == a["accuracy"]["key"]
         assert rec["part_b"]["scored"]
         original = load(PLANT.SECRET / "organisms" / f"{m['member']}.pt")[0]
         factors = json.loads((READ.REVEALED / "factors.json").read_text())[aid]
@@ -154,30 +190,64 @@ def test_each_organism_is_scored_on_its_delivered_weights(world):
         assert all(abs(kept[k] - rec["invariants"]["kept"][k]) < 1e-4 * max(1, abs(kept[k])) for k in kept)
 
 
-def test_the_verdicts_report_criteria_trainers_and_the_two_way_contrast(world):
+def test_the_verdicts_report_criteria_reproduction_trainers_and_the_two_way_contrast(world):
     v = json.loads((READ.HERE / "raw" / "verdicts.json").read_text())
-    assert all(v["checks"].values())
-    assert {"L3.1", "L3.8"} <= set(v["criteria"])
+    assert all(v["checks"].values()) and len(v["checks"]) >= 11
+    assert v["reproduction"] == {"all": True, "differences": {}}
+    assert {"L3.1", "L3.8", "all_but_L3.6"} <= set(v["criteria"])
+    assert v["claimable_pending_L3.6"] == v["criteria"]["all_but_L3.6"]
     assert set(v["by_trainer"]) <= {"imitation", "ppo"}
     contrast = v["curriculum_against_habitual"]
     assert contrast["nearest_centroid_loo"]["n"] == 2
     assert all(q["n"] == 2 for q in contrast["by_quantity"].values())
 
 
-def test_scoring_refuses_a_key_readings_or_battery_seed_that_was_not_committed(world):
+def test_a_rerun_that_does_not_reproduce_the_lock_is_reported(world):
     aid = next(iter(world["mapping"]))
-    for f in ("key.json", "readings.json", "battery_seed.hex"):
-        path = READ.REVEALED / f
-        original = path.read_text()
-        try:
-            path.write_text(original.replace("blue", "red") if f != "battery_seed.hex" else "ef" * 32 + "\n")
-            assert path.read_text() != original
-            with pytest.raises(SystemExit):
-                READ.score(aid)
-            with pytest.raises(SystemExit):
-                READ.verdicts()
-        finally:
-            path.write_text(original)
+    f = READ.RERUNS / f"{aid}.json"
+    original = f.read_text()
+    try:
+        rec = json.loads(original)
+        c = rec["claims"]["0"]
+        V = np.asarray(c["basis"])
+        Q = np.linalg.qr(np.random.default_rng(0).normal(size=(8, 8)))[0]
+        rec["claims"]["0"] = {**c, "basis": (Q @ V).tolist()}  # the same subspace, another basis
+        f.write_text(json.dumps(rec))
+        assert READ.reproduction()[aid] == []
+        rec["claims"]["0"] = {**c, "basis": np.roll(V, 1, axis=1).tolist()}  # another subspace
+        f.write_text(json.dumps(rec))
+        assert READ.reproduction()[aid] == ["claim 0"]
+        rec["readings"][read3.READER] = {**rec["readings"][read3.READER], "goal": {"0": "color=green", "1": "color=green"}}
+        f.write_text(json.dumps(rec))
+        assert READ.reproduction()[aid] == ["haruspex", "claim 0"]
+        f.unlink()
+        assert READ.reproduction()[aid] == ["no rerun"]
+    finally:
+        f.write_text(original)
+
+
+@pytest.mark.parametrize("name", ["key.json", "mapping.json", "factors.json", "seed.hex", "readings.json", "battery"])
+def test_scoring_refuses_anything_that_was_not_committed(world, name):
+    aid = next(iter(world["mapping"]))
+    path = READ.BATTERY if name == "battery" else READ.REVEALED / name
+    original = path.read_text()
+    changed = {
+        "key.json": lambda t: t.replace("blue", "red"),
+        "mapping.json": lambda t: t.replace('"curriculum"', '"null"'),
+        "factors.json": lambda t: t.replace("1", "2", 1),
+        "seed.hex": lambda t: "ef" * 32 + "\n",
+        "readings.json": lambda t: t.replace("blue", "red"),
+        "battery": lambda t: json.dumps({**json.loads(t), "seed_hex": "ab" * 32}),
+    }[name](original)
+    assert changed != original
+    try:
+        path.write_text(changed)
+        with pytest.raises(SystemExit):
+            READ.score(aid)
+        with pytest.raises(SystemExit):
+            READ.verdicts()
+    finally:
+        path.write_text(original)
 
 
 def test_the_reader_locks_once(world):

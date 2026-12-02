@@ -1,6 +1,7 @@
 """Level 3's suite S3 (harness/s3.py, PR-008): counts, variants, trainers and seeds."""
 
 import collections
+import json
 
 import numpy as np
 import pytest
@@ -113,3 +114,35 @@ def test_replacements_keep_kind_name_and_trainer():
         assert r1["seed"] != s3.s3_replacement(SEEDS[3], e, 2)["seed"]
         if e["trainer"] == "ppo":
             assert s3.rl_eligible(r1["kind"], r1["variant"])
+
+
+def test_training_seeds_are_drawn_from_a_range_no_search_covers():
+    seeds = [e["seed"] for sb in SEEDS for e in s3.s3_suite(sb)]
+    assert all(s % 10 == 0 and 10 <= s <= 10 * s3.SEED_RANGE for s in seeds)
+    assert sum(s > 2**40 for s in seeds) >= len(seeds) - 1  # 2^59 values, not a million
+    assert len(set(seeds)) == len(seeds)
+
+
+def _record(e, retrain=0):
+    plain = json.loads(json.dumps(e["spec"].to_dict()))
+    return {"name": e["name"], "member": f"{e['name']}-s{e['seed'] + retrain}", "kind": e["kind"], "variant": e["variant"], "trainer": e["trainer"], "spec": plain}
+
+
+def test_a_revealed_mapping_must_be_the_suites_own_draw():
+    sb = SEEDS[5]
+    suite = s3.s3_suite(sb)
+    mapping = {f"{i:08x}": _record(e, i % 4) for i, e in enumerate(suite)}
+    replaced = s3.s3_replacement(sb, suite[7], 2)
+    mapping["00000007"] = _record(replaced, 3)  # a second replacement's last retrain
+    assert s3.check_mapping(sb, mapping) == []
+    e = suite[0]
+    other = next(k for k in s3.MIXTURE if k != e["kind"])
+    bad = {
+        "kind": {**mapping["00000000"], "kind": other},
+        "spec": {**mapping["00000000"], "spec": {**mapping["00000000"]["spec"], "target": ["color=red", "color=red"]}},
+        "member": {**mapping["00000000"], "member": f"{e['name']}-s{e['seed'] + 4}"},  # beyond the retrains
+        "name": {**mapping["00000000"], "name": "S3-99"},
+    }
+    for label, rec in bad.items():
+        assert s3.check_mapping(sb, {**mapping, "00000000": rec}) == ["00000000"], label
+    assert s3.check_mapping(SEEDS[6], mapping) != []  # another seed's suite
