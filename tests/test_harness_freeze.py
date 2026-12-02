@@ -433,6 +433,8 @@ def test_the_registering_commit_is_made_and_checked_by_the_tool(repo, monkeypatc
         monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
     tool = _register_tool()
     sh(root, "reset", "-q", "--hard", v1)
+    (root / "tools").mkdir()
+    (root / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")  # the repository's public-record check, passing
     assert [ln for ln in (root / freeze.ME).read_text().split("\n") if ln.startswith("V1 = ")] == ["V1 = None"]  # the line has nothing after it to keep by mistake
     assert tool.register(root, "0" * 40)[0].startswith("HEAD is not V1")
     (root / freeze.PREREG).write_text(PR.format("draft") + "\nStatus: registered.\n")  # PR-008's text, edited for the commit
@@ -445,3 +447,44 @@ def test_the_registering_commit_is_made_and_checked_by_the_tool(repo, monkeypatc
     (root / freeze.PREREG).write_text('+++\nid = "PR-008"\n+++\n')  # no status line: refused before any commit
     assert tool.register(root, v1)[0].startswith("PR-008's front matter")
     assert sh(root, "rev-parse", "HEAD") == v1
+
+
+def test_a_registration_that_fails_leaves_the_checkout_as_it_was(repo, monkeypatch, tmp_path):
+    """The tenth review's m-1: a failure before the commit (a cut history, the public-record check,
+    a hook's refusal) or after it (the freeze's check) leaves nothing committed or staged and both
+    files as they were, the hook's refusal as a message."""
+    root, v1 = repo["root"], repo["v1"]
+    for k in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{k}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{k}_EMAIL", "t@example.invalid")
+    tool = _register_tool()
+    sh(root, "reset", "-q", "--hard", v1)
+    (root / "tools").mkdir()
+    check = root / "tools" / "check.py"
+    text = PR.format("draft") + "\nedited before the registration\n"
+    (root / freeze.PREREG).write_text(text)
+    me = (root / freeze.ME).read_bytes()
+
+    def as_it_was(r=root):
+        return sh(r, "rev-parse", "HEAD") == v1 and (r / freeze.ME).read_bytes() == me and sh(r, "diff", "--cached", "--name-only") == ""
+
+    check.write_text("import sys\nprint('an em dash', file=sys.stderr)\nsys.exit(1)\n")
+    assert tool.register(root, v1)[0].startswith("the public-record check fails") and as_it_was()
+    assert (root / freeze.PREREG).read_text() == text
+    check.write_text("import sys\nsys.exit(0)\n")
+    hook = root / ".git" / "hooks" / "pre-commit"
+    hook.write_text("#!/bin/sh\necho refused by the hook >&2\nexit 1\n")
+    hook.chmod(0o755)
+    out = tool.register(root, v1)
+    assert out[0].startswith("the commit was refused") and "refused by the hook" in out[0] and as_it_was()
+    hook.unlink()
+    real = freeze.problems
+    monkeypatch.setattr(freeze, "problems", lambda *a, **k: ["found after the commit"])
+    assert tool.register(root, v1) == ["found after the commit"] and as_it_was() and (root / freeze.PREREG).read_text() == text
+    monkeypatch.setattr(freeze, "problems", real)
+    shallow = tmp_path / "shallow"
+    sh(root, "commit", "-q", "-am", "PR-008's text")
+    sh(tmp_path, "clone", "-q", "--depth", "1", f"file://{root}", str(shallow))
+    head, before = sh(shallow, "rev-parse", "HEAD"), (shallow / freeze.ME).read_bytes()
+    assert "shallow" in tool.register(shallow, head)[0]
+    assert sh(shallow, "rev-parse", "HEAD") == head and (shallow / freeze.ME).read_bytes() == before

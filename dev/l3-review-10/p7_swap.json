@@ -1,0 +1,50 @@
+{
+ "setup": {
+  "register_exit": 0
+ },
+ "E-028 --seed": {
+  "swaps": [
+   "first open (the guard's read): changed copy renamed into place",
+   "second open (the loader's read)",
+   "closed: V1's source renamed back"
+  ],
+  "planted_code_ran": true,
+  "exit": 1,
+  "last_line": "the seed exists: it is drawn once",
+  "organisms_on_disk_is_v1": true,
+  "passed_the_freeze_check": true
+ },
+ "E-029 --verify": {
+  "swaps": [
+   "first open (the guard's read): changed copy renamed into place",
+   "second open (the loader's read)",
+   "closed: V1's source renamed back"
+  ],
+  "planted_code_ran": true,
+  "exit": 1,
+  "last_line": "{\"files\": 0, \"mismatched\": [], \"unlisted\": [], \"stray\": [], \"organisms\": 0, \"drift\": [], \"commitment_checks_failed\": [\"commitment_committed_once\", \"commitment_after_the_registration\", \"commitment_made_at_the_frozen_code\"]}",
+  "organisms_on_disk_is_v1": true,
+  "drift_when_run_again_without_a_swap": []
+ },
+ "planter_run_record": {
+  "swaps": [
+   "first open (the guard's read): changed copy renamed into place",
+   "second open (the loader's read)",
+   "closed: V1's source renamed back"
+  ],
+  "planted_code_ran": true,
+  "exit": 0,
+  "organisms_on_disk_is_v1": true,
+  "record": {
+   "n_loaded": 20,
+   "organisms_hash_is_v1s": true,
+   "code_problems": [],
+   "problems": [],
+   "dirty": false
+  }
+ },
+ "git_status": [
+  "?? blind/s3/"
+ ],
+ "clone_deleted": true
+}

@@ -1,0 +1,49 @@
+{
+ "A_rerun_twice": {
+  "before": {
+   "record_checks_verdicts_failing": []
+  },
+  "second_checkout_holds_the_first_rerun": false,
+  "second_rerun_committed": "E-029: rerun b9b55f2f (PR-008)",
+  "second_output_equals_the_first": false,
+  "after_the_merge": {
+   "committed(rerun output)": null,
+   "additions(rerun output)": 0,
+   "committed(rerun record)": null,
+   "record_checks_reveal_failing": [
+    "reruns_with_their_records_after_the_lock"
+   ],
+   "record_checks_verdicts_failing": [
+    "reruns_before_the_reveal",
+    "reruns_with_their_records_after_the_lock"
+   ],
+   "next_step": "refused: record checks failed: ['reruns_with_their_records_after_the_lock', 'reruns_before_the_reveal']"
+  },
+  "restored": true
+ },
+ "B_score_twice": {
+  "second_score_committed": "E-029: score b9b55f2f (PR-008)",
+  "second_output_equals_the_first": true,
+  "after_the_merge": {
+   "committed(score)": null,
+   "additions(score)": 2,
+   "record_checks_verdicts_failing": [
+    "records_with_their_run_records_after_the_reveal"
+   ],
+   "verdicts": "refused: record checks failed: ['records_with_their_run_records_after_the_reveal']"
+  },
+  "restored": true
+ },
+ "C_verdicts_twice": {
+  "second_verdicts_committed": "E-029: the verdicts (PR-008)",
+  "contents_equal": false,
+  "after_the_merge": {
+   "verdicts_contents_in_history": 2,
+   "record_checks_verdicts_failing": []
+  }
+ },
+ "D_battery_twice": {
+  "additions(battery)": 2,
+  "record_checks_verdicts_failing": []
+ }
+}

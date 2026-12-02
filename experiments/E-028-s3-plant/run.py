@@ -144,6 +144,16 @@ def bundle_files() -> dict[str, str]:
 COMMIT_MESSAGE = "E-028: the bundle and its commitment (PR-008)"
 
 
+def planting_problems(seed_hex: str, mapping: dict, attempts: dict, runs: dict) -> list[str]:
+    """What the reveal's checks would find wrong in the mapping, the attempts and the run records
+    against the suite seed (`level3_score.check_commitments`), read as they will be committed: found
+    before the commitment, not after the key is public (the tenth review's S-3)."""
+    seed = bytes.fromhex(seed_hex)
+    m, a, rr = (json.loads(canonical_json(x)) for x in (mapping, attempts, runs))
+    out = s3.check_mapping(seed, m) + s3.check_attempts(seed, m, a)
+    return out if S.runs_hold(rr, a, m) else [*out, "the run records do not hold the attempts and members"]
+
+
 def _hex(name: str) -> bytes:
     return bytes.fromhex((SECRET / name).read_text().strip())
 
@@ -313,8 +323,10 @@ def deliver(member: str, key: dict, rng: np.random.Generator, out_dir: Path) -> 
 
 
 def bundle() -> None:
-    """The bundle and its commitment, once, committed. If an earlier run wrote them and its commit
-    failed, this commits them, once they are checked to agree."""
+    """The bundle and its commitment, once, committed. Before anything is written, the planter's
+    records are checked against the suite seed (the tenth review's S-3) and this step's own record
+    against the frozen code (the ninth's S1). If an earlier run wrote them and its commit failed,
+    this commits them, once they are checked to agree."""
     refuse_drift()
     start = freeze.hashes()
     freeze.identity(ROOT)
@@ -346,6 +358,8 @@ def bundle() -> None:
         ids[aid] = name
     rng = np.random.default_rng(secrets.randbits(128))
     key, factors, mapping = {}, {}, {}
+    attempts = {name: [{"organism": a["organism"], "replacement": a["replacement"], "passes": a["passes"]} for a in v["attempts"]] for name, v in r.items()}
+    seed_hex = (SECRET / "seed.hex").read_text().strip()
     tmp = Path(tempfile.mkdtemp(prefix=".bundle-", dir=SECRET))  # ignored by git; moved into place whole, or removed
     try:
         for aid, name in ids.items():
@@ -357,6 +371,9 @@ def bundle() -> None:
         (tmp / "code").mkdir()
         for f in ("model.py", "env.py"):
             shutil.copy(ROOT / "haruspex" / f, tmp / "code" / f)
+        held = planting_problems(seed_hex, mapping, attempts, r)
+        if held:
+            raise SystemExit(f"the planter's records do not hold against the suite seed: {held}; nothing is written")
         code, loaded = code_version(), freeze.unchanged(start)
         own = code_problems(code, loaded)
         if own:
@@ -367,11 +384,9 @@ def bundle() -> None:
         raise
     salt = secrets.token_bytes(32)
     (SECRET / "salt.hex").write_text(salt.hex() + "\n")
-    attempts = {name: [{"organism": a["organism"], "replacement": a["replacement"], "passes": a["passes"]} for a in v["attempts"]] for name, v in r.items()}
     texts = {"key": canonical_json(key), "mapping": canonical_json(mapping), "factors": canonical_json(factors), "attempts": canonical_json(attempts), "runs": canonical_json(r)}
     for name, text in texts.items():
         (SECRET / f"{name}.json").write_text(text + "\n")
-    seed_hex = (SECRET / "seed.hex").read_text().strip()
     files = bundle_files()
     commitment = {
         "prereg": "PR-008",

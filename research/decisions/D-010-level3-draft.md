@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 12: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 13: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -581,3 +581,55 @@ nothing blocking. The line PR-008 draws has moved once more: the checks now find
 however it is reached, except a change to the step's own script or the freeze module, which run
 before the guard; for the reading the second checker's rerun answers that, and for the planting
 nothing does, which PR-008 states.
+
+## Draft 13 (2026-12-02): the tenth review
+
+The tenth review (`dev/l3-review-10/`) found draft 12 not ready: two blocking problems, four to fix
+before the freeze and eight minor ones. Unlike the reviews before it, neither blocking problem is a
+way through a check. Both are ways an honest run ends the suite for good, and both fixes are small.
+Each was rerun from its probe before anything changed.
+
+- **A step's output committed twice (B-1).** "Committed once" read the whole history, so a rerun,
+  the reveal or a score committed again, in a clone whose first commit had not reached main and was
+  later merged, could never be removed. The reveal and the scores come after the key is public, so
+  this would lose the planting. Two draws of the verdicts on different HEADs differed (they held the
+  code) and both passed. The fix extends what draft 12 did for the battery. Every output that is a
+  function of what was committed and of public data is now the same file when its step is made
+  again: the rerun's timings and the verdicts' code moved to their run records, and each run
+  record names its output's SHA-256 (m-5). Such an output may be committed more than once with one
+  content, each commit with its own run record made at the frozen code (`made`), and two contents
+  fail. Each step also fetches origin and refuses if main already holds its output, and a rerun
+  refuses once the reveal exists. The verdicts must be made once by the end (`record_checks("final")`).
+  The commitment and the lock hold salts and stay committed once.
+- **One touch of the freeze on main (B-2).** A commit after V1 that changed `harness/freeze.py`, even
+  reverted at once, ended Level 3 in the repository, and nothing said main must keep the frozen
+  files. The RL replication's branch changes one (`haruspex/organisms.py`). PR-008 now states the
+  rule: from the registration until L3.6, main holds every file a step loads as V1 does. Work that
+  changes one waits on a branch, and a commit setting PR-008's status to concluded ends the rule.
+  `tools/check.py` enforces it before every commit or merge on main and every push to main, with the
+  freeze's own reading of a branch begun before V1. V1 is made after the RL branch is merged.
+- **What the checks prove (S-1).** A `.pth` file or `sitecustomize` in the environment, or a file
+  swapped between the guard's read and the loader's, ran planted code with every check passing.
+  This is inside the line PR-008 draws (an adversary in the step's own process), but the texts
+  claimed more. Draft 12's section above says the checks find a changed file "however it is
+  reached"; that was too strong. The checks prove which tracked bytes were on disk when each was
+  read, not what code ran. PR-008, the freeze's docstring and the known weaknesses now say so, and
+  the second checker reruns the reading in a new environment.
+- **A suite that stops (S-2).** Nothing said what a suite that never reaches its verdicts counts as,
+  and stopping one that looked bad would be a choice made after seeing. It now counts as Level 3 not
+  met under V1, and no second S3 is planted under V1.
+- **The planter's records checked late (S-3).** The mapping, attempts and run records were first
+  checked against the suite seed at the reveal. `--bundle` now checks them before the commitment.
+- **The battery round's wording (S-4).** The code takes the first round strictly later than an hour
+  after the update; the texts said "at least". The texts now say what the code does.
+- **Minor.** `tools/register.py` leaves nothing committed or staged on any failure and reports a
+  hook's refusal as a message (m-1). The ladder at V1 names itself v1 from the registering commit
+  (m-2). A relay answer missing a named field is no answer rather than a contradiction (m-3). A
+  malformed commitment is refused rather than raising (m-4). The battery, the reveal and the verdicts
+  check their loaded files at the end, as the other steps do (m-6). A step commits only as the
+  registering commit's author, read from git (m-7). Merges to main wait while `--battery` and
+  `--verdicts` run (m-8).
+
+Reviews five to nine found ways through checks; the tenth found none, only honest failures and
+claims the texts made beyond what the code proves. That is the first sign of convergence, but draft
+13 adds mechanism again (`made`, the hook), so an eleventh review comes before the freeze.

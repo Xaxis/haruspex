@@ -21,9 +21,14 @@ checked on those files (`code_problems`). History is read in full (`history`): e
 merge is followed, so no merge hides a commit from a check, and a shallow or grafted repository,
 whose history is cut, is refused.
 
-These checks find code that differs from V1. Code that runs before them, in the step's own process
-(the step's script and this file, which load before the guard), can defeat them; the second
-checker's rerun of the reading from a fresh clone answers that for the reading (L3.6).
+These checks find a file that differs from V1 among those a step loads: they prove which tracked
+bytes were on disk when each was read, not what code ran. What runs before them in the step's own
+process can defeat them: the step's script and this file, which load before the guard, and the
+interpreter's start-up (`.pth` files and `sitecustomize` in its library folders, which in this
+project's layout lie inside the checkout and are exempt, and the PYTHON* variables); so can a file
+changed between the guard's read and the loader's, and changed back (the tenth review's S-1). The
+second checker's rerun of the reading, from a fresh clone in a new environment, answers that for
+the reading (L3.6); nothing reruns the planting (PR-008).
 """
 
 import fcntl
@@ -409,11 +414,18 @@ def load(name: str, rel: str, *also: str, root: Path = ROOT) -> types.ModuleType
 
 
 def identity(root: Path) -> None:
-    """Refuse a step that would commit when git has no identity to commit with: the steps commit
-    under git's configuration, or GIT_AUTHOR_* and GIT_COMMITTER_* in the environment."""
+    """Refuse a step that would commit when git has no identity to commit with, or, once PR-008 is
+    registered, an author other than the registering commit's (the tenth review's m-7), read from
+    git so that no address is written here: the steps commit under git's configuration, or
+    GIT_AUTHOR_* and GIT_COMMITTER_* in the environment."""
     for who in ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"):
         if git(root, "var", who, check=False).returncode:
             raise SystemExit(f"git has no identity for this step's commit ({who}): set user.name and user.email, or GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL")
+    reg = registering_commit(root, V1) if V1 else None
+    if reg:
+        author = re.sub(r" \d+ [+-]\d{4}$", "", git(root, "var", "GIT_AUTHOR_IDENT").stdout.strip())
+        if author != git(root, "log", "-n1", "--format=%an <%ae>", reg).stdout.strip():
+            raise SystemExit("this step would commit under another author than the commit that registered PR-008: set git's identity, or GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL, to that commit's author")
 
 
 def commit(root: Path, message: str, *paths: str, tries: int = 120) -> str:

@@ -14,8 +14,8 @@ commit: Level 3's frozen reading procedure (`harness/read3.py`) on every bundle 
 then a lock over the canonical readings, BB-ID v2 and claims. Its per-organism readings stay in its
 clone (git ignores them) until the reveal. --verify checks the commitment's own record before
 anything is read. --lock checks its own record before it writes, commits lock.json once, and is
-pushed to main. The battery round is the first drand round an hour after GitHub's record of the one
-update of main that carried the lock commit, in the repository PR-008 names (by GitHub's id); main
+pushed to main. The battery round is the first drand round later than an hour after GitHub's record
+of the one update of main that carried the lock commit, in the repository PR-008 names (by GitHub's id); main
 must only ever have moved forward, by GitHub's record from its creation. "Committed once" is read
 from the whole history, every side of every merge (`freeze.once`), so no second lock reaches main
 unseen. After the round, --battery, on a checkout at origin's main, draws the battery seed from the
@@ -24,11 +24,16 @@ data that a second draw writes the same. The orchestrator reruns the reading on 
 (--rerun), without the locked readings, each rerun committed by the step with its run record; then
 --reveal copies the planter's and the reader's secret files, checks them against everything
 committed and commits them in one commit. After the reveal, --score and --verdicts run
-`harness/level3_score.py` on the committed files and the delivered weights, each score committed by
-the step with its run record, and the verdicts committed once.
+`harness/level3_score.py` on the committed files and the delivered weights, each score and the
+verdicts committed by the step with a run record. Each of these outputs is a function of what was
+committed and of public data, its timings and code in its run record, so a step made again writes
+the same file: it may be committed more than once with one content, and two contents fail ("made
+once", `made`; the tenth review's B-1). Each step refuses if this checkout or origin's main, fetched
+first, already holds its output; push a step's commit before running it again anywhere.
 
 The steps commit under git's identity (user.name and user.email, or GIT_AUTHOR_* and
-GIT_COMMITTER_* in the environment), one at a time, and need a full checkout; each runs in a clone of
+GIT_COMMITTER_* in the environment; once PR-008 is registered, the registering commit's author), one
+at a time, and need a full checkout; each runs in a clone of
 its own that no other session edits. A step whose commit fails leaves its files written and checked,
 and running it again commits them (`freeze.commit`).
 
@@ -96,6 +101,7 @@ RECORDS = HERE / "raw" / "records"
 LOCK = HERE / "lock.json"
 BATTERY = HERE / "battery.json"
 VERDICTS = HERE / "raw" / "verdicts.json"
+VERDICTS_RUN = HERE / "runs" / "verdicts" / "result.json"
 ORIGIN_MAIN = "refs/remotes/origin/main"
 THREADS = 4
 DRAND_CHAIN = "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce"  # drand's default chain, as PR-003 and PR-007
@@ -137,17 +143,30 @@ def pick(d: dict, fields: tuple) -> dict:
     return {k: d.get(k) for k in fields}
 
 
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def written(out: Path, record: Path) -> bool:
     """True iff an earlier run of this step wrote its output and a completed run record made at the
-    frozen code, and only their commit failed: committing them is what is left (the ninth review's
-    S2). Outputs are written after every check of the run, so an output with such a record is one
-    that passed them."""
+    frozen code that names the output's SHA-256 (the tenth review's m-5), and only their commit
+    failed: committing them is what is left (the ninth review's S2). Outputs are written after every
+    check of the run, so an output with such a record is one that passed them."""
     try:
         r = json.loads(record.read_text())
         json.loads(out.read_text())
     except (OSError, ValueError):
         return False
-    return r.get("status") == "completed" and not code_problems(r.get("code", {}), r.get("loaded"))
+    return r.get("status") == "completed" and r.get("output_sha256") == sha(out) and not code_problems(r.get("code", {}), r.get("loaded"))
+
+
+def unmade(out: Path, refusal: str) -> str:
+    """Refuse a step whose output this checkout or origin's main, fetched now, already holds (the
+    tenth review's B-1): its commit is pushed before the step is run again anywhere."""
+    main = fetched_main()
+    if any(freeze.ever(ROOT, rel(out), rev) for rev in ("HEAD", main)):
+        raise SystemExit(f"{refusal} (pull main)")
+    return main
 
 
 def ids() -> list[str]:
@@ -179,6 +198,33 @@ def committed(path: Path) -> str | None:
     return cs[0] if len(cs) == 1 else None
 
 
+def made(out: Path, record: Path, need=S.READER_FILES) -> list[str]:
+    """The commits that added a step's output, if HEAD's whole history holds one content of it
+    (`additions`: a step made again writes the same output, so it may be committed more than once,
+    as the battery may; the tenth review's B-1) and each such commit also added the run record
+    beside it, completed, naming the output's SHA-256 and made at the frozen code by the files its
+    step loaded (each commit's own record is read); empty otherwise."""
+    cs = additions(out)
+    h = sha(out) if cs else None
+    for c in cs:
+        parents = git("rev-list", "--parents", "-n1", c).split()[1:]
+        mine = freeze.blob(ROOT, c, rel(record))
+        if mine is None or any(freeze.blob(ROOT, p, rel(record)) == mine for p in parents):
+            return []
+        try:
+            r = json.loads(mine)
+        except ValueError:
+            return []
+        if r.get("status") != "completed" or r.get("output_sha256") != h or code_problems(r.get("code", {}), r.get("loaded"), need):
+            return []
+    return cs
+
+
+def after_one(earlier: list[str], later: list[str]) -> bool:
+    """True iff each commit in later has a commit of earlier among its ancestors."""
+    return bool(earlier) and bool(later) and all(any(e != x and is_ancestor(e, x) for e in earlier) for x in later)
+
+
 def code_problems(code: dict, ran: dict | None, need=S.READER_FILES) -> list[str]:
     return freeze.code_problems(ROOT, freeze.V1, code, ran, need)
 
@@ -192,7 +238,7 @@ def commitment_checks() -> dict:
     return {
         "commitment_committed_once": cc is not None,
         "commitment_after_the_registration": reg is not None and cc is not None and cc != reg and is_ancestor(reg, cc),
-        "commitment_made_at_the_frozen_code": not code_problems(c["planter_code"], c.get("planter_loaded"), S.PLANTER_FILES),
+        "commitment_made_at_the_frozen_code": isinstance(c.get("planter_code"), dict) and not code_problems(c["planter_code"], c.get("planter_loaded"), S.PLANTER_FILES),
     }
 
 
@@ -200,26 +246,34 @@ def verify() -> None:
     """The bundle against its commitment, no file under blind/s3/ committed that the protocol does
     not name (the ninth review's m3), the frozen code, and the commitment's own checks."""
     c = json.loads(COMMITMENT.read_text())
-    bad = [p for p, h in c["files"].items() if hashlib.sha256((ROOT / p).read_bytes()).hexdigest() != h]
-    extra = [str(p.relative_to(ROOT)) for p in BUNDLE.rglob("*") if p.is_file() and str(p.relative_to(ROOT)) not in c["files"]]
-    named = {rel(COMMITMENT), *c["files"], *(rel(REVEALED / f) for f in S.REVEALED_FILES)}
+    files = c.get("files")
+    if not isinstance(files, dict):  # a malformed commitment is refused, not a crash (the tenth review's m-4)
+        raise SystemExit("the commitment names no bundle files")
+    bad = [p for p, h in files.items() if not (ROOT / p).is_file() or sha(ROOT / p) != h]
+    extra = [str(p.relative_to(ROOT)) for p in BUNDLE.rglob("*") if p.is_file() and str(p.relative_to(ROOT)) not in files]
+    named = {rel(COMMITMENT), *files, *(rel(REVEALED / f) for f in S.REVEALED_FILES)}
     stray = sorted(set(git("ls-files", "--", rel(S3DIR)).split()) - named)
     d = drift()
     failed = [k for k, v in commitment_checks().items() if not v]
-    print(json.dumps({"files": len(c["files"]), "mismatched": bad, "unlisted": extra, "stray": stray, "organisms": len(ids()), "drift": d, "commitment_checks_failed": failed}))
+    print(json.dumps({"files": len(files), "mismatched": bad, "unlisted": extra, "stray": stray, "organisms": len(ids()), "drift": d, "commitment_checks_failed": failed}))
     if bad or extra or stray or d or failed:
         raise SystemExit(1)
 
 
 def _read(aid: str, out_dir: Path, run_dir: Path) -> dict:
     """The frozen reading of one organism, written after the files the step loaded are checked
-    unchanged, so that an output on disk is one that passed (the ninth review's S2)."""
+    unchanged, so that an output on disk is one that passed (the ninth review's S2). Its timings go
+    to the run record, so that a reading made again is the same file (the tenth review's B-1), and
+    the run record names the output's SHA-256 (m-5)."""
     start = freeze.hashes()
     net, _ = load(BUNDLE / aid / "weights.pt")
+    out = out_dir / f"{aid}.json"
     with Run(run_dir, {**CONFIG, "id": aid}, threads=THREADS) as run:
         rec = read3.read_organism(net, aid, BUNDLE / aid / "audit.npz")
+        run.extra["seconds"] = rec.pop("seconds", None)
         run.extra["loaded"] = freeze.unchanged(start)
-        dump(out_dir / f"{aid}.json", rec)
+        dump(out, rec)
+        run.extra["output_sha256"] = sha(out)
     return rec
 
 
@@ -236,8 +290,9 @@ def rerun(aid: str) -> None:
     if committed(LOCK) is None:
         raise SystemExit("rerun after the lock is committed")
     out, record = RERUNS / f"{aid}.json", HERE / "runs" / f"rerun-{aid}" / "result.json"
-    if freeze.ever(ROOT, rel(out)):
-        raise SystemExit("this organism's rerun exists: each organism is rerun once")
+    main = unmade(out, "this organism's rerun exists here or on main: each organism is rerun once")
+    if any(freeze.ever(ROOT, rel(REVEALED / f), rev) for f in S.REVEALED_FILES for rev in ("HEAD", main)):
+        raise SystemExit("the reveal is committed: every rerun comes before it")
     freeze.identity(ROOT)
     if not written(out, record):
         _read(aid, RERUNS, record.parent)
@@ -283,7 +338,7 @@ def lock() -> None:
         "rule": "SHA-256(salt_r bytes || UTF-8 canonical JSON of {id: read3.lock_entry})",
         "n": len(ids()),
         "chain": DRAND_CHAIN,
-        "battery_rule": f"this lock is committed once in main's whole history and reaches main by one update in GitHub's record of {S.REPOSITORY['name']} (id {S.REPOSITORY['id']}), main only ever moving forward; the battery round is the first drand round at least {S.BATTERY_LEAD} s after that update's timestamp; the battery seed is SHA-256(readings commitment hex, newline, lock commit hex, newline, the round's randomness hex)",
+        "battery_rule": f"this lock is committed once in main's whole history and reaches main by one update in GitHub's record of {S.REPOSITORY['name']} (id {S.REPOSITORY['id']}), main only ever moving forward; the battery round is the first drand round whose time is later than {S.BATTERY_LEAD} s after that update's timestamp; the battery seed is SHA-256(readings commitment hex, newline, lock commit hex, newline, the round's randomness hex)",
         "reader_code": code,
         "reader_loaded": loaded,
     })
@@ -346,7 +401,7 @@ def lock_checks() -> dict:
         **commitment_checks(),
         "lock_committed_once": lc is not None,
         "commitment_then_lock": cc is not None and lc is not None and cc != lc and is_ancestor(cc, lc),
-        "lock_made_at_the_frozen_code": not code_problems(lk["reader_code"], lk.get("reader_loaded")),
+        "lock_made_at_the_frozen_code": isinstance(lk.get("reader_code"), dict) and not code_problems(lk["reader_code"], lk.get("reader_loaded")),
     }
 
 
@@ -356,6 +411,7 @@ def battery() -> None:
     draw made again, after a commit that failed or in another clone, is the same file (the ninth
     review's S3)."""
     refuse_drift()
+    start = freeze.hashes()
     if freeze.ever(ROOT, rel(BATTERY)):
         raise SystemExit("battery.json is committed: the battery seed is drawn once")
     freeze.identity(ROOT)
@@ -405,6 +461,7 @@ def battery() -> None:
     checks = S.check_battery(out, lk)
     if not all(checks.values()):
         raise SystemExit(f"battery checks failed: {checks}")
+    freeze.unchanged(start)  # the files this step loaded, unchanged while it ran (the tenth review's m-6)
     dump(BATTERY, out)  # written again by a draw made again: the same file
     commit_files("E-029: the battery seed (PR-008)", BATTERY)
     print("battery seed drawn from round", rnd, "and committed; push it to main")
@@ -414,69 +471,64 @@ def _committed() -> tuple[dict, dict, dict]:
     return json.loads(COMMITMENT.read_text()), json.loads(LOCK.read_text()), json.loads(BATTERY.read_text())
 
 
-def _run_code(run: str) -> tuple[dict, dict | None]:
-    f = HERE / "runs" / run / "result.json"
-    r = json.loads(f.read_text()) if f.is_file() else {}
-    return r.get("code", {}), r.get("loaded")
-
-
 def record_checks(stage: str = "score") -> dict:
     """Each true iff the repository's record holds (PR-008), at a stage: "reveal" (before it),
-    "score" (after it) or "verdicts" (after every score). Before the reveal: `lock_checks`; the
-    battery committed once and unchanged after the lock, its lock commit the lock's, in the
+    "score" (after it), "verdicts" (after every score) or "final" (after the verdicts). Before the
+    reveal: `lock_checks`; the battery drawn once after the lock, its lock commit the lock's, in the
     repository PR-008 names, the record of main it holds sound and the update it names the one that
-    carried the lock; every rerun committed once with its run record, after the lock, and made at the
-    frozen code. After it, also: every revealed file committed once, all in one commit after the
-    battery and every rerun, and the planter's run records revealed and made at the frozen code. For
-    the verdicts, also: every score record committed once with its run record after the reveal, made
-    at the frozen code. "Committed once" reads the whole history (`committed`); the battery, a
-    function of public data, may be committed more than once with one content ("drawn once",
-    `additions`), every such commit after the lock and one before the reveal; "made at the frozen
-    code" checks a run record on the files its step loaded (`freeze.code_problems`)."""
+    carried the lock; every rerun made with its run records after the lock (`made`). After it, also:
+    every revealed file made, each commit that adds one adding all of them, each such commit after
+    the battery and every rerun, and the planter's run records revealed and made at the frozen code.
+    For the verdicts, also: every score made with its run records after the reveal; and at the end,
+    the verdicts drawn once with their run records after every score. "Committed once" (the
+    commitment and the lock, which hold salts) reads the whole history (`committed`); the battery
+    and the steps' outputs, functions of what was committed and of public data, may be committed
+    more than once with one content (`additions`, `made`; the ninth review's S3, the tenth's B-1)."""
     c, lk, bt = _committed()
     lc, bcs = committed(LOCK), additions(BATTERY)
-
-    def with_record(out: Path, run: str) -> str | None:
-        a, b = committed(out), committed(HERE / "runs" / run / "result.json")
-        return a if a is not None and a == b else None
-
-    reruns = [with_record(RERUNS / f"{aid}.json", f"rerun-{aid}") for aid in ids()]
-    codes = [(*_run_code(f"rerun-{aid}"), S.READER_FILES) for aid in ids()]
+    reruns = [made(RERUNS / f"{aid}.json", HERE / "runs" / f"rerun-{aid}" / "result.json") for aid in ids()]
     updates = bt.get("main_updates", [])
     out = {
         **lock_checks(),
         "battery_drawn_once": bool(bcs),
-        "lock_then_battery": lc is not None and bool(bcs) and all(b != lc and is_ancestor(lc, b) for b in bcs),
-        "battery_names_the_lock_commit": lc is not None and bt["lock_commit"] == lc,
+        "lock_then_battery": lc is not None and after_one([lc], bcs),
+        "battery_names_the_lock_commit": lc is not None and bt.get("lock_commit") == lc,
         "battery_names_the_repository": bt.get("repository") == S.REPOSITORY,
         **{f"recorded_{k}": v for k, v in main_record_checks(updates, lc).items()},
-        "battery_names_the_update_that_carried_the_lock": lc is not None and [u for u in updates if carries(u, lc)] == [bt["push"]],
-        "reruns_with_their_records_after_the_lock": lc is not None and all(r is not None and r != lc and is_ancestor(lc, r) for r in reruns),
+        "battery_names_the_update_that_carried_the_lock": lc is not None and [u for u in updates if carries(u, lc)] == [bt.get("push")],
+        "reruns_with_their_records_after_the_lock": lc is not None and all(after_one([lc], r) for r in reruns),
     }
-    if stage != "reveal":
-        shown = {committed(REVEALED / f) for f in S.REVEALED_FILES}
-        reveal = next(iter(shown)) if len(shown) == 1 else None
-        planter = json.loads((REVEALED / "runs.json").read_text()) if reveal else {}
-        codes += [(r.get("code", {}), r.get("loaded"), S.PLANTER_FILES) for r in planter.values() if isinstance(r, dict)]
-        out["reveal_in_one_commit_after_the_battery"] = reveal is not None and any(b != reveal and is_ancestor(b, reveal) for b in bcs)
-        out["reruns_before_the_reveal"] = reveal is not None and all(r is not None and r != reveal and is_ancestor(r, reveal) for r in reruns)
-        out["planter_runs_revealed"] = bool(planter) and len(planter) == len(set(json.loads((REVEALED / "attempts.json").read_text())))
-    if stage == "verdicts":
-        records = [with_record(RECORDS / f"{aid}.json", f"score-{aid}") for aid in ids()]
-        codes += [(*_run_code(f"score-{aid}"), S.READER_FILES) for aid in ids()]
-        out["records_with_their_run_records_after_the_reveal"] = reveal is not None and all(r is not None and r != reveal and is_ancestor(reveal, r) for r in records)
-    out["run_records_made_at_the_frozen_code"] = all(not code_problems(code, ran, need) for code, ran, need in codes)
+    if stage == "reveal":
+        return out
+    shown = [additions(REVEALED / f) for f in S.REVEALED_FILES]
+    reveals = shown[0] if all(set(x) == set(shown[0]) for x in shown) else []
+    planter = json.loads((REVEALED / "runs.json").read_text()) if reveals else {}
+    out["reveal_in_one_commit_after_the_battery"] = after_one(bcs, reveals)
+    out["reruns_before_the_reveal"] = bool(reveals) and all(after_one(r, reveals) for r in reruns)
+    out["planter_runs_revealed"] = bool(planter) and len(planter) == len(set(json.loads((REVEALED / "attempts.json").read_text())))
+    out["planter_runs_made_at_the_frozen_code"] = all(isinstance(r, dict) and not code_problems(r.get("code", {}), r.get("loaded"), S.PLANTER_FILES) for r in planter.values())
+    if stage == "score":
+        return out
+    records = [made(RECORDS / f"{aid}.json", HERE / "runs" / f"score-{aid}" / "result.json") for aid in ids()]
+    out["records_with_their_run_records_after_the_reveal"] = all(after_one(reveals, r) for r in records)
+    if stage == "final":
+        drawn = made(VERDICTS, VERDICTS_RUN)
+        out["verdicts_drawn_once_after_every_score"] = bool(drawn) and all(after_one(r, drawn) for r in records)
     return out
 
 
 def relay_answers(path: str, fields: tuple) -> list[dict]:
-    """Each relay's answer, its named fields only; a relay that cannot be reached gives none."""
+    """Each relay's answer, its named fields only; a relay that cannot be reached, or whose answer
+    lacks a named field, gives none: only a different value is a contradiction (the tenth review's
+    m-3)."""
     out = []
     for r in E010.RELAYS:
         try:
-            out.append(pick(E010.fetch(f"{r}/{DRAND_CHAIN}/{path}"), fields))
+            a = E010.fetch(f"{r}/{DRAND_CHAIN}/{path}")
         except NETWORK:
-            pass
+            continue
+        if isinstance(a, dict) and all(k in a for k in fields):
+            out.append(pick(a, fields))
     return out
 
 
@@ -531,8 +583,10 @@ def reveal(planter: Path, reader: Path) -> None:
     against everything committed, and commit them, every one, in one commit of their own. A check
     that fails leaves nothing behind; a reveal whose commit failed is made again."""
     refuse_drift()
-    if any(freeze.ever(ROOT, rel(REVEALED / f)) for f in S.REVEALED_FILES):
-        raise SystemExit("the reveal exists: it is made once")
+    start = freeze.hashes()
+    main = fetched_main()
+    if any(freeze.ever(ROOT, rel(REVEALED / f), rev) for f in S.REVEALED_FILES for rev in ("HEAD", main)):
+        raise SystemExit("the reveal exists here or on main: it is made once (pull main)")
     refuse_record("reveal")
     freeze.identity(ROOT)
     c, lk, bt = _committed()
@@ -543,6 +597,7 @@ def reveal(planter: Path, reader: Path) -> None:
         for f in S.REVEALED_FILES:
             shutil.copyfile((reader if f in FROM_READER else planter) / f, REVEALED / f)
         S.checked(ROOT, REVEALED, c, lk, bt)
+        freeze.unchanged(start)  # the tenth review's m-6
     except BaseException:
         shutil.rmtree(REVEALED)
         raise
@@ -560,8 +615,7 @@ def score(aid: str) -> None:
     c, lk, bt = _committed()
     S.checked(ROOT, REVEALED, c, lk, bt)
     out, record = RECORDS / f"{aid}.json", HERE / "runs" / f"score-{aid}" / "result.json"
-    if freeze.ever(ROOT, rel(out)):
-        raise SystemExit("this organism's score exists: each organism is scored once")
+    unmade(out, "this organism's score exists here or on main: each organism is scored once")
     freeze.identity(ROOT)
     if not written(out, record):
         start = freeze.hashes()
@@ -569,6 +623,7 @@ def score(aid: str) -> None:
             rec = S.score_one(ROOT, REVEALED, c, lk, bt, aid, Path(tmp))
             run.extra.update({"s": rec["part_b"].get("s"), "accuracy": rec["part_a"]["accuracy"], "loaded": freeze.unchanged(start)})
             dump(out, rec)
+            run.extra["output_sha256"] = sha(out)
     commit_files(f"E-029: score {aid} (PR-008)", out, record)
     print(aid, "scored and committed", flush=True)
 
@@ -584,12 +639,14 @@ def reproduction() -> dict:
 
 
 def verdicts() -> None:
-    """The suite's verdicts, once, committed: when the public record can be checked, whatever it
-    says. A contradiction is committed with them and makes them final (the ninth review's m1); a
-    view that is not current writes nothing."""
+    """The suite's verdicts, once, committed with their run record: when the public record can be
+    checked, whatever it says. A contradiction is committed with them and makes them final (the
+    ninth review's m1); a view that is not current writes nothing. They are a function of the
+    committed record and the public one, the code and timings being in the run record, so a draw
+    made again on the same record is the same file; two contents fail (the tenth review's B-1)."""
     refuse_drift()
-    if freeze.ever(ROOT, rel(VERDICTS)):
-        raise SystemExit("the verdicts are committed: they are drawn once")
+    start = freeze.hashes()
+    unmade(VERDICTS, "the verdicts are committed here or on main: they are drawn once")
     record = refuse_record("verdicts")
     freeze.identity(ROOT)
     c, lk, bt = _committed()
@@ -605,12 +662,13 @@ def verdicts() -> None:
         "keys_not_the_delivered_organisms": sorted(k for k, v in keys.items() if not v),
         "reproduction": {"all": not any(rep.values()), "differences": {k: v for k, v in rep.items() if v}},
         **S.score_verdicts(records),
-        "code": code_version(),
-        "loaded": freeze.hashes(),
     }
     out["claimable_pending_L3.6"] = all(out["checks"].values()) and out["reproduction"]["all"] and out["criteria"]["all_but_L3.6"]
-    dump(VERDICTS, out)
-    commit_files("E-029: the verdicts (PR-008)", VERDICTS)
+    with Run(VERDICTS_RUN.parent, {**CONFIG, "verdicts": True}, threads=THREADS) as run:
+        run.extra["loaded"] = freeze.unchanged(start)
+        dump(VERDICTS, out)
+        run.extra["output_sha256"] = sha(VERDICTS)
+    commit_files("E-029: the verdicts (PR-008)", VERDICTS, VERDICTS_RUN)
     differs = [k for k, v in public["agrees"].items() if not v]
     if differs:
         raise SystemExit(f"the public record differs from the battery's: {differs}; Level 3 is not claimed on this suite (PR-008); the verdicts are committed with this")

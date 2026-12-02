@@ -1,0 +1,20 @@
+{
+ "pushes_checked": 30,
+ "differ": 1,
+ "where_they_differ": [
+  {
+   "push": "2026-11-29T23:53:00Z",
+   "code_round": 6685633,
+   "rule_round": 6685632,
+   "code_round_time_minus_push": 3630,
+   "differ": true
+  }
+ ],
+ "an_ordinary_one": {
+  "push": "2026-11-29T23:53:07Z",
+  "code_round": 6685633,
+  "rule_round": 6685633,
+  "code_round_time_minus_push": 3623,
+  "differ": false
+ }
+}
