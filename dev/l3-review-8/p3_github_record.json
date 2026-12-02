@@ -1,0 +1,39 @@
+{
+ "record": {
+  "n_updates": 110,
+  "first": {
+   "activity_type": "branch_creation",
+   "before": "0000000000000000000000000000000000000000",
+   "timestamp": "2026-11-30T09:51:16Z"
+  },
+  "last_timestamp": "2026-12-02T02:06:08Z",
+  "kinds": {
+   "branch_creation": 1,
+   "push": 109
+  },
+  "refs": [
+   "refs/heads/main"
+  ],
+  "ids_increase_with_time": true,
+  "main_checks_without_a_lock": {
+   "main_recorded_from_its_creation": true,
+   "main_record_unbroken": true,
+   "main_only_moved_forward": true,
+   "one_update_of_main_carries_the_lock": false,
+   "main_record_ends_at_origin": true,
+   "checkout_holds_main": true
+  }
+ },
+ "repository": {
+  "has_numeric_id": true,
+  "created_at": "2026-11-30T09:51:14Z",
+  "record_starts_within_a_day_of_creation": true
+ },
+ "by_numeric_id": {
+  "n_updates": 110,
+  "same_ids_as_by_name": true
+ },
+ "battery_json_would_name_the_repository": false,
+ "note": "github_activity derives the repository from `git remote get-url origin` at each call (experiments/E-029-s3-read/run.py:197-199)",
+ "clone_deleted": true
+}

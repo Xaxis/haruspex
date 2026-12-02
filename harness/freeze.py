@@ -1,0 +1,304 @@
+"""Level 3's freeze (PR-008).
+
+V1 is the commit that freezes Level 3's code. It is set below by the commit that registers PR-008,
+which must be V1's child, must change nothing but this file's V1 line and PR-008's text, and must
+be the only commit in the history that sets V1. Every step of the planter (E-028) and the reader
+(E-029) refuses to run unless that holds and every Python file the step has loaded from the
+repository holds, byte for byte, its content at V1 (this file with its V1 line set), compared with
+V1's objects directly, so that git's index, its flags, filters and replace refs play no part. A step
+run from the command line drops its own folder from the import path, loads this file from its
+source by path, and puts `Guard` first among Python's finders before it imports anything else from
+the repository: every module Python would then load from the repository must be a Python source
+file that V1 holds, as V1 holds it, or it is refused before it runs; the bytecode of every module is
+compiled in the run, under a fresh bytecode directory the script names. Modules loaded by path, as
+the experiments load each other, are found through the modules that hold them. Each step records
+the hash of every file it loaded (`hashes`), and a run record is checked on those files
+(`code_problems`). History is read in full (`history`): every parent of every merge is followed, so
+no merge hides a commit from a check.
+
+These checks find code that differs from V1. Code that runs before them, in the step's own process,
+can defeat them; the second checker's rerun of the reading from a fresh clone answers that (L3.6).
+"""
+
+import hashlib
+import importlib.machinery
+import os
+import re
+import subprocess
+import sys
+import tomllib
+import types
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+V1 = None  # set by the commit that registers PR-008, and only by it
+ME = "harness/freeze.py"
+PREREG = "research/prereg/PR-008-level3.md"
+UNSET = re.compile(r"V1 = None\b")
+SET = re.compile(r'V1 = "')
+GUARD = None  # the import guard, when a step run from the command line has installed it
+
+
+def git(root: Path, *args: str, check: bool = True, text: bool = True, input=None) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=text, check=check, input=input, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"})
+
+
+def front_matter(text: str) -> dict:
+    return tomllib.loads(text.split("+++")[1])
+
+
+def blob(root: Path, rev: str, path: str) -> bytes | None:
+    """path's content in commit rev, from git's object store; None if rev has no such file."""
+    r = git(root, "cat-file", "blob", f"{rev}:{path}", check=False, text=False)
+    return r.stdout if r.returncode == 0 else None
+
+
+def frozen(root: Path, v1: str, path: str) -> bytes | None:
+    """path's content at V1, this file with its V1 line set to V1; None if V1 has no such file."""
+    b = blob(root, v1, path)
+    if b is None or path != ME:
+        return b
+    lines = b.decode().split("\n")
+    unset = [i for i, ln in enumerate(lines) if UNSET.match(ln)]
+    if len(unset) != 1:
+        return None
+    lines[unset[0]] = f'V1 = "{v1}"'
+    return "\n".join(lines).encode()
+
+
+def history(root: Path, path: str, rev: str = "HEAD") -> dict[str, tuple[list[str], str | None]]:
+    """Every commit in rev's history, every parent of every merge followed (git log's simplification
+    of a path's history would hide one side of a merge): its parents, and the id of path's blob in
+    it, None where it holds no such file."""
+    rows = [ln.split() for ln in git(root, "rev-list", "--parents", rev).stdout.splitlines() if ln]
+    found = git(root, "cat-file", "--batch-check=%(objectname) %(objecttype)", input="".join(f"{r[0]}:{path}\n" for r in rows)).stdout.splitlines()
+    return {r[0]: (r[1:], f.split()[0] if f.endswith(" blob") else None) for r, f in zip(rows, found, strict=True)}
+
+
+def adds(h: dict, held) -> list[str]:
+    """The commits in history h that hold what `held` accepts (a blob id) while none of their
+    parents does."""
+    return sorted(c for c, (ps, b) in h.items() if held(b) and not any(held(h[p][1]) for p in ps if p in h))
+
+
+def once(root: Path, path: str, rev: str = "HEAD") -> str | None:
+    """The commit that added path, if in rev's whole history path has held one content only, added
+    by exactly one commit, not a merge, and rev still holds it; None otherwise. A second commit of the
+    file, on a branch that a merge brings in, is a second commit that adds it; a different content
+    is a second content."""
+    h = history(root, path, rev)
+    blobs = {b for _, b in h.values() if b}
+    head = h.get(git(root, "rev-parse", rev).stdout.strip())
+    if len(blobs) != 1 or head is None or head[1] is None:
+        return None
+    (b,) = blobs
+    added = adds(h, lambda x: x == b)
+    return added[0] if len(added) == 1 and len(h[added[0]][0]) <= 1 else None
+
+
+def ever(root: Path, path: str, rev: str = "HEAD") -> bool:
+    """True iff any commit in rev's whole history holds path."""
+    return any(b for _, b in history(root, path, rev).values())
+
+
+def _modules(root: Path, start=None) -> dict[str, types.ModuleType]:
+    """Every module under root that this process has loaded, by file relative to root: those in
+    sys.modules (or in start) and, recursively, every module a repository module holds as an
+    attribute. The interpreter's own environment is left out, even where it sits inside the
+    repository, and so are modules with no file on disk."""
+    root = root.resolve()
+    env = [Path(p).resolve() for p in {sys.prefix, sys.base_prefix, sys.exec_prefix}]
+    seen, found = set(), {}
+    todo = list((sys.modules if start is None else dict(enumerate(start))).values())
+    while todo:
+        m = todo.pop()
+        if not isinstance(m, types.ModuleType) or id(m) in seen:
+            continue
+        seen.add(id(m))
+        f = m.__dict__.get("__file__")
+        if not isinstance(f, str) or not Path(f).is_absolute() or not Path(f).is_file():
+            continue
+        p = Path(f).resolve()
+        if not p.is_relative_to(root) or any(p.is_relative_to(e) for e in env):
+            continue
+        found.setdefault(p.relative_to(root).as_posix(), m)
+        todo.extend(v for v in m.__dict__.values() if type(v) is types.ModuleType)
+    return found
+
+
+def loaded(root: Path, start=None) -> list[str]:
+    return sorted(_modules(root, start))
+
+
+def hashes(root: Path = ROOT, start=None) -> dict[str, str]:
+    """SHA-256 of every loaded file and this one, as on disk now: what a step records it ran."""
+    return {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in sorted(set(loaded(root, start)) | {ME})}
+
+
+def from_source(m: types.ModuleType) -> bool:
+    """True iff the module's bytecode belongs under this run's bytecode directory, so that it was
+    compiled from its source in this run: a script run as __main__ is always."""
+    cached = m.__dict__.get("__cached__")
+    if cached is None and m.__name__ == "__main__":
+        return True
+    prefix = sys.pycache_prefix
+    return bool(prefix) and isinstance(cached, str) and Path(cached).resolve().is_relative_to(Path(prefix).resolve())
+
+
+def _settings(root: Path) -> tuple[dict, dict[str, bytes]]:
+    """This file's history, and the content of each version of it that sets V1."""
+    h = history(root, ME)
+    contents = {b: git(root, "cat-file", "blob", b, text=False).stdout for b in {b for _, b in h.values() if b}}
+    return h, {b: c for b, c in contents.items() if any(SET.match(ln) for ln in c.decode(errors="replace").split("\n"))}
+
+
+def registration(root: Path, v1: str) -> list[str]:
+    """What is wrong with V1 and its registration; empty when nothing is. HEAD's whole history is
+    read: exactly one commit in it sets V1, V1's child, and every commit that holds a version of this
+    file setting V1 holds V1's content with that line set."""
+    if not re.fullmatch(r"[0-9a-f]{40}", v1) or git(root, "cat-file", "-e", f"{v1}^{{commit}}", check=False).returncode:
+        return [f"V1 {v1!r} is not a full commit hash in this repository"]
+    out = []
+    if Path(root, git(root, "rev-parse", "--git-path", "info/grafts").stdout.strip()).exists():
+        out.append("the repository has grafts")
+    if git(root, "merge-base", "--is-ancestor", v1, "HEAD", check=False).returncode:
+        out.append("V1 is not an ancestor of HEAD")
+    want = frozen(root, v1, ME)
+    if want is None:
+        out.append("V1 was already set at V1")
+    if front_matter(git(root, "show", f"{v1}:{PREREG}").stdout).get("status") == "registered":
+        out.append("PR-008 was registered at V1")
+    h, setting = _settings(root)
+    if any(c != want for c in setting.values()):
+        out.append(f"a commit in the history sets V1 otherwise than to V1 with V1's {ME}")
+    regs = adds(h, lambda b: b in setting)
+    if len(regs) != 1:
+        return out + [f"{len(regs)} commits in the history set V1; only the registering commit may"]
+    reg, parents = regs[0], h[regs[0]][0]
+    if parents != [v1]:
+        out.append("the commit that sets V1 is not V1's child")
+    if front_matter(git(root, "show", f"{reg}:{PREREG}").stdout).get("status") != "registered":
+        out.append("the commit that sets V1 does not register PR-008")
+    extra = set(git(root, "diff", "--name-only", v1, reg).stdout.split()) - {ME, PREREG}
+    if extra:
+        out.append(f"the registering commit changes more than {ME} and {PREREG}: {sorted(extra)}")
+    at_v1 = h[v1][1] if v1 in h else None
+    later = git(root, "rev-list", "--ancestry-path", f"{v1}..HEAD").stdout.split()
+    changed = [c for c in later if h[c][1] not in (at_v1, *setting)]
+    if changed:
+        out.append(f"{len(changed)} commits after V1 change {ME} otherwise than by setting V1")
+    return out
+
+
+def registering_commit(root: Path, v1: str) -> str | None:
+    """The one commit in HEAD's whole history that sets V1, when there is exactly one; else None."""
+    h, setting = _settings(root)
+    regs = adds(h, lambda b: b in setting)
+    return regs[0] if len(regs) == 1 else None
+
+
+def problems(root: Path = ROOT, v1: str | None = V1, start=None) -> list[str]:
+    """Everything that differs from the frozen code and its registration; empty when nothing does."""
+    if v1 is None:
+        return ["V1 is not set: Level 3 is not frozen"]
+    out = registration(root, v1)
+    if out and "not a full commit" in out[0]:
+        return out
+    mods = _modules(root, start)
+    for f in sorted(set(mods) | {ME}):
+        want, p = frozen(root, v1, f), root / f
+        if want is None:
+            out.append(f"not in V1: {f}")
+        elif not p.is_file() or p.read_bytes() != want:
+            out.append(f"changed since V1: {f}")
+    out += [f"not compiled from source in this run: {f}" for f, m in sorted(mods.items()) if not from_source(m)]
+    out += [f"refused at import: {r}" for r in (GUARD.refused if GUARD else [])]
+    return out
+
+
+def code_problems(root: Path, v1: str | None, code: dict, ran: dict | None, need=(ME,)) -> list[str]:
+    """What is wrong with a run record: a list of the files its step loaded that lacks one its step
+    must load (`need`), or a loaded file whose recorded hash, or whose content at the record's
+    commit, is not its content at V1. Files the step did not load play no part (the eighth review's
+    Z4: an untracked script elsewhere does not void a record)."""
+    if v1 is None:
+        return ["V1 is not set: Level 3 is not frozen"]
+    commit = code.get("commit", "")
+    if not isinstance(commit, str) or git(root, "cat-file", "-e", f"{commit}^{{commit}}", check=False).returncode:
+        return [f"commit {commit!r} is not in this repository"]
+    if not isinstance(ran, dict) or not set(need) <= set(ran):
+        return [f"the record does not list the files its step loaded: {sorted(set(need) - set(ran or {}))}"]
+    out = []
+    for f, h in sorted(ran.items()):
+        want = frozen(root, v1, f)
+        if want is None:
+            out.append(f"not in V1: {f}")
+        elif hashlib.sha256(want).hexdigest() != h:
+            out.append(f"ran changed: {f}")
+        elif blob(root, commit, f) != want:
+            out.append(f"changed since V1 at {commit[:12]}: {f}")
+    return out
+
+
+def unchanged(start: dict[str, str]) -> dict[str, str]:
+    """The loaded files' hashes now, refusing if a file loaded at the start of a step has changed on
+    disk since: a record holds what ran."""
+    now = hashes()
+    moved = sorted(f for f, h in start.items() if now.get(f) != h)
+    if moved:
+        raise SystemExit(f"files this step loaded changed while it ran: {moved}")
+    return now
+
+
+class Guard:
+    """First among Python's finders in a step run from the command line: it asks the others in
+    turn, and refuses a module that one of them would load from the repository (outside the
+    interpreter's environment) unless it is a Python source file, loaded as source, whose content is
+    its content at V1. Bytecode with no source, an extension module, a package that shadows a module,
+    a file V1 does not hold and a changed file are refused before any of their code runs."""
+
+    def __init__(self, root: Path, v1: str | None):
+        self.root, self.v1, self.refused = root.resolve(), v1, []
+        self.env = [Path(p).resolve() for p in {sys.prefix, sys.base_prefix, sys.exec_prefix}]
+
+    def find_spec(self, name, path=None, target=None):
+        for finder in sys.meta_path:
+            if finder is not self and hasattr(finder, "find_spec"):
+                spec = finder.find_spec(name, path, target)
+                if spec is not None:
+                    break
+        else:
+            return None
+        why = self.problem(spec)
+        if why:
+            self.refused.append(why)
+            raise ImportError(f"refused by the freeze: {why}")
+        return spec
+
+    def problem(self, spec) -> str | None:
+        if not spec.has_location or not spec.origin:
+            return None
+        o = Path(spec.origin).resolve()
+        if not o.is_relative_to(self.root) or any(o.is_relative_to(e) for e in self.env):
+            return None
+        rel = o.relative_to(self.root).as_posix()
+        if type(spec.loader) is not importlib.machinery.SourceFileLoader or o.suffix != ".py":
+            return f"not Python source: {rel}"
+        if self.v1 is not None and o.read_bytes() != frozen(self.root, self.v1, rel):
+            return f"not as at V1: {rel}"
+        return None
+
+
+def guard(root: Path = ROOT, v1: str | None = V1) -> Guard:
+    """Install the import guard, first among Python's finders, once."""
+    global GUARD
+    if GUARD is None:
+        GUARD = Guard(root, v1)
+        sys.meta_path.insert(0, GUARD)
+    return GUARD
+
+
+def refuse(root: Path = ROOT, v1: str | None = V1) -> None:
+    p = problems(root, v1)
+    if p:
+        raise SystemExit(f"the frozen code has changed: {p}")

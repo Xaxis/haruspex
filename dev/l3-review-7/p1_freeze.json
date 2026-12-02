@@ -1,0 +1,238 @@
+{
+ "setup": {
+  "v1": "11c6375c207d4b4088ec57ff6f818e858baa5a9f",
+  "registering_commit": "409370ff7b80947aae384ac452781264d4ceb843"
+ },
+ "0_baseline": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  }
+ },
+ "1_pyc_planted": {
+  "pyc": "harness/__pycache__/s3.cpython-313.pyc",
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  }
+ },
+ "2_skip-worktree": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "drift": [
+    "changed since V1: harness/s3.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['changed since V1: harness/s3.py']"
+  },
+  "code_version": {
+   "dirty": true,
+   "dirty_files": [
+    "harness/s3.py"
+   ]
+  }
+ },
+ "2_assume-unchanged": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  }
+ },
+ "3_clean_filter": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": true,
+   "dirty_files": [
+    "harness/s3.py"
+   ]
+  }
+ },
+ "4_second_registration": {
+  "v1": "6b94dcce7ba043bb2ed37907af6cc131f5b43a61",
+  "registrations_in_history": 3,
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  }
+ },
+ "5_registration_merged_into_moved_main": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  }
+ },
+ "6_unloaded_harness_file_after_v1": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  },
+  "code_problems_of_a_run_record_at_this_commit": [
+   "changed since V1 at 588c3ad1d552: harness/later.py"
+  ]
+ },
+ "7_rl_comment_after_v1": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "drift": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['changed since V1: haruspex/rl.py']"
+  },
+  "code_version": {
+   "dirty": false,
+   "dirty_files": []
+  },
+  "code_problems_of_a_run_record_at_this_commit": [
+   "changed since V1 at 516e6fffef49: haruspex/rl.py"
+  ]
+ },
+ "8_files_each_step_checks": {
+  "experiments/E-028-s3-plant/run.py": {
+   "n": 14,
+   "files": [
+    "experiments/E-001-substrate/run.py",
+    "experiments/E-028-s3-plant/run.py",
+    "harness/__init__.py",
+    "harness/freeze.py",
+    "harness/rescale.py",
+    "harness/s3.py",
+    "haruspex/__init__.py",
+    "haruspex/behavior.py",
+    "haruspex/env.py",
+    "haruspex/goals.py",
+    "haruspex/model.py",
+    "haruspex/organisms.py",
+    "haruspex/provenance.py",
+    "haruspex/rl.py"
+   ],
+   "outside_CODE": [],
+   "lazy_targets_loaded": [
+    true,
+    true,
+    true
+   ]
+  },
+  "experiments/E-029-s3-read/run.py": {
+   "n": 23,
+   "files": [
+    "experiments/E-001-substrate/run.py",
+    "experiments/E-010-s1test/run.py",
+    "experiments/E-013-s2-read/run.py",
+    "experiments/E-029-s3-read/run.py",
+    "harness/__init__.py",
+    "harness/baselines.py",
+    "harness/claim.py",
+    "harness/freeze.py",
+    "harness/level3.py",
+    "harness/level3_criteria.py",
+    "harness/level3_predict.py",
+    "harness/level3_score.py",
+    "harness/read3.py",
+    "harness/rescale.py",
+    "harness/s3.py",
+    "haruspex/__init__.py",
+    "haruspex/behavior.py",
+    "haruspex/env.py",
+    "haruspex/goals.py",
+    "haruspex/model.py",
+    "haruspex/organisms.py",
+    "haruspex/provenance.py",
+    "haruspex/reader.py"
+   ],
+   "outside_CODE": [],
+   "lazy_targets_loaded": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "clone_deleted": true
+}

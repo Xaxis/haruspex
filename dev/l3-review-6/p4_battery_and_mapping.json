@@ -1,0 +1,39 @@
+{
+ "a_first_round_after": {
+  "E-010-s1test": {
+   "push_time_unix": 1796063976,
+   "first_round_after": 6687766,
+   "its_time_minus_push": 24,
+   "previous_round_time_minus_push": -6
+  },
+  "E-020-habit-test": {
+   "push_time_unix": 1796121346,
+   "first_round_after": 6689678,
+   "its_time_minus_push": 14,
+   "previous_round_time_minus_push": -16
+  }
+ },
+ "b_check_battery": {
+  "consistent": {
+   "all_checks_hold": true,
+   "seed": "9c904911051a5477"
+  },
+  "push time moved 300 s later": {
+   "all_checks_hold": true,
+   "seed": "e20e0553794456bb"
+  },
+  "push time moved 3 days later": {
+   "all_checks_hold": true,
+   "seed": "7d4428a518dd6b72"
+  },
+  "lock.json edited after the round (new salt_r)": {
+   "all_checks_hold": true,
+   "seed": "49d91e3df1cfaaaf"
+  }
+ },
+ "c_check_mapping": {
+  "two_ids_same_record_rejected": false,
+  "third_replacement_third_retrain_rejected": false,
+  "members_accepted_per_name": 16
+ }
+}

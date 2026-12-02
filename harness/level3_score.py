@@ -23,11 +23,12 @@ kind `null`; two-way organisms are those of kinds `curriculum` and `habitual`. O
 a part are listed with the reason, and every row is split by trainer for the report.
 
 **The suite** (PR-008): `check_commitments` checks everything scoring reads against what was
-committed before the readings were seen (the key, the mapping, the factors, the suite seed, the
-bundle, the readings) and the battery seed against the public beacon drawn after the lock
-(`check_battery`); `score_one` scores one organism from the committed files, refusing unless every
-check holds, and `score_verdicts` the suite from those records. Every rollout runs on the
-delivered weights. The reader's file is
+committed before the readings were seen (the key, the mapping, the factors, the attempts, the
+planter's run records, the suite seed, the bundle, the readings) and the battery seed against the
+public beacon drawn after the lock reached main (`check_battery`); `score_one` scores one organism
+from the committed files, refusing unless every check holds, and records whether the committed key
+is the delivered network's own (`delivered_key`); `score_verdicts` scores the suite from those
+records. Every rollout runs on the delivered weights. The reader's file is
 canonical JSON {id: {"haruspex", "bb_id_v2", "claims"}}, claims keyed by the cues "0" and "1", each
 `null` or {"layer", "basis"} (`parse_claims` refuses anything else). Reported beside the verdicts:
 the R-OOD behavior-only reference (`bb_ood`), the split by trainer, and for curriculum against
@@ -38,17 +39,22 @@ keeps (`invariants`), with the best single-threshold separation, its exact chanc
 
 from __future__ import annotations
 
+import calendar
 import hashlib
 import json
 import math
+import time
 from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 import torch
 
+from haruspex import behavior as B
 from haruspex import env
+from haruspex.goals import canonical_json
 from haruspex.model import load, to_tensor
+from haruspex.organisms import stream
 from haruspex.reader import audit_starts, bb_id_v2
 
 from . import level3 as H
@@ -155,7 +161,12 @@ def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "seed.hex", "salt_r.hex", "readings.json")
+REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "attempts.json", "runs.json", "seed.hex", "salt_r.hex", "readings.json")
+BATTERY_LEAD = 3600  # seconds from GitHub's record of the lock reaching main to the battery round
+MAIN = "refs/heads/main"
+REPOSITORY = {"name": "Xaxis/haruspex", "id": 1477659012}  # GitHub's id: a repository deleted and made again under the name has another
+PLANTER_FILES = ("harness/freeze.py", "experiments/E-028-s3-plant/run.py", "harness/s3.py", "harness/rescale.py", "harness/level3_score.py")  # what every planter step loads
+READER_FILES = ("harness/freeze.py", "experiments/E-029-s3-read/run.py", "harness/read3.py", "harness/level3_score.py")  # what every reading and scoring step loads
 
 
 def first_round_after(t: int, info: dict) -> int:
@@ -163,37 +174,63 @@ def first_round_after(t: int, info: dict) -> int:
     return (t - info["genesis_time"]) // info["period"] + 2
 
 
+def round_time(rnd: int, info: dict) -> int:
+    """The unix time of a drand round."""
+    return info["genesis_time"] + (rnd - 1) * info["period"]
+
+
+def battery_seed(readings_commitment: str, lock_commit: str, randomness: str) -> str:
+    return _sha(f"{readings_commitment}\n{lock_commit}\n{randomness}".encode())
+
+
+def battery_round(push: dict, info: dict) -> int:
+    """The battery round: the first drand round at least BATTERY_LEAD seconds after GitHub's
+    timestamp of the update of main that first carried the lock commit."""
+    return first_round_after(calendar.timegm(time.strptime(push["timestamp"], "%Y-%m-%dT%H:%M:%SZ")) + BATTERY_LEAD, info)
+
+
 def check_battery(battery: dict, lock: dict) -> dict:
-    """The battery seed is drawn after the lock (PR-008): SHA-256 of the lock's readings commitment
-    and the randomness of the first drand round after GitHub's record of the push that carried the
-    lock commit. Each check true iff it holds on the recorded beacon and push."""
+    """The battery seed is drawn after the lock (PR-008): its round is the first an hour after
+    GitHub's record of the lock commit reaching main, and the seed is SHA-256 of the lock's readings
+    commitment, the lock commit and that round's randomness, in the repository PR-008 names. Each
+    check true iff it holds on the recorded beacon and update; that the update is the only one of
+    main to carry the lock commit, and that main only ever moved forward, are checked against the
+    repository and GitHub by E-029."""
     b, info, push = battery["beacon"], battery["info"], battery["push"]
-    rnd = first_round_after(push["push_time_unix"], info)
     return {
+        "repository": battery.get("repository") == REPOSITORY,
         "relays_agreed": all(battery["fetch_checks"].values()),
+        "chain": info["hash"] == lock["chain"] == battery["chain"],
         "randomness_is_sha256_of_signature": _sha(bytes.fromhex(b["signature"])) == b["randomness"],
-        "first_round_after_the_lock_push": b["round"] == rnd and info["genesis_time"] + (rnd - 1) * info["period"] > push["push_time_unix"],
-        "seed": battery["seed_hex"] == _sha(f"{lock['readings_commitment']}\n{b['randomness']}".encode()),
+        "lock_reached_main": push["ref"] == MAIN,
+        "round_follows_the_lock_reaching_main": b["round"] == battery_round(push, info),
+        "seed": battery["seed_hex"] == battery_seed(lock["readings_commitment"], battery["lock_commit"], b["randomness"]),
     }
 
 
 def check_commitments(root: Path, revealed: Path, commitment: dict, lock: dict, battery: dict) -> dict:
     """Each check true iff what scoring reads is what was committed before the readings were seen:
-    the key, the mapping (kind, variant, trainer, specification and member per id) and the factors
-    against the planter's salted hashes; the suite seed against its hash, and the mapping against
-    the suite that seed draws; the readings against the lock; every bundle file against its hash,
-    with no file unlisted; and the battery seed against the beacon drawn after the lock."""
+    the key, the mapping (kind, variant, trainer, specification and member per id), the factors, the
+    attempt records and the planter's run records against the planter's salted hashes; the suite
+    seed against its hash, the mapping against the suite that seed draws, the attempts against the
+    planting rule and the run records against both; the readings against the lock; every bundle file
+    against its hash, with no file unlisted; and the battery seed against the beacon."""
     salt = bytes.fromhex((revealed / "salt.hex").read_text().strip())
     salt_r = bytes.fromhex((revealed / "salt_r.hex").read_text().strip())
-    text = {f: (revealed / f).read_text().strip() for f in ("key.json", "mapping.json", "factors.json", "readings.json")}
+    text = {f: (revealed / f).read_text().strip() for f in ("key.json", "mapping.json", "factors.json", "attempts.json", "runs.json", "readings.json")}
+    mapping, attempts, runs = (json.loads(text[f]) for f in ("mapping.json", "attempts.json", "runs.json"))
     seed_hex = (revealed / "seed.hex").read_text().strip()
     bundle = {str(f.relative_to(root)) for f in (root / "blind" / "s3" / "bundle").rglob("*") if f.is_file()}
     return {
         "key": _sha(salt + text["key.json"].encode()) == commitment["key_commitment"],
         "mapping": _sha(salt + text["mapping.json"].encode()) == commitment["mapping_commitment"],
         "factors": _sha(salt + text["factors.json"].encode()) == commitment["factors_commitment"],
+        "attempts": _sha(salt + text["attempts.json"].encode()) == commitment["attempts_commitment"],
+        "runs": _sha(salt + text["runs.json"].encode()) == commitment["runs_commitment"],
         "suite_seed": _sha(seed_hex.encode()) == commitment["suite_seed_commitment"],
-        "mapping_is_the_suite_draw": not s3.check_mapping(bytes.fromhex(seed_hex), json.loads(text["mapping.json"])),
+        "mapping_is_the_suite_draw": not s3.check_mapping(bytes.fromhex(seed_hex), mapping),
+        "attempts_follow_the_rule": not s3.check_attempts(bytes.fromhex(seed_hex), mapping, attempts),
+        "runs_hold_the_attempts_and_members": runs_hold(runs, attempts, mapping),
         "readings": _sha(salt_r + text["readings.json"].encode()) == lock["readings_commitment"],
         "bundle": bundle == set(commitment["files"]) and all(_sha((root / f).read_bytes()) == h for f, h in commitment["files"].items()),
         **{f"battery_{k}": v for k, v in check_battery(battery, lock).items()},
@@ -284,6 +321,27 @@ def nearest_centroid_loo(a: list[list[float]], b: list[list[float]]) -> dict:
     return {"correct": right, "n": len(X)}
 
 
+def runs_hold(runs: dict, attempts: dict, mapping: dict) -> bool:
+    """True iff the planter's run records are one per suite name, completed, and record exactly the
+    committed attempts and each mapped organism as their name's member."""
+    members = {m["name"]: m["member"] for m in mapping.values()}
+    return set(runs) == set(attempts) and all(
+        r.get("status") == "completed"
+        and [{k: a[k] for k in ("organism", "replacement", "passes")} for a in r.get("attempts", [])] == attempts[name]
+        and r.get("member") == members.get(name)
+        for name, r in runs.items()
+    )
+
+
+def delivered_key(model, member: str):
+    """AK-v1.2's key of a delivered network, from the stream its member was keyed with, or None when
+    ambiguous: the planter delivers only factors under which this is the trained network's key, and
+    scoring requires it to be the committed key, so key, weights and member are tied (PR-008)."""
+    name, seed = member.rsplit("-s", 1)
+    ak = B.answer_key(B.NetPolicy(model), stream(name, int(seed), "ak"), B.AK_V1_2)
+    return None if ak["ambiguous"] else json.loads(canonical_json(ak["key"]))
+
+
 def load_revealed(revealed: Path, battery: dict) -> dict:
     return {
         "key": json.loads((revealed / "key.json").read_text()),
@@ -319,6 +377,7 @@ def score_one(root: Path, revealed: Path, commitment: dict, lock: dict, battery:
         "variant": m["variant"],
         "trainer": m["trainer"],
         "key": key,
+        "key_is_the_delivered_organisms": canonical_json(delivered_key(model, m["member"])) == canonical_json(key),
         "haruspex": reading["haruspex"],
         "part_a": part_a_row(model, oid, rv["battery_seed"], preds),
         "part_b": part_b_row(model, oid, key, reading["haruspex"], claims, m["spec"].get("hazard")),

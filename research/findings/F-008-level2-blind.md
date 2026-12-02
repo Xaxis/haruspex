@@ -37,9 +37,11 @@ rule on 8; F-010, E-020.)
 **A limit found later (2026-12-02).** S2's training seeds took about 4 million values
 (`organisms.s2_suite`). Level 3's fifth review found that a delivered organism's first layer keeps
 the direction of its initialization, so a search over every candidate seed finds an organism's seed
-from its weights in about 30 CPU-minutes, and with it, by retraining, the organism
-(`dev/l3-review-5/`, probe p1, on development organisms). S2 was delivered without rescaling, which
+from its weights in about 30 CPU-minutes (`dev/l3-review-5/`, probe p1, on development organisms).
+Retraining from the seed should then reproduce the organism, since training is deterministic; no
+review ran that step. S2 was delivered without rescaling, which
 makes that easier still. The reader that read S2 was frozen before S2 existed and runs no such
 search, so the result above stands. What the protocol guaranteed is weaker than PR-005 says: the
 key was out of reach of a reader that did not search for seeds, not of anyone holding the bundle.
-Level 3 draws its seeds from 2^59 values (D-010, draft 8).
+Level 3's planter draws every initial weight from a stream that takes the whole seed, since torch
+seeds its generator from only 32 bits (D-010, drafts 8 and 9).

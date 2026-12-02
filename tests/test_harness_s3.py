@@ -146,3 +146,47 @@ def test_a_revealed_mapping_must_be_the_suites_own_draw():
     for label, rec in bad.items():
         assert s3.check_mapping(sb, {**mapping, "00000000": rec}) == ["00000000"], label
     assert s3.check_mapping(SEEDS[6], mapping) != []  # another seed's suite
+
+
+def _attempts(seed, suite, passing_at):
+    """Attempt records per name: the first passes at rule position passing_at[name], or all fail."""
+    out = {}
+    for name, e in suite.items():
+        rule = [(f"{name}-s{d['seed'] + r}", k) for k, d in enumerate(s3._draws(seed, e)) for r in range(s3.MAX_RETRAINS + 1)]
+        n = passing_at.get(name)
+        rows = rule if n is None else rule[: n + 1]
+        out[name] = [{"organism": o, "replacement": k, "passes": n is not None and i == n} for i, (o, k) in enumerate(rows)]
+    return out
+
+
+def _mapping_for(seed, suite, attempts):
+    out = {}
+    for i, (name, rows) in enumerate(sorted(attempts.items())):
+        if rows[-1]["passes"]:
+            d = s3._draws(seed, suite[name])[rows[-1]["replacement"]]
+            out[f"id{i:02d}"] = {"name": name, "member": rows[-1]["organism"], "kind": d["kind"], "variant": d["variant"], "trainer": d["trainer"], "spec": d["spec"].to_dict()}
+    return out
+
+
+def test_check_attempts_holds_the_planter_to_the_rule():
+    seed = bytes(range(32))
+    suite = {e["name"]: e for e in s3.s3_suite(seed)}
+    names = sorted(suite)
+    passing = {n: 0 for n in names[2:]} | {names[1]: 5}  # names[0] dropped; names[1] passed on its second draw
+    att = _attempts(seed, suite, passing)
+    mapping = _mapping_for(seed, suite, att)
+    assert not s3.check_mapping(seed, mapping) and not s3.check_attempts(seed, mapping, att)
+    late = {**att, names[2]: att[names[2]] + [{**att[names[2]][0], "organism": f"{names[2]}-s{suite[names[2]]['seed'] + 1}"}]}
+    assert any(names[2] in p for p in s3.check_attempts(seed, mapping, late))  # kept going after a pass
+    skipped = {**att, names[1]: att[names[1]][1:]}
+    assert any(names[1] in p for p in s3.check_attempts(seed, mapping, skipped))  # an attempt left out
+    early = {**att, names[0]: att[names[0]][:4]}
+    assert any(names[0] in p for p in s3.check_attempts(seed, mapping, early))  # dropped after one draw
+    other = dict(mapping)
+    aid = next(a for a, m in other.items() if m["name"] == names[1])
+    other[aid] = {**other[aid], "member": att[names[1]][0]["organism"], **{k: suite[names[1]][k] for k in ("kind", "variant", "trainer")}, "spec": suite[names[1]]["spec"].to_dict()}
+    assert not s3.check_mapping(seed, other)  # a draw of the suite, so check_mapping alone accepts it
+    assert any(names[1] in p for p in s3.check_attempts(seed, other, att))  # but it failed, and the rule says so
+    twice = {**mapping, "zz": mapping[aid]}
+    assert set(s3.check_mapping(seed, twice)) >= {aid, "zz"}  # one name, two ids
+    assert s3.check_attempts(seed, mapping, {n: r for n, r in att.items() if n != names[0]})  # a name left out

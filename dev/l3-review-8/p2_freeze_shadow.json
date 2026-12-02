@@ -1,0 +1,241 @@
+{
+ "setup": {
+  "v1": "fb24e2761373ac2ca452257791d52a87c7085a09",
+  "registering_commit": "9c0db092eb7864a031ea19ba11c677c7792f36a6"
+ },
+ "0_baseline": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "freeze_problems": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "dirty_files": [],
+   "n_loaded": 20,
+   "code_problems": []
+  },
+  "git_status_porcelain": [
+   "?? blind/s3/"
+  ],
+  "ignored_files": []
+ },
+ "1_package_shadow_spoofing_its_file_and_cached": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3-package-shadow"
+   ],
+   "freeze_problems": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3-package-shadow"
+   ],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "dirty_files": [],
+   "n_loaded": 20,
+   "code_problems": []
+  },
+  "git_status_porcelain": [
+   "?? blind/s3/"
+  ],
+  "ignored_files": [
+   "!! harness/s3/"
+  ]
+ },
+ "2_package_shadow_not_spoofing_its_file_and_cached": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3-package-shadow"
+   ],
+   "freeze_problems": [
+    "not in V1: harness/s3/__init__.pyc",
+    "not compiled from source in this run: harness/s3/__init__.pyc"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3-package-shadow"
+   ],
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['not in V1: harness/s3/__init__.pyc', 'not compiled from source in this run: harness/s3/__init__.pyc']"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "dirty_files": [],
+   "n_loaded": 20,
+   "code_problems": [
+    "not in V1: harness/s3/__init__.pyc"
+   ]
+  },
+  "git_status_porcelain": [
+   "?? blind/s3/"
+  ],
+  "ignored_files": [
+   "!! harness/s3/"
+  ]
+ },
+ "3_stdlib_shadow_in_the_scripts_folder": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "json-shadow-before-the-bytecode-directory"
+   ],
+   "freeze_problems": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "json-shadow-before-the-bytecode-directory"
+   ],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "dirty_files": [],
+   "n_loaded": 20,
+   "code_problems": []
+  },
+  "git_status_porcelain": [
+   "?? blind/s3/"
+  ],
+  "ignored_files": [
+   "!! experiments/E-028-s3-plant/json.pyc",
+   "!! experiments/E-029-s3-read/json.pyc"
+  ]
+ },
+ "4a_y2_pycache_bytecode": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "freeze_problems": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": false,
+   "dirty_files": [],
+   "n_loaded": 20,
+   "code_problems": []
+  },
+  "git_status_porcelain": [
+   "?? blind/s3/"
+  ],
+  "ignored_files": [
+   "!! harness/__pycache__/"
+  ]
+ },
+ "4b_y2_assume-unchanged": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "freeze_problems": [
+    "changed since V1: harness/s3.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['changed since V1: harness/s3.py']"
+  }
+ },
+ "4b_y2_skip-worktree": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "freeze_problems": [
+    "changed since V1: harness/s3.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['changed since V1: harness/s3.py']"
+  }
+ },
+ "4c_y2_clean_filter": {
+  "E-029 --verify": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "freeze_problems": [
+    "changed since V1: harness/s3.py"
+   ]
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [
+    "harness.s3"
+   ],
+   "passed_the_check": false,
+   "output": "the frozen code has changed: ['changed since V1: harness/s3.py']"
+  }
+ },
+ "5a_untracked_tests_scratch_py": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "freeze_problems": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": true,
+   "dirty_files": [
+    "tests/scratch.py"
+   ],
+   "n_loaded": 20,
+   "code_problems": [
+    "dirty"
+   ]
+  },
+  "git_status_porcelain": [
+   "?? blind/s3/",
+   "?? tests/scratch.py"
+  ],
+  "ignored_files": []
+ },
+ "5b_edited_tools_check_py": {
+  "E-029 --verify": {
+   "planted_code_ran": [],
+   "freeze_problems": []
+  },
+  "E-028 --seed": {
+   "planted_code_ran": [],
+   "passed_the_check": true,
+   "output": "the seed exists: it is drawn once"
+  },
+  "planter_run_record": {
+   "dirty": true,
+   "dirty_files": [
+    "tools/check.py"
+   ],
+   "n_loaded": 20,
+   "code_problems": [
+    "dirty"
+   ]
+  },
+  "git_status_porcelain": [
+   "M tools/check.py",
+   "?? blind/s3/"
+  ],
+  "ignored_files": []
+ },
+ "clone_deleted": true
+}

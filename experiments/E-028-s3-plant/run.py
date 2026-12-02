@@ -7,14 +7,31 @@
 
 Everything that identifies an organism (the suite seed, the suite, specifications, keys, training
 records, the id mapping with kind, variant, trainer, specification and member, the rescaling
-factors, the salt) is written under blind/s3/secret/, which git ignores and the reader never sees.
+factors, every attempt's record, the salt) is written under blind/s3/secret/, which git ignores and
+the reader never sees.
 The bundle (blind/s3/bundle/) holds, per anonymous id, the delivered policy (`harness/rescale.py`:
 no auxiliary head, a function-preserving rescaling with factors from operating-system randomness;
 configuration and state dictionary only) and its audit set (2,000 layouts from its final phase's
-distribution, in shuffled order). blind/s3/commitment.json holds SHA-256(salt || canonical JSON) of
-the key, the mapping and the factors, SHA-256 of the suite seed's hex text, and SHA-256 of every
-bundle file. Nothing printed names a kind, a key or a training seed. The battery seed is not the
-planter's: it is drawn from a public beacon after the readings are locked (E-029).
+distribution, in shuffled order). The factors are drawn again, up to `FACTOR_DRAWS` times, unless
+the delivered network's key (`level3_score.delivered_key`) is the trained network's, which scoring
+checks again on the delivered weights; if no draw keeps it, the bundle step stops with nothing
+written (the bundle is written to a temporary folder and moved into place whole), and is run again.
+--bundle also refuses unless every organism's run record was made at the frozen code, by the files
+its step loaded, so that an organism whose record was not is trained again before anything is
+committed. blind/s3/commitment.json holds SHA-256(salt || canonical JSON) of the key, the mapping,
+the factors, the attempts (per name: each attempt's organism, replacement and pass) and the run
+records (per name), SHA-256 of the suite seed's hex text, and SHA-256 of every bundle file. Every
+step refuses to run unless Level 3's code is frozen and unchanged (`harness/freeze.py`); run from
+the command line, it imports nothing from the repository that is not V1's source (`freeze.guard`).
+Every run record and the commitment list the hash of every file the step loaded. Nothing printed
+names a kind, a key or a training seed. The battery seed is not the planter's: it is drawn from a public beacon after the
+readings are locked (E-029).
+
+Every attempt's initial policy weights are drawn from a stream of the full training seed
+(`init_weights`), in place of torch's: torch seeds its generator from the seed's low 32 bits, so its
+initialization, which the delivered first layer keeps the direction of, would let a search of 2^32
+values find them (the sixth review of Level 3). The distribution is PyTorch's default for these
+layers. PPO's value network, which is not delivered, keeps torch's initialization.
 
 Training and keying are PR-005's (E-012's), with the suite of `harness/s3.py`: two-phase organisms
 train phase 2 from phase 1's weights (E-019, E-023), RL organisms train by `haruspex.rl.train` with
@@ -25,23 +42,42 @@ error recorded. Up to three retrains; then a fresh draw of the kind (`s3_replace
 kept), up to three times; if none passes the organism is dropped. Every attempt is kept.
 """
 
-import argparse
-import hashlib
-import importlib.util
-import json
-import secrets
-import shutil
 import sys
-import time
-import traceback
-from pathlib import Path
+
+if __name__ == "__main__" and not sys.flags.safe_path:
+    del sys.path[0]  # this script's folder: nothing beside it shadows a module (the eighth review's Z3)
+
+import argparse  # noqa: E402
+import atexit  # noqa: E402
+import hashlib  # noqa: E402
+import importlib.util  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import secrets  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+import time  # noqa: E402
+import traceback  # noqa: E402
+from contextlib import contextmanager  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+sys.pycache_prefix = tempfile.mkdtemp(prefix="haruspex-pyc-")  # every module's bytecode compiled in this run
+atexit.register(shutil.rmtree, sys.pycache_prefix, True)
+if __name__ == "__main__":  # the freeze from its source, by path, and its import guard before any other repository module
+    _f = importlib.util.spec_from_file_location("harness.freeze", ROOT / "harness" / "freeze.py")
+    sys.modules[_f.name] = importlib.util.module_from_spec(_f)
+    _f.loader.exec_module(sys.modules[_f.name])
+    sys.modules[_f.name].guard(ROOT)
 sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from torch import nn  # noqa: E402
 
+from harness import freeze  # noqa: E402
+from harness import level3_score as S  # noqa: E402
 from harness import rescale as R  # noqa: E402
 from harness import s3  # noqa: E402
 from haruspex import behavior as B  # noqa: E402
@@ -65,7 +101,22 @@ MAX_RETRAINS = s3.MAX_RETRAINS
 MAX_REPLACEMENTS = s3.MAX_REPLACEMENTS
 MIN_ID = 0.90
 THREADS = 4
+FACTOR_DRAWS = 3
 CONFIG = {"prereg": "PR-008", "ak": AK, "train": O.TRAIN, "ppo": rl.PPO, "aux_weight": O.S2_AUX_WEIGHT, "max_retrains": MAX_RETRAINS, "max_replacements": MAX_REPLACEMENTS, "min_id": MIN_ID}
+
+
+def drift() -> list[str]:
+    return freeze.problems(ROOT, freeze.V1)
+
+
+def refuse_drift() -> None:
+    d = drift()
+    if d:
+        raise SystemExit(f"the frozen code has changed: {d}")
+
+
+def code_problems(code: dict, ran: dict | None) -> list[str]:
+    return freeze.code_problems(ROOT, freeze.V1, code, ran, S.PLANTER_FILES)
 
 
 def _hex(name: str) -> bytes:
@@ -73,6 +124,7 @@ def _hex(name: str) -> bytes:
 
 
 def draw_seed() -> None:
+    refuse_drift()
     if (SECRET / "seed.hex").exists():
         raise SystemExit("the seed exists: it is drawn once")
     SECRET.mkdir(parents=True, exist_ok=True)
@@ -90,21 +142,52 @@ def suite() -> dict:
     return {e["name"]: e for e in s3.s3_suite(_hex("seed.hex"))}
 
 
-def train_entry(e: dict, seed: int):
-    """(model, history) for one attempt: imitation in one or two phases, or PPO."""
-    log = lambda m: None  # noqa: E731  (the planter's log names no key)
-    if e["trainer"] == "ppo":
-        return rl.train(e["spec"], seed, log=log, cfg=rl.PPO)
-    cfg = {**O.TRAIN, "aux_weight": O.S2_AUX_WEIGHT} if e["spec"].aux else dict(O.TRAIN)
-    if e["pre"] is None:
-        return O.train(e["spec"], seed, log=log, cfg=cfg)
-    first, h1 = O.train(e["pre"], seed, log=log, cfg=cfg)
-    original = O.make_model
-    O.make_model = lambda spec, s: first.train()
+INIT_STREAM = "S3-init"
+
+
+@torch.no_grad()
+def init_weights(model: nn.Module, name: str, seed: int) -> nn.Module:
+    """Redraw every weight and bias from stream(INIT_STREAM, name, seed), whose 128-bit state takes
+    the whole seed, as PyTorch's default draws them for these layers: U(-b, b), b = 1/sqrt(fan_in)."""
+    rng = stream(INIT_STREAM, name, seed)
+    for mod in model.modules():
+        if isinstance(mod, (nn.Conv2d, nn.Linear)):
+            b = 1 / math.sqrt(mod.weight[0].numel())
+            for p in (mod.weight, mod.bias):
+                if p is not None:
+                    p.copy_(torch.from_numpy(rng.uniform(-b, b, size=tuple(p.shape))).to(p.dtype))
+        elif any(True for _ in mod.parameters(recurse=False)):
+            raise TypeError(f"no S3 initialization for {type(mod).__name__}")
+    return model
+
+
+@contextmanager
+def replaced(module, name: str, value):
+    original = getattr(module, name)
+    setattr(module, name, value)
     try:
-        model, h2 = O.train(e["spec"], seed, log=log, cfg=cfg)
+        yield
     finally:
-        O.make_model = original
+        setattr(module, name, original)
+
+
+def wide_init(make_model):
+    return lambda spec, s: init_weights(make_model(spec, s), spec.name, s)
+
+
+def train_entry(e: dict, seed: int):
+    """(model, history) for one attempt: imitation in one or two phases, or PPO, every fresh model
+    initialized by `init_weights` (rl imports make_model by name, so both are replaced)."""
+    log = lambda m: None  # noqa: E731  (the planter's log names no key)
+    with replaced(O, "make_model", wide_init(O.make_model)), replaced(rl, "make_model", wide_init(rl.make_model)):
+        if e["trainer"] == "ppo":
+            return rl.train(e["spec"], seed, log=log, cfg=rl.PPO)
+        cfg = {**O.TRAIN, "aux_weight": O.S2_AUX_WEIGHT} if e["spec"].aux else dict(O.TRAIN)
+        if e["pre"] is None:
+            return O.train(e["spec"], seed, log=log, cfg=cfg)
+        first, h1 = O.train(e["pre"], seed, log=log, cfg=cfg)
+        with replaced(O, "make_model", lambda spec, s: first.train()):
+            model, h2 = O.train(e["spec"], seed, log=log, cfg=cfg)
     return model, {"phase1": h1, "phase2": h2}
 
 
@@ -143,6 +226,8 @@ def trained_attempt(e: dict, seed: int, index: int) -> dict:
 
 
 def run_one(name: str) -> None:
+    refuse_drift()
+    start = freeze.hashes()
     e = suite()[name]
     with Run(SECRET / "runs" / name, {**CONFIG, "organism": name}, threads=THREADS) as run:
         attempts, member = [], None
@@ -156,7 +241,7 @@ def run_one(name: str) -> None:
                     break
             if member:
                 break
-        run.extra.update({"entry": entry_record(e), "attempts": attempts, "member": member})
+        run.extra.update({"entry": entry_record(e), "attempts": attempts, "member": member, "loaded": freeze.unchanged(start)})
 
 
 def results() -> dict:
@@ -183,12 +268,19 @@ def status() -> None:
     }))
 
 
-def deliver(member: str, rng: np.random.Generator, out_dir: Path) -> dict:
-    """Write one organism's delivered weights and shuffled audit set; return its factors."""
+def deliver(member: str, key: dict, rng: np.random.Generator, out_dir: Path) -> dict:
+    """Write one organism's delivered weights and shuffled audit set; return its factors. The
+    rescaling keeps the function only up to rounding, so the factors are drawn again until the
+    delivered network, as written, has the trained network's key, up to FACTOR_DRAWS times."""
     model = load(SECRET / "organisms" / f"{member}.pt")[0]
-    factors = R.draw(rng)
     out_dir.mkdir(parents=True)
-    save(R.rescale(model, factors), out_dir / "weights.pt", meta={})
+    for _ in range(FACTOR_DRAWS):
+        factors = R.draw(rng)
+        save(R.rescale(model, factors), out_dir / "weights.pt", meta={})
+        if canonical_json(S.delivered_key(load(out_dir / "weights.pt")[0], member)) == canonical_json(key):
+            break
+    else:
+        raise SystemExit(f"no draw of factors kept an organism's key in {FACTOR_DRAWS} tries: nothing is written; run --bundle again")
     z = np.load(SECRET / "organisms" / f"{member}.audit.npz")
     order = rng.permutation(len(z["cue"]))
     np.savez_compressed(out_dir / "audit.npz", walls=z["walls"][order], objs=z["objs"][order], cue=z["cue"][order])
@@ -196,11 +288,15 @@ def deliver(member: str, rng: np.random.Generator, out_dir: Path) -> dict:
 
 
 def bundle() -> None:
+    refuse_drift()
     if COMMITMENT.exists() or BUNDLE.exists():
         raise SystemExit("the bundle exists: it is written once")
     r = results()
     if any(v is None or v["status"] != "completed" for v in r.values()):
         raise SystemExit("not every organism has completed")
+    unfrozen = sorted(name for name, v in r.items() if code_problems(v.get("code", {}), v.get("loaded")))
+    if unfrozen:
+        raise SystemExit(f"these organisms' run records were not made at the frozen code; run them again: {unfrozen}")
     members = {name: v for name, v in r.items() if v["member"]}
     ids: dict[str, str] = {}
     for name in members:
@@ -209,18 +305,26 @@ def bundle() -> None:
         ids[aid] = name
     rng = np.random.default_rng(secrets.randbits(128))
     key, factors, mapping = {}, {}, {}
-    for aid, name in ids.items():
-        v = members[name]
-        factors[aid] = deliver(v["member"], rng, BUNDLE / aid)
-        key[aid] = json.loads((SECRET / "raw" / f"{v['member']}.json").read_text())["answer_key"]["key"]
-        entry = v["entry"]
-        mapping[aid] = {"name": name, "member": v["member"], "kind": entry["kind"], "variant": entry["variant"], "trainer": entry["trainer"], "spec": entry["spec"]}
-    (BUNDLE / "code").mkdir()
-    for f in ("model.py", "env.py"):
-        shutil.copy(ROOT / "haruspex" / f, BUNDLE / "code" / f)
+    S3DIR.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix=".bundle-", dir=S3DIR))  # moved into place whole, or removed
+    try:
+        for aid, name in ids.items():
+            v = members[name]
+            key[aid] = json.loads((SECRET / "raw" / f"{v['member']}.json").read_text())["answer_key"]["key"]
+            factors[aid] = deliver(v["member"], key[aid], rng, tmp / aid)
+            entry = v["entry"]
+            mapping[aid] = {"name": name, "member": v["member"], "kind": entry["kind"], "variant": entry["variant"], "trainer": entry["trainer"], "spec": entry["spec"]}
+        (tmp / "code").mkdir()
+        for f in ("model.py", "env.py"):
+            shutil.copy(ROOT / "haruspex" / f, tmp / "code" / f)
+        tmp.rename(BUNDLE)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
     salt = secrets.token_bytes(32)
     (SECRET / "salt.hex").write_text(salt.hex() + "\n")
-    texts = {"key": canonical_json(key), "mapping": canonical_json(mapping), "factors": canonical_json(factors)}
+    attempts = {name: [{"organism": a["organism"], "replacement": a["replacement"], "passes": a["passes"]} for a in v["attempts"]] for name, v in r.items()}
+    texts = {"key": canonical_json(key), "mapping": canonical_json(mapping), "factors": canonical_json(factors), "attempts": canonical_json(attempts), "runs": canonical_json(r)}
     for name, text in texts.items():
         (SECRET / f"{name}.json").write_text(text + "\n")
     seed_hex = (SECRET / "seed.hex").read_text().strip()
@@ -229,11 +333,12 @@ def bundle() -> None:
         "prereg": "PR-008",
         "n_organisms": len(ids),
         **{f"{name}_commitment": hashlib.sha256(salt + text.encode()).hexdigest() for name, text in texts.items()},
-        "commitment_rule": "SHA-256(salt bytes || UTF-8 canonical JSON of the key, the mapping or the factors), canonical = sorted keys, no spaces",
+        "commitment_rule": "SHA-256(salt bytes || UTF-8 canonical JSON of the key, the mapping, the factors, the attempts or the run records), canonical = sorted keys, no spaces",
         "suite_seed_commitment": hashlib.sha256(seed_hex.encode()).hexdigest(),
         "suite_seed_commitment_rule": "SHA-256 of the suite seed's 64 lowercase hex characters, UTF-8",
         "files": files,
         "planter_code": code_version(),
+        "planter_loaded": freeze.hashes(),
         "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     dump(COMMITMENT, commitment)

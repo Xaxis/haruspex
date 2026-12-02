@@ -1,0 +1,291 @@
+{
+ "A_reroll_same_lock_json": {
+  "candidates": 6,
+  "all_drawn_and_every_record_check_true": true,
+  "distinct_seeds": 6,
+  "distinct_situation_sets": 6,
+  "same_readings_commitment": true,
+  "rows": [
+   {
+    "case": "honest",
+    "battery": "drawn",
+    "lock_commit_used": "ed7ea298d825",
+    "readings_commitment": "4790f6094e69",
+    "round": 6690536,
+    "seed": "d1988e1ec1a86597",
+    "situations_digest": "08c3a4ca96ef",
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "record_checks_failed": [],
+    "commits_of_lock_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "commits_of_battery_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "lock": "L1"
+   },
+   {
+    "case": "reroll-1",
+    "battery": "drawn",
+    "lock_commit_used": "8caa53d52772",
+    "readings_commitment": "4790f6094e69",
+    "round": 6690776,
+    "seed": "588d082b26f1087a",
+    "situations_digest": "c3edd51d2732",
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "record_checks_failed": [],
+    "commits_of_lock_json": {
+     "git_log": 1,
+     "full_history": 2,
+     "full_history_no_merges": 2
+    },
+    "commits_of_battery_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "lock": "L2",
+    "merge_first_parent_is_the_new_lock": true
+   },
+   {
+    "case": "reroll-2",
+    "battery": "drawn",
+    "lock_commit_used": "d8b043ab91b7",
+    "readings_commitment": "4790f6094e69",
+    "round": 6691016,
+    "seed": "9d61efb12e49fed1",
+    "situations_digest": "0dc381ec71b6",
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "record_checks_failed": [],
+    "commits_of_lock_json": {
+     "git_log": 1,
+     "full_history": 3,
+     "full_history_no_merges": 3
+    },
+    "commits_of_battery_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "lock": "L3",
+    "merge_first_parent_is_the_new_lock": true
+   },
+   {
+    "case": "reroll-3",
+    "battery": "drawn",
+    "lock_commit_used": "faf198378f52",
+    "readings_commitment": "4790f6094e69",
+    "round": 6691256,
+    "seed": "caa87f9dfc39e9b6",
+    "situations_digest": "039e56c0b457",
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "record_checks_failed": [],
+    "commits_of_lock_json": {
+     "git_log": 1,
+     "full_history": 4,
+     "full_history_no_merges": 4
+    },
+    "commits_of_battery_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "lock": "L4",
+    "merge_first_parent_is_the_new_lock": true
+   },
+   {
+    "case": "reroll-4",
+    "battery": "drawn",
+    "lock_commit_used": "4ee77864fa7f",
+    "readings_commitment": "4790f6094e69",
+    "round": 6691496,
+    "seed": "753f532e26b3abae",
+    "situations_digest": "d2e797312a24",
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "record_checks_failed": [],
+    "commits_of_lock_json": {
+     "git_log": 1,
+     "full_history": 5,
+     "full_history_no_merges": 5
+    },
+    "commits_of_battery_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "lock": "L5",
+    "merge_first_parent_is_the_new_lock": true
+   },
+   {
+    "case": "reroll-5",
+    "battery": "drawn",
+    "lock_commit_used": "8a463619f729",
+    "readings_commitment": "4790f6094e69",
+    "round": 6691736,
+    "seed": "c70ae4bd7cf17a4f",
+    "situations_digest": "5ee724ffc139",
+    "check_battery_all": true,
+    "record_checks_all": true,
+    "record_checks_failed": [],
+    "commits_of_lock_json": {
+     "git_log": 1,
+     "full_history": 6,
+     "full_history_no_merges": 6
+    },
+    "commits_of_battery_json": {
+     "git_log": 1,
+     "full_history": 1,
+     "full_history_no_merges": 1
+    },
+    "lock": "L6",
+    "merge_first_parent_is_the_new_lock": true
+   }
+  ],
+  "note": "each candidate is evaluated with GitHub's record ending at its own merge; L1 stays in main's history throughout"
+ },
+ "B_relock_new_lock_json": {
+  "case": "relock",
+  "battery": "drawn",
+  "lock_commit_used": "a70a929c69f9",
+  "readings_commitment": "a9df74ca50d0",
+  "round": 6691836,
+  "seed": "852a61a88c5275a5",
+  "situations_digest": "4fe5a716bcf8",
+  "check_battery_all": true,
+  "record_checks_all": true,
+  "record_checks_failed": [],
+  "commits_of_lock_json": {
+   "git_log": 1,
+   "full_history": 8,
+   "full_history_no_merges": 7
+  },
+  "commits_of_battery_json": {
+   "git_log": 1,
+   "full_history": 1,
+   "full_history_no_merges": 1
+  }
+ },
+ "C_committed_battery_hidden": {
+  "first_battery_seed": "4b34a392b2bf9d17",
+  "committed(battery.json)_before_redraw": null,
+  "case": "hidden-battery",
+  "battery": "drawn",
+  "lock_commit_used": "fa11f5b34d5d",
+  "readings_commitment": "4790f6094e69",
+  "round": 6691616,
+  "seed": "b790ae9ce6399ed7",
+  "situations_digest": "6d916566b9cb",
+  "check_battery_all": true,
+  "record_checks_all": true,
+  "record_checks_failed": [],
+  "commits_of_lock_json": {
+   "git_log": 1,
+   "full_history": 2,
+   "full_history_no_merges": 2
+  },
+  "commits_of_battery_json": {
+   "git_log": 1,
+   "full_history": 3,
+   "full_history_no_merges": 2
+  }
+ },
+ "D_repository_from_origin": {
+  "repositories_asked": [
+   "owner/repo",
+   "owner/throwaway"
+  ],
+  "draw_with_origin_a_new_repository_whose_first_update_carries_everything": {
+   "case": "other-repository",
+   "battery": "drawn",
+   "lock_commit_used": "fa11f5b34d5d",
+   "readings_commitment": "4790f6094e69",
+   "round": 6691736,
+   "seed": "48a6c6304ff278c3",
+   "situations_digest": "0556088f52a5",
+   "check_battery_all": true,
+   "record_checks_all": true,
+   "record_checks_failed": [],
+   "commits_of_lock_json": {
+    "git_log": 1,
+    "full_history": 2,
+    "full_history_no_merges": 2
+   },
+   "commits_of_battery_json": {
+    "git_log": 1,
+    "full_history": 3,
+    "full_history_no_merges": 2
+   }
+  },
+  "battery_json_fields": [
+   "beacon",
+   "chain",
+   "drawn_at_utc",
+   "fetch_checks",
+   "info",
+   "lock_commit",
+   "main_checks",
+   "main_updates",
+   "push",
+   "rule",
+   "seed_hex"
+  ],
+  "battery_json_names_the_repository": false,
+  "public_checks_all_with_origin_the_new_repository": true,
+  "public_checks_with_origin_the_first_repository_failed": [
+   "github_holds_the_recorded_main"
+  ]
+ },
+ "E_spurious_public_check_failures": {
+  "record_checks_all": true,
+  "public_checks_all": true,
+  "after_an_unrelated_push_the_checkout_has_not_pulled": [
+   "now_checkout_holds_main"
+  ],
+  "after_pulling_while_githubs_list_lags_the_push": [
+   "now_main_record_ends_at_origin"
+  ],
+  "message_the_verdicts_print": "the public record differs from the battery's: [...]; Level 3 is not claimed on this suite (PR-008)"
+ },
+ "F_hidden_second_registration": {
+  "before_the_merge": {
+   "registration(V1)": []
+  },
+  "merge_is_a_fast_forward_of_main": true,
+  "V1_line_at_the_merge": "V1 = \"d40ee0b44ef5d0...",
+  "registration(Y)_problems": [],
+  "registering_commit(Y)_is_the_second": true,
+  "harness/s3.py_differs_from_the_first_V1": true,
+  "commits_setting_V1": {
+   "git_log_-G": 1,
+   "with_--full-history": 2,
+   "after_V1_with_--full-history_--no-merges": 2
+  },
+  "first_registration_still_in_history": true
+ },
+ "G_honest_merge_flow": {
+  "git_log": 1,
+  "full_history": 2,
+  "full_history_no_merges": 1
+ },
+ "H_reruns_after_the_first_reveal": {
+  "first_reveal_is_an_ancestor_of_head": true,
+  "reveal_the_checks_see_is_the_second": true,
+  "reruns_written_after_the_first_reveal_was_pushed": true,
+  "record_checks_all": true,
+  "record_checks_failed": [],
+  "commits_of_key_json": {
+   "git_log": 1,
+   "full_history": 2,
+   "full_history_no_merges": 2
+  }
+ }
+}

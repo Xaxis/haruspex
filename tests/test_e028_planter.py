@@ -1,9 +1,11 @@
 """E-028, Level 3's planter (PR-008): the pass rule, both trainers, and the bundle it writes, on
 development organisms standing in for S3's and in a temporary directory."""
 
+import dataclasses
 import hashlib
 import importlib.util
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -16,7 +18,7 @@ from haruspex import env
 from haruspex import organisms as O
 from haruspex import rl
 from haruspex.goals import canonical_json
-from haruspex.model import load, to_tensor
+from haruspex.model import Policy, load, to_tensor
 from haruspex.reader import audit_starts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +36,8 @@ def planter(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "BUNDLE", tmp_path / "s3" / "bundle")
     monkeypatch.setattr(P, "COMMITMENT", tmp_path / "s3" / "commitment.json")
     monkeypatch.setattr(P, "ROOT", tmp_path)
+    monkeypatch.setattr(P, "drift", lambda: [])  # the directory holds no code; the freeze check is tested on its own
+    monkeypatch.setattr(P, "code_problems", lambda code, ran: [])  # and so the run records' (the end-to-end test runs both)
     (tmp_path / "haruspex").mkdir()
     for f in ("model.py", "env.py"):
         shutil.copy(ROOT / "haruspex" / f, tmp_path / "haruspex" / f)
@@ -69,13 +73,45 @@ def tiny(monkeypatch):
     monkeypatch.setattr(rl, "PPO", {**rl.PPO, "n_envs": 8, "n_steps": 8, "updates": 1, "minibatch": 64})
 
 
-def test_a_two_phase_organism_trains_both_phases_and_restores_the_model_factory(tiny):
+def test_a_two_phase_organism_trains_both_phases_and_restores_the_model_factories(tiny):
     make = O.make_model
     e = entry_of("curriculum")
-    assert e["seed"] > 2**32  # S3's seeds are wide (dev/l3-review-5, S1), and training takes them
     model, history = P.train_entry(e, e["seed"] + 3)
-    assert set(history) == {"phase1", "phase2"} and O.make_model is make
+    assert set(history) == {"phase1", "phase2"} and O.make_model is make and rl.make_model is make
     assert model.config["aux_cells"] == 0
+
+
+def flat(model):
+    return torch.cat([p.detach().flatten() for p in model.parameters()])
+
+
+@pytest.mark.parametrize("trainer", ["imitation", "ppo"])
+def test_the_initialization_takes_the_whole_seed(trainer):
+    """torch seeds from the low 32 bits, so s and s + 2^32 initialize alike under torch (the sixth
+    review's X1); the planter's initialization tells them apart, through either trainer."""
+    e = entry_of("aligned", trainer)
+    e = {**e, "spec": dataclasses.replace(e["spec"], kind="random_init"), "pre": None}  # returned as initialized
+    s = e["seed"]
+    assert torch.equal(flat(O.make_model(e["spec"], s)), flat(O.make_model(e["spec"], s + 2**32)))
+    a = flat(P.train_entry(e, s)[0])
+    assert torch.equal(a, flat(P.train_entry(e, s)[0]))
+    assert not torch.equal(a, flat(P.train_entry(e, s + 2**32)[0]))
+    assert not torch.equal(a, flat(P.train_entry(e, s + 1)[0]))
+    assert O.make_model is rl.make_model
+
+
+def test_the_initialization_has_pytorchs_default_distribution():
+    ours = P.init_weights(Policy(aux_cells=81), "S3-xx", 10**18)
+    torch.manual_seed(0)
+    theirs = Policy(aux_cells=81)
+    for name in ("conv1", "conv2", "conv3", "fc", "head", "aux"):
+        a, b = getattr(ours, name), getattr(theirs, name)
+        bound = 1 / math.sqrt(a.weight[0].numel())
+        for pa, pb in ((a.weight, b.weight), (a.bias, b.bias)):
+            assert pa.shape == pb.shape and pa.dtype == pb.dtype
+            assert pa.abs().max() <= bound and pb.abs().max() <= bound
+            if pa.numel() >= 2000:
+                assert abs(pa.std().item() / pb.std().item() - 1) < 0.05
 
 
 def test_an_rl_organism_trains_by_ppo(tiny, monkeypatch):
@@ -117,18 +153,35 @@ def fake_runs(p):
             (p.SECRET / "raw" / f"{member}.json").write_text(json.dumps({"answer_key": {"key": {"structure": "single", "goal": {"0": e["spec"].target[0], "1": e["spec"].target[1]}}}}))
         run = p.SECRET / "runs" / name
         run.mkdir(parents=True)
-        (run / "result.json").write_text(json.dumps({"status": "completed", "member": member, "entry": p.entry_record(e), "attempts": [{"replacement": 0}], "compute": {"cpu_hours": 0.0}}))
+        if member:  # passed on the second retrain
+            attempts = [{"organism": f"{name}-s{e['seed'] + r}", "seed": e["seed"] + r, "passes": r == 1, "replacement": 0} for r in range(2)]
+            member = attempts[-1]["organism"]
+            shutil.move(p.SECRET / "organisms" / f"{name}-s{e['seed']}.pt", p.SECRET / "organisms" / f"{member}.pt")
+            shutil.move(p.SECRET / "organisms" / f"{name}-s{e['seed']}.audit.npz", p.SECRET / "organisms" / f"{member}.audit.npz")
+            shutil.move(p.SECRET / "raw" / f"{name}-s{e['seed']}.json", p.SECRET / "raw" / f"{member}.json")
+        else:  # dropped: every retrain of every draw failed
+            attempts = [{"organism": f"{name}-s{d['seed'] + r}", "seed": d["seed"] + r, "passes": False, "replacement": k} for k, d in enumerate(s3._draws(SEED, e)) for r in range(p.MAX_RETRAINS + 1)]
+        (run / "result.json").write_text(json.dumps({"status": "completed", "member": member, "entry": p.entry_record(e), "attempts": attempts, "compute": {"cpu_hours": 0.0}}))
     return names
 
 
-def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter):
+def stored_key(p):
+    """The trained key a member's record holds: the delivered key, when the factors keep it."""
+    return lambda model, member: json.loads((p.SECRET / "raw" / f"{member}.json").read_text())["answer_key"]["key"]
+
+
+def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter, monkeypatch):
     p = planter
     names = fake_runs(p)
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))  # AK-v1.2 on 39 organisms is two CPU-hours; the e2e test runs it
     p.bundle()
     commitment = json.loads(p.COMMITMENT.read_text())
     mapping = json.loads((p.SECRET / "mapping.json").read_text())
     factors = json.loads((p.SECRET / "factors.json").read_text())
+    attempts = json.loads((p.SECRET / "attempts.json").read_text())
     assert not s3.check_mapping(SEED, mapping)  # every record is the suite's own draw
+    assert not s3.check_attempts(SEED, mapping, attempts) and len(attempts) == 40  # and its first passing attempt
+    assert all(set(a) == {"organism", "replacement", "passes"} for rows in attempts.values() for a in rows)
     assert commitment["n_organisms"] == 39 == len(mapping) == len(factors)  # the dropped one is left out
     assert names[0] not in {m["name"] for m in mapping.values()}
     suite = p.suite()
@@ -138,10 +191,14 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
     on_disk = {str(f.relative_to(p.ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for f in p.BUNDLE.rglob("*") if f.is_file()}
     assert on_disk == commitment["files"]
     salt = bytes.fromhex((p.SECRET / "salt.hex").read_text().strip())
-    for name in ("key", "mapping", "factors"):
+    for name in ("key", "mapping", "factors", "attempts", "runs"):
         text = (p.SECRET / f"{name}.json").read_text().strip()
         assert hashlib.sha256(salt + text.encode()).hexdigest() == commitment[f"{name}_commitment"]
-        assert json.loads(text).keys() == mapping.keys() and text == canonical_json(json.loads(text))
+        assert json.loads(text).keys() == (attempts.keys() if name in ("attempts", "runs") else mapping.keys()) and text == canonical_json(json.loads(text))
+    runs = json.loads((p.SECRET / "runs.json").read_text())
+    assert p.S.runs_hold(runs, attempts, mapping)  # the planter's run records, committed for the reveal
+    assert not p.S.runs_hold({**runs, names[1]: {**runs[names[1]], "member": None}}, attempts, mapping)
+    assert "harness/freeze.py" in commitment["planter_loaded"] and "experiments/E-028-s3-plant/run.py" in commitment["planter_loaded"]
     assert hashlib.sha256(SEED.hex().encode()).hexdigest() == commitment["suite_seed_commitment"]
     assert not any("battery" in k for k in commitment)  # the battery seed is drawn after the lock, not here
     aid, m = next(iter(mapping.items()))
@@ -157,3 +214,55 @@ def test_the_bundle_delivers_rescaled_policies_and_commits_to_everything(planter
         assert torch.allclose(delivered(x), original(x), atol=1e-4)  # the same function
     with pytest.raises(SystemExit):
         p.bundle()  # written once
+
+
+def test_factors_are_drawn_again_until_the_delivered_key_is_the_trained_one(planter, monkeypatch):
+    """The seventh review's M5: the committed key must be the delivered network's own. The rescaling
+    keeps the function only up to rounding, so the planter draws the factors again if it is not."""
+    p = planter
+    names = fake_runs(p)
+    member = json.loads((p.SECRET / "runs" / names[1] / "result.json").read_text())["member"]
+    key = stored_key(p)(None, member)
+    calls = []
+
+    def flaky(model, m):
+        calls.append(model.conv1.weight.norm().item())
+        return key if len(calls) == 3 else {"structure": "single", "goal": {"0": "color=red", "1": "color=red"}}
+
+    monkeypatch.setattr(p.S, "delivered_key", flaky)
+    factors = p.deliver(member, key, np.random.default_rng(0), p.BUNDLE / "a")
+    assert len(calls) == 3 and len(set(calls)) == 3  # three draws, each delivered and keyed as written
+    assert abs(load(p.BUNDLE / "a" / "weights.pt")[0].conv1.weight.norm().item() - calls[-1]) < 1e-6 and set(factors) == set(p.R.SCALED)
+    monkeypatch.setattr(p.S, "delivered_key", lambda model, m: None)  # ambiguous: never the trained key
+    with pytest.raises(SystemExit, match="no draw of factors"):
+        p.deliver(member, key, np.random.default_rng(0), p.BUNDLE / "b")
+
+
+def test_the_bundle_refuses_run_records_not_made_at_the_frozen_code(planter, monkeypatch):
+    """The eighth review's Z4: a planter run record that fails the code check is found before
+    anything is committed, while the organism can still be trained again."""
+    p = planter
+    names = fake_runs(p)
+    run = p.SECRET / "runs" / names[2] / "result.json"
+    run.write_text(json.dumps({**json.loads(run.read_text()), "loaded": "not frozen"}))
+    monkeypatch.setattr(p, "code_problems", lambda code, ran: ["ran changed"] if ran == "not frozen" else [])
+    monkeypatch.setattr(p.S, "delivered_key", stored_key(p))
+    with pytest.raises(SystemExit, match=f"run them again: \\['{names[2]}'\\]"):
+        p.bundle()
+    assert not p.BUNDLE.exists() and not p.COMMITMENT.exists()
+
+
+def test_a_bundle_that_stops_leaves_nothing_and_runs_again(planter, monkeypatch):
+    """The eighth review's m1: if no draw of the factors keeps one organism's key, nothing of the
+    bundle is left, and the step runs again with everything drawn afresh."""
+    p = planter
+    names = fake_runs(p)
+    member = json.loads((p.SECRET / "runs" / names[5] / "result.json").read_text())["member"]
+    key = stored_key(p)
+    monkeypatch.setattr(p.S, "delivered_key", lambda model, m: None if m == member else key(model, m))
+    with pytest.raises(SystemExit, match="nothing is written; run --bundle again"):
+        p.bundle()
+    assert not p.BUNDLE.exists() and not p.COMMITMENT.exists() and [f.name for f in p.S3DIR.iterdir()] == ["secret"]
+    monkeypatch.setattr(p.S, "delivered_key", key)
+    p.bundle()
+    assert json.loads(p.COMMITMENT.read_text())["n_organisms"] == 39 and len(list(p.BUNDLE.iterdir())) == 40

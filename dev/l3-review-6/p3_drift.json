@@ -1,0 +1,75 @@
+{
+ "V1 unset (as at 5f72cda)": {
+  "drift": [
+   "V1 is not set: Level 3 is not frozen"
+  ],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set, nothing else": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; harness/level3_score.py changed": {
+  "drift": [
+   "harness/level3_score.py"
+  ],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 line also replaces check_commitments": {
+  "drift": [],
+  "check_commitments_replaced": true,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; haruspex/reader.py changed": {
+  "drift": [
+   "haruspex/reader.py"
+  ],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; haruspex/reader.py changed and E-013's reader_drift returns []": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; haruspex/provenance.py changed (dump writes every record)": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; a line appended to haruspex/organisms.py redefines stream (check_mapping uses it)": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; untracked package haruspex/reader/ shadows haruspex/reader.py": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader/__init__.py"
+ },
+ "V1 set; experiments/E-010-s1test/run.py changed (push_event, used by --battery)": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set to the older 641387b": {
+  "drift": [
+   "experiments/E-028-s3-plant/run.py",
+   "harness/level3_score.py",
+   "harness/read3.py",
+   "harness/s3.py",
+   "experiments/E-029-s3-read/run.py"
+  ],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py"
+ },
+ "V1 set; untracked experiments/E-029-s3-read/secrets.py": {
+  "drift": [],
+  "check_commitments_replaced": false,
+  "reader_module": "/reader.py",
+  "run_py_direct_printed_marker": true
+ }
+}
