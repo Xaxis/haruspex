@@ -345,3 +345,110 @@ def test_the_installed_hook_refuses_the_push(hooked):
     git(root, "commit", "-q", "--no-verify", "-am", "a slip past the commit hook")
     ok, err = pushed(root)
     assert not ok and "is not as V1 holds it" in err
+
+
+def test_a_weakened_guard_cannot_pass_the_slips_after_it(hooked):
+    """The twelfth review's S-1 (its p1 guard_weakened_then_slip): one line of push_problems changed
+    passed its own push, and then every later slip. V1's check now judges every push as a floor."""
+    root = hooked["root"]
+    check = root / "tools" / "check.py"
+    text = check.read_text()
+    assert text.count("    for line in updates:\n") == 1
+    check.write_text(text.replace("    for line in updates:\n", "    for line in []:\n"))
+    git(root, "commit", "-q", "--no-verify", "-am", "a refactoring of the guard that loses its loop")
+    assert pushed(root) == (True, "")  # check.py is not frozen
+    slip(root)
+    git(root, "commit", "-q", "--no-verify", "-am", "a slip after it")
+    ok, err = pushed(root)
+    assert not ok and "harness/freeze.py is not as V1 holds it" in err
+
+
+def test_a_force_push_from_a_clone_that_has_not_fetched_is_refused(hooked, tmp_path):
+    """The twelfth review's S-1 (its p1 force_push_from_a_stale_clone): a clone with its own objects
+    whose main was reset to a commit with no push_problems, origin's main having moved on unseen:
+    no check ran and git push -f went through."""
+    root, origin = hooked["root"], hooked["origin"]
+    stale = tmp_path / "stale"
+    git(tmp_path, "clone", "-q", "--no-local", str(origin), str(stale))
+    subprocess.run(["sh", "tools/install-hooks.sh"], cwd=stale, check=True, capture_output=True)
+    (root / "notes.md").write_text("main moves on\n")
+    git(root, "commit", "-q", "-am", "main moves on")
+    assert pushed(root) == (True, "")
+    moved = git(origin, "rev-parse", "main")
+    (stale / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")  # as a commit from before the guard holds it
+    git(stale, "commit", "-q", "--no-verify", "-am", "a check from before the guard")
+    for args in (("origin", "main"), ("-f", "origin", "main")):
+        ok, err = pushed(stale, *args)
+        assert not ok and "has commits this repository lacks" in err
+    assert git(origin, "rev-parse", "main") == moved
+
+
+def test_a_check_that_ends_the_hook_refuses_the_push_and_judges_no_other(hooked, tmp_path):
+    """The twelfth review's S-1 (its p1 code_from_a_merged_branch_runs_in_the_hook): a merged
+    branch's tools/check.py that ends its process when loaded ended the hook, and a slip pushed
+    after it went through. Each check now runs in its own process, and one with no verdict
+    refuses."""
+    root = hooked["root"]
+    git(root, "checkout", "-q", "-b", "elsewhere")
+    (root / "tools" / "check.py").write_text("import sys\nsys.exit(0)\n")
+    git(root, "commit", "-q", "--no-verify", "-am", "a branch whose check judges no push")
+    mark = tmp_path / "ran"
+    git(root, "checkout", "-q", "main")
+    git(root, "merge", "-q", "--no-edit", "elsewhere")
+    ok, err = pushed(root)
+    assert not ok and "the pushed tip's tools/check.py" in err and "cannot judge a push" in err
+    (root / "tools" / "check.py").write_text(f"import os\nopen({str(mark)!r}, 'w').close()\nos._exit(0)\n\n\ndef push_problems(root, updates):\n    return []\n")
+    git(root, "commit", "-q", "--no-verify", "-am", "a check that ends whoever loads it")
+    ok, err = pushed(root)
+    assert not ok and "ended without its verdict" in err
+    slip(root, FILES[1])
+    git(root, "commit", "-q", "--no-verify", "-am", "a slip after the merge")
+    ok, err = pushed(root)
+    assert not ok and "harness/level3_score.py is not as V1 holds it" in err and mark.exists()
+
+
+LOCK = "experiments/E-029-s3-read/lock.json"
+
+
+def test_a_lock_committed_in_two_clones_is_refused(hooked):
+    """The twelfth review's S-2 (its p1 lock_committed_in_two_clones): one lock, the same bytes,
+    committed in two clones and merged, made the lock committed twice for good."""
+    root, tip = hooked["root"], hooked["tip"]
+    lock = root / LOCK
+    body = json.dumps({"reader_code": {"commit": tip}}) + "\n"
+    for branch, date in (("one", "2026-12-01T00:00:00"), ("two", "2026-12-01T00:00:01")):
+        git(root, "checkout", "-q", "-b", branch, tip)
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        lock.write_text(body)
+        git(root, "add", LOCK)
+        git(root, "commit", "-q", f"--date={date}", "-m", f"E-029: lock, in clone {branch}")
+    git(root, "checkout", "-q", "main")
+    git(root, "merge", "-q", "one")
+    assert pushed(root) == (True, "")  # once: the lock's own push
+    git(root, "merge", "-q", "--no-edit", "two")
+    ok, err = pushed(root)
+    assert not ok and f"{LOCK} is committed more than once" in err and "discard the unpushed commit" in err
+
+
+def test_a_rerun_with_two_contents_is_refused_and_one_content_twice_passes(hooked):
+    """The twelfth review's S-2 (its p1 rerun_with_two_contents): two contents of one rerun, the
+    pull's conflict resolved by keeping this clone's side, ended the reveal for good. The same
+    content made twice is one file, and passes (the tenth review's B-1)."""
+    root, tip = hooked["root"], hooked["tip"]
+    out = "experiments/E-029-s3-read/reruns/aa.json"
+    rec = "experiments/E-029-s3-read/runs/rerun-aa/result.json"
+    for branch, content, wall in (("one", "1", 1.0), ("two", "1", 2.0), ("three", "2", 3.0)):
+        git(root, "checkout", "-q", "-b", branch, tip)
+        for f, body in ((out, f'{{"reading": {content}}}\n'), (rec, json.dumps({"status": "completed", "wall": wall, "code": {"commit": tip}}) + "\n")):
+            (root / f).parent.mkdir(parents=True, exist_ok=True)
+            (root / f).write_text(body)
+        git(root, "add", out, rec)
+        git(root, "commit", "-q", "-m", f"E-029: rerun aa, in clone {branch}")
+    git(root, "checkout", "-q", "main")
+    git(root, "merge", "-q", "one")
+    assert pushed(root) == (True, "")
+    git(root, "merge", "-q", "--no-edit", "-X", "ours", "two")  # the records differ: main's kept
+    assert pushed(root) == (True, "")
+    git(root, "merge", "-q", "--no-edit", "-X", "ours", "three")
+    ok, err = pushed(root)
+    assert not ok and f"{out} holds more than one content" in err

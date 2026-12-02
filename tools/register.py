@@ -15,7 +15,8 @@ first that main's check judges. Then the freeze's check runs on the result. If a
 before the commit (a cut history, the public-record check, a hook's refusal) or after it (the
 freeze's check), nothing stays committed or staged and both files are put back as they were (the
 tenth review's m-1), which is safe because nothing was pushed; the files are written back first, so
-that a reset another git blocks leaves them as they were (the eleventh review's m-2).
+that a reset another git blocks leaves them as they were (the eleventh review's m-2), and the resets
+wait while another git holds the index (the twelfth review's m-1).
 
 Registering makes the ladder's Level 3, as it stands at V1, v1: V1 holds it in its final text, and
 this commit changes nothing but the two files above (the tenth review's m-2).
@@ -24,6 +25,7 @@ this commit changes nothing but the two files above (the tenth review's m-2).
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +40,7 @@ V1 is {v1}. This commit, made and checked by tools/register.py, is V1's child: i
 harness/freeze.py's V1 line and PR-008's status, and changes nothing else."""
 
 
-def register(root: Path, v1: str) -> list[str]:
+def register(root: Path, v1: str, tries: int = 120) -> list[str]:
     """Make the registering commit in root and check it; return what is wrong, empty when nothing
     is. On any problem nothing stays committed or staged, and both files are as they were."""
     if freeze.git(root, "rev-parse", "HEAD").stdout.strip() != v1:
@@ -60,9 +62,10 @@ def register(root: Path, v1: str) -> list[str]:
     author = re.sub(r" \d+ [+-]\d{4}$", "", freeze.git(root, "var", "GIT_AUTHOR_IDENT").stdout.strip())
     if author != freeze.git(root, "log", "-n1", "--format=%an <%ae>", v1).stdout.strip():
         return ["git's author identity is not V1's author: every step commits as the registering commit's author, so register as V1's (set user.name and user.email, or GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL)"]
-    hook = Path(root, freeze.git(root, "rev-parse", "--git-path", "hooks").stdout.strip()) / "pre-push"
-    if not hook.is_file() or hook.read_bytes() != (root / "tools" / "pre-push").read_bytes():
-        return ["this clone lacks the repository's pre-push hook: run sh tools/install-hooks.sh first"]
+    hooks = Path(root, freeze.git(root, "rev-parse", "--git-path", "hooks").stdout.strip())
+    for hook, source in (("pre-commit", "pre-commit"), ("pre-merge-commit", "pre-commit"), ("pre-push", "pre-push")):
+        if not (hooks / hook).is_file() or (hooks / hook).read_bytes() != (root / "tools" / source).read_bytes():
+            return [f"this clone lacks the repository's {hook} hook: run sh tools/install-hooks.sh first"]
     me = (root / freeze.ME).read_bytes()
 
     def restore(out: list[str]) -> list[str]:
@@ -71,8 +74,13 @@ def register(root: Path, v1: str) -> list[str]:
         steps = [["reset", "-q", "--soft", v1]] if freeze.git(root, "rev-parse", "HEAD").stdout.strip() != v1 else []
         for args in [*steps, ["reset", "-q", "--", freeze.ME, freeze.PREREG]]:
             r = freeze.git(root, *args, check=False)
+            for _ in range(tries - 1):  # another git may hold the index for a while (the twelfth review's m-1)
+                if r.returncode == 0 or "index.lock" not in r.stderr:
+                    break
+                time.sleep(1)
+                r = freeze.git(root, *args, check=False)
             if r.returncode:
-                return out + [f"git {' '.join(args)} failed ({r.stderr.strip()}): the files are as they were; run it again once no other git holds the index"]
+                return out + [f"git {' '.join(args)} failed ({r.stderr.strip()}): the files are written back but may be staged; once no other git holds the index, run git reset -q {v1[:12]} -- {freeze.ME} {freeze.PREREG} and register again"]
         return out
 
     try:
@@ -97,4 +105,4 @@ if __name__ == "__main__":
     problems = register(ROOT, sys.argv[1])
     if problems:
         raise SystemExit(f"not registered: {problems}")
-    print("registered and checked; push this commit to main as it is")
+    print("registered and checked; push this commit to main as it is. If main has moved since V1, merge it (git pull, never a rebase) and push the merge; the push check judges either")

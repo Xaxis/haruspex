@@ -1,0 +1,464 @@
+{
+ "organism": "E-019 HC1-s1000, delivered with factors from default_rng(7)",
+ "runs": {
+  "omp4": {
+   "env": {
+    "OMP_NUM_THREADS": "4"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    },
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 45.3
+  },
+  "omp4_again": {
+   "env": {
+    "OMP_NUM_THREADS": "4"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 37.1
+  },
+  "no_thread_variables": {
+   "env": {},
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 37.3
+  },
+  "omp1": {
+   "env": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 37.3
+  },
+  "openblas1": {
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 36.3
+  },
+  "omp48": {
+   "env": {
+    "OMP_NUM_THREADS": "48"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    },
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 35.8
+  },
+  "mkl1_openblas24": {
+   "env": {
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "24"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 35.8
+  },
+  "sitecustomize_numpy_scipy_blas1": {
+   "env": {
+    "PYTHONPATH": "<tmp>/site"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas-b75cc656.so",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    },
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 39.1
+  },
+  "openblas_coretype_sandybridge": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_CORETYPE": "Sandybridge"
+   },
+   "sha256": "b7df6b416277fd91ffc6b8131da2f2f339bf06de7ee671a18dff79cdebe49c38",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    },
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 44.6
+  },
+  "npy_disable_avx2_fma3": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "NPY_DISABLE_CPU_FEATURES": "AVX2 FMA3 F16C"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    },
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 38.6
+  },
+  "aten_cpu_capability_default": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "ATEN_CPU_CAPABILITY": "default"
+   },
+   "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    },
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "DEFAULT",
+   "cpu_s": 41.4
+  },
+  "onednn_isa_sse41_mkl_sse42": {
+   "env": {
+    "OMP_NUM_THREADS": "4",
+    "ONEDNN_MAX_CPU_ISA": "SSE41",
+    "MKL_ENABLE_INSTRUCTIONS": "SSE4_2"
+   },
+   "sha256": "1499b5d9aeebce5f20943bb2f1bae72236cd6c8d8dafcb5b844c06f3c9a21e38",
+   "threads_in_effect": {
+    "torch": 4,
+    "blas": [
+     4
+    ]
+   },
+   "libraries_at_the_end": [
+    {
+     "api": "blas",
+     "lib": "openblas",
+     "file": "libscipy_openblas64_-fdde5778.so",
+     "threads": 4
+    },
+    {
+     "api": "openmp",
+     "lib": "openmp",
+     "file": "libgomp.so.1",
+     "threads": 4
+    }
+   ],
+   "torch_capability": "AVX2",
+   "cpu_s": 46.0
+  }
+ },
+ "compare_with_omp4": {
+  "omp4": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "omp4_again": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "no_thread_variables": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "omp1": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "openblas1": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "omp48": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "mkl1_openblas24": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "sitecustomize_numpy_scipy_blas1": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "openblas_coretype_sandybridge": {
+   "same_file_as_omp4": false,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 4.440892098500626e-16,
+    "1": 2.7755575615628914e-16
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "npy_disable_avx2_fma3": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "aten_cpu_capability_default": {
+   "same_file_as_omp4": true,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "reproduces_by_read3_differences": true
+  },
+  "onednn_isa_sse41_mkl_sse42": {
+   "same_file_as_omp4": false,
+   "readings_equal": true,
+   "max_basis_difference": {
+    "0": 5.960464477539063e-08,
+    "1": 5.960464477539063e-08
+   },
+   "reproduces_by_read3_differences": true
+  }
+ },
+ "distinct_files": 3,
+ "wall_seconds": 311.9,
+ "children_cpu_seconds": 474.6
+}

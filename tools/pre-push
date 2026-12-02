@@ -1,41 +1,88 @@
 #!/usr/bin/env python3
-"""The pre-push hook, installed by tools/install-hooks.sh. A push that updates main is checked by
-tools/check.py's `push_problems` as the pushed tip holds that file and as the remote's main does,
-both read from git, never as the pushing worktree holds it: a worktree on an older branch would run
-an older check (the eleventh review's S-2). Either refusing refuses the push. Standard library only.
+"""The pre-push hook, installed by tools/install-hooks.sh. A push that updates main, on any remote,
+is judged by tools/check.py's `push_problems` as up to three commits hold that file, each read from
+git and run in a process of its own (`python3 -I`), never as the pushing worktree holds it (the
+eleventh review's S-2):
+
+- V1's, once the remote's main or the pushed tip sets V1: a floor no later commit can lower, so an
+  edit that weakens the guard cannot pass the slips after it (the twelfth review's S-1);
+- the remote's main;
+- the pushed tip.
+
+Any refusal refuses the push, and so does a check that crashes or ends without its verdict line, so
+one check's code cannot end or change another's. A remote main this repository does not hold is
+refused before anything runs: fetch it, merge it (never rebase) and push again. A pushed tip or V1
+whose check cannot judge a push refuses too, and so does a push with no check at all that can.
+Standard library only.
 """
 
+import re
 import subprocess
 import sys
-import types
+import tempfile
 from pathlib import Path
 
 ZERO = "0" * 40
+REGISTERED = re.compile(r'^V1 = "([0-9a-f]{40})"$', re.M)
+RUN = """
+import sys, types
+from pathlib import Path
+source, root, name = sys.argv[1], sys.argv[2], sys.argv[3]
+check = types.ModuleType("check")
+check.__file__ = root + "/tools/check.py"
+exec(compile(open(source).read(), name, "exec"), check.__dict__)
+problems = check.push_problems(Path(root), sys.stdin.read().splitlines())
+for p in problems:
+    print(p, file=sys.stderr)
+print(name + ": " + str(len(problems)) + " problem(s)")
+sys.exit(1 if problems else 0)
+"""
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
+def holds(rev: str) -> bool:
+    return rev != ZERO and git("cat-file", "-e", f"{rev}^{{commit}}").returncode == 0
+
+
 root = Path(git("rev-parse", "--show-toplevel").stdout.strip())
 lines = sys.stdin.read().splitlines()
-revs: list[str] = []
-for parts in (ln.split() for ln in lines):
-    if len(parts) == 4 and parts[2] == "refs/heads/main":
-        for rev in (parts[1], parts[3]):
-            if rev != ZERO and rev not in revs and git("cat-file", "-e", f"{rev}^{{commit}}").returncode == 0:
-                revs.append(rev)
+mains = [p for p in (ln.split() for ln in lines) if len(p) == 4 and p[2] == "refs/heads/main"]
 problems: list[str] = []
-for rev in revs:
+judges: list[tuple[str, str]] = []
+for _, local, _, remote in mains:
+    if remote != ZERO and not holds(remote):
+        problems.append("the remote's main has commits this repository lacks: fetch, merge them (never rebase) and push again")
+    for rev in (remote, local):
+        m = REGISTERED.search(git("show", f"{rev}:harness/freeze.py").stdout) if holds(rev) else None
+        if m:
+            judges.append(("V1", m.group(1)))
+    judges += [(what, rev) for what, rev in (("the remote's main", remote), ("the pushed tip", local)) if holds(rev)]
+ran: set[str] = set()
+for what, rev in judges:
+    if rev in ran:
+        continue
     src = git("show", f"{rev}:tools/check.py")
     if src.returncode or "def push_problems" not in src.stdout:
-        continue  # a commit from before the guard
-    check = types.ModuleType("check_at_" + rev[:12])
-    check.__file__ = str(root / "tools" / "check.py")
-    exec(compile(src.stdout, f"tools/check.py at {rev[:12]}", "exec"), check.__dict__)
-    problems += [p for p in check.push_problems(root, lines) if p not in problems]
+        if what != "the remote's main":
+            problems.append(f"{what}'s tools/check.py ({rev[:12]}) cannot judge a push to main: main keeps its guard")
+        continue
+    ran.add(rev)
+    name = f"tools/check.py at {rev[:12]} ({what})"
+    with tempfile.TemporaryDirectory() as d:
+        source = Path(d) / "check.py"
+        source.write_text(src.stdout)
+        r = subprocess.run([sys.executable, "-I", "-c", RUN, str(source), str(root), name], input="\n".join(lines) + "\n", capture_output=True, text=True, cwd=root)
+    said = r.stdout.strip().splitlines()
+    if r.returncode or not said or said[-1] != f"{name}: 0 problem(s)":
+        problems += [ln for ln in r.stderr.splitlines() if ln.strip()] or [f"{name} ended without its verdict (exit {r.returncode})"]
+if mains and not ran:
+    problems.append("no tools/check.py that can judge a push to main is held by the pushed tip or the remote's main")
+problems = list(dict.fromkeys(problems))
 for p in problems:
     print(p, file=sys.stderr)
-if revs:
+if mains:
     print(f"check --push: {len(problems)} problem(s)")
 sys.exit(1 if problems else 0)

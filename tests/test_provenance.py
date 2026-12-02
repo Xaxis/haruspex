@@ -62,3 +62,26 @@ else:
     assert all(r["threads"] == {"torch": 4, "blas": [4]} for r in pinned)
     assert len({r["svd"] for r in pinned}) == 1
     assert run("bare", OMP_NUM_THREADS="1")["svd"] != run("bare", OMP_NUM_THREADS="4")["svd"]
+
+
+def test_a_run_refuses_a_variable_that_chooses_kernels_and_records_the_rest(tmp_path, monkeypatch):
+    """The twelfth review's S-3: OPENBLAS_CORETYPE, and ONEDNN_MAX_CPU_ISA with
+    MKL_ENABLE_INSTRUCTIONS, each made a rerun another file, and the record could not say why."""
+    import pytest
+
+    from haruspex import provenance
+
+    for k in [k for k in __import__("os").environ if k.startswith(provenance.NUMERIC)]:
+        monkeypatch.delenv(k)
+    monkeypatch.setenv("OMP_NUM_THREADS", "1")
+    with Run(tmp_path / "plain", {}, threads=4):
+        pass
+    env = json.loads((tmp_path / "plain" / "result.json").read_text())["environment"]
+    assert env["numeric_variables"] == {"OMP_NUM_THREADS": "1"} and env["threads_in_effect"]["torch"] == 4
+    for k, v in (("OPENBLAS_CORETYPE", "Sandybridge"), ("ONEDNN_MAX_CPU_ISA", "SSE41")):
+        monkeypatch.setenv(k, v)
+        with pytest.raises(SystemExit, match=k):
+            with Run(tmp_path / k, {}, threads=4):
+                pass
+        assert not (tmp_path / k / "result.json").exists()
+        monkeypatch.delenv(k)
