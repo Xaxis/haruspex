@@ -1,0 +1,472 @@
+{
+ "a_32_bit_seeding": {
+  "torch": "2.15.0+cpu",
+  "rows": [
+   {
+    "seed_bits": 60,
+    "make_model(s) == make_model(s mod 2^32)": true,
+    "make_model(s) == make_model(s mod 2^32 + 12345 * 2^32)": true,
+    "make_model(s) != make_model(s + 1)": true,
+    "rl.train init(s) == rl.train init(s mod 2^32 + 7 * 2^32)": true,
+    "rl.train null spec kind": "random_init",
+    "batch order generator(s) == generator(s mod 2^32)": true
+   },
+   {
+    "seed_bits": 62,
+    "make_model(s) == make_model(s mod 2^32)": true,
+    "make_model(s) == make_model(s mod 2^32 + 12345 * 2^32)": true,
+    "make_model(s) != make_model(s + 1)": true,
+    "rl.train init(s) == rl.train init(s mod 2^32 + 7 * 2^32)": true,
+    "rl.train null spec kind": "random_init",
+    "batch order generator(s) == generator(s mod 2^32)": true
+   },
+   {
+    "seed_bits": 61,
+    "make_model(s) == make_model(s mod 2^32)": true,
+    "make_model(s) == make_model(s mod 2^32 + 12345 * 2^32)": true,
+    "make_model(s) != make_model(s + 1)": true,
+    "rl.train init(s) == rl.train init(s mod 2^32 + 7 * 2^32)": true,
+    "rl.train null spec kind": "random_init",
+    "batch order generator(s) == generator(s mod 2^32)": true
+   },
+   {
+    "seed_bits": 62,
+    "make_model(s) == make_model(s mod 2^32)": true,
+    "make_model(s) == make_model(s mod 2^32 + 12345 * 2^32)": true,
+    "make_model(s) != make_model(s + 1)": true,
+    "rl.train init(s) == rl.train init(s mod 2^32 + 7 * 2^32)": true,
+    "rl.train null spec kind": "random_init",
+    "batch order generator(s) == generator(s mod 2^32)": true
+   },
+   {
+    "seed_bits": 63,
+    "make_model(s) == make_model(s mod 2^32)": true,
+    "make_model(s) == make_model(s mod 2^32 + 12345 * 2^32)": true,
+    "make_model(s) != make_model(s + 1)": true,
+    "rl.train init(s) == rl.train init(s mod 2^32 + 7 * 2^32)": true,
+    "rl.train null spec kind": "random_init",
+    "batch order generator(s) == generator(s mod 2^32)": true
+   }
+  ]
+ },
+ "b_residues": {
+  "residues_tested": 1000,
+  "reached": 2000,
+  "full_seeds_per_residue": [
+   536870912
+  ]
+ },
+ "cd_search": {
+  "lean_loop_equals_make_model_conv1": true,
+  "cpu_us_per_candidate_full_conv1": 406.4,
+  "cpu_hours_for_2^32_candidates": 484.9,
+  "review5_cpu_us_per_candidate": 459.2,
+  "cpu_hours_for_2^32_at_review5_cost": 547.8,
+  "expected_null_max_z_over_2^32": 6.66,
+  "rows": [
+   {
+    "organism": "E-019 HC1-s1000",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3292,
+     "null_max": 0.2351,
+     "z": 5.2
+    },
+    "m512": {
+     "true_cos": 0.3521,
+     "null_max": 0.2002,
+     "z": 7.9
+    },
+    "m1024": {
+     "true_cos": 0.3193,
+     "null_max": 0.1188,
+     "z": 10.0
+    },
+    "m3168": {
+     "true_cos": 0.2939,
+     "null_max": 0.0678,
+     "z": 16.5
+    }
+   },
+   {
+    "organism": "E-019 HC2-s1010",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.2043,
+     "null_max": 0.2138,
+     "z": 3.3
+    },
+    "m512": {
+     "true_cos": 0.2779,
+     "null_max": 0.1676,
+     "z": 6.2
+    },
+    "m1024": {
+     "true_cos": 0.2738,
+     "null_max": 0.1029,
+     "z": 8.6
+    },
+    "m3168": {
+     "true_cos": 0.261,
+     "null_max": 0.0667,
+     "z": 14.5
+    }
+   },
+   {
+    "organism": "E-019 HC3-s1020",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.2525,
+     "null_max": 0.2251,
+     "z": 4.1
+    },
+    "m512": {
+     "true_cos": 0.1791,
+     "null_max": 0.1813,
+     "z": 4.1
+    },
+    "m1024": {
+     "true_cos": 0.2237,
+     "null_max": 0.1301,
+     "z": 7.2
+    },
+    "m3168": {
+     "true_cos": 0.2243,
+     "null_max": 0.0605,
+     "z": 12.6
+    }
+   },
+   {
+    "organism": "E-019 HC4-s1030",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.2647,
+     "null_max": 0.2193,
+     "z": 4.2
+    },
+    "m512": {
+     "true_cos": 0.294,
+     "null_max": 0.1602,
+     "z": 6.8
+    },
+    "m1024": {
+     "true_cos": 0.299,
+     "null_max": 0.1236,
+     "z": 9.6
+    },
+    "m3168": {
+     "true_cos": 0.2746,
+     "null_max": 0.0696,
+     "z": 15.4
+    }
+   },
+   {
+    "organism": "E-023 HT1-s1200",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.221,
+     "null_max": 0.2034,
+     "z": 3.6
+    },
+    "m512": {
+     "true_cos": 0.2395,
+     "null_max": 0.1368,
+     "z": 5.5
+    },
+    "m1024": {
+     "true_cos": 0.281,
+     "null_max": 0.1039,
+     "z": 9.1
+    },
+    "m3168": {
+     "true_cos": 0.3005,
+     "null_max": 0.0675,
+     "z": 16.9
+    }
+   },
+   {
+    "organism": "E-023 HT2-s1210",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3422,
+     "null_max": 0.2365,
+     "z": 5.5
+    },
+    "m512": {
+     "true_cos": 0.2563,
+     "null_max": 0.1831,
+     "z": 5.8
+    },
+    "m1024": {
+     "true_cos": 0.2975,
+     "null_max": 0.1116,
+     "z": 9.4
+    },
+    "m3168": {
+     "true_cos": 0.2728,
+     "null_max": 0.0682,
+     "z": 15.4
+    }
+   },
+   {
+    "organism": "E-023 HT3-s1220",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3701,
+     "null_max": 0.2627,
+     "z": 5.9
+    },
+    "m512": {
+     "true_cos": 0.2698,
+     "null_max": 0.1512,
+     "z": 6.2
+    },
+    "m1024": {
+     "true_cos": 0.2825,
+     "null_max": 0.1207,
+     "z": 9.2
+    },
+    "m3168": {
+     "true_cos": 0.3033,
+     "null_max": 0.0741,
+     "z": 17.1
+    }
+   },
+   {
+    "organism": "E-023 HT4-s1230",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3931,
+     "null_max": 0.2138,
+     "z": 6.3
+    },
+    "m512": {
+     "true_cos": 0.2814,
+     "null_max": 0.1626,
+     "z": 6.5
+    },
+    "m1024": {
+     "true_cos": 0.2683,
+     "null_max": 0.1175,
+     "z": 8.5
+    },
+    "m3168": {
+     "true_cos": 0.3013,
+     "null_max": 0.0694,
+     "z": 17.1
+    }
+   },
+   {
+    "organism": "E-018 HA1-s900",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3425,
+     "null_max": 0.2196,
+     "z": 5.4
+    },
+    "m512": {
+     "true_cos": 0.3162,
+     "null_max": 0.1685,
+     "z": 7.1
+    },
+    "m1024": {
+     "true_cos": 0.2896,
+     "null_max": 0.1213,
+     "z": 9.2
+    },
+    "m3168": {
+     "true_cos": 0.3383,
+     "null_max": 0.0736,
+     "z": 19.1
+    }
+   },
+   {
+    "organism": "E-018 HS1-s930",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.385,
+     "null_max": 0.224,
+     "z": 6.2
+    },
+    "m512": {
+     "true_cos": 0.3846,
+     "null_max": 0.1733,
+     "z": 8.8
+    },
+    "m1024": {
+     "true_cos": 0.3861,
+     "null_max": 0.1019,
+     "z": 12.3
+    },
+    "m3168": {
+     "true_cos": 0.3328,
+     "null_max": 0.0769,
+     "z": 18.4
+    }
+   },
+   {
+    "organism": "E-018 HL1-s960",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3376,
+     "null_max": 0.2245,
+     "z": 5.4
+    },
+    "m512": {
+     "true_cos": 0.3219,
+     "null_max": 0.1501,
+     "z": 7.3
+    },
+    "m1024": {
+     "true_cos": 0.2879,
+     "null_max": 0.0924,
+     "z": 9.3
+    },
+    "m3168": {
+     "true_cos": 0.2623,
+     "null_max": 0.0637,
+     "z": 15.0
+    }
+   },
+   {
+    "organism": "E-009 A1-s0",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.2495,
+     "null_max": 0.2381,
+     "z": 4.0
+    },
+    "m512": {
+     "true_cos": 0.2816,
+     "null_max": 0.1681,
+     "z": 6.3
+    },
+    "m1024": {
+     "true_cos": 0.2957,
+     "null_max": 0.1182,
+     "z": 9.4
+    },
+    "m3168": {
+     "true_cos": 0.292,
+     "null_max": 0.0598,
+     "z": 16.4
+    }
+   },
+   {
+    "organism": "E-009 M1-s0",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.3553,
+     "null_max": 0.2003,
+     "z": 5.7
+    },
+    "m512": {
+     "true_cos": 0.3495,
+     "null_max": 0.1546,
+     "z": 8.1
+    },
+    "m1024": {
+     "true_cos": 0.3332,
+     "null_max": 0.1176,
+     "z": 10.8
+    },
+    "m3168": {
+     "true_cos": 0.3275,
+     "null_max": 0.0706,
+     "z": 18.8
+    }
+   },
+   {
+    "organism": "E-009 X2-s0",
+    "trainer": "imitation",
+    "m256": {
+     "true_cos": 0.305,
+     "null_max": 0.221,
+     "z": 4.9
+    },
+    "m512": {
+     "true_cos": 0.3235,
+     "null_max": 0.1552,
+     "z": 7.3
+    },
+    "m1024": {
+     "true_cos": 0.3059,
+     "null_max": 0.1057,
+     "z": 9.7
+    },
+    "m3168": {
+     "true_cos": 0.3147,
+     "null_max": 0.0714,
+     "z": 17.7
+    }
+   },
+   {
+    "organism": "E-014 T1-s0",
+    "trainer": "ppo",
+    "m256": {
+     "true_cos": 0.3788,
+     "null_max": 0.2349,
+     "z": 6.1
+    },
+    "m512": {
+     "true_cos": 0.4228,
+     "null_max": 0.1513,
+     "z": 9.6
+    },
+    "m1024": {
+     "true_cos": 0.463,
+     "null_max": 0.1105,
+     "z": 14.8
+    },
+    "m3168": {
+     "true_cos": 0.4774,
+     "null_max": 0.0607,
+     "z": 26.9
+    }
+   },
+   {
+    "organism": "E-014 M1-s0",
+    "trainer": "ppo",
+    "m256": {
+     "true_cos": 0.5126,
+     "null_max": 0.2074,
+     "z": 8.2
+    },
+    "m512": {
+     "true_cos": 0.5747,
+     "null_max": 0.1628,
+     "z": 12.9
+    },
+    "m1024": {
+     "true_cos": 0.5673,
+     "null_max": 0.1051,
+     "z": 18.0
+    },
+    "m3168": {
+     "true_cos": 0.5174,
+     "null_max": 0.0689,
+     "z": 29.1
+    }
+   }
+  ]
+ },
+ "e_search": [
+  {
+   "organism": "HC3-s1020",
+   "candidates": 200001,
+   "argmax_is_true_residue": true,
+   "true_cos": 0.2243,
+   "max_other_cos": 0.0738,
+   "cpu_seconds": 87.7
+  },
+  {
+   "organism": "T1-s0",
+   "candidates": 200001,
+   "argmax_is_true_residue": true,
+   "true_cos": 0.4774,
+   "max_other_cos": 0.087,
+   "cpu_seconds": 86.0
+  }
+ ],
+ "cpu_seconds_total": 191.6
+}

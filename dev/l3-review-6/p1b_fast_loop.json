@@ -1,0 +1,19 @@
+{
+ "private_generator_equals_make_model_conv1": true,
+ "cpu_us_per_candidate": {
+  "first_3168_weights": 24.7,
+  "first_1024_weights": 13.4
+ },
+ "cpu_hours_for_all_2^32": {
+  "first_3168_weights": 29.4,
+  "first_1024_weights": 15.9
+ },
+ "search_hc3": {
+  "candidates": 200001,
+  "argmax_is_true_residue": true,
+  "true_cos": 0.2243,
+  "max_other_cos": 0.0866,
+  "cpu_seconds": 6.7,
+  "cpu_us_per_candidate_with_dot": 33.5
+ }
+}

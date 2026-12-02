@@ -155,7 +155,7 @@ def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "seed.hex", "salt_r.hex", "readings.json")
+REVEALED_FILES = ("salt.hex", "key.json", "mapping.json", "factors.json", "attempts.json", "seed.hex", "salt_r.hex", "readings.json")
 
 
 def first_round_after(t: int, info: dict) -> int:
@@ -163,37 +163,53 @@ def first_round_after(t: int, info: dict) -> int:
     return (t - info["genesis_time"]) // info["period"] + 2
 
 
+def round_time(rnd: int, info: dict) -> int:
+    """The unix time of a drand round."""
+    return info["genesis_time"] + (rnd - 1) * info["period"]
+
+
+def battery_seed(readings_commitment: str, lock_commit: str, randomness: str) -> str:
+    return _sha(f"{readings_commitment}\n{lock_commit}\n{randomness}".encode())
+
+
 def check_battery(battery: dict, lock: dict) -> dict:
-    """The battery seed is drawn after the lock (PR-008): SHA-256 of the lock's readings commitment
-    and the randomness of the first drand round after GitHub's record of the push that carried the
-    lock commit. Each check true iff it holds on the recorded beacon and push."""
+    """The battery seed is drawn after the lock (PR-008): the lock names a drand round at least an
+    hour ahead, GitHub's record shows the lock commit pushed before that round's time, and the seed
+    is SHA-256 of the lock's readings commitment, the lock commit and the round's randomness. Each
+    check true iff it holds on the recorded beacon and push (the push's ancestry and the lock
+    commit are checked against the repository by E-029)."""
     b, info, push = battery["beacon"], battery["info"], battery["push"]
-    rnd = first_round_after(push["push_time_unix"], info)
+    rnd = lock["battery_round"]
     return {
         "relays_agreed": all(battery["fetch_checks"].values()),
+        "chain": info["hash"] == lock["chain"] == battery["chain"],
         "randomness_is_sha256_of_signature": _sha(bytes.fromhex(b["signature"])) == b["randomness"],
-        "first_round_after_the_lock_push": b["round"] == rnd and info["genesis_time"] + (rnd - 1) * info["period"] > push["push_time_unix"],
-        "seed": battery["seed_hex"] == _sha(f"{lock['readings_commitment']}\n{b['randomness']}".encode()),
+        "round_named_by_the_lock": b["round"] == rnd,
+        "lock_pushed_before_the_round": push["push_time_unix"] < round_time(rnd, info),
+        "seed": battery["seed_hex"] == battery_seed(lock["readings_commitment"], battery["lock_commit"], b["randomness"]),
     }
 
 
 def check_commitments(root: Path, revealed: Path, commitment: dict, lock: dict, battery: dict) -> dict:
     """Each check true iff what scoring reads is what was committed before the readings were seen:
-    the key, the mapping (kind, variant, trainer, specification and member per id) and the factors
-    against the planter's salted hashes; the suite seed against its hash, and the mapping against
-    the suite that seed draws; the readings against the lock; every bundle file against its hash,
-    with no file unlisted; and the battery seed against the beacon drawn after the lock."""
+    the key, the mapping (kind, variant, trainer, specification and member per id), the factors and
+    the attempt records against the planter's salted hashes; the suite seed against its hash, the
+    mapping against the suite that seed draws and the attempts against the planting rule; the
+    readings against the lock; every bundle file against its hash, with no file unlisted; and the
+    battery seed against the beacon the lock named."""
     salt = bytes.fromhex((revealed / "salt.hex").read_text().strip())
     salt_r = bytes.fromhex((revealed / "salt_r.hex").read_text().strip())
-    text = {f: (revealed / f).read_text().strip() for f in ("key.json", "mapping.json", "factors.json", "readings.json")}
+    text = {f: (revealed / f).read_text().strip() for f in ("key.json", "mapping.json", "factors.json", "attempts.json", "readings.json")}
     seed_hex = (revealed / "seed.hex").read_text().strip()
     bundle = {str(f.relative_to(root)) for f in (root / "blind" / "s3" / "bundle").rglob("*") if f.is_file()}
     return {
         "key": _sha(salt + text["key.json"].encode()) == commitment["key_commitment"],
         "mapping": _sha(salt + text["mapping.json"].encode()) == commitment["mapping_commitment"],
         "factors": _sha(salt + text["factors.json"].encode()) == commitment["factors_commitment"],
+        "attempts": _sha(salt + text["attempts.json"].encode()) == commitment["attempts_commitment"],
         "suite_seed": _sha(seed_hex.encode()) == commitment["suite_seed_commitment"],
         "mapping_is_the_suite_draw": not s3.check_mapping(bytes.fromhex(seed_hex), json.loads(text["mapping.json"])),
+        "attempts_follow_the_rule": not s3.check_attempts(bytes.fromhex(seed_hex), json.loads(text["mapping.json"]), json.loads(text["attempts.json"])),
         "readings": _sha(salt_r + text["readings.json"].encode()) == lock["readings_commitment"],
         "bundle": bundle == set(commitment["files"]) and all(_sha((root / f).read_bytes()) == h for f, h in commitment["files"].items()),
         **{f"battery_{k}": v for k, v in check_battery(battery, lock).items()},

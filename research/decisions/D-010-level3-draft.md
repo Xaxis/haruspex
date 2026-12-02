@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 8: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 9: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -305,7 +305,8 @@ minor ones. I reran its seed probe and got its numbers.
   rescaling separate curriculum from habitual pilots 7 of 8, and retraining the few candidate
   specifications should reproduce the organism, kind and key with it, since training is
   deterministic. That would have broken the 0.055 bound above. Seeds are now drawn from 2^59 values;
-  the audit set's stream, also seeded by name and seed, closes with them.
+  the audit set's stream, also seeded by name and seed, closes with them. (Not enough: torch seeds
+  its generator from 32 bits, so the initialization stayed within a search's reach; draft 9.)
 - **The reading is rerun and must reproduce the lock (S2).** Scoring took BB-ID v2, and so rules B
   and C, from the reader's locked file, so L3.2's baselines rested on the word of the session under
   test. The reading procedure is now frozen code (`harness/read3.py`), the orchestrator reruns it
@@ -322,8 +323,9 @@ minor ones. I reran its seed probe and got its numbers.
 - **The battery seed comes from a public beacon after the lock (M5).** The planter drew it and
   committed its hash only with the bundle, so nothing fixed when it was drawn. It is now SHA-256 of
   the lock's commitment and the first drand round after GitHub's record of the push carrying the
-  lock, as PR-003 and PR-007 drew their suites, so nobody knows Part A's situations before the
-  lock.
+  lock, so nobody knows Part A's situations before the lock. (Draft 8 said "as PR-003 and PR-007
+  drew their suites"; it was not their design, which named the round in advance and hashed the
+  commit into the seed, and draft 9 adopts it.)
 - **Minor.** The RL count is exactly 12, fewer only if one is dropped (M1). The frozen reader
   submits no ranking, so that report is empty for it (M2). PR-008 points to D-010 for the known
   weaknesses (M3). The planter prints attempt numbers, never seeds (M6). An attempt that raises
@@ -340,3 +342,51 @@ the same way, so its delivered organisms' seeds could have been found by search.
 claimed Level 2 was frozen before S2 existed and does no such search, so the claim stands, but
 Level 2's blinding was weaker than PR-005 says: anyone holding the bundle could have recovered the
 seeds, and from them the organisms. This is recorded in the log and on Level 2's finding.
+
+## Draft 9 (2026-12-02): the sixth review
+
+A sixth fresh session checked draft 8 and its code at 5f72cda (`dev/l3-review-6/`, five probes,
+about 5 CPU-minutes). Verdict: not ready to freeze, with one blocking problem, two to fix before V1
+and four minor ones. I checked the blocking one directly and reran probes p3, p4 and p1b: p3 and p4
+gave identical output, p1b the same up to timing (32.3 against 33.5 CPU-microseconds a candidate).
+
+- **torch seeds from 32 bits (X1).** `torch.manual_seed` and `torch.Generator().manual_seed` take a
+  seed's low 32 bits (torch 2.15.0+cpu): `make_model(s)` equals `make_model(s mod 2^32)`. Draft 8's
+  2^59 range therefore never reached the initialization. A search of all 2^32 values costs about 40
+  CPU-hours, and in a test over 200,001 candidates the true one ranked first, both for the
+  imitation pilot whose first layer keeps the least of its initialization and for a PPO organism,
+  which keeps more (cosine 0.48 and 0.52). With the initialization the factors and the norms before
+  rescaling come back; retraining would still need the full seed, a further 2^29 candidates per
+  residue for each of 40 names through the audit stream. The planter now draws every initial weight
+  from `stream("S3-init", name, seed)`, whose 128-bit state takes the whole seed, as PyTorch's
+  default draws it, and the test checks that seeds s and s + 2^32 differ through both trainers
+  instead of checking the seed's size. Batch order and PPO's sampling still take torch's 32 bits
+  (PR-008, known weaknesses).
+- **The battery seed is bound to the committed lock (X2).** Draft 8 took the push time from the
+  commit that first added `lock.json` but the readings commitment from the working file, so whoever
+  held salt_r could rewrite the lock once the round was public and choose among seeds; any
+  self-consistent push time passed, and force pushes were not listed. Now, as PR-003 and PR-007 did,
+  the lock names its round in advance (the first at least an hour after it is written) and the seed
+  hashes the lock commit; `commitment.json`, `lock.json` and `battery.json` must each be committed
+  once and unchanged, in that order; GitHub's record of any kind of update must carry the lock
+  commit before the round's time; and the second checker fetches both again. The beacon's BLS
+  signature is still not verified.
+- **The freeze covers what runs (X3).** `drift()` checked fixed paths, and seven changes passed it:
+  code on the V1 line, E-013's check redefined, `haruspex/provenance.py` or E-010 changed, a
+  function appended to `haruspex/organisms.py`, an untracked module shadowing a tracked one, and V1
+  pointed at a later commit. `harness/freeze.py` now refuses unless every Python file a step has
+  loaded from the repository is tracked and unchanged since V1 (found through `sys.modules` and the
+  modules they hold, since the experiments load each other by path), and the commit that sets V1 is
+  V1's child, registers PR-008, changes nothing else, and is the only commit after V1 to touch the
+  file, which had V1 unset at V1. V1 moved there from E-029's file, so the planter checks it too
+  (M-c). Its tests build each of the review's cases in a temporary repository.
+- **Minor.** The planter's attempt records are committed with the key and checked against the
+  planting rule after the reveal, and a name mapped twice is refused (M-a). Scoring and the verdicts
+  refuse unless the reruns were committed after the lock and before the reveal, the score records
+  after the reveal, and every run record's code is clean at the frozen code (M-b). PR-008 now says
+  what `--verify` checks and that the rerun runs on the reader's machine, and F-008 no longer says a
+  retraining was run (M-d). The reader's per-organism readings are ignored by git, so they cannot be
+  pushed before the reveal.
+- **What the checks cannot do.** Code that runs before a check can defeat it. The checks catch
+  changes and mistakes; an adversary inside the orchestrator's process is answered by the committed
+  record and the second checker, as before.

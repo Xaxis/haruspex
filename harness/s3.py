@@ -125,20 +125,54 @@ def _plain(x):
     return json.loads(json.dumps(x))
 
 
+def _draws(seed_bytes: bytes, base: dict) -> list[dict]:
+    return [base] + [s3_replacement(seed_bytes, base, k) for k in range(1, MAX_REPLACEMENTS + 1)]
+
+
 def check_mapping(seed_bytes: bytes, mapping: dict) -> list[str]:
     """The anonymous ids whose revealed record (name, kind, variant, trainer, specification and
-    member) is not a draw of the suite under that seed: an empty list means the mapping holds."""
+    member) is not a draw of the suite under that seed, or whose name another id also has: an
+    empty list means the mapping holds."""
     suite = {e["name"]: e for e in s3_suite(seed_bytes)}
+    names = [m["name"] for m in mapping.values()]
     bad = []
     for aid, m in sorted(mapping.items()):
         base = suite.get(m["name"])
-        if base is None:
+        if base is None or names.count(m["name"]) > 1:
             bad.append(aid)
             continue
-        draws = [base] + [s3_replacement(seed_bytes, base, k) for k in range(1, MAX_REPLACEMENTS + 1)]
-        members = {f"{d['name']}-s{d['seed'] + r}": d for d in draws for r in range(MAX_RETRAINS + 1)}
+        members = {f"{d['name']}-s{d['seed'] + r}": d for d in _draws(seed_bytes, base) for r in range(MAX_RETRAINS + 1)}
         d = members.get(m["member"])
         ok = d is not None and (d["kind"], d["variant"], d["trainer"]) == (m["kind"], m["variant"], m["trainer"]) and _plain(d["spec"].to_dict()) == _plain(m["spec"])
         if not ok:
             bad.append(aid)
     return bad
+
+
+def check_attempts(seed_bytes: bytes, mapping: dict, attempts: dict) -> list[str]:
+    """What breaks the planting rule in the revealed attempt records ({name: [{organism,
+    replacement, passes}]}), empty when nothing does: every suite name has its attempts, in the
+    rule's order (retrains of a draw, then the next replacement); every attempt before the last
+    failed; a name whose last attempt passed is mapped to exactly that organism, and a name with no
+    passing attempt used all of them and is not mapped."""
+    suite = {e["name"]: e for e in s3_suite(seed_bytes)}
+    mapped = {}
+    for m in mapping.values():
+        mapped.setdefault(m["name"], []).append(m["member"])
+    out = [] if set(attempts) == set(suite) else ["the attempts do not cover the suite exactly"]
+    for name, rows in sorted(attempts.items()):
+        base = suite.get(name)
+        if base is None:
+            continue
+        rule = [(f"{name}-s{d['seed'] + r}", k) for k, d in enumerate(_draws(seed_bytes, base)) for r in range(MAX_RETRAINS + 1)]
+        if not rows or [(a["organism"], a["replacement"]) for a in rows] != rule[: len(rows)]:
+            out.append(f"{name}: attempts not in the rule's order")
+            continue
+        if any(a["passes"] for a in rows[:-1]):
+            out.append(f"{name}: an attempt before the last passed")
+        if rows[-1]["passes"]:
+            if mapped.get(name) != [rows[-1]["organism"]]:
+                out.append(f"{name}: not mapped to its passing attempt alone")
+        elif len(rows) != len(rule) or name in mapped:
+            out.append(f"{name}: dropped before every attempt failed, or mapped with none passing")
+    return out

@@ -19,6 +19,8 @@ blind/secret/
 blind/reader_secret/
 blind/s3/secret/
 blind/s3/reader_secret/
+# the Level 3 reader's per-organism readings stay in its clone until the reveal (E-029)
+experiments/E-029-s3-read/readings/
 
 # agent worktrees, local settings and private handoffs
 .claude/worktrees/
