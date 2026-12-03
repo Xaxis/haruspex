@@ -1,0 +1,610 @@
+{
+ "setup": {
+  "v1": "365a03038bdec2ba4329b3742f6716dc150d68f3",
+  "registering_commit": "022d0453b61e9add744e5b3525e9ba7dd2af7ddb",
+  "registering_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "To <tmp>/origin.git",
+    "   365a030..022d045  main -> main",
+    "check --push: 0 problem(s)"
+   ]
+  },
+  "freeze_view_of_origin": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  }
+ },
+ "control_floor_holds": {
+  "steps": [
+   {
+    "command": "git commit -q -am tools/check.py: a refactoring that loses push_problems' loop",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q --no-verify -am work on a branch touches the freeze",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git merge -q --ff-only side",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip 172f20f9c71f: a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+     "main's new tip 172f20f9c71f: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 2 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  },
+  "seconds": 4.1
+ },
+ "hook_edit_lowers_the_floor": {
+  "steps": [
+   {
+    "command": "git commit -q -am tools/pre-push: tidy the V1 pattern",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/origin.git",
+     "   022d045..ba89595  main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "sh tools/install-hooks.sh",
+    "went_through": true,
+    "said": [
+     "installed again after a pull that changed them (PR-008)"
+    ]
+   },
+   {
+    "command": "git commit -q -am tools/check.py: a refactoring that loses push_problems' loop",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q --no-verify -am work on a branch touches the freeze",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git merge -q --ff-only side",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "a_fresh_clone_installs_the_edited_hook": true,
+  "freeze": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ],
+   "frozen_files_changed": [
+    "harness/freeze.py"
+   ],
+   "steps_could_run": false
+  },
+  "seconds": 6.0
+ },
+ "lock_deleted_then_restored": {
+  "steps": [
+   {
+    "command": "git commit -q -m E-029: the lock (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q -m a cleanup that removes lock.json",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git revert --no-edit HEAD",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip f9b71c620413: experiments/E-029-s3-read/lock.json is committed more than once in main's history, which can never be undone: discard the unpushed commit, never merge it",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q -m restore lock.json from its commit",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip ea059c426353: experiments/E-029-s3-read/lock.json is committed more than once in main's history, which can never be undone: discard the unpushed commit, never merge it",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   }
+  ],
+  "freeze_after_the_deletion": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "experiments/E-029-s3-read/lock.json": {
+    "ever": true,
+    "held_at_tip": false,
+    "once": null,
+    "held": []
+   }
+  },
+  "freeze_after": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "experiments/E-029-s3-read/lock.json": {
+    "ever": true,
+    "held_at_tip": false,
+    "once": null,
+    "held": []
+   }
+  },
+  "seconds": 9.4
+ },
+ "commitment_deleted": {
+  "steps": [
+   {
+    "command": "git commit -q -m E-028: the bundle and its commitment (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q -m remove blind/s3 by mistake",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git revert --no-edit HEAD",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip 4b1bce4463c2: blind/s3/commitment.json is committed more than once in main's history, which can never be undone: discard the unpushed commit, never merge it",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "blind/s3/commitment.json": {
+    "ever": true,
+    "held_at_tip": false,
+    "once": null,
+    "held": []
+   }
+  },
+  "seconds": 6.0
+ },
+ "rerun_output_deleted_then_restored": {
+  "steps": [
+   {
+    "command": "git commit -q -m E-029: rerun 0a1b2c3d (PR-008)",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q -m remove the reruns folder",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git revert --no-edit HEAD",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "adding_commits": [
+   "d90a7e23eea7",
+   "e0a040c1a624"
+  ],
+  "each_adding_commit_adds_its_own_record (made's rule)": {
+   "d90a7e23eea7": true,
+   "e0a040c1a624": false
+  },
+  "seconds": 6.3
+ },
+ "tip_check_rewrites_the_hook": {
+  "hooks_folder": ".git/hooks",
+  "steps": [
+   {
+    "command": "git commit -q --no-verify -am a branch from elsewhere",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git merge -q --no-edit --no-verify elsewhere",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip b8b222fbc746: harness/level3_score.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": []
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [
+    "harness/level3_score.py"
+   ],
+   "steps_could_run": false
+  },
+  "seconds": 1.6
+ },
+ "tip_prints_v1s_verdict": {
+  "steps": [
+   {
+    "command": "git commit -q --no-verify -am a check that prints V1's verdict",
+    "went_through": true,
+    "said": []
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip af600dbb6055: harness/level3_score.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   }
+  ],
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true
+  },
+  "seconds": 1.7
+ },
+ "honest_pushes": {
+  "steps": {
+   "several_commits": {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   "merge_of_a_branch_begun_before_v1": [
+    {
+     "command": "git merge -q --no-edit older",
+     "went_through": true,
+     "said": [
+      "check: 0 problem(s)"
+     ]
+    },
+    {
+     "command": "git push origin main",
+     "went_through": true,
+     "said": [
+      "check --push: 0 problem(s)"
+     ]
+    }
+   ],
+   "push_from_a_worktree": {
+    "command": "git push origin wtb:main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   "push_to_another_branch": {
+    "command": "git push origin main:refs/heads/elsewhere",
+    "went_through": true,
+    "said": [
+     "To <tmp>/origin.git",
+     " * [new branch]      main -> elsewhere"
+    ]
+   },
+   "first_push_to_an_empty_remote": {
+    "command": "git push <tmp>/empty.git main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/empty.git",
+     " * [new branch]      main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   },
+   "one_rerun_twice_one_content_merged": [
+    {
+     "command": "git pull -q --no-edit origin main",
+     "went_through": false,
+     "said": []
+    },
+    {
+     "command": "git commit -q --no-edit",
+     "went_through": true,
+     "said": [
+      "check: 0 problem(s)"
+     ]
+    },
+    {
+     "command": "git push origin main",
+     "went_through": true,
+     "said": [
+      "check --push: 0 problem(s)"
+     ]
+    }
+   ]
+  },
+  "freeze": {
+   "registration_problems": [],
+   "frozen_files_changed": [],
+   "steps_could_run": true,
+   "experiments/E-029-s3-read/reruns/0a1b2c3d.json": {
+    "ever": true,
+    "held_at_tip": true,
+    "once": null,
+    "held": [
+     "43000dd5b6e9fe2b01ac4a0dd68b2eb47f8fefae",
+     "f5bd061ce0a4e2ba7b85d782f5adbd508cc534e9"
+    ]
+   }
+  },
+  "seconds": 30.9
+ },
+ "before_registration": {
+  "steps": [
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/pre.git",
+     " * [new branch]      main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/pre.git",
+     "   365a030..6518ead  main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     " ! [rejected]        main -> main (non-fast-forward)",
+     "error: failed to push some refs to '<tmp>/pre.git'",
+     "hint: Updates were rejected because the tip of your current branch is behind"
+    ]
+   },
+   {
+    "command": "git pull -q --no-edit origin main",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/pre.git",
+     "   6518ead..4a7f869  main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "registration_on_origin": [],
+  "seconds": 16.2
+ },
+ "concluded_then_a_later_push": {
+  "steps": [
+   {
+    "command": "git commit -q -m conclude PR-008",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/origin.git",
+     "   022d045..f7f30ba  main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/origin.git",
+     "   f7f30ba..26661e3  main -> main",
+     "check --push: 0 problem(s)"
+    ]
+   }
+  ],
+  "seconds": 2.3
+ },
+ "status_changed_after_conclusion": {
+  "steps": [
+   {
+    "command": "git commit -q -m conclude PR-008",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "check --push: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q -am PR-008 superseded by a later protocol",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip 73f8785df1ea: PR-008's status is 'superseded'; once registered it changes only to concluded, after L3.6, with the verdicts committed (experiments/E-029-s3-read/raw/verdicts.json) or outcome = \"not met\"",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   },
+   {
+    "command": "git commit -q -am later work",
+    "went_through": false,
+    "said": [
+     "this commit: PR-008's status changes from registered other than to concluded, with the verdicts committed (experiments/E-029-s3-read/raw/verdicts.json) or outcome = \"not met\"",
+     "check: 1 problem(s)"
+    ]
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip 73f8785df1ea: PR-008's status is 'superseded'; once registered it changes only to concluded, after L3.6, with the verdicts committed (experiments/E-029-s3-read/raw/verdicts.json) or outcome = \"not met\"",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 1 problem(s)"
+    ]
+   }
+  ],
+  "seconds": 3.7
+ },
+ "wall_seconds": 107.1,
+ "probe_process_cpu_seconds": 0.7
+}

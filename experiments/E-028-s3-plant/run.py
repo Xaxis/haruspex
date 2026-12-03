@@ -330,6 +330,7 @@ def bundle() -> None:
     does, and the commitment records its compute (the eleventh review's m-9)."""
     refuse_drift()
     start = freeze.hashes()
+    numeric = numeric_environment()  # as the step found it, before pin_threads
     t0, cpu0, threads = time.time(), cpu_seconds(), pin_threads(THREADS)
     freeze.identity(ROOT)
     main = fetched_main()
@@ -400,7 +401,7 @@ def bundle() -> None:
         "files": files,
         "planter_code": code,
         "planter_loaded": loaded,
-        "compute": {"threads": THREADS, "threads_in_effect": threads, "numeric_variables": numeric_environment(), "wall_seconds": round(time.time() - t0, 1), "process_cpu_hours": round((cpu_seconds() - cpu0) / 3600, 4)},
+        "compute": {"threads": THREADS, "threads_in_effect": threads, "numeric_variables": numeric, "wall_seconds": round(time.time() - t0, 1), "process_cpu_hours": round((cpu_seconds() - cpu0) / 3600, 4)},
         "written_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     dump(COMMITMENT, commitment)

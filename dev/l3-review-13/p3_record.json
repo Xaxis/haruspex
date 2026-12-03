@@ -1,0 +1,32 @@
+{
+ "a_versions": {
+  "commits_scanned": 184,
+  "freeze_versions": 6,
+  "freeze_versions_setting_v1": 0,
+  "freeze_versions_without_exactly_one_unset_line": 0,
+  "check_versions": 5,
+  "check_versions_with_push_problems": 3,
+  "pre_push_versions": 3,
+  "pre_push_versions_that_run_a_v1_check": 1
+ },
+ "b_github_record_of_main": {
+  "fetched_utc": "2026-12-03T02:26:05Z",
+  "updates": 117,
+  "kinds": {
+   "branch_creation": 1,
+   "push": 116
+  },
+  "first": {
+   "activity_type": "branch_creation",
+   "timestamp": "2026-11-30T09:51:16Z"
+  },
+  "first_before_is_zero": true,
+  "unbroken": true,
+  "last_after_is_the_branch_tip": true,
+  "branch_protected": false,
+  "rules_that_apply_to_main": [],
+  "rulesets": []
+ },
+ "wall_seconds": 3.6,
+ "process_cpu_seconds": 0.2
+}

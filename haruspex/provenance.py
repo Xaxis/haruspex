@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -43,9 +44,13 @@ KERNELS = ("OPENBLAS_CORETYPE", "ONEDNN_MAX_CPU_ISA", "DNNL_MAX_CPU_ISA", "MKL_E
 NUMERIC = ("OMP_", "OPENBLAS_", "GOTO", "MKL_", "KMP_", "ONEDNN_", "DNNL_", "ATEN_", "NPY_", "TORCH_")
 
 
-def numeric_environment() -> dict[str, str]:
-    """The variables that can bear on how numpy, its BLAS and torch compute."""
-    return {k: v for k, v in sorted(os.environ.items()) if k.startswith(NUMERIC)}
+def numeric_environment() -> dict[str, str | None]:
+    """The variables set that can bear on how numpy, its BLAS and torch compute: a count's value (a
+    thread count, or counts separated by commas), and only the name of any other, recorded as None,
+    since a value can hold a local folder or an address that a public record must not (the
+    thirteenth review's S-3). Read it before `pin_threads`, whose import of threadpoolctl sets a
+    variable of its own (its m-2)."""
+    return {k: v if re.fullmatch(r"[0-9]+(,[0-9]+)*", v) else None for k, v in sorted(os.environ.items()) if k.startswith(NUMERIC)}
 
 
 def pin_threads(n: int) -> dict:
@@ -78,6 +83,7 @@ class Run:
         self.extra: dict = {}
 
     def __enter__(self) -> "Run":
+        self.numeric = numeric_environment()  # as the run found it, before pin_threads
         self.pinned = pin_threads(self.threads)
         (self.dir / "raw").mkdir(parents=True, exist_ok=True)
         self.t0 = time.time()
@@ -106,7 +112,7 @@ class Run:
                 "machine": platform.machine(),
                 "threads": self.threads,
                 "threads_in_effect": self.pinned,
-                "numeric_variables": numeric_environment(),
+                "numeric_variables": self.numeric,
                 "cpu_count": os.cpu_count(),
                 "packages": packages(),
             },

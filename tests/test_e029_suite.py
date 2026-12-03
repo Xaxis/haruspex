@@ -54,6 +54,7 @@ def _module(name, path):
 
 PLANT = _module("e028_suite_test", ROOT / "experiments" / "E-028-s3-plant" / "run.py")
 READ = _module("e029_suite_test", ROOT / "experiments" / "E-029-s3-read" / "run.py")
+CHECK = _module("check_suite_test", ROOT / "tools" / "check.py")
 REAL_SUITE = PLANT.s3.s3_suite
 REAL_HASHES = freeze.hashes
 
@@ -419,11 +420,16 @@ def test_reruns_come_with_their_run_records_before_a_reveal_in_one_commit(world)
             READ.score(aid)
         git(root, "reset", "-q", "--hard", head)
         out, r = READ.RERUNS / f"{aid}.json", READ.HERE / "runs" / f"rerun-{aid}" / "result.json"
+        assert READ.record_of(out) == r and READ.record_of(READ.VERDICTS) == READ.VERDICTS_RUN
+        assert READ.record_of(READ.RECORDS / f"{aid}.json") == READ.HERE / "runs" / f"score-{aid}" / "result.json"
+        here = READ.rel(READ.HERE)
+        for o in (out, READ.RECORDS / f"{aid}.json", READ.VERDICTS):  # the push check pairs them as the steps do
+            assert CHECK.record_of(READ.rel(o), here) == READ.rel(READ.record_of(o))
         first = git(root, "log", "-n1", "--format=%H", "--", f"e029/reruns/{aid}.json")
-        assert READ.made(out, r) == [first]
+        assert READ.made(out) == [first]
         r.write_text(r.read_text() + " ")
         commit(root, "a rerun's record edited later", "e029/runs")
-        assert READ.made(out, r) == [first]  # the record its output's commit added is the one read (the tenth review's B-1)
+        assert READ.made(out) == [first]  # the record its output's commit added is the one read (the tenth review's B-1)
         git(root, "reset", "-q", "--hard", head)
         kept = out.read_bytes(), r.read_bytes()
         git(root, "reset", "-q", "--hard", f"{first}^")
@@ -433,7 +439,7 @@ def test_reruns_come_with_their_run_records_before_a_reveal_in_one_commit(world)
         r.parent.mkdir(parents=True, exist_ok=True)
         r.write_bytes(kept[1])
         commit(root, "its record apart", "e029/runs")
-        assert READ.made(out, r) == []
+        assert READ.made(out) == []
         git(root, "reset", "-q", "--hard", head)
         reveal = git(root, "log", "-n1", "--format=%H", "--", "blind/s3/revealed")
         saved = {f.name: f.read_bytes() for f in READ.REVEALED.iterdir()}
@@ -496,11 +502,11 @@ def test_a_step_made_again_in_another_clone_is_one_output(world, step):
         assert out.read_bytes() == freeze.blob(root, first, READ.rel(out))
         git(root, "checkout", "-q", "main")
         git(root, "merge", "-q", "--no-edit", "-X", "ours", "again")  # the run records differ: main's kept
-        assert sorted(READ.made(out, record)) == sorted([first, again]) and READ.committed(out) is None
+        assert sorted(READ.made(out)) == sorted([first, again]) and READ.committed(out) is None
         assert all(READ.record_checks("final").values())
         out.write_bytes(out.read_bytes() + b" ")
         commit(root, f"a {step} committed otherwise", READ.rel(out))
-        assert READ.made(out, record) == [] and not all(READ.record_checks("verdicts").values())
+        assert READ.made(out) == [] and not all(READ.record_checks("verdicts").values())
     finally:
         restore(root, head, "again")
     assert all(READ.record_checks("final").values())
@@ -512,7 +518,7 @@ def test_verdicts_drawn_twice_hold_only_with_one_content(world, monkeypatch):
     the public record otherwise is a second content, and the record fails."""
     root, head = READ.ROOT, git(READ.ROOT, "rev-parse", "HEAD")
     v = json.loads(READ.VERDICTS.read_text())
-    assert "code" not in v and "loaded" not in v and READ.made(READ.VERDICTS, READ.VERDICTS_RUN) == [head]
+    assert "code" not in v and "loaded" not in v and READ.made(READ.VERDICTS) == [head]
     other = lambda url: {**fake_fetch(url), "signature": "cd" * 48} if "/public/" in url else fake_fetch(url)  # noqa: E731
     try:
         for fetch, holds in ((fake_fetch, True), (other, False)):

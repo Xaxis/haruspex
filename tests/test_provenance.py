@@ -85,3 +85,29 @@ def test_a_run_refuses_a_variable_that_chooses_kernels_and_records_the_rest(tmp_
                 pass
         assert not (tmp_path / k / "result.json").exists()
         monkeypatch.delenv(k)
+
+
+def test_a_run_records_a_count_and_only_the_name_of_any_other_value(tmp_path, monkeypatch):
+    """The thirteenth review's S-3 (its p2 b): TORCH_HOME under the home folder was copied into the
+    run record, which the public-record check then refused to commit, after the run. And its m-2:
+    the record held KMP_DUPLICATE_LIB_OK, which threadpoolctl sets itself, so the record is read
+    before pin_threads."""
+    from haruspex import provenance
+
+    for k in [k for k in __import__("os").environ if k.startswith(provenance.NUMERIC)]:
+        monkeypatch.delenv(k)
+    home = "/" + "home/someone/.cache/torch"  # a local folder, split so this file holds none
+    monkeypatch.setenv("TORCH_HOME", home)
+    monkeypatch.setenv("OMP_NUM_THREADS", "4,2")
+    real = provenance.pin_threads
+
+    def pin(n):
+        monkeypatch.setenv("KMP_DUPLICATE_LIB_OK", "True")  # as threadpoolctl's import does
+        return real(n)
+
+    monkeypatch.setattr(provenance, "pin_threads", pin)
+    with Run(tmp_path / "home", {}, threads=4):
+        pass
+    text = (tmp_path / "home" / "result.json").read_text()
+    assert json.loads(text)["environment"]["numeric_variables"] == {"OMP_NUM_THREADS": "4,2", "TORCH_HOME": None}
+    assert home not in text

@@ -13,10 +13,11 @@ every step then commits as the registering commit's author (the eleventh review'
 must have the repository's hooks (tools/install-hooks.sh), since its push of this commit is the
 first that main's check judges. Then the freeze's check runs on the result. If anything is wrong,
 before the commit (a cut history, the public-record check, a hook's refusal) or after it (the
-freeze's check), nothing stays committed or staged and both files are put back as they were (the
-tenth review's m-1), which is safe because nothing was pushed; the files are written back first, so
-that a reset another git blocks leaves them as they were (the eleventh review's m-2), and the resets
-wait while another git holds the index (the twelfth review's m-1).
+freeze's check), nothing stays committed and both files are put back as they were (the tenth
+review's m-1), which is safe because nothing was pushed; the files are written back first, so that
+a reset another git blocks leaves them as they were (the eleventh review's m-2), and the resets
+wait while another git holds the index (the twelfth review's m-1). A reset still blocked after the
+wait may leave both files staged, and says how to unstage them (the thirteenth review's m-7).
 
 Registering makes the ladder's Level 3, as it stands at V1, v1: V1 holds it in its final text, and
 this commit changes nothing but the two files above (the tenth review's m-2).

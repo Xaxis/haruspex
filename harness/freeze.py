@@ -158,11 +158,15 @@ def adds(h: dict, held) -> list[str]:
 
 def held(root: Path, path: str, rev: str = "HEAD") -> list[str]:
     """The commits that added path, if in rev's whole history path has held one content only, no
-    merge added it, and rev still holds it; empty otherwise."""
+    merge added it, no commit removed it, and rev still holds it; empty otherwise. A file removed
+    and brought back is added twice, which no step can tell from a second making (the thirteenth
+    review's S-2)."""
     h = history(root, path, rev)
     blobs = {b for _, b in h.values() if b}
     head = h.get(git(root, "rev-parse", rev).stdout.strip())
     if len(blobs) != 1 or head is None or head[1] is None:
+        return []
+    if any(b is None and any(h[p][1] for p in ps if p in h) for ps, b in h.values()):
         return []
     (b,) = blobs
     added = adds(h, lambda x: x == b)
@@ -176,6 +180,19 @@ def once(root: Path, path: str, rev: str = "HEAD") -> str | None:
     is a second content."""
     added = held(root, path, rev)
     return added[0] if len(added) == 1 else None
+
+
+def recorded(root: Path, path: str, record: str, rev: str = "HEAD") -> list[str]:
+    """`held`'s commits for path, if each of them also commits the run record beside it, holding it
+    as none of its parents does; empty otherwise. A step commits its output with its record, so an
+    output committed without one can never be made (the thirteenth review's S-2)."""
+    added = held(root, path, rev)
+    for c in added:
+        mine = blob(root, c, record)
+        parents = git(root, "rev-list", "--parents", "-n1", c).stdout.split()[1:]
+        if mine is None or any(blob(root, p, record) == mine for p in parents):
+            return []
+    return added
 
 
 def ever(root: Path, path: str, rev: str = "HEAD") -> bool:
@@ -448,11 +465,31 @@ def fetch(root: Path) -> None:
         git(root, "fetch", "-q", "origin")
 
 
+HOOKS = (("pre-commit", "tools/pre-commit"), ("pre-merge-commit", "tools/pre-commit"), ("pre-push", "tools/pre-push"))  # as tools/install-hooks.sh installs them
+
+
+def hooks_problems(root: Path, v1: str | None = V1) -> list[str]:
+    """The hooks installed in this clone that are not as V1 holds them, once V1 is set: the guard's
+    floor is V1's check, which only V1's pre-push runs (the thirteenth review's S-1)."""
+    if not v1:
+        return []
+    folder = Path(root, git(root, "rev-parse", "--git-path", "hooks").stdout.strip())
+    out = []
+    for hook, source in HOOKS:
+        want = blob(root, v1, source)
+        if want is not None and (not (folder / hook).is_file() or (folder / hook).read_bytes() != want):
+            out.append(hook)
+    return out
+
+
 def commit(root: Path, message: str, *paths: str, tries: int = 120) -> str:
     """Commit exactly these files, and nothing else that is staged, in one commit of their own,
     one step at a time (`steps_lock`), waiting while another git holds the index (the ninth
-    review's S2). A failure, a hook's refusal among them, leaves the files written: run the step
-    again and it commits them."""
+    review's S2), in a clone whose installed hooks are V1's (`hooks_problems`). A failure, a hook's
+    refusal among them, leaves the files written: run the step again and it commits them."""
+    bad = hooks_problems(root, V1)
+    if bad:
+        raise SystemExit(f"this clone's {', '.join(bad)} hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files")
     with steps_lock(root):
         err = ""
         for _ in range(tries):
