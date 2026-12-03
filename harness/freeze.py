@@ -37,6 +37,7 @@ import functools
 import hashlib
 import importlib.machinery
 import importlib.util
+import json
 import os
 import re
 import subprocess
@@ -184,13 +185,20 @@ def once(root: Path, path: str, rev: str = "HEAD") -> str | None:
 
 def recorded(root: Path, path: str, record: str, rev: str = "HEAD") -> list[str]:
     """`held`'s commits for path, if each of them also commits the run record beside it, holding it
-    as none of its parents does; empty otherwise. A step commits its output with its record, so an
-    output committed without one can never be made (the thirteenth review's S-2)."""
+    as none of its parents does, completed and naming the SHA-256 of the output that commit holds;
+    empty otherwise. A step commits its output with its record, so an output committed without one
+    can never be made (the thirteenth review's S-2, the fourteenth's m-1)."""
     added = held(root, path, rev)
     for c in added:
         mine = blob(root, c, record)
         parents = git(root, "rev-list", "--parents", "-n1", c).stdout.split()[1:]
         if mine is None or any(blob(root, p, record) == mine for p in parents):
+            return []
+        try:
+            r = json.loads(mine)
+        except ValueError:
+            return []
+        if not isinstance(r, dict) or r.get("status") != "completed" or r.get("output_sha256") != hashlib.sha256(blob(root, c, path) or b"").hexdigest():
             return []
     return added
 
@@ -469,15 +477,17 @@ HOOKS = (("pre-commit", "tools/pre-commit"), ("pre-merge-commit", "tools/pre-com
 
 
 def hooks_problems(root: Path, v1: str | None = V1) -> list[str]:
-    """The hooks installed in this clone that are not as V1 holds them, once V1 is set: the guard's
-    floor is V1's check, which only V1's pre-push runs (the thirteenth review's S-1)."""
+    """The hooks installed in this clone that are not as V1 holds them, or that git would not run
+    because they are not executable, once V1 is set: the guard's floor is V1's check, which only
+    V1's pre-push runs (the thirteenth review's S-1, the fourteenth's S-1)."""
     if not v1:
         return []
     folder = Path(root, git(root, "rev-parse", "--git-path", "hooks").stdout.strip())
     out = []
     for hook, source in HOOKS:
         want = blob(root, v1, source)
-        if want is not None and (not (folder / hook).is_file() or (folder / hook).read_bytes() != want):
+        f = folder / hook
+        if want is not None and (not f.is_file() or f.read_bytes() != want or not os.access(f, os.X_OK)):
             out.append(hook)
     return out
 
@@ -489,7 +499,7 @@ def commit(root: Path, message: str, *paths: str, tries: int = 120) -> str:
     refusal among them, leaves the files written: run the step again and it commits them."""
     bad = hooks_problems(root, V1)
     if bad:
-        raise SystemExit(f"this clone's {', '.join(bad)} hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files")
+        raise SystemExit(f"this clone's {', '.join(bad)} hook is not V1's or not executable, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files")
     with steps_lock(root):
         err = ""
         for _ in range(tries):

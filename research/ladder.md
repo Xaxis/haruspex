@@ -5,7 +5,7 @@ A criterion is never changed after results are seen. If one proves wrong, a logg
 `research/decisions/` explains why and writes a new version that applies only to experiments run
 after it. The git history of this file is part of the record.
 
-Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 16 (2026-12-02), v1 from the commit that registers PR-008. Levels 3 to 5
+Current versions: **L0 v1, L1 v1, L2 v1** (2026-11-30); L3 is draft 17 (2026-12-02), v1 from the commit that registers PR-008. Levels 3 to 5
 get criteria before their first experiment.
 
 Terms used below: AK-v1 is the behavioral answer key (D-001). On 2026-11-30, before any organism
@@ -154,7 +154,7 @@ Level 2 is claimed iff all hold:
 
 ---
 
-## Level 3: Prediction and causation (draft 16; v1 from the commit that registers PR-008, not before)
+## Level 3: Prediction and causation (draft 17; v1 from the commit that registers PR-008, not before)
 
 Fixed intent from the brief: (a) the reading predicts behavior in new out-of-distribution
 situations better than behavior-only baselines under matched access, and (b) intervening on the
@@ -207,7 +207,10 @@ every push as a floor, in a process of its own, a second commit of an output is 
 push, and a run refuses variables that choose numerical kernels. Draft 16 answers a thirteenth
 review (`dev/l3-review-13/`), which found nothing blocking: V1's check now also holds the hooks that
 run it, a removed commitment, lock or output is refused at the push, and run records keep only
-counts' values. No Level 3 experiment has run. D-010 and D-011 explain the choices.
+counts' values. Draft 17 answers a fourteenth review (`dev/l3-review-14/`), which found nothing
+blocking: a hook git would not run no longer passes, any commit on main refuses where the installed
+hooks are not V1's, and only V1's hooks are installed once registered. No Level 3 experiment has
+run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from

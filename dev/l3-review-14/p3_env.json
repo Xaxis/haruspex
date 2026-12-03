@@ -1,0 +1,83 @@
+{
+ "a_imports_E-028": {
+  "set_by_imports": [],
+  "numeric_set_by_imports": [],
+  "numeric_environment_now": {
+   "OMP_NUM_THREADS": "4"
+  }
+ },
+ "a_imports_E-029": {
+  "set_by_imports": [],
+  "numeric_set_by_imports": [],
+  "numeric_environment_now": {
+   "OMP_NUM_THREADS": "4"
+  }
+ },
+ "b_run_record": {
+  "numeric_variables": {
+   "KMP_AFFINITY": null,
+   "KMP_DUPLICATE_LIB_OK": null,
+   "MKL_NUM_THREADS": "4",
+   "NPY_PROBE": null,
+   "OMP_NUM_THREADS": "4",
+   "OMP_PLACES": "0,1,2,3",
+   "OMP_PROC_BIND": null,
+   "OPENBLAS_VERBOSE": "2",
+   "TORCH_HOME": null,
+   "TORCH_PROBE_ADDRESS": null
+  },
+  "local_path": false,
+  "address": false,
+  "em_dash": false,
+  "KMP_DUPLICATE_LIB_OK_in_process_after": "True"
+ },
+ "b_variables_set": [
+  "KMP_AFFINITY",
+  "MKL_NUM_THREADS",
+  "NPY_PROBE",
+  "OMP_NUM_THREADS",
+  "OMP_PLACES",
+  "OMP_PROC_BIND",
+  "OPENBLAS_VERBOSE",
+  "TORCH_HOME",
+  "TORCH_PROBE_ADDRESS"
+ ],
+ "c_configs_and_packages": {
+  "E-028": {
+   "config_keys": [
+    "ak",
+    "aux_weight",
+    "max_replacements",
+    "max_retrains",
+    "min_id",
+    "ppo",
+    "prereg",
+    "train"
+   ],
+   "local_path": false,
+   "address": false,
+   "em_dash": false
+  },
+  "E-029": {
+   "config_keys": [
+    "claim",
+    "n_starts",
+    "prereg",
+    "reader",
+    "seed"
+   ],
+   "local_path": false,
+   "address": false,
+   "em_dash": false
+  },
+  "packages": {
+   "n": 21,
+   "local_path": false,
+   "address": false,
+   "slash_or_at_in_a_version": []
+  },
+  "code_version": {
+   "local_path": false
+  }
+ }
+}

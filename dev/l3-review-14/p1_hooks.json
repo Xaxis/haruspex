@@ -1,0 +1,344 @@
+{
+ "setup": {
+  "v1": "2275538462d9",
+  "registering_commit": "1a35f1571f53",
+  "v1_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "To <tmp>/origin.git",
+    " * [new branch]      main -> main",
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 9.2
+  },
+  "register": {
+   "exit": 0,
+   "said": [
+    "registered and checked; push this commit to main as it is. If main has moved since V1, merge it (git pull, never a rebase) and push the merge; the push check judges either"
+   ]
+  },
+  "registering_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "To <tmp>/origin.git",
+    "   2275538..1a35f15  main -> main",
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.6
+  }
+ },
+ "registering_clone": {
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "73d16e3a4041",
+  "seconds": 0.7
+ },
+ "fresh_clone_hooks_installed_at_main": {
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "beaccd6e6c12",
+  "seconds": 2.0
+ },
+ "fresh_clone_without_hooks": {
+  "hooks_problems": [
+   "pre-commit",
+   "pre-merge-commit",
+   "pre-push"
+  ],
+  "committed": false,
+  "refusal": "this clone's pre-commit, pre-merge-commit, pre-push hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files",
+  "seconds": 0.7
+ },
+ "linked_worktree_of_the_registering_clone": {
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "c87676cd0832",
+  "git_path_hooks": "<tmp>/a/.git/hooks",
+  "seconds": 1.8
+ },
+ "core_hooksPath_absolute": {
+  "install": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in <tmp>/hooks-abs"
+   ]
+  },
+  "git_path_hooks": "<tmp>/hooks-abs",
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "ab46ee3d4eaa",
+  "slip": [
+   {
+    "command": "git commit -q --no-verify -am a slip in the freeze",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip a869d40d296a: a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+     "main's new tip a869d40d296a: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 2 problem(s)"
+    ],
+    "seconds": 0.7
+   }
+  ],
+  "seconds": 2.3
+ },
+ "core_hooksPath_relative": {
+  "install": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .githooks"
+   ]
+  },
+  "git_path_hooks": ".githooks",
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "e61f722039aa",
+  "slip": [
+   {
+    "command": "git commit -q --no-verify -am a slip in the freeze",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.2
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip 73ea6a36c354: a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+     "main's new tip 73ea6a36c354: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 2 problem(s)"
+    ],
+    "seconds": 1.1
+   }
+  ],
+  "seconds": 3.0
+ },
+ "install_hooks_run_from_a_subdirectory_default": {
+  "install": {
+   "command": "sh ../tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in ../.git/hooks"
+   ]
+  },
+  "pre_push_files_now_in_the_clone": [
+   ".git/hooks/pre-push",
+   "tools/pre-push"
+  ],
+  "git_path_hooks_from_the_subdirectory": "../.git/hooks",
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "841c0af6492a",
+  "seconds": 1.8
+ },
+ "install_hooks_run_from_a_subdirectory_relative_hooksPath": {
+  "install": {
+   "command": "sh ../tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in ../.githooks"
+   ]
+  },
+  "pre_push_files_now_in_the_clone": [
+   ".githooks/pre-push",
+   "tools/pre-push"
+  ],
+  "git_path_hooks_from_the_subdirectory": "../.githooks",
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "e4a17f88c9c4",
+  "seconds": 1.3
+ },
+ "hooks_installed_from_draft_15": {
+  "with_draft_15_hooks": {
+   "hooks_problems": [
+    "pre-push"
+   ],
+   "committed": false,
+   "refusal": "this clone's pre-push hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files"
+  },
+  "after_install_hooks_at_main": {
+   "hooks_problems": [],
+   "committed": true,
+   "commit": "6b7d58009f94"
+  },
+  "seconds": 2.0
+ },
+ "pre_push_not_executable": {
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "df9580e2e7a1",
+  "slip": [
+   {
+    "command": "git commit -q --no-verify -am a slip in the freeze",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "hint: The '.git/hooks/pre-push' hook was ignored because it's not set as executable.",
+     "hint: You can disable this warning with `git config advice.ignoredHook false`."
+    ],
+    "seconds": 0.0
+   }
+  ],
+  "origin_after": {
+   "registration_problems": [
+    "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+   ]
+  },
+  "seconds": 2.4
+ },
+ "hooks_linked_to_the_working_tree": {
+  "hooks_problems": [],
+  "committed": true,
+  "commit": "5ae097be1bea",
+  "slip": [
+   {
+    "command": "git commit -q --no-verify -am a slip in the freeze",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git push origin main",
+    "went_through": false,
+    "said": [
+     "main's new tip f6791b92e4b3: a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+     "main's new tip f6791b92e4b3: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+     "error: failed to push some refs to '<tmp>/origin.git'",
+     "check --push: 2 problem(s)"
+    ],
+    "seconds": 0.9
+   }
+  ],
+  "seconds": 2.8
+ },
+ "core_autocrlf_true": {
+  "carriage_returns_in_working_tree_pre_push": 94,
+  "install": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 2,
+   "said": [
+    "tools/install-hooks.sh: 8: set: Illegal option -"
+   ]
+  },
+  "hooks_problems": [
+   "pre-commit",
+   "pre-merge-commit",
+   "pre-push"
+  ],
+  "committed": false,
+  "refusal": "this clone's pre-commit, pre-merge-commit, pre-push hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files",
+  "seconds": 0.9
+ },
+ "hooks_folder_shared_with_a_branch_worktree": {
+  "lock_pushed": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.2
+  },
+  "check_refactor_commit": {
+   "command": "git commit -q -am tools/check.py: a refactoring that drops the output check",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "check_refactor_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.6
+  },
+  "control_cleanup_commit": {
+   "command": "git commit -q -m a cleanup",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "control_cleanup_push_with_v1s_hook": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip 6cad11ff84a7: experiments/E-029-s3-read/lock.json is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.4
+  },
+  "guard_fix_commit_on_its_branch": {
+   "command": "git commit -q -am tools/pre-push: tidy the V1 pattern (on a branch until L3.6)",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.4
+  },
+  "guard_fix_hooks_installed_in_its_worktree": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in <tmp>/a/.git/hooks"
+   ]
+  },
+  "main_worktree_hooks_problems_now": [
+   "pre-push"
+  ],
+  "a_step_in_the_main_worktree": {
+   "hooks_problems": [
+    "pre-push"
+   ],
+   "committed": false,
+   "refusal": "this clone's pre-push hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files"
+  },
+  "cleanup_commit": {
+   "command": "git commit -q -m a cleanup",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "cleanup_push_with_the_branch_hook": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "To <tmp>/origin.git",
+    "   2fabe40..54af0c5  main -> main",
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.8
+  },
+  "origin_after": {
+   "registration_problems": [],
+   "experiments/E-029-s3-read/lock.json": {
+    "ever": true,
+    "once": null
+   }
+  },
+  "seconds": 11.6
+ }
+}

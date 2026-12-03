@@ -3,7 +3,7 @@ id = "PR-008"
 title = "Level 3: prediction and causation, the protocol"
 date = "2026-12-01"
 level = "L3"
-criteria = "research/ladder.md, Level 3 (draft 16; v1 when this is registered)"
+criteria = "research/ladder.md, Level 3 (draft 17; v1 when this is registered)"
 experiments = ["E-028", "E-029"]
 status = "draft"
 +++
@@ -13,8 +13,10 @@ status = "draft"
 Status: **draft**, written with Level 3's draft 7, revised with draft 8 after a fifth review
 (`dev/l3-review-5/`), with draft 9 after a sixth (`dev/l3-review-6/`), with draft 10 after a
 seventh (`dev/l3-review-7/`), with draft 11 after an eighth (`dev/l3-review-8/`), with draft 12
-after a ninth (`dev/l3-review-9/`), with draft 13 after a tenth (`dev/l3-review-10/`) and with draft
-14 after an eleventh (`dev/l3-review-11/`), and before any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
+after a ninth (`dev/l3-review-9/`), with draft 13 after a tenth (`dev/l3-review-10/`), with draft
+14 after an eleventh (`dev/l3-review-11/`), with draft 15 after a twelfth (`dev/l3-review-12/`),
+with draft 16 after a thirteenth (`dev/l3-review-13/`) and with draft 17 after a fourteenth
+(`dev/l3-review-14/`), and before any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
 Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). That commit
 makes the ladder's Level 3, as V1 holds it, v1; it changes nothing but this file and the freeze
 (the tenth review's m-2). The RL replication's branch changes a file the steps load
@@ -83,9 +85,17 @@ review's S-2, the thirteenth's S-2). The pre-push hook (`tools/pre-push`) runs t
 it, once the remote's main or the pushed tip sets V1, as the remote's main holds it and as the
 pushed tip does, never as the pushing worktree does (the eleventh review's S-2). Each runs in a
 process of its own and any refusal refuses the push. V1's is a floor, so a change to the guard
-cannot pass the slips after it: while registered, V1's check also holds the hooks
-(`tools/pre-push`, `tools/pre-commit`, `tools/install-hooks.sh`) as V1 does, and a step refuses to
-commit in a clone whose installed hooks are not V1's (the thirteenth review's S-1). A check that
+cannot pass the slips after it, in every clone whose installed hooks are V1's and executable: while
+registered, V1's check also holds the hooks (`tools/pre-push`, `tools/pre-commit`,
+`tools/install-hooks.sh`) as V1 does; a step, and any commit on main, refuses in a clone whose
+installed hooks are not V1's or that git would not run; and `tools/install-hooks.sh` installs only
+V1's (the thirteenth review's S-1, the fourteenth's S-1 and S-2). Every worktree of a clone shares
+its hooks, so hooks are installed from main only, never from a branch, and a change to a hook or to
+the guard is tried in a scratch clone of its own, its hooks installed there by hand.
+`tools/check.py` itself is not held: V1's copy judges every push as the floor wherever V1's hooks
+run, and holding main's copy too would keep every fix to the public-record check waiting until
+L3.6, so main's check may grow stricter but never judges in V1's place (the fourteenth review's
+S-2, its fourth fix not taken). A check that
 ends or crashes without its verdict refuses, so one check's verdict cannot end or pass another's; a
 remote main this clone does not hold is refused (fetch, merge, push again), so a force push from a
 clone that has not fetched is refused; and so is a pushed tip whose check cannot judge a push (the
@@ -94,13 +104,17 @@ what any code in the clone can, as the commit hooks' can (the thirteenth review'
 `tools/check.py` is therefore frozen in effect, outside the freeze's list: it judges every push to
 main from the registration on. Should it refuse an honest push, that push is made with
 `--no-verify`, and the refusal, the reason and the push are logged in the dated log; the steps'
-own checks still judge the record (the thirteenth review's m-4). The hook judges a push to a branch named main on any remote, a fork or a mirror
+own checks still judge the record (the thirteenth review's m-4). Since it reads main's whole
+history, a wrong refusal caused by a commit main then holds recurs on every later push, each made
+and logged the same way, so the guard would be off for main until L3.6 (the fourteenth review's
+m-2). The hook judges a push to a branch named main on any remote, a fork or a mirror
 included, by these rules (its m-8). The commit hooks run the working tree's check as an early
 warning; the push is the gate. A cherry-pick, a revert, a rebase and a fast-forward run no commit
 hook; only the push check sees them. The guard does not reach a clone without the hooks, since git
 copies none (`tools/install-hooks.sh` installs them, in every clone, before its first commit or
-push; the eleventh review's m-8), a clone whose installed hooks are not V1's (where the steps refuse
-to commit), a push made with `--no-verify`, or a merge or edit made
+push; the eleventh review's m-8), a push from a clone whose installed hooks are not V1's that makes
+no commit on main there (a step or a commit on main refuses in such a clone), a push made with
+`--no-verify`, or a merge or edit made
 on GitHub's side, which is not used for main until L3.6. A ruleset on GitHub that blocks force
 pushes and deletions of main would hold for every clone; the repository has none today, and it is
 the repository owner's to set. When L3.6 is done, a
