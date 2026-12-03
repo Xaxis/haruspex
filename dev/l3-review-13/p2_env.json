@@ -1,0 +1,191 @@
+{
+ "a_pool_environment": {
+  "in_a_pool_slot": true,
+  "pool_variables": [
+   "BOX_HEAVY_HELD",
+   "BOX_HEAVY_PROJECT",
+   "LP_NUM_THREADS"
+  ],
+  "numeric_prefixed": {
+   "OMP_NUM_THREADS": "4"
+  },
+  "kernels_set": [],
+  "other_kernel_choosers_set": []
+ },
+ "b_record_with_a_path": {
+  "run_exit": 0,
+  "run_stderr": "",
+  "recorded_numeric_variables": {
+   "KMP_DUPLICATE_LIB_OK": "True",
+   "OMP_NUM_THREADS": "4",
+   "TORCH_HOME": "<home>/.cache/torch"
+  },
+  "a rerun's run record": {
+   "committed": false,
+   "refusal": [
+    "the step's commit failed, its files are written and checked; fix the cause and run the step again to commit them: experiments/E-029-s3-read/runs/rerun-0a1b2c3d/result.json:30: local path",
+    "check: 1 problem(s)"
+   ]
+  },
+  "the revealed planter run records": {
+   "committed": false,
+   "refusal": [
+    "the step's commit failed, its files are written and checked; fix the cause and run the step again to commit them: blind/s3/revealed/runs.json:1: local path",
+    "check: 1 problem(s)"
+   ]
+  }
+ },
+ "c_kernel_variables_outside_the_list": {
+  "libm_and_numpy_first_check": {
+   "plain": {
+    "libm": "b4262a64a64885c6",
+    "numpy": "6922880e6b1ef98e"
+   },
+   "glibc_hwcaps_no_avx_fma": {
+    "libm": "12f6fa4a6c379f6f",
+    "numpy": "fdfe583dd934d6db"
+   }
+  },
+  "runs": {
+   "omp4": {
+    "env": {
+     "OMP_NUM_THREADS": "4"
+    },
+    "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+    "threads_in_effect": {
+     "torch": 4,
+     "blas": [
+      4
+     ]
+    },
+    "numeric_variables_recorded": [
+     "KMP_DUPLICATE_LIB_OK",
+     "OMP_NUM_THREADS"
+    ],
+    "cpu_s": 21.8
+   },
+   "omp4_again": {
+    "env": {
+     "OMP_NUM_THREADS": "4"
+    },
+    "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+    "threads_in_effect": {
+     "torch": 4,
+     "blas": [
+      4
+     ]
+    },
+    "numeric_variables_recorded": [
+     "KMP_DUPLICATE_LIB_OK",
+     "OMP_NUM_THREADS"
+    ],
+    "cpu_s": 21.8
+   },
+   "glibc_hwcaps_no_avx_fma": {
+    "env": {
+     "OMP_NUM_THREADS": "4",
+     "GLIBC_TUNABLES": "glibc.cpu.hwcaps=-AVX2,-FMA,-AVX"
+    },
+    "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+    "threads_in_effect": {
+     "torch": 4,
+     "blas": [
+      4
+     ]
+    },
+    "numeric_variables_recorded": [
+     "KMP_DUPLICATE_LIB_OK",
+     "OMP_NUM_THREADS"
+    ],
+    "cpu_s": 21.1
+   },
+   "onednn_fpmath_bf16": {
+    "env": {
+     "OMP_NUM_THREADS": "4",
+     "ONEDNN_DEFAULT_FPMATH_MODE": "BF16"
+    },
+    "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+    "threads_in_effect": {
+     "torch": 4,
+     "blas": [
+      4
+     ]
+    },
+    "numeric_variables_recorded": [
+     "KMP_DUPLICATE_LIB_OK",
+     "OMP_NUM_THREADS",
+     "ONEDNN_DEFAULT_FPMATH_MODE"
+    ],
+    "cpu_s": 20.2
+   },
+   "onednn_isa_hints_prefer_ymm": {
+    "env": {
+     "OMP_NUM_THREADS": "4",
+     "ONEDNN_CPU_ISA_HINTS": "PREFER_YMM"
+    },
+    "sha256": "134a6b170ed3320bc945c03590ec8bfefac974cc1e530f815059294aef7e72a8",
+    "threads_in_effect": {
+     "torch": 4,
+     "blas": [
+      4
+     ]
+    },
+    "numeric_variables_recorded": [
+     "KMP_DUPLICATE_LIB_OK",
+     "OMP_NUM_THREADS",
+     "ONEDNN_CPU_ISA_HINTS"
+    ],
+    "cpu_s": 18.2
+   }
+  },
+  "compare_with_omp4": {
+   "omp4": {
+    "same_file_as_omp4": true,
+    "readings_equal": true,
+    "max_basis_difference": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "reproduces_by_read3_differences": true
+   },
+   "omp4_again": {
+    "same_file_as_omp4": true,
+    "readings_equal": true,
+    "max_basis_difference": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "reproduces_by_read3_differences": true
+   },
+   "glibc_hwcaps_no_avx_fma": {
+    "same_file_as_omp4": true,
+    "readings_equal": true,
+    "max_basis_difference": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "reproduces_by_read3_differences": true
+   },
+   "onednn_fpmath_bf16": {
+    "same_file_as_omp4": true,
+    "readings_equal": true,
+    "max_basis_difference": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "reproduces_by_read3_differences": true
+   },
+   "onednn_isa_hints_prefer_ymm": {
+    "same_file_as_omp4": true,
+    "readings_equal": true,
+    "max_basis_difference": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "reproduces_by_read3_differences": true
+   }
+  },
+  "distinct_files": 1
+ },
+ "wall_seconds": 68.4
+}
