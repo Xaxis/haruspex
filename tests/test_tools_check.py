@@ -28,6 +28,7 @@ def test_a_local_path_in_an_unlisted_suffix_is_caught():
     assert C.LOCAL.search(f'Command being timed: "{home}/someone/.venv/bin/python run.py"')
 
 
+import hashlib  # noqa: E402
 import json  # noqa: E402
 import shutil  # noqa: E402
 import subprocess  # noqa: E402
@@ -97,6 +98,13 @@ def test_the_frozen_files_are_the_steps_lists_and_bind_only_while_registered(fro
     on main is checked against V1's freeze, not against the commit's own (the eleventh's B-1)."""
     root, v1 = frozen["root"], frozen["v1"]
     assert set(C.frozen_files(root, v1)) == {"harness/freeze.py", *S.PLANTER_FILES, *S.READER_FILES}
+    hook = root / ".git" / "hooks" / "pre-push"
+    assert not hook.exists() and any("pre-push hook is not V1's" in p for p in C.frozen_problems(root))  # the fourteenth review's S-2
+    subprocess.run(["sh", "tools/install-hooks.sh"], cwd=root, check=True, capture_output=True)
+    assert C.frozen_problems(root) == []
+    hook.chmod(0o644)  # git would skip it (the fourteenth review's S-1)
+    assert C.frozen_problems(root) == [f"this clone's installed pre-push hook is not V1's or not executable, so V1's check would not judge its pushes: run sh tools/install-hooks.sh at main (PR-008)"]
+    hook.chmod(0o755)
     for f, slip in ((FILES[1], "# a slip\n"), (FILES[0], "# a slip that keeps the V1 line\n")):
         (root / f).write_text((root / f).read_text() + slip)
         git(root, "add", f)
@@ -439,7 +447,8 @@ def test_a_rerun_with_two_contents_is_refused_and_one_content_twice_passes(hooke
     rec = "experiments/E-029-s3-read/runs/rerun-aa/result.json"
     for branch, content, wall in (("one", "1", 1.0), ("two", "1", 2.0), ("three", "2", 3.0)):
         git(root, "checkout", "-q", "-b", branch, tip)
-        for f, body in ((out, f'{{"reading": {content}}}\n'), (rec, json.dumps({"status": "completed", "wall": wall, "code": {"commit": tip}}) + "\n")):
+        body = f'{{"reading": {content}}}\n'
+        for f, body in ((out, body), (rec, json.dumps({"status": "completed", "output_sha256": hashlib.sha256(body.encode()).hexdigest(), "wall": wall, "code": {"commit": tip}}) + "\n")):
             (root / f).parent.mkdir(parents=True, exist_ok=True)
             (root / f).write_text(body)
         git(root, "add", out, rec)
@@ -495,7 +504,7 @@ def test_an_output_removed_and_brought_back_or_without_its_record_is_refused(hoo
     root, tip = hooked["root"], hooked["tip"]
     out, rec = f"{C.E029}/reruns/aa.json", f"{C.E029}/runs/rerun-aa/result.json"
     assert C.record_of(out) == rec
-    record = json.dumps({"status": "completed", "code": {"commit": tip}}) + "\n"
+    record = json.dumps({"status": "completed", "output_sha256": hashlib.sha256(b'{"reading": 1}\n').hexdigest(), "code": {"commit": tip}}) + "\n"
     for f, body in ((out, '{"reading": 1}\n'), (rec, record)):
         (root / f).parent.mkdir(parents=True, exist_ok=True)
         (root / f).write_text(body)
@@ -542,3 +551,47 @@ def test_the_reveal_passes_only_as_one_set_of_files_added_together(hooked):
     git(root, "add", C.REVEALED)
     git(root, "commit", "-q", "-m", "E-029: reveal S3")
     assert push(hooked, remote=tip) == []
+
+
+def test_hooks_from_a_branch_cannot_be_installed_and_a_commit_on_main_refuses_them(hooked, tmp_path):
+    """The fourteenth review's S-2 (its p1 hooks_folder_shared_with_a_branch_worktree): a guard fix
+    tried from a worktree's branch replaced the hooks every worktree shares, and a cleanup that
+    removed the lock then went through from main. The install script now installs only V1's hooks
+    once registered, and a commit on main refuses in a clone whose hooks are not V1's."""
+    root, tip = hooked["root"], hooked["tip"]
+    hooks = root / ".git" / "hooks"
+    kept = (hooks / "pre-push").read_bytes()
+    fix = tmp_path / "fix"
+    git(root, "worktree", "add", "-q", "-b", "guard-fix", str(fix), tip)
+    text = (fix / "tools" / "pre-push").read_text()
+    (fix / "tools" / "pre-push").write_text(text.replace("re.M)", ")"))
+    r = subprocess.run(["sh", "tools/install-hooks.sh"], cwd=fix, capture_output=True, text=True)
+    assert r.returncode != 0 and "not V1's" in r.stderr and "scratch clone" in r.stderr
+    assert (hooks / "pre-push").read_bytes() == kept
+    shutil.copy(fix / "tools" / "pre-push", hooks / "pre-push")  # installed by hand, as an older script would
+    lock = root / LOCK
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    lock.write_text(json.dumps({"reader_code": {"commit": tip}}) + "\n")
+    git(root, "add", LOCK)
+    r = sh(root, "commit", "-q", "-m", "the lock", check=False)
+    assert r.returncode != 0 and "pre-push hook is not V1's or not executable" in r.stderr
+    shutil.copy(root / "tools" / "pre-push", hooks / "pre-push")
+    assert sh(root, "commit", "-q", "-m", "the lock", check=False).returncode == 0
+
+
+def test_an_output_whose_record_does_not_name_it_as_made_is_refused(hooked):
+    """The fourteenth review's m-1 (its p5): a hand pair whose record names another SHA-256, or says
+    the run failed, passed the push, and E-029's made would refuse it for good."""
+    root, tip = hooked["root"], hooked["tip"]
+    out, rec = f"{C.E029}/reruns/aa.json", f"{C.E029}/runs/rerun-aa/result.json"
+    body = '{"reading": 1}\n'
+    good = hashlib.sha256(body.encode()).hexdigest()
+    for status, digest, passes in (("completed", hashlib.sha256(b"another").hexdigest(), False), ("failed", good, False), ("completed", good, True)):
+        git(root, "reset", "-q", "--hard", tip)
+        for f, text in ((out, body), (rec, json.dumps({"status": status, "output_sha256": digest, "code": {"commit": tip}}) + "\n")):
+            (root / f).parent.mkdir(parents=True, exist_ok=True)
+            (root / f).write_text(text)
+        git(root, "add", out, rec)
+        git(root, "commit", "-q", "-m", "a rerun and its record")
+        problems = push(hooked, remote=tip)
+        assert (problems == []) if passes else any(f"{out} is added by a commit that does not commit its run record" in p for p in problems)

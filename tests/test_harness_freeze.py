@@ -7,6 +7,7 @@ test_e029_suite.py."""
 
 import hashlib
 import importlib.util
+import json
 import os
 import py_compile
 import shutil
@@ -238,7 +239,8 @@ def test_a_removed_output_is_never_held_again_and_one_needs_its_record(repo):
     output whose commit does not commit its run record can never be made."""
     root = repo["root"]
     (root / "out.json").write_text("{}\n")
-    (root / "rec.json").write_text('{"wall": 1}\n')
+    rec = json.dumps({"status": "completed", "output_sha256": hashlib.sha256(b"{}\n").hexdigest(), "wall": 1}) + "\n"
+    (root / "rec.json").write_text(rec)
     first = commit(root, "an output with its record")
     assert freeze.held(root, "out.json") == [first] and freeze.recorded(root, "out.json", "rec.json") == [first]
     sh(root, "rm", "-q", "out.json")
@@ -250,9 +252,15 @@ def test_a_removed_output_is_never_held_again_and_one_needs_its_record(repo):
     sh(root, "reset", "-q", "--hard", repo["reg"])
     (root / "out.json").write_text("{}\n")
     commit(root, "an output alone")
-    (root / "rec.json").write_text('{"wall": 1}\n')
+    (root / "rec.json").write_text(rec)
     commit(root, "its record apart")
     assert freeze.held(root, "out.json") != [] and freeze.recorded(root, "out.json", "rec.json") == []
+    for bad in ({"status": "failed", "output_sha256": hashlib.sha256(b"{}\n").hexdigest()}, {"status": "completed", "output_sha256": "0" * 64}):
+        sh(root, "reset", "-q", "--hard", repo["reg"])
+        (root / "out.json").write_text("{}\n")
+        (root / "rec.json").write_text(json.dumps(bad) + "\n")
+        commit(root, "an output with a record that does not name it as made")  # the fourteenth review's m-1
+        assert freeze.held(root, "out.json") != [] and freeze.recorded(root, "out.json", "rec.json") == []
 
 
 def test_a_step_commits_only_where_the_installed_hooks_are_v1s(repo, monkeypatch):
@@ -272,6 +280,10 @@ def test_a_step_commits_only_where_the_installed_hooks_are_v1s(repo, monkeypatch
     hooks_dir = root / ".git" / "hooks"
     for f, hook in (("pre-commit", "pre-commit"), ("pre-commit", "pre-merge-commit"), ("pre-push", "pre-push")):
         shutil.copy(root / "tools" / f, hooks_dir / hook)
+    assert freeze.hooks_problems(root, v) == []
+    (hooks_dir / "pre-push").chmod(0o644)  # V1's bytes, but git would skip it (the fourteenth review's S-1)
+    assert freeze.hooks_problems(root, v) == ["pre-push"]
+    (hooks_dir / "pre-push").chmod(0o755)
     assert freeze.hooks_problems(root, v) == []
     (hooks_dir / "pre-push").write_text((hooks_dir / "pre-push").read_text().replace("re.M)", ")", 1))  # the review's slip
     assert freeze.hooks_problems(root, v) == ["pre-push"]

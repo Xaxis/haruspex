@@ -23,6 +23,7 @@ Registering makes the ladder's Level 3, as it stands at V1, v1: V1 holds it in i
 this commit changes nothing but the two files above (the tenth review's m-2).
 """
 
+import os
 import re
 import subprocess
 import sys
@@ -65,8 +66,8 @@ def register(root: Path, v1: str, tries: int = 120) -> list[str]:
         return ["git's author identity is not V1's author: every step commits as the registering commit's author, so register as V1's (set user.name and user.email, or GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL)"]
     hooks = Path(root, freeze.git(root, "rev-parse", "--git-path", "hooks").stdout.strip())
     for hook, source in (("pre-commit", "pre-commit"), ("pre-merge-commit", "pre-commit"), ("pre-push", "pre-push")):
-        if not (hooks / hook).is_file() or (hooks / hook).read_bytes() != (root / "tools" / source).read_bytes():
-            return [f"this clone lacks the repository's {hook} hook: run sh tools/install-hooks.sh first"]
+        if not (hooks / hook).is_file() or (hooks / hook).read_bytes() != (root / "tools" / source).read_bytes() or not os.access(hooks / hook, os.X_OK):
+            return [f"this clone lacks the repository's {hook} hook, or git would not run it (not executable): run sh tools/install-hooks.sh first"]
     me = (root / freeze.ME).read_bytes()
 
     def restore(out: list[str]) -> list[str]:

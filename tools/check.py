@@ -175,8 +175,9 @@ def output_problems(freeze: types.ModuleType, root: Path, v1: str, tip: str, whe
     """Every commitment, lock and output a step makes once that any commit in tip's whole history
     held, as V1's freeze reads them: the commitment and the lock committed once (`once`); the
     battery, each rerun, each score, the reveal and the verdicts in one content, never removed, no
-    merge adding them (`held`), each rerun, score and the verdicts committed with its run record
-    (`recorded`), and every revealed file added by the same commits. Each is what a step requires
+    merge adding them (`held`), each rerun, score and the verdicts committed with its run record,
+    completed and naming the output's SHA-256 (`recorded`; the fourteenth review's m-1), and every
+    revealed file added by the same commits. Each is what a step requires
     and what no later commit could undo: a removed file comes back only by a second commit, and two
     clones that both made a step before either pushed are otherwise kept apart only by PR-008's text
     (the twelfth review's S-2, the thirteenth's S-2)."""
@@ -192,7 +193,7 @@ def output_problems(freeze: types.ModuleType, root: Path, v1: str, tip: str, whe
         if not added:
             out.append(f"{where}: {path} holds more than one content in main's history, was removed, or a merge added it, which can never be undone: discard the unpushed commits that did it, never merge them")
         elif record_of(path) and freeze.recorded(root, path, record_of(path), tip) != added:
-            out.append(f"{where}: {path} is added by a commit that does not commit its run record ({record_of(path)}) with it, so the step can never count as made: discard that unpushed commit and let the step commit both")
+            out.append(f"{where}: {path} is added by a commit that does not commit its run record ({record_of(path)}) with it, completed and naming the output's SHA-256, so the step can never count as made: discard that unpushed commit and let the step commit both")
     revealed = [f"{REVEALED}/{f}" for f in lists(root, v1).get("REVEALED_FILES", [])]
     if any(p.startswith(REVEALED + "/") for p in paths) and revealed:
         sets = [set(freeze.held(root, f, tip)) for f in revealed]
@@ -203,7 +204,10 @@ def output_problems(freeze: types.ModuleType, root: Path, v1: str, tip: str, whe
 
 def frozen_problems(root: Path = ROOT) -> list[str]:
     """The commit or merge being made on main, against the frozen files and PR-008's status
-    (pre-commit, pre-merge-commit). The registering commit itself is checked at its push."""
+    (pre-commit, pre-merge-commit), and this clone's installed hooks against V1's, as V1's freeze
+    reads them (`hooks_problems`): every clone that commits on main, not only a step's, then finds a
+    hook git would not run or that is not V1's, whose pushes V1's check would not judge (the
+    fourteenth review's S-2). The registering commit itself is checked at its push."""
     on_main = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip() == "refs/heads/main"
     if not on_main or not sets_v1(root, "HEAD") or lifted(root, "HEAD"):
         return []
@@ -216,6 +220,7 @@ def frozen_problems(root: Path = ROOT) -> list[str]:
     if freeze is None:
         return [f"V1 ({v1[:12]}) has no {FREEZE} that can check a commit"]
     out = [] if status(show(root, "", PREREG)) == "registered" else [f"this commit: PR-008's status changes from registered other than to concluded, with the verdicts committed ({VERDICTS}) or outcome = \"not met\""]
+    out += [f"this clone's installed {h} hook is not V1's or not executable, so V1's check would not judge its pushes: run sh tools/install-hooks.sh at main (PR-008)" for h in freeze.hooks_problems(root, v1)]
     for f, why in [*((f, GUARDED) for f in frozen_files(root, v1)), *((f, HOOKED) for f in HOOKS)]:
         r = subprocess.run(["git", "show", f":{f}"], cwd=root, capture_output=True)
         if freeze.frozen(root, v1, f) != (r.stdout if r.returncode == 0 else None):

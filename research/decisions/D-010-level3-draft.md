@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 16: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 17: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -788,3 +788,33 @@ Each new test fails when its fix is undone: the hooks held, the paths ever held,
 rule, the record pairing, the reveal rule, the recorded values, the read before `pin_threads` and
 the steps' hook check. Draft 16's additions are again in the guard and the run record, not in the
 procedure.
+
+## Draft 17 (2026-12-02): the fourteenth review
+
+The fourteenth review (`dev/l3-review-14/`) found nothing blocking: two items to fix before the
+freeze and three minor ones. It built a whole Level 3 record the way the steps make it, two clones
+making each step and merging, octopus and criss-cross merges among them, and every one of its 18
+pushes through the real hooks passed; at full size a push takes about half a minute. Its five
+probes were rerun here before anything changed, and each reproduced.
+
+- **A hook git skips passed the steps' check (S-1).** `freeze.hooks_problems` compared the hooks'
+  bytes only, so a pre-push with V1's bytes but not executable passed it while git skipped it, and a
+  slip pushed from that clone ended Level 3. It now also requires each hook to be executable, and so
+  does `tools/register.py`.
+- **The floor reached only clones where a step commits (S-2).** The checkout that pushes everything
+  that is not a step was never checked, every worktree of a clone shares one hooks folder, and draft
+  16 had sent guard fixes to wait on a branch. An ordinary commit to `tools/check.py`, a branch's
+  hooks installed from a worktree to try them, and a cleanup that removed the lock then ended Level
+  3. Now any commit on main refuses in a clone whose installed hooks are not V1's or not
+  executable (`frozen_problems` asks V1's `hooks_problems`), `tools/install-hooks.sh` installs only
+  V1's hooks once registered, and the texts say hooks are installed from main only and a change to
+  a hook or to the guard is tried in a scratch clone of its own, which corrects draft 16's "waits on
+  a branch". `tools/check.py` itself is still not held: V1's copy is the floor wherever V1's hooks
+  run, and holding main's would keep every fix to the public-record check waiting until L3.6.
+- **Minor.** `freeze.recorded` also reads the record: completed and naming the SHA-256 of the
+  output its commit holds, as `made` needs, so a hand pair that `made` would refuse for good is
+  refused at the push (m-1). PR-008 says that a wrong refusal by V1's check, caused by a commit main
+  holds, recurs on every later push (m-2), and its status paragraph names drafts 15 to 17 (m-3).
+
+Each new test fails when its fix is undone: the executable check, the commit hook's hook check, the
+install script's refusal and the record's content.

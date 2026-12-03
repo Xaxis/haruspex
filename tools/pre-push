@@ -5,9 +5,12 @@ git and run in a process of its own (`python3 -I`), never as the pushing worktre
 eleventh review's S-2):
 
 - V1's, once the remote's main or the pushed tip sets V1: a floor, so an edit that weakens the
-  guard cannot pass the slips after it (the twelfth review's S-1). It holds because V1's check
-  refuses a main whose hooks, this file among them, are not V1's, and the steps refuse to commit in
-  a clone whose installed hooks are not V1's (the thirteenth review's S-1);
+  guard cannot pass the slips after it (the twelfth review's S-1). It holds in a clone whose
+  installed hooks are V1's and executable: V1's check refuses a main whose hooks, this file among
+  them, are not V1's; a step, and any commit on main, refuses in a clone whose installed hooks are
+  not; and tools/install-hooks.sh installs only V1's once registered. Every worktree of a clone
+  shares its hooks, so hooks are installed from main only, and a hook change is tried in a scratch
+  clone of its own (the thirteenth review's S-1, the fourteenth's S-1 and S-2);
 - the remote's main;
 - the pushed tip.
 
