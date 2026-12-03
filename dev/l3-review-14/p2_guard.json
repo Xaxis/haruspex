@@ -1,0 +1,606 @@
+{
+ "honest_record": {
+  "setup": {
+   "v1": "e29c7b217dbd",
+   "registering_commit": "08847762cbf5",
+   "base_push": {
+    "command": "git push origin 4c9e5bf0caa13eacf53b53a7a780b6e1a52fc6ac:refs/heads/main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/origin.git",
+     " * [new branch]      4c9e5bf0caa13eacf53b53a7a780b6e1a52fc6ac -> main",
+     "check --push: 0 problem(s)"
+    ],
+    "seconds": 12.0
+   },
+   "register": {
+    "exit": 0,
+    "said": [
+     "registered and checked; push this commit to main as it is. If main has moved since V1, merge it (git pull, never a rebase) and push the merge; the push check judges either"
+    ]
+   },
+   "registering_push": {
+    "command": "git push origin main",
+    "went_through": true,
+    "said": [
+     "To <tmp>/origin.git",
+     "   4c9e5bf..0884776  main -> main",
+     "check --push: 0 problem(s)"
+    ],
+    "seconds": 1.3
+   }
+  },
+  "notes-old_commit": {
+   "command": "git commit -q -m notes on notes-old",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "notes-old2_commit": {
+   "command": "git commit -q -m notes on notes-old2",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "bundle": {
+   "committed": true
+  },
+  "bundle_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.3
+  },
+  "lock": {
+   "step": "E-029: the lock (PR-008)",
+   "committed": true
+  },
+  "lock_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.2
+  },
+  "a_pull_after_lock": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.1
+  },
+  "battery_a": {
+   "step": "E-029: the battery seed (PR-008)",
+   "committed": true
+  },
+  "battery_b": {
+   "step": "E-029: the battery seed (PR-008)",
+   "committed": true
+  },
+  "battery_push_a": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.5
+  },
+  "battery_push_b_before_pull": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    " ! [rejected]        main -> main (non-fast-forward)",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "hint: Updates were rejected because the tip of your current branch is behind",
+    "hint: its remote counterpart. If you want to integrate the remote changes,",
+    "hint: use 'git pull' before pushing again.",
+    "hint: See the 'Note about fast-forwards' in 'git push --help' for details."
+   ],
+   "seconds": 0.1
+  },
+  "battery_b_pull": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "battery_push_b_after_merge": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.2
+  },
+  "a_pull_before_reruns": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "rerun_a_1": {
+   "step": "E-029: rerun 0a1b2c01 (PR-008)",
+   "committed": true
+  },
+  "rerun_a_2": {
+   "step": "E-029: rerun 0a1b2c02 (PR-008)",
+   "committed": true
+  },
+  "rerun_b_2": {
+   "step": "E-029: rerun 0a1b2c02 (PR-008)",
+   "committed": true
+  },
+  "rerun_b_3": {
+   "step": "E-029: rerun 0a1b2c03 (PR-008)",
+   "committed": true
+  },
+  "reruns_push_a": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 2.0
+  },
+  "reruns_b_pull_conflicts_on_the_record": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": false,
+   "said": [],
+   "seconds": 0.0
+  },
+  "reruns_b_keeps_its_record": [
+   {
+    "command": "git checkout --ours -- experiments/E-029-s3-read/runs/rerun-0a1b2c02/result.json",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git add experiments/E-029-s3-read/runs/rerun-0a1b2c02/result.json",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git commit -q --no-edit",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ],
+    "seconds": 0.9
+   }
+  ],
+  "reruns_push_b": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.7
+  },
+  "a_pull_before_octopus": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.1
+  },
+  "octopus_o1": {
+   "step": "E-029: rerun 0a1b2c04 (PR-008)",
+   "committed": true
+  },
+  "octopus_o2": {
+   "step": "E-029: rerun 0a1b2c05 (PR-008)",
+   "committed": true
+  },
+  "octopus_o3": {
+   "command": "git commit -q -m docs on o3",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.8
+  },
+  "octopus_merge": {
+   "command": "git merge -q --no-edit o1 o2 o3",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "octopus_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 2.2
+  },
+  "old_branch_merged_into_main": {
+   "command": "git merge -q --no-edit notes-old",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.6
+  },
+  "old_branch_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 2.3
+  },
+  "main_merged_into_old_branch2": {
+   "command": "git merge -q --no-edit main",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.7
+  },
+  "main_fast_forwarded_to_old_branch2": {
+   "command": "git merge -q --ff-only notes-old2",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "old_branch2_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 2.2
+  },
+  "criss_cross_merge": {
+   "command": "git merge -q --no-edit y",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "criss_cross_merge_bases": 2,
+  "criss_cross_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 2.6
+  },
+  "rerun_6_commit_refused_by_the_commit_hook": {
+   "step": "E-029: rerun 0a1b2c06 (PR-008)",
+   "committed": false,
+   "refusal": "the step's commit failed, its files are written and checked; fix the cause and run the step again to commit them: research/log/2026-12-02.md:358: em dash\ncheck: 1 problem(s)"
+  },
+  "rerun_6_staged_after_the_refusal": [
+   "experiments/E-029-s3-read/reruns/0a1b2c06.json",
+   "experiments/E-029-s3-read/runs/rerun-0a1b2c06/result.json"
+  ],
+  "rerun_6_committed_when_run_again": true,
+  "rerun_7_refused_without_the_hook": {
+   "step": "E-029: rerun 0a1b2c07 (PR-008)",
+   "committed": false,
+   "refusal": "this clone's pre-push hook is not V1's, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files"
+  },
+  "hook_installed_again_is_v1s": true,
+  "rerun_7_committed_when_run_again": true,
+  "reruns_6_7_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 3.4
+  },
+  "b_pull_before_reveal": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "reveal_a": {
+   "step": "E-029: reveal S3 (PR-008)",
+   "committed": true
+  },
+  "reveal_b": {
+   "step": "E-029: reveal S3 (PR-008)",
+   "committed": true
+  },
+  "reveal_push_a": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 4.2
+  },
+  "reveal_b_pull": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.8
+  },
+  "reveal_push_b": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 3.2
+  },
+  "a_pull_before_scores": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.1
+  },
+  "score_a_1": {
+   "step": "E-029: score 0a1b2c01 (PR-008)",
+   "committed": true
+  },
+  "score_a_2": {
+   "step": "E-029: score 0a1b2c02 (PR-008)",
+   "committed": true
+  },
+  "score_a_3": {
+   "step": "E-029: score 0a1b2c03 (PR-008)",
+   "committed": true
+  },
+  "score_b_3": {
+   "step": "E-029: score 0a1b2c03 (PR-008)",
+   "committed": true
+  },
+  "scores_push_a": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 4.6
+  },
+  "scores_b_pull_conflicts_on_the_record": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": false,
+   "said": [],
+   "seconds": 0.0
+  },
+  "scores_b_keeps_main_s_record": [
+   {
+    "command": "git checkout --theirs -- experiments/E-029-s3-read/runs/score-0a1b2c03/result.json",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git add experiments/E-029-s3-read/runs/score-0a1b2c03/result.json",
+    "went_through": true,
+    "said": [],
+    "seconds": 0.0
+   },
+   {
+    "command": "git commit -q --no-edit",
+    "went_through": true,
+    "said": [
+     "check: 0 problem(s)"
+    ],
+    "seconds": 1.0
+   }
+  ],
+  "scores_push_b": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 3.0
+  },
+  "a_pull_before_rest": {
+   "command": "git pull --no-rebase --no-edit -q origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "score_0a1b2c04": {
+   "step": "E-029: score 0a1b2c04 (PR-008)",
+   "committed": true
+  },
+  "score_0a1b2c05": {
+   "step": "E-029: score 0a1b2c05 (PR-008)",
+   "committed": true
+  },
+  "score_0a1b2c06": {
+   "step": "E-029: score 0a1b2c06 (PR-008)",
+   "committed": true
+  },
+  "score_0a1b2c07": {
+   "step": "E-029: score 0a1b2c07 (PR-008)",
+   "committed": true
+  },
+  "verdicts": {
+   "step": "E-029: the verdicts (PR-008)",
+   "committed": true
+  },
+  "verdicts_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 5.6
+  },
+  "freeze_view_of_origin_main_at_the_verdicts": {
+   "registration_problems": [],
+   "blind/s3/commitment.json": {
+    "once": true
+   },
+   "blind/s3/revealed/attempts.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/factors.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/key.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/mapping.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/readings.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/runs.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/salt.hex": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/salt_r.hex": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "blind/s3/revealed/seed.hex": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "experiments/E-029-s3-read/battery.json": {
+    "adding_commits": 2,
+    "recorded": null
+   },
+   "experiments/E-029-s3-read/lock.json": {
+    "once": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c01.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c02.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c03.json": {
+    "adding_commits": 2,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c04.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c05.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c06.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/records/0a1b2c07.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/raw/verdicts.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c01.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c02.json": {
+    "adding_commits": 2,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c03.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c04.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c05.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c06.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "experiments/E-029-s3-read/reruns/0a1b2c07.json": {
+    "adding_commits": 1,
+    "recorded": true
+   },
+   "reveal_one_set_of_commits": true,
+   "all_hold": true
+  },
+  "conclusion_commit": {
+   "command": "git commit -q -am PR-008 concluded after L3.6",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.7
+  },
+  "conclusion_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.3
+  },
+  "after_conclusion_tools_commit": {
+   "command": "git commit -q -am tools after the conclusion",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.7
+  },
+  "after_conclusion_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.3
+  },
+  "seconds": 102.1
+ },
+ "full_size": {
+  "commits_in_history": 274,
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 26.1
+  },
+  "push_wall_seconds": 26.1,
+  "push_cpu_seconds_children": 27.0,
+  "steps_made_reads_for_80_outputs_seconds": 6.6,
+  "made_true": 80,
+  "seconds": 50.7
+ }
+}

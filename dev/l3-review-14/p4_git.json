@@ -1,0 +1,128 @@
+{
+ "outputs_pushed": {
+  "command": "git push origin main",
+  "went_through": true,
+  "said": [
+   "check --push: 0 problem(s)"
+  ],
+  "seconds": 1.5
+ },
+ "a_replace_ref_hides_a_slip": {
+  "plain_git_sees_the_slip": false,
+  "push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip 8633b8c97239: harness/level3_score.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.3
+  },
+  "seconds": 1.3
+ },
+ "a_replace_ref_for_v1s_check": {
+  "plain_git_show_reads_the_replacement": true,
+  "push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip 4d138e0eafbf: a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py",
+    "main's new tip 4d138e0eafbf: harness/freeze.py is not as V1 holds it (PR-008: main holds every frozen file as V1 does until L3.6)",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 2 problem(s)"
+   ],
+   "seconds": 1.4
+  },
+  "seconds": 1.4
+ },
+ "b_textconv": {
+  "git_show_applies_textconv": false,
+  "git_show_textconv_flag_applies_it": true,
+  "seconds": 0.0
+ },
+ "c_color.ui=always": {
+  "honest_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.6
+  },
+  "slip_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip a863a160be6c: experiments/E-029-s3-read/lock.json is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.5
+  },
+  "seconds": 4.8
+ },
+ "c_log.showRoot=false": {
+  "honest_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.4
+  },
+  "slip_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip 00066338c4b7: experiments/E-029-s3-read/lock.json is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.2
+  },
+  "seconds": 4.2
+ },
+ "c_core.quotePath=false": {
+  "honest_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.7
+  },
+  "slip_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip e91053efe644: experiments/E-029-s3-read/lock.json is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "seconds": 4.4
+ },
+ "c_log.diffMerges=first-parent": {
+  "honest_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "slip_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip d5fdab222df6: experiments/E-029-s3-read/lock.json is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "seconds": 3.6
+ }
+}

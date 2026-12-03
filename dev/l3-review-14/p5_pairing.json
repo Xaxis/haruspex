@@ -1,0 +1,49 @@
+{
+ "lock_pushed": {
+  "command": "git push origin main",
+  "went_through": true,
+  "said": [
+   "check --push: 0 problem(s)"
+  ],
+  "seconds": 0.8
+ },
+ "as_a_step_writes_it": {
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "freeze_recorded_equals_held": true,
+  "made_would_accept_the_record": true,
+  "seconds": 1.8
+ },
+ "output_reformatted_after_its_record": {
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "freeze_recorded_equals_held": true,
+  "made_would_accept_the_record": false,
+  "seconds": 1.9
+ },
+ "record_says_failed": {
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "freeze_recorded_equals_held": true,
+  "made_would_accept_the_record": false,
+  "seconds": 1.8
+ }
+}
