@@ -1,6 +1,6 @@
 +++
 id = "D-010"
-title = "Level 3, drafts 2 to 15: what matched access and the identified representation mean in hgrid"
+title = "Level 3, drafts 2 to 16: what matched access and the identified representation mean in hgrid"
 date = "2026-12-01"
 status = "draft"
 supersedes = []
@@ -743,3 +743,48 @@ plain fetches.
 
 Draft 15's additions are in the guard and the run record, not in the procedure. The freeze comes
 next if a reading of this draft finds nothing to fix before it.
+
+## Draft 16 (2026-12-02): the thirteenth review
+
+The thirteenth review (`dev/l3-review-13/`) found nothing blocking: three items to fix before the
+freeze and seven minor ones. It found no way to choose a result, and every honest push it tried
+passed. What it found is again where draft 15's additions did less than their texts said. Its three
+probes were rerun here before anything changed, and each reproduced, only times and fresh commit
+ids differing.
+
+- **The floor could be lowered through the hook (S-1).** V1's check judged every push only because
+  `tools/pre-push` ran it, and nothing held that file. A one-character slip in its V1 pattern passed
+  its commit and its push, every clone that installed it lost the floor, and the twelfth review's
+  sequence then ended Level 3. While registered, V1's check now holds `tools/pre-push`,
+  `tools/pre-commit` and `tools/install-hooks.sh` as V1 does, at the commit and at the push, and a
+  step refuses to commit in a clone whose installed hooks are not V1's (`freeze.hooks_problems`),
+  which reaches clones whose hooks were installed before V1. A guard fix now waits on a branch
+  until L3.6, as frozen code does.
+- **A removed commitment, lock or output passed the push (S-2).** The push check read only the
+  files the pushed tip held, so a cleanup that removed the lock passed, and nothing could bring it
+  back: a second adding commit is refused. A rerun removed and brought back passed every push and
+  then never counted as made. `freeze.held` now refuses a file any commit removed, so the steps and
+  the guard agree that a removed file is gone for good, and the push check reads every such path
+  the tip's history ever held. It also asks V1's freeze whether each rerun, score and the verdicts
+  came with their run record in the same commit (`freeze.recorded`, which E-029's `made` now uses
+  too, its pairs named once in `record_of`), and whether every revealed file was added by the same
+  commits, since a commit that breaks either can never be undone either.
+- **Run records copied environment values (S-3).** `numeric_variables` held every value of every
+  numeric-prefixed variable, so `TORCH_HOME` under a home folder made a step's record one the
+  public-record check refuses, and in a planter's run record would have made the reveal impossible
+  to commit, after the planting. A record now holds a count's value and only the name of any other
+  variable, read before `pin_threads`, whose import of threadpoolctl set a variable of its own
+  (m-2).
+- **Minor.** Every check runs with the pusher's rights, so the pushed tip's code can do what any code
+  in the clone can; PR-008 and the hook now say so rather than claim the tip's check can only refuse
+  (m-1). PR-008 says that every later tip of main stays concluded after the conclusion (m-3), and
+  that V1's `tools/check.py` is frozen in effect, with a wrong refusal of an honest push made with
+  `--no-verify` and logged (m-4). E-029's frozen docstring says a variable it knows (m-5), and PR-008
+  names glibc's tunables among those it does not. The hook and the check read git with replace refs
+  ignored, as the freeze does (m-6). `tools/register.py`'s docstring says a reset still blocked may
+  leave the files staged (m-7).
+
+Each new test fails when its fix is undone: the hooks held, the paths ever held, `held`'s removal
+rule, the record pairing, the reveal rule, the recorded values, the read before `pin_threads` and
+the steps' hook check. Draft 16's additions are again in the guard and the run record, not in the
+procedure.

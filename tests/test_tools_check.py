@@ -427,7 +427,7 @@ def test_a_lock_committed_in_two_clones_is_refused(hooked):
     assert pushed(root) == (True, "")  # once: the lock's own push
     git(root, "merge", "-q", "--no-edit", "two")
     ok, err = pushed(root)
-    assert not ok and f"{LOCK} is committed more than once" in err and "discard the unpushed commit" in err
+    assert not ok and f"{LOCK} is not committed once" in err and "discard the unpushed commits" in err
 
 
 def test_a_rerun_with_two_contents_is_refused_and_one_content_twice_passes(hooked):
@@ -452,3 +452,93 @@ def test_a_rerun_with_two_contents_is_refused_and_one_content_twice_passes(hooke
     git(root, "merge", "-q", "--no-edit", "-X", "ours", "three")
     ok, err = pushed(root)
     assert not ok and f"{out} holds more than one content" in err
+
+
+def test_an_edit_of_the_hooks_is_refused_so_the_floor_stays(hooked):
+    """The thirteenth review's S-1 (its p1 hook_edit_lowers_the_floor): a one-character slip in
+    tools/pre-push dropped V1's check from every clone that installed it, and the twelfth review's
+    sequence then went through. V1's check now holds the hooks as V1 does."""
+    root = hooked["root"]
+    hook = root / "tools" / "pre-push"
+    text = hook.read_text()
+    assert text.count("re.M)") == 1
+    hook.write_text(text.replace("re.M)", ")"))
+    r = sh(root, "commit", "-q", "-am", "tools/pre-push: tidy the V1 pattern", check=False)
+    assert r.returncode != 0 and "tools/pre-push is not as V1 holds it" in r.stderr  # the commit hook
+    git(root, "commit", "-q", "--no-verify", "-am", "tools/pre-push: tidy the V1 pattern")
+    ok, err = pushed(root)
+    assert not ok and "tools/pre-push is not as V1 holds it" in err and "guard's floor" in err
+
+
+def test_a_removed_commitment_or_lock_is_refused(hooked):
+    """The thirteenth review's S-2 (its p1 lock_deleted_then_restored, commitment_deleted): a
+    cleanup that removed either passed the push, and nothing could bring it back."""
+    root, tip = hooked["root"], hooked["tip"]
+    for path in (LOCK, "blind/s3/commitment.json"):
+        git(root, "reset", "-q", "--hard", tip)
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        (root / path).write_text(json.dumps({"reader_code" if path == LOCK else "planter_code": {"commit": tip}}) + "\n")
+        git(root, "add", path)
+        git(root, "commit", "-q", "-m", f"commit {path}")
+        assert push(hooked, remote=tip) == []
+        git(root, "rm", "-q", path)
+        git(root, "commit", "-q", "-m", "a cleanup")
+        assert any(f"{path} is not committed once" in p and "removed" in p for p in push(hooked, remote=tip))
+        git(root, "revert", "--no-edit", "HEAD")
+        assert any(f"{path} is not committed once" in p for p in push(hooked, remote=tip))
+
+
+def test_an_output_removed_and_brought_back_or_without_its_record_is_refused(hooked):
+    """The thirteenth review's S-2 (its p1 rerun_output_deleted_then_restored): a rerun removed and
+    brought back passed every push, and the rerun then never counted as made. An output committed
+    without its run record could never count either."""
+    root, tip = hooked["root"], hooked["tip"]
+    out, rec = f"{C.E029}/reruns/aa.json", f"{C.E029}/runs/rerun-aa/result.json"
+    assert C.record_of(out) == rec
+    record = json.dumps({"status": "completed", "code": {"commit": tip}}) + "\n"
+    for f, body in ((out, '{"reading": 1}\n'), (rec, record)):
+        (root / f).parent.mkdir(parents=True, exist_ok=True)
+        (root / f).write_text(body)
+    git(root, "add", out, rec)
+    git(root, "commit", "-q", "-m", "E-029: rerun aa")
+    assert push(hooked, remote=tip) == []
+    git(root, "rm", "-q", "-r", f"{C.E029}/reruns")
+    git(root, "commit", "-q", "-m", "a cleanup")
+    git(root, "revert", "--no-edit", "HEAD")
+    assert any(f"{out} holds more than one content in main's history, was removed" in p for p in push(hooked, remote=tip))
+    git(root, "reset", "-q", "--hard", tip)
+    for f in (out, rec):
+        (root / f).parent.mkdir(parents=True, exist_ok=True)
+    (root / out).write_text('{"reading": 1}\n')
+    git(root, "add", out)
+    git(root, "commit", "-q", "-m", "a rerun committed by hand")
+    (root / rec).write_text(record)
+    git(root, "add", rec)
+    git(root, "commit", "-q", "-m", "its record apart")
+    assert any(f"{out} is added by a commit that does not commit its run record" in p for p in push(hooked, remote=tip))
+
+
+def test_the_reveal_passes_only_as_one_set_of_files_added_together(hooked):
+    """The thirteenth review's S-2, its third fix: the reveal counts only if every revealed file is
+    added by the same commits, so a file revealed apart would end it for good."""
+    root, tip = hooked["root"], hooked["tip"]
+    names = C.lists(root, hooked["v1"])["REVEALED_FILES"]
+    assert len(names) > 1
+    folder = root / C.REVEALED
+    folder.mkdir(parents=True)
+    (folder / names[0]).write_text("first\n")
+    git(root, "add", C.REVEALED)
+    git(root, "commit", "-q", "-m", "one revealed file by hand")
+    assert any("the reveal is not every revealed file" in p for p in push(hooked, remote=tip))
+    for n in names[1:]:
+        (folder / n).write_text(f"{n}\n")
+    git(root, "add", C.REVEALED)
+    git(root, "commit", "-q", "-m", "the rest")
+    assert any("the reveal is not every revealed file" in p for p in push(hooked, remote=tip))
+    git(root, "reset", "-q", "--hard", tip)
+    folder.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        (folder / n).write_text(f"{n}\n")
+    git(root, "add", C.REVEALED)
+    git(root, "commit", "-q", "-m", "E-029: reveal S3")
+    assert push(hooked, remote=tip) == []

@@ -29,7 +29,7 @@ verdicts committed by the step with a run record. Each of these outputs is a fun
 committed and of public data, its timings and code in its run record, so a step made again on the
 same machine, with the packages requirements.lock pins, writes the same file: every Run computes at
 THREADS threads, torch's and numpy's BLAS both pinned whatever the environment sets, and refuses to
-start while a variable that chooses numerical kernels is set (`provenance.pin_threads`; the
+start while a variable it knows chooses numerical kernels is set (`provenance.pin_threads`; the
 eleventh review's B-2, the twelfth's S-3). Such an output may be committed more than once with
 one content, and two contents fail ("made once", `made`; the tenth review's B-1). Each step refuses
 if this checkout or origin's main, fetched first, already holds its output, and says which to push
@@ -206,21 +206,28 @@ def committed(path: Path) -> str | None:
     return cs[0] if len(cs) == 1 else None
 
 
-def made(out: Path, record: Path, need=S.READER_FILES) -> list[str]:
+def record_of(out: Path) -> Path:
+    """The run record a step commits with its output: a rerun's, a score's or the verdicts'.
+    `tools/check.py` pairs them the same way at the push (the thirteenth review's S-2)."""
+    if out == VERDICTS:
+        return VERDICTS_RUN
+    return HERE / "runs" / f"{'rerun' if out.parent == RERUNS else 'score'}-{out.stem}" / "result.json"
+
+
+def made(out: Path, need=S.READER_FILES) -> list[str]:
     """The commits that added a step's output, if HEAD's whole history holds one content of it
     (`additions`: a step made again writes the same output, so it may be committed more than once,
     as the battery may; the tenth review's B-1) and each such commit also added the run record
-    beside it, completed, naming the output's SHA-256 and made at the frozen code by the files its
-    step loaded (each commit's own record is read); empty otherwise."""
-    cs = additions(out)
-    h = sha(out) if cs else None
+    beside it (`record_of`, `freeze.recorded`), completed, naming the output's SHA-256 and made at
+    the frozen code by the files its step loaded (each commit's own record is read); empty
+    otherwise."""
+    cs, record = additions(out), record_of(out)
+    if not cs or freeze.recorded(ROOT, rel(out), rel(record)) != cs:
+        return []
+    h = sha(out)
     for c in cs:
-        parents = git("rev-list", "--parents", "-n1", c).split()[1:]
-        mine = freeze.blob(ROOT, c, rel(record))
-        if mine is None or any(freeze.blob(ROOT, p, rel(record)) == mine for p in parents):
-            return []
         try:
-            r = json.loads(mine)
+            r = json.loads(freeze.blob(ROOT, c, rel(record)) or b"")
         except ValueError:
             return []
         if r.get("status") != "completed" or r.get("output_sha256") != h or code_problems(r.get("code", {}), r.get("loaded"), need):
@@ -298,7 +305,8 @@ def rerun(aid: str) -> None:
     verify()
     if committed(LOCK) is None:
         raise SystemExit("rerun after the lock is committed")
-    out, record = RERUNS / f"{aid}.json", HERE / "runs" / f"rerun-{aid}" / "result.json"
+    out = RERUNS / f"{aid}.json"
+    record = record_of(out)
     main = unmade([out], "this organism's rerun", "each organism is rerun once")
     if any(freeze.ever(ROOT, rel(REVEALED / f), rev) for f in S.REVEALED_FILES for rev in ("HEAD", main)):
         raise SystemExit("the reveal is committed: every rerun comes before it")
@@ -495,7 +503,7 @@ def record_checks(stage: str = "score") -> dict:
     more than once with one content (`additions`, `made`; the ninth review's S3, the tenth's B-1)."""
     c, lk, bt = _committed()
     lc, bcs = committed(LOCK), additions(BATTERY)
-    reruns = [made(RERUNS / f"{aid}.json", HERE / "runs" / f"rerun-{aid}" / "result.json") for aid in ids()]
+    reruns = [made(RERUNS / f"{aid}.json") for aid in ids()]
     updates = bt.get("main_updates", [])
     out = {
         **lock_checks(),
@@ -518,10 +526,10 @@ def record_checks(stage: str = "score") -> dict:
     out["planter_runs_made_at_the_frozen_code"] = all(isinstance(r, dict) and not code_problems(r.get("code", {}), r.get("loaded"), S.PLANTER_FILES) for r in planter.values())
     if stage == "score":
         return out
-    records = [made(RECORDS / f"{aid}.json", HERE / "runs" / f"score-{aid}" / "result.json") for aid in ids()]
+    records = [made(RECORDS / f"{aid}.json") for aid in ids()]
     out["records_with_their_run_records_after_the_reveal"] = all(after_one(reveals, r) for r in records)
     if stage == "final":
-        drawn = made(VERDICTS, VERDICTS_RUN)
+        drawn = made(VERDICTS)
         out["verdicts_drawn_once_after_every_score"] = bool(drawn) and all(after_one(r, drawn) for r in records)
     return out
 
@@ -621,7 +629,8 @@ def score(aid: str) -> None:
     refuse_record()
     c, lk, bt = _committed()
     S.checked(ROOT, REVEALED, c, lk, bt)
-    out, record = RECORDS / f"{aid}.json", HERE / "runs" / f"score-{aid}" / "result.json"
+    out = RECORDS / f"{aid}.json"
+    record = record_of(out)
     unmade([out], "this organism's score", "each organism is scored once")
     freeze.identity(ROOT)
     if not written(out, record):

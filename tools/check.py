@@ -23,12 +23,17 @@ only, and the repository's own code from git.
   made on main is checked before it is made; a cherry-pick, a revert, a rebase or a fast-forward
   runs no commit hook, and only the push check sees it. A push that brings any commit setting V1
   is checked the same way, so a registration reverted before it reaches main is refused too. While
-  registered, the tip must also hold the commitment and the lock committed once, and every output a
-  step makes once in one content, as V1's freeze reads them (`output_problems`): a second commit or
-  content could never be removed (the twelfth review's S-2).
+  registered, main's tip also holds the hooks as V1 does, since V1's pre-push is what runs V1's
+  check as the guard's floor (the thirteenth review's S-1); and every commitment, lock and output a
+  step makes once that the tip's history ever held is as V1's freeze reads it (`output_problems`):
+  the commitment and the lock committed once, every other output in one content, never removed,
+  each rerun, score and the verdicts committed with their run record, and the reveal's files added
+  together, since none of these could be undone (the twelfth review's S-2, the thirteenth's S-2).
 
 tools/pre-push runs `push_problems` as V1, the remote's main and the pushed tip hold this file, each
-in a process of its own; the commit hooks run the working tree's, and the push is the gate.
+in a process of its own; the commit hooks run the working tree's, and the push is the gate. Every
+check runs with the pusher's rights, so a check's code can do what any code in the clone can. git is
+read with replace refs ignored, as the freeze reads it (the thirteenth review's m-6).
 """
 
 from __future__ import annotations
@@ -36,6 +41,7 @@ from __future__ import annotations
 import ast
 import inspect
 import json
+import os
 import re
 import subprocess
 import sys
@@ -44,6 +50,7 @@ import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"  # every git this check runs reads the objects as they are, as the freeze does
 TEXT = {".md", ".py", ".toml", ".json", ".ts", ".tsx", ".css", ".mjs", ".txt", ".yml", ".yaml", ".sh"}
 LOCAL = re.compile(r"(/mnt/|/home/|/tmp/claude|/Users/)")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(gmail|proton|protonmail|yahoo|outlook|hotmail)\.(com|me)")
@@ -56,9 +63,12 @@ REGISTERED = re.compile(r'^V1 = "([0-9a-f]{40})"$', re.M)
 RECORDS = re.compile(r"^experiments/E-029-s3-read/runs/[^/]+/result\.json$")
 SIGNED = {"blind/s3/commitment.json": "planter_code", "experiments/E-029-s3-read/lock.json": "reader_code"}
 ONCE = ("blind/s3/commitment.json", "experiments/E-029-s3-read/lock.json")
-MADE = ("experiments/E-029-s3-read/battery.json", "experiments/E-029-s3-read/raw/verdicts.json", "experiments/E-029-s3-read/reruns", "experiments/E-029-s3-read/raw/records", "blind/s3/revealed")
+E029, REVEALED = "experiments/E-029-s3-read", "blind/s3/revealed"
+MADE = (f"{E029}/battery.json", f"{E029}/raw/verdicts.json", f"{E029}/reruns", f"{E029}/raw/records", REVEALED)
+HOOKS = ("tools/pre-push", "tools/pre-commit", "tools/install-hooks.sh")
 ZERO = "0" * 40
 GUARDED = "PR-008: main holds every frozen file as V1 does until L3.6"
+HOOKED = "PR-008: main holds the hooks as V1 does until L3.6, so that V1's check stays the guard's floor"
 
 
 def git(root: Path, *args: str) -> str:
@@ -101,8 +111,8 @@ def lifted(root: Path, rev: str) -> bool:
     return ends(show(root, rev, PREREG), show(root, rev, VERDICTS) is not None)
 
 
-def frozen_files(root: Path, v1: str) -> list[str]:
-    """Every file a Level 3 step loads, as V1's harness/level3_score.py lists them, and the freeze."""
+def lists(root: Path, v1: str) -> dict[str, list[str]]:
+    """The tuples of names V1's harness/level3_score.py sets, read without running it."""
     names: dict[str, list[str]] = {}
     for node in ast.parse(show(root, v1, LISTS) or "").body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) and isinstance(node.value, ast.Tuple):
@@ -113,6 +123,12 @@ def frozen_files(root: Path, v1: str) -> list[str]:
                 elif isinstance(e, ast.Constant) and isinstance(e.value, str):
                     items.append(e.value)
             names[node.targets[0].id] = items
+    return names
+
+
+def frozen_files(root: Path, v1: str) -> list[str]:
+    """Every file a Level 3 step loads, as V1's harness/level3_score.py lists them, and the freeze."""
+    names = lists(root, v1)
     return sorted({FREEZE, *names.get("PLANTER_FILES", []), *names.get("READER_FILES", [])})
 
 
@@ -142,21 +158,46 @@ def registered_problems(root: Path, tip: str, where: str) -> list[str]:
         return [f"{where}: V1 ({v1[:12]}) has no {FREEZE} that can check a pushed commit"]
     out = [f"{where}: {p}" for p in freeze.registration(root, v1, tip)]
     out += [f"{where}: {f} is not as V1 holds it ({GUARDED})" for f in frozen_files(root, v1) if freeze.frozen(root, v1, f) != freeze.blob(root, tip, f)]
-    return out + output_problems(freeze, root, tip, where)
+    out += [f"{where}: {f} is not as V1 holds it ({HOOKED})" for f in HOOKS if freeze.frozen(root, v1, f) != freeze.blob(root, tip, f)]
+    return out + output_problems(freeze, root, v1, tip, where)
 
 
-def output_problems(freeze: types.ModuleType, root: Path, tip: str, where: str) -> list[str]:
-    """The commitment and the lock, where tip holds them, committed once in tip's whole history,
-    and every output a step makes once (the battery, each rerun, each score, the reveal, the
-    verdicts) holding one content, as V1's freeze reads them (`once`, `held`). Two clones that both
-    made a step before either pushed are otherwise kept apart only by PR-008's text (the twelfth
-    review's S-2)."""
+def record_of(path: str, here: str = E029) -> str | None:
+    """The run record a step commits with the output at path, as E-029's `record_of` pairs them (a
+    rerun's, a score's, the verdicts'); None for an output with none."""
+    m = re.fullmatch(rf"{re.escape(here)}/(reruns|raw/records)/([^/]+)\.json", path)
+    if m:
+        return f"{here}/runs/{'rerun' if m[1] == 'reruns' else 'score'}-{m[2]}/result.json"
+    return f"{here}/runs/verdicts/result.json" if path == f"{here}/raw/verdicts.json" else None
+
+
+def output_problems(freeze: types.ModuleType, root: Path, v1: str, tip: str, where: str) -> list[str]:
+    """Every commitment, lock and output a step makes once that any commit in tip's whole history
+    held, as V1's freeze reads them: the commitment and the lock committed once (`once`); the
+    battery, each rerun, each score, the reveal and the verdicts in one content, never removed, no
+    merge adding them (`held`), each rerun, score and the verdicts committed with its run record
+    (`recorded`), and every revealed file added by the same commits. Each is what a step requires
+    and what no later commit could undo: a removed file comes back only by a second commit, and two
+    clones that both made a step before either pushed are otherwise kept apart only by PR-008's text
+    (the twelfth review's S-2, the thirteenth's S-2)."""
+    named = git(root, "log", "--format=", "--name-only", "--full-history", "-m", tip, "--", *ONCE, *MADE).splitlines()
+    paths = sorted({p for p in named if p} | set(git(root, "ls-tree", "-r", "--name-only", tip, "--", *ONCE, *MADE).splitlines()))
     out = []
-    for path in git(root, "ls-tree", "-r", "--name-only", tip, "--", *ONCE, *MADE).splitlines():
-        if path in ONCE and freeze.once(root, path, tip) is None:
-            out.append(f"{where}: {path} is committed more than once in main's history, which can never be undone: discard the unpushed commit, never merge it")
-        elif path not in ONCE and not freeze.held(root, path, tip):
-            out.append(f"{where}: {path} holds more than one content in main's history (or a merge added it), which can never be undone: discard the unpushed commit, never merge it")
+    for path in paths:
+        if path in ONCE:
+            if freeze.once(root, path, tip) is None:
+                out.append(f"{where}: {path} is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them")
+            continue
+        added = freeze.held(root, path, tip)
+        if not added:
+            out.append(f"{where}: {path} holds more than one content in main's history, was removed, or a merge added it, which can never be undone: discard the unpushed commits that did it, never merge them")
+        elif record_of(path) and freeze.recorded(root, path, record_of(path), tip) != added:
+            out.append(f"{where}: {path} is added by a commit that does not commit its run record ({record_of(path)}) with it, so the step can never count as made: discard that unpushed commit and let the step commit both")
+    revealed = [f"{REVEALED}/{f}" for f in lists(root, v1).get("REVEALED_FILES", [])]
+    if any(p.startswith(REVEALED + "/") for p in paths) and revealed:
+        sets = [set(freeze.held(root, f, tip)) for f in revealed]
+        if not sets[0] or any(x != sets[0] for x in sets):
+            out.append(f"{where}: the reveal is not every revealed file ({', '.join(f.rsplit('/', 1)[1] for f in revealed)}) added by the same commits, which can never be undone: discard the unpushed commits that did it and let the step reveal")
     return out
 
 
@@ -175,10 +216,10 @@ def frozen_problems(root: Path = ROOT) -> list[str]:
     if freeze is None:
         return [f"V1 ({v1[:12]}) has no {FREEZE} that can check a commit"]
     out = [] if status(show(root, "", PREREG)) == "registered" else [f"this commit: PR-008's status changes from registered other than to concluded, with the verdicts committed ({VERDICTS}) or outcome = \"not met\""]
-    for f in frozen_files(root, v1):
+    for f, why in [*((f, GUARDED) for f in frozen_files(root, v1)), *((f, HOOKED) for f in HOOKS)]:
         r = subprocess.run(["git", "show", f":{f}"], cwd=root, capture_output=True)
         if freeze.frozen(root, v1, f) != (r.stdout if r.returncode == 0 else None):
-            out.append(f"this commit: {f} is not as V1 holds it ({GUARDED})")
+            out.append(f"this commit: {f} is not as V1 holds it ({why})")
     return out
 
 

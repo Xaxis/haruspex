@@ -3,7 +3,7 @@ id = "PR-008"
 title = "Level 3: prediction and causation, the protocol"
 date = "2026-12-01"
 level = "L3"
-criteria = "research/ladder.md, Level 3 (draft 15; v1 when this is registered)"
+criteria = "research/ladder.md, Level 3 (draft 16; v1 when this is registered)"
 experiments = ["E-028", "E-029"]
 status = "draft"
 +++
@@ -74,29 +74,42 @@ every push to main (the pushed tip): the tip's frozen files against V1's, and th
 the tip's history as V1's own `harness/freeze.py`, loaded from git, checks it, so the guard and the
 freeze agree by construction (the eleventh review's B-1). A push that brings any commit setting V1
 is checked the same way, so a registration reverted before it reaches main is refused too. While
-registered, the pushed tip must also hold the commitment and the lock committed once, and every
-output a step makes once in one content, as V1's freeze reads them, since a second commit of
-either could never be removed (the twelfth review's S-2). The pre-push hook (`tools/pre-push`) runs
-the check as V1 holds it, once the remote's main or the pushed tip sets V1, as the remote's main
-holds it and as the pushed tip does, never as the pushing worktree does (the eleventh review's S-2).
-Each runs in a process of its own and any refusal refuses the push. V1's is a floor no later commit
-can lower, so a change to the guard cannot pass the slips after it; a check that ends or crashes
-without its verdict refuses, so one check's code cannot end or change another's; a remote main
-this clone does not hold is refused (fetch, merge, push again), so a force push from a clone that
-has not fetched is refused; and so is a pushed tip whose check cannot judge a push (the twelfth
-review's S-1). The hook judges a push to a branch named main on any remote, a fork or a mirror
+registered, every commitment, lock and step output that any commit in the pushed tip's history held
+must also be as V1's freeze reads it: the commitment and the lock committed once, every other output
+in one content, never removed and added by no merge, each rerun, score and the verdicts committed
+with its run record, and every revealed file added by the same commits. A second commit or content
+could never be removed, and a removed file could come back only by a second commit (the twelfth
+review's S-2, the thirteenth's S-2). The pre-push hook (`tools/pre-push`) runs the check as V1 holds
+it, once the remote's main or the pushed tip sets V1, as the remote's main holds it and as the
+pushed tip does, never as the pushing worktree does (the eleventh review's S-2). Each runs in a
+process of its own and any refusal refuses the push. V1's is a floor, so a change to the guard
+cannot pass the slips after it: while registered, V1's check also holds the hooks
+(`tools/pre-push`, `tools/pre-commit`, `tools/install-hooks.sh`) as V1 does, and a step refuses to
+commit in a clone whose installed hooks are not V1's (the thirteenth review's S-1). A check that
+ends or crashes without its verdict refuses, so one check's verdict cannot end or pass another's; a
+remote main this clone does not hold is refused (fetch, merge, push again), so a force push from a
+clone that has not fetched is refused; and so is a pushed tip whose check cannot judge a push (the
+twelfth review's S-1). Every check runs with the pusher's rights, so the pushed tip's code can do
+what any code in the clone can, as the commit hooks' can (the thirteenth review's m-1). V1's
+`tools/check.py` is therefore frozen in effect, outside the freeze's list: it judges every push to
+main from the registration on. Should it refuse an honest push, that push is made with
+`--no-verify`, and the refusal, the reason and the push are logged in the dated log; the steps'
+own checks still judge the record (the thirteenth review's m-4). The hook judges a push to a branch named main on any remote, a fork or a mirror
 included, by these rules (its m-8). The commit hooks run the working tree's check as an early
 warning; the push is the gate. A cherry-pick, a revert, a rebase and a fast-forward run no commit
 hook; only the push check sees them. The guard does not reach a clone without the hooks, since git
 copies none (`tools/install-hooks.sh` installs them, in every clone, before its first commit or
-push; the eleventh review's m-8), a clone whose installed hooks are older than its tools (installed
-again after every pull that changes them), a push made with `--no-verify`, or a merge or edit made
+push; the eleventh review's m-8), a clone whose installed hooks are not V1's (where the steps refuse
+to commit), a push made with `--no-verify`, or a merge or edit made
 on GitHub's side, which is not used for main until L3.6. A ruleset on GitHub that blocks force
 pushes and deletions of main would hold for every clone; the repository has none today, and it is
 the repository owner's to set. When L3.6 is done, a
 commit sets this file's status to concluded, with the verdicts committed, or with
-`outcome = "not met"` for a suite that stopped, which ends the rule; the status alone does not (the
-eleventh review's m-6). Any later check of the record runs at the verdicts' commit.
+`outcome = "not met"` for a suite that stopped, which ends the rule for the frozen files; the status
+alone does not (the eleventh review's m-6). Every later tip of main then stays concluded, with this
+file and the verdicts or the outcome as they are, since every later commit sets V1 and V1's check
+judges its push (the thirteenth review's m-3). Any later check of the record runs at the verdicts'
+commit.
 
 Every step that writes something the record keeps commits it itself, in one commit of its own:
 the bundle with its commitment, the lock, the battery, each rerun and each score with its run
@@ -115,8 +128,10 @@ output's SHA-256 (the tenth review's m-5). Every run computes at four threads, t
 numpy calls both pinned by `provenance.Run` whatever the environment sets, since a BLAS thread count
 changes a rerun's last bits (the eleventh review's B-2). A variable that chooses numerical kernels
 (`OPENBLAS_CORETYPE`, `ONEDNN_MAX_CPU_ISA` with `MKL_ENABLE_INSTRUCTIONS` and the like) changes
-them too, so a run refuses to start while one is set, and records every other variable that bears
-on numpy, its BLAS or torch (the twelfth review's S-3). So such an output may be committed more
+them too, so a run refuses to start while one it knows is set, and records every other variable
+that bears on numpy, its BLAS or torch as the run found it: a count's value, and only the name of
+any other, since a value can hold a local folder that the public record must not (the twelfth
+review's S-3, the thirteenth's S-3 and m-2). So such an output may be committed more
 than once with one content, each commit with its own run record made at the frozen code ("made
 once", E-029's `made`), and two contents fail (the tenth review's B-1). A step's commit is pushed
 before the step is run again anywhere. A clone whose step output main already holds from another
@@ -124,7 +139,9 @@ commit is merged only if the two outputs are one file, byte for byte. Such a mer
 on the run record, whose timings differ, and either side's record may be kept, since each adding
 commit's own record is read. Otherwise its commit is discarded unpushed, since a second content
 fails, and so is a second commit of the commitment or the lock; the push check refuses either (the
-twelfth review's S-2). A push refused because main moved is reconciled by a merge, never a rebase: a
+twelfth review's S-2). A commit that removes a step's output, the commitment or the lock, or adds
+an output without its run record, is discarded unpushed too, and the push check refuses it (the
+thirteenth review's S-2). A push refused because main moved is reconciled by a merge, never a rebase: a
 rebase gives unpushed step commits new ids, while a run record names the commit its step began at,
 so the records made on top of them would fail for good (the eleventh review's S-1).
 `tools/install-hooks.sh` sets pull.rebase false, and the push check refuses a Level 3 run record, a
@@ -387,12 +404,16 @@ choice made after seeing its reruns (the tenth review's S-2).
   orchestrator's or the planter's own process, or an accident in the environment, such as an
   editable install. The hooks run code outside the freeze inside a step too: `freeze.commit` runs
   `git commit`, whose pre-commit hook runs the working tree's `tools/check.py`, which is not frozen,
-  between the step's write and its commit (the twelfth review's m-5). Environment variables that run
+  between the step's write and its commit (the twelfth review's m-5); and every push runs the
+  pushed tip's `tools/check.py` with the pusher's rights (the thirteenth review's m-1). Environment variables that run
   no code can still change what a step computes: numpy's BLAS thread count did (the eleventh
   review's B-2) and is pinned in every run; torch's count changes nothing a step writes (its p5) and
   is pinned too; a variable that chooses numerical kernels did (the twelfth review's S-3), and a run
   refuses to start while one it knows is set, but a variable it does not know is only recorded, and
-  only if its name has a prefix that bears on numpy, its BLAS or torch. Nothing compares a run record's
+  only if its name has a prefix that bears on numpy, its BLAS or torch, and then only by name unless
+  its value is a count. glibc's `GLIBC_TUNABLES` can choose libm's and numpy's kernels on this
+  machine and is neither refused nor recorded; the reading was one file under it (the thirteenth
+  review's m-5). Nothing compares a run record's
   package versions with `requirements.lock`, so a step made again in another environment could
   write another file, which then fails as a second content. For the reading, the public commitments, the committed record and the second
   checker's rerun from a fresh clone in a new environment answer that. Nothing reruns the planting:

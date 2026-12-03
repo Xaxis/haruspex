@@ -232,6 +232,51 @@ def test_once_reads_every_side_of_every_merge(repo):
     assert freeze.once(root, "lock.json") is None
 
 
+def test_a_removed_output_is_never_held_again_and_one_needs_its_record(repo):
+    """The thirteenth review's S-2 (its p1 lock_deleted_then_restored and
+    rerun_output_deleted_then_restored): a file removed and brought back is added twice, and an
+    output whose commit does not commit its run record can never be made."""
+    root = repo["root"]
+    (root / "out.json").write_text("{}\n")
+    (root / "rec.json").write_text('{"wall": 1}\n')
+    first = commit(root, "an output with its record")
+    assert freeze.held(root, "out.json") == [first] and freeze.recorded(root, "out.json", "rec.json") == [first]
+    sh(root, "rm", "-q", "out.json")
+    commit(root, "a cleanup")
+    assert freeze.held(root, "out.json") == [] and freeze.once(root, "out.json") is None
+    (root / "out.json").write_text("{}\n")
+    commit(root, "brought back")
+    assert freeze.held(root, "out.json") == [] and freeze.ever(root, "out.json")
+    sh(root, "reset", "-q", "--hard", repo["reg"])
+    (root / "out.json").write_text("{}\n")
+    commit(root, "an output alone")
+    (root / "rec.json").write_text('{"wall": 1}\n')
+    commit(root, "its record apart")
+    assert freeze.held(root, "out.json") != [] and freeze.recorded(root, "out.json", "rec.json") == []
+
+
+def test_a_step_commits_only_where_the_installed_hooks_are_v1s(repo, monkeypatch):
+    """The thirteenth review's S-1: the guard's floor is V1's check, which only V1's pre-push runs,
+    so a step refuses to commit in a clone whose installed hooks are not V1's."""
+    root = repo["root"]
+    (root / "tools").mkdir()
+    for f in ("pre-commit", "pre-push"):
+        shutil.copy(ROOT / "tools" / f, root / "tools" / f)
+    v = commit(root, "the hooks")
+    assert freeze.hooks_problems(root, None) == []  # not registered: no rule
+    assert freeze.hooks_problems(root, v) == ["pre-commit", "pre-merge-commit", "pre-push"]
+    monkeypatch.setattr(freeze, "V1", v)
+    (root / "out.json").write_text("{}\n")
+    with pytest.raises(SystemExit, match="pre-commit, pre-merge-commit, pre-push hook is not V1's.*install-hooks"):
+        freeze.commit(root, "a step", "out.json")
+    hooks_dir = root / ".git" / "hooks"
+    for f, hook in (("pre-commit", "pre-commit"), ("pre-commit", "pre-merge-commit"), ("pre-push", "pre-push")):
+        shutil.copy(root / "tools" / f, hooks_dir / hook)
+    assert freeze.hooks_problems(root, v) == []
+    (hooks_dir / "pre-push").write_text((hooks_dir / "pre-push").read_text().replace("re.M)", ")", 1))  # the review's slip
+    assert freeze.hooks_problems(root, v) == ["pre-push"]
+
+
 def test_a_record_must_list_what_its_step_loads_and_hold_what_ran(repo, monkeypatch):
     """The eighth review's m2 and Z4: a record names at least the files its step must load, and a
     file that changes on disk while a step runs is refused at its end."""
