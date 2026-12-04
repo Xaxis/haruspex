@@ -1,0 +1,384 @@
+{
+ "setup": {
+  "v1": "f38230cbbdcd",
+  "registering_commit": "b618c228046e",
+  "register": {
+   "exit": 0,
+   "said": [
+    "registered and checked; push this commit to main as it is. If main has moved since V1, merge it (git pull, never a rebase) and push the merge; the push check judges either"
+   ]
+  },
+  "registering_push_went_through": true
+ },
+ "first_commit_on_main_with_v1_hooks": {
+  "command": "git commit -q -m a note: first",
+  "went_through": true,
+  "said": [
+   "check: 0 problem(s)"
+  ],
+  "seconds": 1.2
+ },
+ "owner_checkout_with_hooks_from_before_v1": {
+  "hooks_problems": [
+   "pre-push"
+  ],
+  "commit": {
+   "command": "git commit -q -m a note: owner",
+   "went_through": false,
+   "said": [
+    "this clone's installed pre-push hook is not V1's or not executable, so V1's check would not judge its pushes: run sh tools/install-hooks.sh at main (PR-008)",
+    "check: 1 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "install_at_main": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+   ]
+  },
+  "hooks_problems_after": [],
+  "commit_again": {
+   "command": "git commit -q -m a note: owner",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "seconds": 2.3
+ },
+ "merge_commit_on_main_with_v1_hooks": {
+  "hooks_problems": [],
+  "merge": {
+   "command": "git merge --no-ff --no-edit docs",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "seconds": 3.0
+ },
+ "merge_commit_on_main_with_a_pre_push_from_before_v1": {
+  "hooks_problems": [
+   "pre-push"
+  ],
+  "merge": {
+   "command": "git merge --no-ff --no-edit docs",
+   "went_through": false,
+   "said": [
+    "this clone's installed pre-push hook is not V1's or not executable, so V1's check would not judge its pushes: run sh tools/install-hooks.sh at main (PR-008)",
+    "check: 1 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "seconds": 3.0
+ },
+ "linked_worktree_on_main": {
+  "git_path_hooks": "<tmp>/a/.git/hooks",
+  "hooks_problems": [],
+  "commit": {
+   "command": "git commit -q -m a note: linked",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.3
+  },
+  "seconds": 2.5
+ },
+ "commit_from_a_subdirectory": {
+  "command": "git commit -q -m a note: subdirectory",
+  "went_through": true,
+  "said": [
+   "check: 0 problem(s)"
+  ],
+  "seconds": 1.1
+ },
+ "clone_no_checkout_shared": {
+  "install": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+   ]
+  },
+  "hooks_problems": [],
+  "commit": {
+   "command": "git commit -q -m a note: no-checkout",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "seconds": 1.9
+ },
+ "pre_commit_not_executable": {
+  "hooks_problems": [
+   "pre-commit"
+  ],
+  "commit_on_main": {
+   "command": "git commit -q -m a note: skipped-pre-commit",
+   "went_through": true,
+   "said": [
+    "hint: The '.git/hooks/pre-commit' hook was ignored because it's not set as executable.",
+    "hint: You can disable this warning with `git config advice.ignoredHook false`."
+   ],
+   "seconds": 0.0
+  },
+  "seconds": 0.0
+ },
+ "every_hook_not_executable_then_a_slip_on_main": {
+  "hooks_problems": [
+   "pre-commit",
+   "pre-merge-commit",
+   "pre-push"
+  ],
+  "commit_on_main": {
+   "command": "git commit -q -am a slip in the freeze",
+   "went_through": true,
+   "said": [
+    "hint: The '.git/hooks/pre-commit' hook was ignored because it's not set as executable.",
+    "hint: You can disable this warning with `git config advice.ignoredHook false`."
+   ],
+   "seconds": 0.0
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "hint: The '.git/hooks/pre-push' hook was ignored because it's not set as executable.",
+    "hint: You can disable this warning with `git config advice.ignoredHook false`."
+   ],
+   "seconds": 0.0
+  },
+  "origin_registration_problems": [
+   "a commit in the history sets V1 otherwise than to V1 with V1's harness/freeze.py"
+  ],
+  "seconds": 0.2
+ },
+ "control_v1_hooks_revert_of_the_lock": {
+  "weakening_commit": {
+   "command": "git commit -q -am tools/check.py: a refactoring that drops the output check",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "weakening_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.2
+  },
+  "lock_commit": {
+   "command": "git commit -q -m E-029: the lock (PR-008)",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "lock_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.2
+  },
+  "cleanup": {
+   "command": "git revert --no-edit 4cf3c838c469",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "cleanup_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip 6a339a47441e: experiments/E-029-s3-read/lock.json is not committed once in main's history (removed, committed again, changed, or added by a merge), which can never be undone: discard the unpushed commits that did it, never merge them",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.3
+  },
+  "origin": {
+   "lock_ever": true,
+   "lock_once": "4cf3c838c469eb4d6838017ed125cc5ff9bcac7c"
+  },
+  "seconds": 6.0
+ },
+ "old_branch_hooks_cleanup_committed_on_main": {
+  "weakening_commit": {
+   "command": "git commit -q -am tools/check.py: a refactoring that drops the output check",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "weakening_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.4
+  },
+  "lock_commit": {
+   "command": "git commit -q -m E-029: the lock (PR-008)",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "lock_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.3
+  },
+  "install_from_an_old_branch_worktree": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in <tmp>/a/.git/hooks"
+   ]
+  },
+  "hooks_problems_after": [
+   "pre-push"
+  ],
+  "cleanup": {
+   "command": "git commit -q -m a cleanup that removes a stray file",
+   "went_through": false,
+   "said": [
+    "this clone's installed pre-push hook is not V1's or not executable, so V1's check would not judge its pushes: run sh tools/install-hooks.sh at main (PR-008)",
+    "check: 1 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "cleanup_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "origin": {
+   "lock_ever": true,
+   "lock_once": "11ee6476a94ba7fc1fb80798549276851686b2b4"
+  },
+  "seconds": 7.0
+ },
+ "old_branch_hooks_cleanup_by_revert": {
+  "weakening_commit": {
+   "command": "git commit -q -am tools/check.py: a refactoring that drops the output check",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.0
+  },
+  "weakening_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.3
+  },
+  "lock_commit": {
+   "command": "git commit -q -m E-029: the lock (PR-008)",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "lock_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.5
+  },
+  "install_from_an_old_branch_worktree": {
+   "command": "sh tools/install-hooks.sh",
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in <tmp>/a/.git/hooks"
+   ]
+  },
+  "hooks_problems_after": [
+   "pre-push"
+  ],
+  "cleanup": {
+   "command": "git revert --no-edit b3cd0a04b799",
+   "went_through": true,
+   "said": [],
+   "seconds": 0.0
+  },
+  "cleanup_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "origin": {
+   "lock_ever": true,
+   "lock_once": null
+  },
+  "seconds": 6.7
+ },
+ "hooks_run_by_revert_cherry_pick_commit": {
+  "revert": [],
+  "cherry_pick": [],
+  "commit": [
+   "pre-commit",
+   "commit-msg"
+  ],
+  "seconds": 0.1
+ },
+ "conclusion_then_commits_with_older_hooks": {
+  "conclusion": {
+   "command": "git commit -q -am PR-008 concluded: the suite stopped (a probe)",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.4
+  },
+  "hooks_problems_with_older_hooks": [
+   "pre-push"
+  ],
+  "commit_after": {
+   "command": "git commit -q -m a note: after-the-conclusion",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.8
+  },
+  "seconds": 2.1
+ }
+}

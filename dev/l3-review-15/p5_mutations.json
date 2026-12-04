@@ -1,0 +1,51 @@
+{
+ "unchanged": {
+  "exit": 0,
+  "summary": [
+   "6 passed in 5.00s"
+  ]
+ },
+ "S-1: hooks_problems without the executable check": {
+  "file": "harness/freeze.py",
+  "exit": 1,
+  "summary": [
+   "FAILED tests/test_harness_freeze.py::test_a_step_commits_only_where_the_installed_hooks_are_v1s",
+   "FAILED tests/test_tools_check.py::test_the_frozen_files_are_the_steps_lists_and_bind_only_while_registered",
+   "2 failed in 0.76s"
+  ]
+ },
+ "S-2 fix 1: frozen_problems without the hook check": {
+  "file": "tools/check.py",
+  "exit": 1,
+  "summary": [
+   "FAILED tests/test_tools_check.py::test_the_frozen_files_are_the_steps_lists_and_bind_only_while_registered",
+   "FAILED tests/test_tools_check.py::test_hooks_from_a_branch_cannot_be_installed_and_a_commit_on_main_refuses_them",
+   "2 failed in 1.15s"
+  ]
+ },
+ "S-2 fix 2: install-hooks.sh without its refusal": {
+  "file": "tools/install-hooks.sh",
+  "exit": 1,
+  "summary": [
+   "FAILED tests/test_tools_check.py::test_hooks_from_a_branch_cannot_be_installed_and_a_commit_on_main_refuses_them",
+   "1 failed in 0.83s"
+  ]
+ },
+ "m-1: recorded without reading the record": {
+  "file": "harness/freeze.py",
+  "exit": 1,
+  "summary": [
+   "        the run failed, passed the push, and E-029's made would refuse it for good.\"\"\"",
+   "FAILED tests/test_harness_freeze.py::test_a_removed_output_is_never_held_again_and_one_needs_its_record",
+   "FAILED tests/test_tools_check.py::test_an_output_whose_record_does_not_name_it_as_made_is_refused",
+   "2 failed in 1.37s"
+  ]
+ },
+ "S-1: register.py without the executable check": {
+  "file": "tools/register.py",
+  "exit": 0,
+  "summary": [
+   "1 passed in 0.30s"
+  ]
+ }
+}

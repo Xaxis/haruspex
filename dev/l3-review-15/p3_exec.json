@@ -1,0 +1,71 @@
+{
+ "setup": {
+  "v1": "39d64d7f3bcc",
+  "registering_commit": "019cca09d070",
+  "register_exit": 0
+ },
+ "git_and_the_freeze_agree_on_each_layout": {
+  "755": {
+   "git_runs_it": true,
+   "freeze_accepts_it": true
+  },
+  "700": {
+   "git_runs_it": true,
+   "freeze_accepts_it": true
+  },
+  "744": {
+   "git_runs_it": true,
+   "freeze_accepts_it": true
+  },
+  "711": {
+   "git_runs_it": true,
+   "freeze_accepts_it": true
+  },
+  "750": {
+   "git_runs_it": true,
+   "freeze_accepts_it": true
+  },
+  "644": {
+   "git_runs_it": false,
+   "freeze_accepts_it": false
+  },
+  "600": {
+   "git_runs_it": false,
+   "freeze_accepts_it": false
+  },
+  "link to 755": {
+   "git_runs_it": true,
+   "freeze_accepts_it": true
+  },
+  "link to 644": {
+   "git_runs_it": false,
+   "freeze_accepts_it": false
+  },
+  "dangling link": {
+   "git_runs_it": false,
+   "freeze_accepts_it": false
+  },
+  "all_agree": true,
+  "seconds": 0.2
+ },
+ "register_with_hooks_linked_to_the_working_tree": {
+  "exit": 0,
+  "said": [
+   "registered and checked; push this commit to main as it is. If main has moved since V1, merge it (git pull, never a rebase) and push the merge; the push check judges either"
+  ],
+  "seconds": 2.8
+ },
+ "register_with_pre_merge_commit_not_executable": {
+  "exit": 1,
+  "said": [
+   "not registered: [\"this clone lacks the repository's pre-merge-commit hook, or git would not run it (not executable): run sh tools/install-hooks.sh first\"]"
+  ],
+  "seconds": 1.6
+ },
+ "tracked_modes": {
+  "pre-commit": "100755",
+  "pre-push": "100755",
+  "install-hooks.sh": "100755",
+  "check.py": "100755"
+ }
+}

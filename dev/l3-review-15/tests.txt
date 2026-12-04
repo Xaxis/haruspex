@@ -1,0 +1,5 @@
+heavy: waiting: a job just started; one start per poll on a busy box
+heavy: haruspex in slot.6 at load 32, 75657 MB free
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed in 655.29s (0:10:55)

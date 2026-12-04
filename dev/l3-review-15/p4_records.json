@@ -1,0 +1,224 @@
+{
+ "setup": {
+  "v1": "e2b8b2d7574c",
+  "registering_commit": "34b048b4245f",
+  "register_exit": 0
+ },
+ "rerun_as_a_step_makes_it": {
+  "commit": {
+   "committed": "5eeaae935fab"
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.8
+  },
+  "held": 1,
+  "recorded_equals_held": true,
+  "record_status": "completed",
+  "seconds": 6.9
+ },
+ "refused_commit_then_made_again": {
+  "first_commit": {
+   "refused": "this clone's pre-push hook is not V1's or not executable, so its pushes would not be judged as PR-008 says: run sh tools/install-hooks.sh at main, then run the step again to commit its files"
+  },
+  "written_as_e029_reads_it": true,
+  "second_commit": {
+   "committed": "23cc76e6a664"
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.9
+  },
+  "held": 1,
+  "recorded_equals_held": true,
+  "record_status": "completed",
+  "seconds": 3.2
+ },
+ "two_clones_merge_keeping_ours": {
+  "c1": {
+   "committed": "81f30048d222"
+  },
+  "c1_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.7
+  },
+  "c2": {
+   "committed": "5f14790cd4a6"
+  },
+  "c2_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    " ! [rejected]        main -> main (non-fast-forward)",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "hint: Updates were rejected because the tip of your current branch is behind",
+    "hint: its remote counterpart. If you want to integrate the remote changes,",
+    "hint: use 'git pull' before pushing again.",
+    "hint: See the 'Note about fast-forwards' in 'git push --help' for details."
+   ],
+   "seconds": 0.1
+  },
+  "merge": {
+   "command": "git merge --no-edit origin/main",
+   "went_through": false,
+   "said": [],
+   "seconds": 0.0
+  },
+  "resolve": {
+   "command": "git commit -q --no-edit",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "push_after_merge": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.5
+  },
+  "held": 2,
+  "recorded_equals_held": true,
+  "record_status": "completed",
+  "seconds": 9.7
+ },
+ "two_clones_merge_keeping_theirs": {
+  "c1": {
+   "committed": "ece7d812794c"
+  },
+  "c1_push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.5
+  },
+  "c2": {
+   "committed": "bc1aa8b0155b"
+  },
+  "c2_push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    " ! [rejected]        main -> main (non-fast-forward)",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "hint: Updates were rejected because the tip of your current branch is behind",
+    "hint: its remote counterpart. If you want to integrate the remote changes,",
+    "hint: use 'git pull' before pushing again.",
+    "hint: See the 'Note about fast-forwards' in 'git push --help' for details."
+   ],
+   "seconds": 0.1
+  },
+  "merge": {
+   "command": "git merge --no-edit origin/main",
+   "went_through": false,
+   "said": [],
+   "seconds": 0.0
+  },
+  "resolve": {
+   "command": "git commit -q --no-edit",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "push_after_merge": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.6
+  },
+  "held": 2,
+  "recorded_equals_held": true,
+  "record_status": "completed",
+  "seconds": 9.6
+ },
+ "score_with_NaN_and_the_verdicts": {
+  "score_commit": {
+   "committed": "e0e26896aa7b"
+  },
+  "score_record_holds_NaN": true,
+  "verdicts_commit": {
+   "committed": "b0faa2ce3e25"
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.7
+  },
+  "score": {
+   "held": 1,
+   "recorded_equals_held": true,
+   "record_status": "completed"
+  },
+  "verdicts": {
+   "held": 1,
+   "recorded_equals_held": true,
+   "record_status": "completed"
+  },
+  "seconds": 4.1
+ },
+ "failed_run_committed_by_hand": {
+  "hand_commit": {
+   "command": "git commit -q -m a rerun committed by hand",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": false,
+   "said": [
+    "main's new tip a8ef303c3ce6: experiments/E-029-s3-read/reruns/ae.json is added by a commit that does not commit its run record (experiments/E-029-s3-read/runs/rerun-ae/result.json) with it, completed and naming the output's SHA-256, so the step can never count as made: discard that unpushed commit and let the step commit both",
+    "error: failed to push some refs to '<tmp>/origin.git'",
+    "check --push: 1 problem(s)"
+   ],
+   "seconds": 1.5
+  },
+  "held": 1,
+  "recorded_equals_held": false,
+  "record_status": "failed",
+  "seconds": 2.8
+ },
+ "autocrlf_true_clone": {
+  "commit": {
+   "committed": "79e1d807e8a4"
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 1.1
+  },
+  "held": 1,
+  "recorded_equals_held": true,
+  "record_status": "completed",
+  "seconds": 3.6
+ }
+}

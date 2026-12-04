@@ -1,0 +1,221 @@
+{
+ "setup": {
+  "v1": "44ea63f71427",
+  "registering_commit": "7fc988b73043",
+  "register_exit": 0
+ },
+ "fresh_clone_path_with_spaces": {
+  "sh": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+   ],
+   "hooks_problems": []
+  },
+  "dash": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+   ],
+   "hooks_problems": []
+  },
+  "bash --posix": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+   ],
+   "hooks_problems": []
+  },
+  "busybox sh": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+   ],
+   "hooks_problems": []
+  },
+  "seconds": 2.8
+ },
+ "worktree_on_a_branch_after_v1": {
+  "unchanged": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in <tmp>/a/.git/hooks"
+   ],
+   "hooks_problems": []
+  },
+  "changed_pre-push": {
+   "sh": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-push here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   },
+   "dash": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-push here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   },
+   "bash --posix": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-push here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   },
+   "busybox sh": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-push here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   }
+  },
+  "changed_pre-commit": {
+   "sh": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-commit here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   },
+   "dash": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-commit here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   },
+   "bash --posix": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-commit here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   },
+   "busybox sh": {
+    "exit": 1,
+    "said": [
+     "PR-008 is registered: tools/pre-commit here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+    ],
+    "shared_hooks_unchanged": true
+   }
+  },
+  "seconds": 1.0
+ },
+ "worktree_on_draft16_branch": {
+  "exit": 0,
+  "said": [
+   "installed pre-commit, pre-merge-commit and pre-push in <tmp>/a/.git/hooks"
+  ],
+  "shared_hooks_replaced": true,
+  "hooks_problems_in_main_worktree": [
+   "pre-push"
+  ],
+  "seconds": 0.9
+ },
+ "worktree_on_draft14_branch": {
+  "exit": 0,
+  "said": [
+   "installed pre-commit, pre-merge-commit and pre-push in <tmp>/a/.git/hooks"
+  ],
+  "shared_hooks_replaced": true,
+  "hooks_problems_in_main_worktree": [
+   "pre-push"
+  ],
+  "seconds": 0.8
+ },
+ "detached_head_at_v1": {
+  "exit": 0,
+  "said": [
+   "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+  ],
+  "hooks_problems": [],
+  "seconds": 1.0
+ },
+ "clone_without_origin": {
+  "exit": 0,
+  "said": [
+   "installed pre-commit, pre-merge-commit and pre-push in .git/hooks"
+  ],
+  "hooks_problems": [],
+  "seconds": 0.8
+ },
+ "subdirectory_and_hooks_path": {
+  "subdirectory": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in ../../.git/hooks"
+   ],
+   "hooks_problems": []
+  },
+  "hooks_path_relative": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in ../my hooks"
+   ],
+   "git_path_hooks": "my hooks",
+   "hooks_problems": []
+  },
+  "hooks_path_absolute": {
+   "exit": 0,
+   "said": [
+    "installed pre-commit, pre-merge-commit and pre-push in <tmp>/abs hooks"
+   ],
+   "hooks_problems": []
+  },
+  "seconds": 0.8
+ },
+ "shallow_clone": {
+  "exit": 1,
+  "said": [
+   "fatal: path 'tools/pre-commit' exists on disk, but not in '44ea63f71427aede5b907e0d94680d4652b2e690'",
+   "PR-008 is registered: tools/pre-commit here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+  ],
+  "v1_object_present": false,
+  "seconds": 2.5
+ },
+ "local_main_behind_origin_registered": {
+  "exit": 1,
+  "said": [
+   "PR-008 is registered: tools/pre-push here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+  ],
+  "head_sets_v1": false,
+  "seconds": 0.9
+ },
+ "after_the_conclusion": {
+  "conclusion": {
+   "command": "git commit -q -am PR-008 concluded (a probe)",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.9
+  },
+  "hook_change": {
+   "command": "git commit -q -am pre-push: a later fix",
+   "went_through": true,
+   "said": [
+    "check: 0 problem(s)"
+   ],
+   "seconds": 0.8
+  },
+  "push": {
+   "command": "git push origin main",
+   "went_through": true,
+   "said": [
+    "check --push: 0 problem(s)"
+   ],
+   "seconds": 0.4
+  },
+  "fresh_clone_install": {
+   "exit": 1,
+   "said": [
+    "PR-008 is registered: tools/pre-push here is not V1's, and every worktree of this clone shares its hooks. Install the hooks from main; try a hook change in a scratch clone of its own"
+   ]
+  },
+  "seconds": 2.9
+ }
+}
