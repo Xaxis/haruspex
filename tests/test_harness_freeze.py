@@ -576,6 +576,9 @@ def test_the_registration_needs_v1s_author_and_the_hooks_and_survives_a_held_ind
     (root / ".git" / "hooks" / "pre-merge-commit").unlink()
     assert "lacks the repository's pre-merge-commit hook" in tool.register(root, v1)[0] and as_it_was()  # the twelfth review's m-3
     hooks(root)
+    (root / ".git" / "hooks" / "pre-push").chmod(0o644)  # the right bytes, but git would not run it (the fifteenth review's m-5)
+    assert "git would not run it" in tool.register(root, v1)[0] and as_it_was()
+    hooks(root)
     monkeypatch.setenv("GIT_AUTHOR_NAME", "someone else")
     assert "not V1's author" in tool.register(root, v1)[0] and as_it_was()
     monkeypatch.setenv("GIT_AUTHOR_NAME", "t")

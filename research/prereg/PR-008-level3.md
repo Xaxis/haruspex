@@ -16,7 +16,8 @@ seventh (`dev/l3-review-7/`), with draft 11 after an eighth (`dev/l3-review-8/`)
 after a ninth (`dev/l3-review-9/`), with draft 13 after a tenth (`dev/l3-review-10/`), with draft
 14 after an eleventh (`dev/l3-review-11/`), with draft 15 after a twelfth (`dev/l3-review-12/`),
 with draft 16 after a thirteenth (`dev/l3-review-13/`) and with draft 17 after a fourteenth
-(`dev/l3-review-14/`), and before any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
+(`dev/l3-review-14/`), its texts corrected after a fifteenth (`dev/l3-review-15/`), which found
+nothing to fix in the code before the freeze, and before any S3 organism exists. It is registered by one commit after a fresh check of both, and only once
 Level 3's precondition holds (Level 2 claimed; the RL replication, PR-006, replicated). That commit
 makes the ladder's Level 3, as V1 holds it, v1; it changes nothing but this file and the freeze
 (the tenth review's m-2). The RL replication's branch changes a file the steps load
@@ -87,15 +88,21 @@ pushed tip does, never as the pushing worktree does (the eleventh review's S-2).
 process of its own and any refusal refuses the push. V1's is a floor, so a change to the guard
 cannot pass the slips after it, in every clone whose installed hooks are V1's and executable: while
 registered, V1's check also holds the hooks (`tools/pre-push`, `tools/pre-commit`,
-`tools/install-hooks.sh`) as V1 does; a step, and any commit on main, refuses in a clone whose
-installed hooks are not V1's or that git would not run; and `tools/install-hooks.sh` installs only
-V1's (the thirteenth review's S-1, the fourteenth's S-1 and S-2). Every worktree of a clone shares
-its hooks, so hooks are installed from main only, never from a branch, and a change to a hook or to
-the guard is tried in a scratch clone of its own, its hooks installed there by hand.
+`tools/install-hooks.sh`) as V1 does; a step refuses in a clone whose installed hooks are not
+V1's or that git would not run, and so does a commit or merge on main where git runs the commit
+hooks; and `tools/install-hooks.sh` installs only V1's (the thirteenth review's S-1, the
+fourteenth's S-1 and S-2). A commit hook that git skips cannot report itself, so a clone whose
+commit hooks git skips is, for the guard, a clone without hooks (the fifteenth review's m-1).
+Every worktree of a clone shares its hooks, so hooks are installed from main only, never from a
+branch, and a change to a hook or to the guard is tried in a scratch clone of its own, its hooks
+installed there by hand. No branch begun before V1 is kept, here or on GitHub, since a worktree on
+one would run its own, older install script: the registration deletes them, and their commits stay
+in main's history (the fifteenth review's m-2).
 `tools/check.py` itself is not held: V1's copy judges every push as the floor wherever V1's hooks
 run, and holding main's copy too would keep every fix to the public-record check waiting until
-L3.6, so main's check may grow stricter but never judges in V1's place (the fourteenth review's
-S-2, its fourth fix not taken). A check that
+L3.6, so main's check may change, since nothing holds it: at the push it never judges in V1's
+place, and at a commit it is only an early warning, its hook check among it (the fourteenth
+review's S-2, its fourth fix not taken; the fifteenth review's m-3). A check that
 ends or crashes without its verdict refuses, so one check's verdict cannot end or pass another's; a
 remote main this clone does not hold is refused (fetch, merge, push again), so a force push from a
 clone that has not fetched is refused; and so is a pushed tip whose check cannot judge a push (the
@@ -113,7 +120,8 @@ warning; the push is the gate. A cherry-pick, a revert, a rebase and a fast-forw
 hook; only the push check sees them. The guard does not reach a clone without the hooks, since git
 copies none (`tools/install-hooks.sh` installs them, in every clone, before its first commit or
 push; the eleventh review's m-8), a push from a clone whose installed hooks are not V1's that makes
-no commit on main there (a step or a commit on main refuses in such a clone), a push made with
+no commit on main there through its commit hooks (a step refuses in such a clone, and so does a
+commit on main where git runs those hooks), a push made with
 `--no-verify`, or a merge or edit made
 on GitHub's side, which is not used for main until L3.6. A ruleset on GitHub that blocks force
 pushes and deletions of main would hold for every clone; the repository has none today, and it is
@@ -444,6 +452,10 @@ choice made after seeing its reruns (the tenth review's S-2).
 - The key on the delivered weights is compared exactly, as the rerun is, and both run on one
   machine; reproduction on other processors is untested (the eighth review's m7).
 - The beacon's BLS signature is not verified (step 3).
+- `tools/install-hooks.sh` refuses hooks that are not V1's whenever main sets V1, after the
+  conclusion too, so whoever changes a hook after L3.6 changes the script with it. In a shallow
+  clone it says a hook "is not V1's" when V1 is missing, and on a main not yet pulled it says to
+  install from main (the fifteenth review's m-4).
 
 ## Compute
 

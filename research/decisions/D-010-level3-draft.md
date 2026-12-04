@@ -818,3 +818,25 @@ probes were rerun here before anything changed, and each reproduced.
 
 Each new test fails when its fix is undone: the executable check, the commit hook's hook check, the
 install script's refusal and the record's content.
+
+## Before the freeze (2026-12-04): the fifteenth review
+
+The fifteenth review (`dev/l3-review-15/`) found nothing blocking and nothing to fix in the code
+before the freeze: five minor items. Draft 17 adds refusals only, refuses no honest commit, merge,
+install or step the review tried, and each of its tests fails when its fix is undone. Its five
+probes were rerun here before anything changed. By the stopping rule (the freeze follows the first
+review that finds nothing to fix before it), no draft 18 was made. Its items were taken as follows.
+
+- **The commit-hook check cannot see the commit hooks (m-1), and main's check judges commits alone
+  (m-3).** Texts only: PR-008, the ladder note and the docstrings of `tools/pre-push` and
+  `tools/check.py` now say that a step refuses where the installed hooks are not V1's, that a
+  commit on main refuses where git runs the commit hooks, that a clone whose commit hooks git skips
+  is a clone without hooks, and that main's check is an early warning at a commit and never judges
+  in V1's place at the push. The code of both files is unchanged.
+- **Older branches carry an install script without the refusal (m-2).** The branches begun before
+  V1, all merged into main, are deleted at the registration, here and on GitHub; PR-008 says none is
+  kept.
+- **The install script after the conclusion and in two honest cases (m-4).** A known weakness in
+  PR-008, for whoever changes a hook after L3.6.
+- **The registering tool's executable check had no test (m-5).** It has one now, and it fails when
+  the check is undone.

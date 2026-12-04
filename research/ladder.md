@@ -208,9 +208,10 @@ push, and a run refuses variables that choose numerical kernels. Draft 16 answer
 review (`dev/l3-review-13/`), which found nothing blocking: V1's check now also holds the hooks that
 run it, a removed commitment, lock or output is refused at the push, and run records keep only
 counts' values. Draft 17 answers a fourteenth review (`dev/l3-review-14/`), which found nothing
-blocking: a hook git would not run no longer passes, any commit on main refuses where the installed
-hooks are not V1's, and only V1's hooks are installed once registered. No Level 3 experiment has
-run. D-010 and D-011 explain the choices.
+blocking: a hook git would not run no longer passes, a step refuses where the installed hooks are
+not V1's, and so does a commit on main where git runs the commit hooks, and only V1's hooks are
+installed once registered. A fifteenth review (`dev/l3-review-15/`) found nothing to fix in the code
+before the freeze. No Level 3 experiment has run. D-010 and D-011 explain the choices.
 
 **Purpose.** A reading is worth having if it says what the model will do where nobody has watched
 it. On this substrate the goal lives in the weights, not in an activation variable separate from

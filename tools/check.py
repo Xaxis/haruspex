@@ -205,9 +205,11 @@ def output_problems(freeze: types.ModuleType, root: Path, v1: str, tip: str, whe
 def frozen_problems(root: Path = ROOT) -> list[str]:
     """The commit or merge being made on main, against the frozen files and PR-008's status
     (pre-commit, pre-merge-commit), and this clone's installed hooks against V1's, as V1's freeze
-    reads them (`hooks_problems`): every clone that commits on main, not only a step's, then finds a
+    reads them (`hooks_problems`): a commit or merge on main where git runs these hooks then finds a
     hook git would not run or that is not V1's, whose pushes V1's check would not judge (the
-    fourteenth review's S-2). The registering commit itself is checked at its push."""
+    fourteenth review's S-2). It is an early warning, not the floor: a commit hook git skips cannot
+    report itself, a revert or a cherry-pick runs none, and main's own copy of this file judges here
+    (the fifteenth review's m-1 and m-3). The registering commit itself is checked at its push."""
     on_main = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip() == "refs/heads/main"
     if not on_main or not sets_v1(root, "HEAD") or lifted(root, "HEAD"):
         return []
