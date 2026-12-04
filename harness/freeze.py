@@ -50,7 +50,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Set by the commit that registers PR-008, and only by it, to V1 = "<V1's hash>" (tools/register.py).
-V1 = None
+V1 = "83f60896743dd16aa4ef5becdfa619bba69a919c"
 ME = "harness/freeze.py"
 PREREG = "research/prereg/PR-008-level3.md"
 UNSET = re.compile(r"V1 = None\b")

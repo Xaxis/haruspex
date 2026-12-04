@@ -5,12 +5,13 @@ date = "2026-12-01"
 level = "L3"
 criteria = "research/ladder.md, Level 3 (draft 17; v1 when this is registered)"
 experiments = ["E-028", "E-029"]
-status = "draft"
+status = "registered"
 +++
 
 # PR-008: Level 3, prediction and causation
 
-Status: **draft**, written with Level 3's draft 7, revised with draft 8 after a fifth review
+Status: **registered** 2026-12-04, by the commit that sets this status, V1's child (V1 is
+83f6089). Written with Level 3's draft 7, revised with draft 8 after a fifth review
 (`dev/l3-review-5/`), with draft 9 after a sixth (`dev/l3-review-6/`), with draft 10 after a
 seventh (`dev/l3-review-7/`), with draft 11 after an eighth (`dev/l3-review-8/`), with draft 12
 after a ninth (`dev/l3-review-9/`), with draft 13 after a tenth (`dev/l3-review-10/`), with draft
